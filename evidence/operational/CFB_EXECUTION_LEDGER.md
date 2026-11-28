@@ -466,3 +466,29 @@ Parlay B (CFB_NOV28-15), legs in printed order:
 CFB_NOV28-16 is one separate ticket containing all six legs in the printed order B then A. Each parlay's printed stake is booked once at ticket level. Leg overlap with other tickets does not create additional straight executions.
 
 Second batch: four straights and three parlays, $36.15 staked, $179.50 printed maximum profit and $215.65 combined printed maximum payout. November 28 cumulative: 16 distinct tickets (13 straights and three parlays), $91.15 staked, $229.90 printed maximum profit and $321.05 combined printed maximum payout. Execution evidence only. Exclude these slips from model inputs, recommendations, calibration and training. No realized profit or cash movement inferred.
+
+
+## November 28, 2026 — 4:33 p.m. CT score-based ticket grades
+
+Source: [Week 13 CBS score reconciliation](CFB_WEEK13_NOV28_CBS_SCORE_RECONCILIATION_20261128T223359Z.md), captured 2026-11-28T22:33:59Z. Grades use exact ledger terms and printed maximum payouts. Live and pregame tickets stay open. Caesars settlement and redemption remain unverified. This is execution-only accounting evidence.
+
+| Execution ID | Bet | Score or leg basis | Grade | Calculated net |
+|---|---|---|---|---:|
+| CFB_NOV28-01 | Central Michigan -3 | C. Michigan 17, Ball St. 10 (final) | Win | +$4.35 |
+| CFB_NOV28-02 | Kennesaw State -3.5 | Kennesaw St. 35, W. Kentucky 31 (final) | Win | +$4.65 |
+| CFB_NOV28-03 | Kansas State–Iowa State under 52.5 | Kansas State 20, Iowa St. 38 (final) | Loss | -$5.00 |
+| CFB_NOV28-04 | Houston -3.5 | Pregame on CBS | Open | — |
+| CFB_NOV28-05 | Kansas–Oklahoma State under 65.5 | Pregame on CBS | Open | — |
+| CFB_NOV28-06 | Washington +13.5 | Pregame on CBS | Open | — |
+| CFB_NOV28-07 | Washington–Oregon under 51.5 | Pregame on CBS | Open | — |
+| CFB_NOV28-08 | FAU–East Carolina under 58.5 | FAU 42, East Carolina 16 (final) | Win | +$4.45 |
+| CFB_NOV28-09 | Louisiana Tech–Georgia Southern under 52.5 | Louisiana Tech 3, Ga. Southern 41 (final) | Win | +$4.70 |
+| CFB_NOV28-10 | Michigan–Ohio State over 36.5 | Michigan 0, Ohio State 45 (final) | Win | +$9.10 |
+| CFB_NOV28-11 | USC -4.5 | USC 28, UCLA 3 (End 2nd) | Open | — |
+| CFB_NOV28-12 | Penn State -7.5 | Penn State 3, Maryland 23 (3rd 12:33) | Open | — |
+| CFB_NOV28-13 | North Carolina -5.5 | NC State 6, North Carolina 35 (final) | Win | +$4.55 |
+| CFB_NOV28-14 | 3-leg parlay A | #9 win, #10 win, #1 win | Win | +$29.70 |
+| CFB_NOV28-15 | 3-leg parlay B | #5 open, #8 win, #6 open | Open | — |
+| CFB_NOV28-16 | 6-leg parlay | #5 open, #8 win, #6 open, #9 win, #10 win, #1 win | Open | — |
+
+Graded: 7 wins and 1 loss on $45.00 staked, $101.50 calculated gross and +$56.50 calculated net. Eight open tickets carry $46.15 stake. Calculated results do not establish book settlement, redemption or a cash balance.
