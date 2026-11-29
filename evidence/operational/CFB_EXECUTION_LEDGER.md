@@ -518,3 +518,28 @@ Source: [Week 13 CBS score reconciliation](CFB_WEEK13_NOV28_CBS_SCORE_RECONCILIA
 | CFB_NOV28-16 | 6-leg parlay | #5 loss, #8 win, #6 win, #9 win, #10 win, #1 win | Loss | -$2.00 |
 
 9 wins, 6 losses, 0 pushes and 1 open. On $86.15 graded stake, calculated gross is $130.90, including returned winning stakes, and calculated net is +$44.75. Total stake $91.15, of which $5.00 is open. No cash balance inferred.
+
+## November 29, 2026 — final Nov. 28 score-based ticket grades
+
+Reviewed 2026-11-29T17:34:00Z. Source: [Week 13 CBS final reconciliation](CFB_WEEK13_NOV29_CBS_FINAL_RECONCILIATION_20261129.md), blob 1b6d3a187319b5be29a9cd2dc16cbb47b65ddfa6. The 15 previously graded tickets retain their verified score bases. Ticket 7584, CFB_NOV28-04, has printed terms Houston -3.5 at -108, $5.00 stake. Houston won by three, producing a calculated loss.
+
+| Execution ID | Bet | Score or leg basis | Grade | Calculated net |
+|---|---|---|---|---:|
+| CFB_NOV28-01 | Central Michigan -3 | C. Michigan 17, Ball St. 10 (final) | Win | +$4.35 |
+| CFB_NOV28-02 | Kennesaw State -3.5 | Kennesaw St. 35, W. Kentucky 31 (final) | Win | +$4.65 |
+| CFB_NOV28-03 | Kansas State–Iowa State under 52.5 | Kansas State 20, Iowa St. 38 (final) | Loss | -$5.00 |
+| CFB_NOV28-04 | Houston -3.5 | Baylor 27, Houston 30 (final); winning margin 3 | Loss | -$5.00 |
+| CFB_NOV28-05 | Kansas–Oklahoma State under 65.5 | Kansas 47, Oklahoma State 49 (final/2OT) | Loss | -$10.00 |
+| CFB_NOV28-06 | Washington +13.5 | Washington 33, Oregon 27 (final/2OT) | Win | +$10.00 |
+| CFB_NOV28-07 | Washington–Oregon under 51.5 | Washington 33, Oregon 27 (final/2OT) | Loss | -$5.00 |
+| CFB_NOV28-08 | FAU–East Carolina under 58.5 | FAU 42, East Carolina 16 (final) | Win | +$4.45 |
+| CFB_NOV28-09 | Louisiana Tech–Georgia Southern under 52.5 | Louisiana Tech 3, Ga. Southern 41 (final) | Win | +$4.70 |
+| CFB_NOV28-10 | Michigan–Ohio State over 36.5 | Michigan 0, Ohio State 45 (final) | Win | +$9.10 |
+| CFB_NOV28-11 | USC -4.5 | USC 45, UCLA 10 (final) | Win | +$4.40 |
+| CFB_NOV28-12 | Penn State -7.5 | Penn State 27, Maryland 26 (final) | Loss | -$4.15 |
+| CFB_NOV28-13 | North Carolina -5.5 | NC State 6, North Carolina 35 (final) | Win | +$4.55 |
+| CFB_NOV28-14 | 3-leg parlay A | #9 win, #10 win, #1 win | Win | +$29.70 |
+| CFB_NOV28-15 | 3-leg parlay B | #5 loss, #8 win, #6 win | Loss | -$5.00 |
+| CFB_NOV28-16 | 6-leg parlay | #5 loss, #8 win, #6 win, #9 win, #10 win, #1 win | Loss | -$2.00 |
+
+16 tickets: 9 wins, 7 losses, no pushes or open tickets. $91.15 staked, $130.90 calculated gross and +$39.75 calculated net. Sportsbook settlement, redemption and cash balance remain unverified. Execution evidence only.
