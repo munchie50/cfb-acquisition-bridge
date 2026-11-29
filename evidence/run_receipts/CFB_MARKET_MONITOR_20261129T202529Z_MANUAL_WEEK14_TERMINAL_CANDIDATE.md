@@ -1,0 +1,5 @@
+# Week 14 Market Monitor terminal candidate
+
+RUN_INCOMPLETE: activation authority unavailable. Manual start 20261129T202529Z; startup evidence/run_receipts/CFB_MARKET_MONITOR_20261129T202529Z_MANUAL_WEEK14_RUN_STARTED.md at a71b886022046123c6786df4d15e26484d6106f4, blob 09660421a7005501a988b55213422b791ca33c8a. Original Nov. 29 13 CT run 838da5f2-97f4-832e-94c5-cb87db9325ea and earlier dispositions preserved. Week 13 remains closed.
+
+Verified census and archive audit evidence/audits/CFB_WEEK14_NOV29_CENSUS_AND_FROZEN_LINEAGE_RECONCILIATION.md at 13919b51988e7904062ccfccc9dacfd090ca4cbf, blob 51f4e8016d59ddcafab54d02f905ef63867c965b. Mountain West corroborates NDST at NMEX; first kickoff JAXST at LIB Dec. 4 17:00 CT corroborated. Genuine original archive has 0 championship-window targets across 622, so no existing frozen slate IDs can be admitted. Required: Week 14-specific observation-only approval for ten fixtures or accepted prospective lineage, exact fixture/cutoff bindings, and approved Week 14 collector and publication support. No canonical Week 14 publication occurred. Scientific and Champion effect: none.
