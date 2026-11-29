@@ -693,3 +693,12 @@ The [immutable final supplement](https://github.com/munchie50/cfb-acquisition-br
 | 59 | 35/59 | 15.966430 | 14.117354 | 0.269502 |
 
 Week 11 ticket score grades remain six wins, seven losses and no pushes. No recorded Week 11 ticket involves this final. Settlement remains unverified.
+
+
+## Week 13 official FIRST_FROZEN outcome closeout — November 29 manual Weekly QA
+
+[Verified per-game results and original prediction strings](https://github.com/munchie50/cfb-acquisition-bridge/blob/1b94d65a2158abeca37e26d6c8553f677483a5bf/evidence/operational/CFB_WEEK13_OFFICIAL_OUTCOME_QA_20261129_R1.md), blob e8d6d2227848d2c35d937efbc728096079cfc8b3. [Governed scoring receipt](https://github.com/munchie50/cfb-acquisition-bridge/blob/6f16e091a19071b0ffb78ec9e71cd93cc8751af1/evidence/run_receipts/CFB_WEEKLY_QA_20261129T201900Z_MANUAL_WEEK13_ADMISSION_SCORING_RECEIPT.md), blob b9c00a3945d5cbb70fb68d83a3acf8502f31a2d5. CBS and NCAA agree on all 69 finals. Cohort: 54 original FIRST_FROZEN predictions, 11 original exclusions and four observation-only fixtures. No unsettled outcomes or changes to original lineage.
+
+| Modeled finals | Winner direction | Margin MAE | Total MAE | Brier |
+|---:|---:|---:|---:|---:|
+| 54 | 30/54 | 14.903976 | 13.322127 | 0.225251 |
