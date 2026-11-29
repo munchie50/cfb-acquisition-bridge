@@ -1,0 +1,3 @@
+# Engine Health manual closure
+
+RUN_PASS for pointer repair. Started 20261129T201722Z. Issued following independent candidate readback evidence/run_receipts/CFB_ENGINE_HEALTH_20261129T201722Z_MANUAL_WEEK13_TERMINAL_CANDIDATE.md at 10b5cd067d75fe4f9a91284ded816283ae693861, blob b66db0205eb4cdf2eec91adfd4e1dae6ca57bce0. Startup evidence/run_receipts/CFB_ENGINE_HEALTH_20261129T201722Z_MANUAL_WEEK13_RUN_STARTED.md, blob ee617ec2574928e901238b445c78c89739b70990. Live recovery index v1.306 at b339e688e39e38cd4cc13fff1de1d8eef57e0489 blob eef1543e10f643a8f20a7b5624fef28e3b25f390 verified with 548 dependencies. Weekly QA owns next scoring transaction. Scientific and Champion effect: none.
