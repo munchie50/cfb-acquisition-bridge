@@ -1,0 +1,7 @@
+# Market Monitor Nov. 29 13:00 CT manual terminal candidate
+
+RUN_INCOMPLETE for next-slate activation. Actual start 20261129T202312Z; verified startup evidence/run_receipts/CFB_MARKET_MONITOR_20261129T202312Z_MANUAL_1300CT_RUN_STARTED.md blob 68d3bebf808fc64a8c06abc294e0affb70001da1. Scheduled run 838da5f2-97f4-832e-94c5-cb87db9325ea remains RUN_INCOMPLETE. Original startup verified at 742c13d0ee2082495ff71456966406303609f758 blob a7b6202d8754fded63d624c782dda9a5c8934610. Scheduled worker stopped after empty index payload before CBS; original slot evidence preserved. Pinned Git recovery independently passed 550 pointers at v1.307.
+
+Week 13 closed: 69 corroborated finals, canonical scoring dda229a9e73a0104be0878a0c41694800695176b and Weekly QA closure a166580d130e85102d00f23ab06928ebeea5ea3f, 16 completed ticket grades, no remaining pregame review. Saturday 09:14 CT Hot Sheet and missed 07:00 capture preserved. Operator settlement unverified.
+
+Week 14 provisional 10-game census, kickoff queue, source discrepancy and exact blocker saved and independently read back at 7f4811f895b64ef4164c46c11eed0c268b38f916, evidence/operational/CFB_WEEK14_NOV29_MARKET_MONITOR_ROLLOVER_PREP.md, blob 94f2fdd9bd1203f92d180fdbe63a1a1ccea68f47. Existing collector returns NO_ACCEPTED_COLLECTION_PROFILE after Week 13. Activation requires accepted Week 14 census, lineage or observation-only dispositions, collection/publication support and deadlines. No canonical rollover or Hot Sheet publication. No scientific, Champion, financial or task changes.
