@@ -18,6 +18,9 @@ WEEK11_URL=URL.replace('week-7','week-11')
 WEEK12_URL=URL.replace('week-7','week-12')
 WEEK12_LINEAGE_SHA='8e019d9b502067c0a669e860a70e177b8e5ecda6'
 WEEK13_URL = URL.replace('week-7', 'week-13')
+WEEK14_URL = URL.replace('week-7', 'week-14')
+WEEK14_LINEAGE_PATH = 'evidence/audits/CFB_WEEK14_APPROVED_PROSPECTIVE_BINDINGS_20261129.json'
+WEEK14_LINEAGE_SHA = 'aa19fb230f56cc48016ed9580447baf8cb754095'
 WEEK13_LINEAGE_SHA = '7e160e97a511a9dec4535b9864041c27e6567822'
 WEEK13_LINEAGE_PATH = 'evidence/audits/CFB_WEEK13_APPROVED_ROLLOVER_BINDINGS_20261123.json'
 
@@ -68,7 +71,8 @@ def normalize(markdown,lineage,recovered_by,source_url=URL,source_timezone='Amer
               'WEEK10':(WEEK10_URL,WEEK10_LINEAGE_SHA,63),
               'WEEK11':(WEEK11_URL,WEEK11_LINEAGE_SHA,67),
               'WEEK12':(WEEK12_URL,WEEK12_LINEAGE_SHA,70),
-              'WEEK13':(WEEK13_URL,WEEK13_LINEAGE_SHA,69)}
+              'WEEK13':(WEEK13_URL,WEEK13_LINEAGE_SHA,69),
+              'WEEK14':(WEEK14_URL,WEEK14_LINEAGE_SHA,10)}
     if profile not in profiles:raise ValueError('unqualified source profile')
     page,digest,count=profiles[profile]
     if source_url!=page or source_timezone!='America/New_York':raise ValueError('unqualified source page/year/timezone')
@@ -81,12 +85,12 @@ def normalize(markdown,lineage,recovered_by,source_url=URL,source_timezone='Amer
     if len(expected)!=count:raise ValueError('identity baseline mismatch')
     retained_elapsed_kickoffs={} if retained_elapsed_kickoffs is None else retained_elapsed_kickoffs
     if not isinstance(retained_elapsed_kickoffs,dict) or set(retained_elapsed_kickoffs)-set(expected.values()):raise ValueError('unqualified retained elapsed identities')
-    if retained_elapsed_kickoffs and profile not in ('WEEK8','WEEK9','WEEK10','WEEK11','WEEK12','WEEK13'):raise ValueError('unqualified retained elapsed context profile')
+    if retained_elapsed_kickoffs and profile not in ('WEEK8','WEEK9','WEEK10','WEEK11','WEEK12','WEEK13','WEEK14'):raise ValueError('unqualified retained elapsed context profile')
     elapsed={gid:at(stamp) for gid,stamp in retained_elapsed_kickoffs.items()}
     if any(kick>=observed for kick in elapsed.values()):raise ValueError('retained elapsed context must precede observation')
     aliases={**ALIASES,**({'Iowa St.':'Iowa State','Utah St.':'Utah State','Hawaii':'Hawaii'} if profile=='WEEK10' else {}),**({'New Mexico St.':'New Mexico State','Boise St.':'Boise State','Utah St.':'Utah State','Iowa St.':'Iowa State'} if profile in ('WEEK8','WEEK9','WEEK10','WEEK11','WEEK12') else {})}
     if profile=='WEEK12':aliases.update(lineage_data['aliases'])
-    if profile=='WEEK13':aliases = {}
+    if profile in ('WEEK13', 'WEEK14'):aliases = {}
     result=[];pending=None;rows=[];all_team_rows=0
     def finish():
         nonlocal pending,rows
@@ -140,7 +144,7 @@ def normalize(markdown,lineage,recovered_by,source_url=URL,source_timezone='Amer
 if __name__=='__main__':
     p=argparse.ArgumentParser(description=__doc__)
     p.add_argument('--markdown',required=True,type=Path);p.add_argument('--lineage',required=True,type=Path);p.add_argument('--recovered-by',required=True);p.add_argument('--output',type=Path)
-    p.add_argument('--profile',choices=('WEEK7','WEEK8','WEEK9','WEEK10','WEEK11','WEEK12','WEEK13'),default='WEEK7')
-    a=p.parse_args();r=normalize(a.markdown.read_text(),a.lineage.read_text(),a.recovered_by,source_url={'WEEK7':URL,'WEEK8':WEEK8_URL,'WEEK9':WEEK9_URL,'WEEK10':WEEK10_URL,'WEEK11':WEEK11_URL,'WEEK12':WEEK12_URL,'WEEK13':WEEK13_URL}[a.profile],profile=a.profile)
+    p.add_argument('--profile',choices=('WEEK7','WEEK8','WEEK9','WEEK10','WEEK11','WEEK12','WEEK13','WEEK14'),default='WEEK7')
+    a=p.parse_args();r=normalize(a.markdown.read_text(),a.lineage.read_text(),a.recovered_by,source_url={'WEEK7':URL,'WEEK8':WEEK8_URL,'WEEK9':WEEK9_URL,'WEEK10':WEEK10_URL,'WEEK11':WEEK11_URL,'WEEK12':WEEK12_URL,'WEEK13':WEEK13_URL,'WEEK14':WEEK14_URL}[a.profile],profile=a.profile)
     if a.output:a.output.write_text(json.dumps(r,indent=2)+'\n')
     print(json.dumps({k:v for k,v in r.items() if k!='games'},indent=2))

@@ -17,7 +17,7 @@ from lxml import html
 import cfb_week11_publication as week
 from cfb_cbs_full_board_normalizer import (
     WEEK12_LINEAGE_SHA, WEEK12_URL, WEEK13_LINEAGE_PATH, WEEK13_LINEAGE_SHA,
-    WEEK13_URL, normalize, week13_census,
+    WEEK13_URL, WEEK14_URL, WEEK14_LINEAGE_PATH, WEEK14_LINEAGE_SHA, normalize, week13_census,
 )
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -69,6 +69,11 @@ PROFILES = (
         week.gate.clock("2026-11-30T00:00:00-06:00"), WEEK13_URL,
         ROOT / WEEK13_LINEAGE_PATH, WEEK13_LINEAGE_SHA,
     ),
+    CollectionProfile(
+        'WEEK14', week.gate.clock('2026-11-30T00:00:00-06:00'),
+        week.gate.clock('2026-12-07T00:00:00-06:00'), WEEK14_URL,
+        ROOT / WEEK14_LINEAGE_PATH, WEEK14_LINEAGE_SHA,
+    ),
 )
 
 
@@ -116,7 +121,7 @@ def board_projection(payload, expected_events=None):
         missing = sorted(expected_events.keys() - set(events))
         extra_count = sum(identity not in expected_events for identity in events)
         raise ValueError(
-            f"CBS event census differs from approved Week13 identities: "
+            f"CBS event census differs from approved profile identities: "
             f"expected {len(expected_events)}, observed {len(events)}, "
             f"{extra_count} unexpected, missing {missing}"
         )
@@ -165,6 +170,11 @@ def inspect(payload, recovered_by):
         expected_events = {
             (row["cbs_id"], row["cbs_abbrev"]): row["teams"]
             for row in week13_census(lineage).values()
+        }
+    if profile.name == 'WEEK14':
+        expected_events = {
+            (row['cbs_id'], row['cbs_abbrev']): [row['away_team'], row['home_team']]
+            for row in json.loads(lineage)['rows']
         }
     capture = board_projection(payload, expected_events)
     elapsed = {}

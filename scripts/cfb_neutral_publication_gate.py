@@ -61,6 +61,12 @@ def profile_config(profile):
                 'predictions': 54, 'exclusions': 11,
                 'market_tag': 'cfb-week13-market-v1', 'decision_tag': 'cfb-week13-decision-v1',
                 'start': datetime(2026,11,23,tzinfo=CT), 'end': datetime(2026,11,30,tzinfo=CT)}
+    if profile == 'WEEK14':
+        from cfb_cbs_full_board_normalizer import WEEK14_LINEAGE_SHA
+        return {'week': 14, 'lineage': WEEK14_LINEAGE_SHA, 'count': 10,
+                'predictions': 8, 'exclusions': 2,
+                'market_tag': 'cfb-week14-market-v1', 'decision_tag': 'cfb-week14-decision-v1',
+                'start': datetime(2026,11,30,tzinfo=CT), 'end': datetime(2026,12,7,tzinfo=CT)}
     raise ValueError('unqualified publication profile')
 
 def keys(value,expected):
@@ -415,6 +421,16 @@ def inputs(market,decision,lineage,as_of,profile='WEEK7'):
             if (approved_deadline and r['state'] == 'CONDITIONAL'
                     and r.get('state_evidence') == d['cycle_id'] and at >= clock(approved_deadline)):
                 raise ValueError('Week13 new decision exceeds approved deadline')
+        if profile == 'WEEK14':
+            if conditional:
+                raise ValueError('Week14 conditional profile requires separate qualification')
+            if c[gid]['status'] == 'EXCLUSION':
+                allowed = ('PASS',)
+            deadline = c[gid]['latest_decision_deadline_utc']
+            if r['state'] == 'INCONCLUSIVE' and (
+                r['reconciliation_utc'] is None or clock(r['reconciliation_utc']) > clock(deadline)
+            ):
+                raise ValueError('Week14 reconciliation exceeds profile deadline')
         if conditional and profile=='WEEK9':allowed+=(EXPIRED_UNPUBLISHED,)
         if gaps:allowed+=('HISTORICAL_GAP',)
         if r['state'] not in allowed:raise ValueError('unsupported actionable/WAIT decision; separate qualified profile required')
@@ -503,6 +519,8 @@ def render(market,decision,execution,scorecard,lineage,as_of,profile='WEEK7'):
             row[8]='WINDOW CLOSED; original limit '+json.dumps(y['acceptable_number'],sort_keys=True)+'; original execution window '+json.dumps(y['execution_window'],sort_keys=True)+'; no active recommendation or execution'
         groups[section].append((kick or '9999',gid,row))
     lines=[f"# CFB Week{cfg['week']} neutral source-derived Hot Sheet",'', '**Presentation schema:** '+('CFB_NEUTRAL_WEEKLY_PUBLICATION_V2' if m['schema']==WEEKLY_MARKET_SCHEMA else 'CFB_NEUTRAL_PUBLICATION_V1'),'**Cycle:** '+m['cycle_id'],'**Publication boundary:** '+m['as_of_utc'],'**Scope:** canonical neutral display only; source/kickoff/execution truth and full-run completion require independent qualification.', f"**Frozen-model boundary:** Original accepted FIRST_FROZEN cutoff 2026-09-26T03:47:37.497112+00:00; {cfg['predictions']} predictions and {cfg['exclusions']} exclusions; no REFRESH substitution.",f'**Canonical inputs:** market {blob(market)}; decision {blob(decision)}; execution {blob(execution)}; scorecard {blob(scorecard)}.', '**Neutral summary:** '+str(sum(r['state']=='INCONCLUSIVE' for r in dr.values()))+' INCONCLUSIVE; '+str(sum(r['state']=='PASS' for r in dr.values()))+' PASS; no actionable recommendation; consensus unavailable; Caesars unverified; practical cutoffs unverified.','']
+    if profile == 'WEEK14':
+        lines[6] = '**Model boundary:** Eight approved prospective S0 projections and two explicit PBP exclusions.'
     if conditional:
         lines[0]=f"# CFB Week{cfg['week']} source-derived conditional Hot Sheet"
         lines[2]='**Presentation schema:** CFB_WEEKLY_CONDITIONAL_PUBLICATION_V3'
@@ -531,6 +549,9 @@ def render(market,decision,execution,scorecard,lineage,as_of,profile='WEEK7'):
         lines+=['']
     watchlist='Conditional recommendations are shown in their chronological rows; all original limits apply; venue confirmation pending.' if conditional and any(r['state']=='CONDITIONAL' and not (profile in ('WEEK8','WEEK9','WEEK10','WEEK11','WEEK12','WEEK13') and closed_conditional(r,as_of)) for r in dr.values()) else 'No actionable neutral-schema recommendations. See chronological rows for pending information.'
     lines+=['## PRIORITY WATCHLIST','',watchlist,'','## FULL WEEKLY SLATE','',str(cfg['count'])+' governed games; exactly once across chronological sections. Counts: '+json.dumps({s:len(groups[s]) for s in SECTIONS})+'.','']
+    if profile == 'WEEK14':
+        lines = [line.replace('Engine Prediction (Frozen)', 'Prospective S0 projection')
+                 if line.startswith('| Kickoff CT |') else line for line in lines]
     return '\n'.join(lines)
 
 def audit(sheet,market,decision,execution,scorecard,lineage,as_of,profile='WEEK7'):
@@ -541,6 +562,9 @@ def audit(sheet,market,decision,execution,scorecard,lineage,as_of,profile='WEEK7
 
 def bootstrap(market,decision,lineage,profile='WEEK7'):
     profile_config(profile)
+    if profile == 'WEEK14':
+        from cfb_week14_publication import bootstrap_check
+        return bootstrap_check(market,decision,lineage)
     if profile == 'WEEK13':
         from cfb_week13_publication import bootstrap_check
         return bootstrap_check(market,decision,lineage)
@@ -583,7 +607,7 @@ def bootstrap(market,decision,lineage,profile='WEEK7'):
 if __name__=='__main__':
     p=argparse.ArgumentParser(description=__doc__)
     for n in ['market','decision','execution','scorecard','lineage']:p.add_argument('--'+n,required=True,type=Path)
-    p.add_argument('--profile',choices=('WEEK7','WEEK8','WEEK9','WEEK10','WEEK11','WEEK12','WEEK13'),default='WEEK7')
+    p.add_argument('--profile',choices=('WEEK7','WEEK8','WEEK9','WEEK10','WEEK11','WEEK12','WEEK13','WEEK14'),default='WEEK7')
     p.add_argument('--as-of',required=True);p.add_argument('--sheet',type=Path);p.add_argument('--render-output',type=Path)
     a=p.parse_args();values=[getattr(a,n).read_text() for n in ['market','decision','execution','scorecard','lineage']]
     if bool(a.sheet)==bool(a.render_output):p.error('choose exactly one --sheet or --render-output')
