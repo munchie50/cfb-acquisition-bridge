@@ -543,3 +543,7 @@ Reviewed 2026-11-29T17:34:00Z. Source: [Week 13 CBS final reconciliation](CFB_WE
 | CFB_NOV28-16 | 6-leg parlay | #5 loss, #8 win, #6 win, #9 win, #10 win, #1 win | Loss | -$2.00 |
 
 16 tickets: 9 wins, 7 losses, no pushes or open tickets. $91.15 staked, $130.90 calculated gross and +$39.75 calculated net. Sportsbook settlement, redemption and cash balance remain unverified. Execution evidence only.
+
+## Week 13 Saturday Caesars tickets — user-confirmed settlement
+
+Recorded 2026-11-30T04:48:44.217Z UTC. All 16 tickets CFB_NOV28-01 through CFB_NOV28-16 are USER_CONFIRMED_SETTLED. See [settlement reconciliation](CFB_WEEK13_NOV28_CAESARS_SETTLEMENT_RECONCILIATION.md). Prior score-based totals are retained: 9 wins, 7 losses, $91.15 staked, $130.90 calculated gross, +$39.75 calculated net. Exact sportsbook-paid amounts, redemption and cash movement remain unverified. No duplicate grading or financial posting.
