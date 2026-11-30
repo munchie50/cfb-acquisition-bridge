@@ -60913,3 +60913,141 @@ All remaining 60 governed games retain their recorded reconciliation deadlines a
   ]
 }
 ```
+
+```cfb-week14-source-v1
+{
+  "path": "evidence/operational/CFB_WEEK14_CBS_FBS_TABLES_20261130T132846Z_MANUAL.md",
+  "blob": "f9b5a4a336e84e1768e03811c2ccc3c07646da86",
+  "recovered_by": "2026-11-30T13:28:46Z"
+}
+```
+
+```cfb-week14-decision-v1
+{
+  "schema": "CFB_NEUTRAL_WEEKLY_DECISION_PRESENTATION_V2",
+  "cycle_id": "CFB_MARKET_MONITOR_20261130T133204Z",
+  "as_of_utc": "2026-11-30T13:32:04.842147+00:00",
+  "rows": [
+    {
+      "game_id": "401869535",
+      "state": "INCONCLUSIVE",
+      "reason": "DraftKings public display fills the CBS blank: Jacksonville State +13.5 -105/+410 and over 51.5 -118; Liberty -13.5 -115/-550 and under 51.5 -102. Jacksonville State has 2.4 points of S0 cushion and under only 1.1 points against it. A single scoring swing clears both screens. Need Liberty QB and offensive usage confirmation and fresh price; +14 merits rechecking if offered.",
+      "reconciliation_utc": "2026-12-04T19:00:00Z",
+      "planning_cutoff_utc": null,
+      "cutoff_authority": "UNVERIFIED",
+      "acceptable_number": null,
+      "execution_window": null,
+      "state_recorded_at_utc": "2026-11-30T13:32:04.842147+00:00",
+      "state_evidence": "CFB_MARKET_MONITOR_20261130T133204Z"
+    },
+    {
+      "game_id": "401869546",
+      "state": "INCONCLUSIVE",
+      "reason": "Georgia Southern -3 has 3.5 points of S0 cushion; DraftKings displayed -3 -115. Official Sun Belt account confirms the same-venue rematch after Georgia Southern won the prior meeting. Check whether protection and finishing are repeatable; a four-point swing flips the spread. -2.5 merits recheck if offered; no certified price limit.",
+      "reconciliation_utc": "2026-12-04T19:00:00Z",
+      "planning_cutoff_utc": null,
+      "cutoff_authority": "UNVERIFIED",
+      "acceptable_number": null,
+      "execution_window": null,
+      "state_recorded_at_utc": "2026-11-30T13:32:04.842147+00:00",
+      "state_evidence": "CFB_MARKET_MONITOR_20261130T133204Z"
+    },
+    {
+      "game_id": "401869542",
+      "state": "PASS",
+      "reason": "away_prior_pbp_missing, home_prior_pbp_missing",
+      "reconciliation_utc": null,
+      "planning_cutoff_utc": null,
+      "cutoff_authority": "UNVERIFIED",
+      "acceptable_number": null,
+      "execution_window": null,
+      "state_recorded_at_utc": "2026-11-30T12:21:45.546194+00:00",
+      "state_evidence": "CFB_MARKET_MONITOR_20261130T122145Z"
+    },
+    {
+      "game_id": "401869533",
+      "state": "INCONCLUSIVE",
+      "reason": "Utah -2.5 has 3.9 points of S0 cushion and DraftKings displayed -115. Moving to -3 adds push exposure; a four-point offensive swing erases the screen. Under 61.5 has 1.6 points of cushion. Same-week QB and protection evidence and opponent-adjusted finishing remain unconfirmed.",
+      "reconciliation_utc": "2026-12-04T19:00:00Z",
+      "planning_cutoff_utc": null,
+      "cutoff_authority": "UNVERIFIED",
+      "acceptable_number": null,
+      "execution_window": null,
+      "state_recorded_at_utc": "2026-11-30T13:32:04.842147+00:00",
+      "state_evidence": "CFB_MARKET_MONITOR_20261130T133204Z"
+    },
+    {
+      "game_id": "CBS-50052289",
+      "state": "INCONCLUSIVE",
+      "reason": "Over 39.5 -110 has 5.9 points of S0 cushion; a six-point finishing swing or materially shorter game removes it. At 40.5 the modeled cushion falls to 4.9 points. Need matchup-adjusted possessions, verified QB usage and direct same-number sportsbook price. Championship fixture remains distinct from regular-season 401864527.",
+      "reconciliation_utc": "2026-12-04T19:00:00Z",
+      "planning_cutoff_utc": null,
+      "cutoff_authority": "UNVERIFIED",
+      "acceptable_number": null,
+      "execution_window": null,
+      "state_recorded_at_utc": "2026-11-30T13:32:04.842147+00:00",
+      "state_evidence": "CFB_MARKET_MONITOR_20261130T133204Z"
+    },
+    {
+      "game_id": "401858318",
+      "state": "INCONCLUSIVE",
+      "reason": "Wake Forest +3.5 -120 and over 58.5 -105 each show 1.9 points of S0 cushion. Dropping to +3 loses the full benefit of a three-point defeat; two points of scoring or lineup impact flip the screens. Need QB status, Miami defensive availability and corroborated prices.",
+      "reconciliation_utc": "2026-12-05T13:00:00Z",
+      "planning_cutoff_utc": null,
+      "cutoff_authority": "UNVERIFIED",
+      "acceptable_number": null,
+      "execution_window": null,
+      "state_recorded_at_utc": "2026-11-30T13:32:04.842147+00:00",
+      "state_evidence": "CFB_MARKET_MONITOR_20261130T133204Z"
+    },
+    {
+      "game_id": "401869536",
+      "state": "INCONCLUSIVE",
+      "reason": "Buffalo +7.5 -111 has 4.1 points of S0 cushion. Public FantasyData benchmark +7.5 -116 is a market observation. At +7 a seven-point defeat pushes. A five-point lineup/protection swing removes the screen. Need Buffalo QB and line confirmation plus comparable-opponent Toledo drive margins.",
+      "reconciliation_utc": "2026-12-05T13:00:00Z",
+      "planning_cutoff_utc": null,
+      "cutoff_authority": "UNVERIFIED",
+      "acceptable_number": null,
+      "execution_window": null,
+      "state_recorded_at_utc": "2026-11-30T13:32:04.842147+00:00",
+      "state_evidence": "CFB_MARKET_MONITOR_20261130T133204Z"
+    },
+    {
+      "game_id": "401869545",
+      "state": "INCONCLUSIVE",
+      "reason": "CBS provides no priced sides. Georgia -12.1 and 51.7 S0 reference only. Need timestamped six-side price and QB/skill status; without a usable price there is no certifiable trigger.",
+      "reconciliation_utc": "2026-12-05T19:00:00Z",
+      "planning_cutoff_utc": null,
+      "cutoff_authority": "UNVERIFIED",
+      "acceptable_number": null,
+      "execution_window": null,
+      "state_recorded_at_utc": "2026-11-30T13:32:04.842147+00:00",
+      "state_evidence": "CFB_MARKET_MONITOR_20261130T133204Z"
+    },
+    {
+      "game_id": "401869532",
+      "state": "INCONCLUSIVE",
+      "reason": "North Texas +7.5 -110 (6.2-point S0 cushion) and over 54.5 -106 (5.0 points) are watchlist screens. UTSA reports 353 passing yards for Owen McCown vs Tulsa; North Texas used receiver James Tyre at QB against UAB per published reporting, with title-game role unresolved. A repeat of the prior 35-16 rematch baseline would lose both screens. Compare +7 and 53.5 if offered, but confirm QB/usage and reprice before qualification.",
+      "reconciliation_utc": "2026-12-05T19:00:00Z",
+      "planning_cutoff_utc": null,
+      "cutoff_authority": "UNVERIFIED",
+      "acceptable_number": null,
+      "execution_window": null,
+      "state_recorded_at_utc": "2026-11-30T13:32:04.842147+00:00",
+      "state_evidence": "CFB_MARKET_MONITOR_20261130T133204Z"
+    },
+    {
+      "game_id": "401869534",
+      "state": "PASS",
+      "reason": "away_prior_pbp_missing",
+      "reconciliation_utc": null,
+      "planning_cutoff_utc": null,
+      "cutoff_authority": "UNVERIFIED",
+      "acceptable_number": null,
+      "execution_window": null,
+      "state_recorded_at_utc": "2026-11-30T12:21:45.546194+00:00",
+      "state_evidence": "CFB_MARKET_MONITOR_20261130T122145Z"
+    }
+  ]
+}
+```
