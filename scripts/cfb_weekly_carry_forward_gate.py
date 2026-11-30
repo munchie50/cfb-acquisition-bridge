@@ -13,6 +13,14 @@ WEEK8_REVIEW='evidence/CFB_ENGINE_WEEKLY_BETA_LEARNING_REVIEW_2026-10-25_R1.md'
 WEEK8_REVIEW_SHA='009d411d3193cf80357d42cd22edb5653b75d977'
 WEEK10_REVIEW='evidence/CFB_ENGINE_WEEKLY_BETA_LEARNING_REVIEW_2026-11-08_R2.md'
 WEEK10_REVIEW_SHA='c2d095a4766be648a33cab11d9fb77c0741d4030'
+WEEK13_REVIEW='evidence/CFB_ENGINE_WEEKLY_BETA_LEARNING_REVIEW_2026-11-29_R1.md'
+WEEK13_REVIEW_SHA='8150302cd1b7d2b7138637615963b538beae7da1'
+WEEK13_REVIEW_SOURCES={
+    'evidence/operational/CFB_WEEK13_OFFICIAL_OUTCOME_QA_20261129_R1.md':
+        'e8d6d2227848d2c35d937efbc728096079cfc8b3',
+    'evidence/run_receipts/CFB_WEEKLY_QA_20261129T201900Z_MANUAL_WEEK13_ADMISSION_SCORING_RECEIPT.md':
+        'b9c00a3945d5cbb70fb68d83a3acf8502f31a2d5',
+}
 
 def blob(s):
     b=s.encode();return hashlib.sha1(b'blob '+str(len(b)).encode()+b'\0'+b).hexdigest()
@@ -80,20 +88,26 @@ def bind(index,review,lineage,health,as_of):
     # Navigation may advance to this independently recovered weekly closure.
     # The exact R1->R2 semantic audit above remains historical and unchanged.
     supported={R2:blob(review), WEEK7_REVIEW:WEEK7_REVIEW_SHA,
-               WEEK8_REVIEW:WEEK8_REVIEW_SHA, WEEK10_REVIEW:WEEK10_REVIEW_SHA}
+               WEEK8_REVIEW:WEEK8_REVIEW_SHA, WEEK10_REVIEW:WEEK10_REVIEW_SHA,
+               WEEK13_REVIEW:WEEK13_REVIEW_SHA}
     if len(selected)!=1 or supported.get(selected[0]['path'])!=selected[0]['blob']:
         raise ValueError('missing/ambiguous/stale current weekly review selector')
     historical=[p for p in pointers if p['path']==R2]
     if len(historical)!=1 or historical[0]['blob']!=blob(review):
         raise ValueError('missing/stale historical weekly correction')
-    if selected[0]['path'] in (WEEK8_REVIEW, WEEK10_REVIEW):
+    if selected[0]['path'] in (WEEK8_REVIEW, WEEK10_REVIEW, WEEK13_REVIEW):
         predecessor=[p for p in pointers if p['path']==WEEK7_REVIEW]
         if len(predecessor)!=1 or predecessor[0]['blob']!=WEEK7_REVIEW_SHA:
             raise ValueError('missing/stale Week7 weekly predecessor')
-    if selected[0]['path']==WEEK10_REVIEW:
+    if selected[0]['path'] in (WEEK10_REVIEW, WEEK13_REVIEW):
         predecessor=[p for p in pointers if p['path']==WEEK8_REVIEW]
         if len(predecessor)!=1 or predecessor[0]['blob']!=WEEK8_REVIEW_SHA:
             raise ValueError('missing/stale Week8 weekly predecessor')
+    if selected[0]['path']==WEEK13_REVIEW:
+        bindings={p['path']:p['blob'] for p in pointers}
+        for path, expected in {WEEK10_REVIEW:WEEK10_REVIEW_SHA, **WEEK13_REVIEW_SOURCES}.items():
+            if bindings.get(path)!=expected:
+                raise ValueError('missing/stale Week13 weekly evidence: ' + path)
     for path,text in [('evidence/operational/CFB_WEEK7_ORIGINAL_FIRST_FROZEN_LINEAGE_2026-10-11.json',lineage),('evidence/scheduler_qa/CFB_DUAL_ENGINE_HEALTH_20261011T215456Z_AUDIT.md',health)]:
         matches=[p for p in pointers if p['path']==path]
         if len(matches)!=1 or matches[0]['blob']!=blob(text):raise ValueError('stale weekly source pointer')
