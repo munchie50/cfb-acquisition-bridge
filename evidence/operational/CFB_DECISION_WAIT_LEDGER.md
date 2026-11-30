@@ -60775,3 +60775,141 @@ All remaining 60 governed games retain their recorded reconciliation deadlines a
   ]
 }
 ```
+
+```cfb-week14-source-v1
+{
+  "path": "evidence/operational/CFB_WEEK14_CBS_FBS_TABLES_20261130T122032Z.md",
+  "blob": "1087f936747e93965b713ca4be6164fcc9389f90",
+  "recovered_by": "2026-11-30T12:20:32.578Z"
+}
+```
+
+```cfb-week14-decision-v1
+{
+  "schema": "CFB_NEUTRAL_WEEKLY_DECISION_PRESENTATION_V2",
+  "cycle_id": "CFB_MARKET_MONITOR_20261130T122145Z",
+  "as_of_utc": "2026-11-30T12:21:45.546194+00:00",
+  "rows": [
+    {
+      "game_id": "401869535",
+      "state": "INCONCLUSIVE",
+      "reason": "CBS opening capture has no priced spread, moneyline or total. Need both-sided prices and Liberty QB/offensive usage before Friday review.",
+      "reconciliation_utc": "2026-12-04T19:00:00Z",
+      "planning_cutoff_utc": null,
+      "cutoff_authority": "UNVERIFIED",
+      "acceptable_number": null,
+      "execution_window": null,
+      "state_recorded_at_utc": "2026-11-30T12:21:45.546194+00:00",
+      "state_evidence": "CFB_MARKET_MONITOR_20261130T122145Z"
+    },
+    {
+      "game_id": "401869546",
+      "state": "INCONCLUSIVE",
+      "reason": "Georgia Southern -3 is 3.5 points inside S0 fair margin; one finishing swing erases the screen. Need Louisiana Tech protection, Georgia Southern QB/skill usage and independently corroborated price.",
+      "reconciliation_utc": "2026-12-04T19:00:00Z",
+      "planning_cutoff_utc": null,
+      "cutoff_authority": "UNVERIFIED",
+      "acceptable_number": null,
+      "execution_window": null,
+      "state_recorded_at_utc": "2026-11-30T12:21:45.546194+00:00",
+      "state_evidence": "CFB_MARKET_MONITOR_20261130T122145Z"
+    },
+    {
+      "game_id": "401869542",
+      "state": "PASS",
+      "reason": "away_prior_pbp_missing, home_prior_pbp_missing",
+      "reconciliation_utc": null,
+      "planning_cutoff_utc": null,
+      "cutoff_authority": "UNVERIFIED",
+      "acceptable_number": null,
+      "execution_window": null,
+      "state_recorded_at_utc": "2026-11-30T12:21:45.546194+00:00",
+      "state_evidence": "CFB_MARKET_MONITOR_20261130T122145Z"
+    },
+    {
+      "game_id": "401869533",
+      "state": "INCONCLUSIVE",
+      "reason": "Utah -2.5 is 3.9 points inside S0 fair margin. Need starting QB and pass-protection status on both sides, opponent-adjusted finishing and independently corroborated price.",
+      "reconciliation_utc": "2026-12-04T19:00:00Z",
+      "planning_cutoff_utc": null,
+      "cutoff_authority": "UNVERIFIED",
+      "acceptable_number": null,
+      "execution_window": null,
+      "state_recorded_at_utc": "2026-11-30T12:21:45.546194+00:00",
+      "state_evidence": "CFB_MARKET_MONITOR_20261130T122145Z"
+    },
+    {
+      "game_id": "CBS-50052289",
+      "state": "INCONCLUSIVE",
+      "reason": "Over 39.5 is 5.9 below S0 total. Need matchup-adjusted possessions, NDSU transition to FBS opponent context, QB usage and independently corroborated same-number price.",
+      "reconciliation_utc": "2026-12-04T19:00:00Z",
+      "planning_cutoff_utc": null,
+      "cutoff_authority": "UNVERIFIED",
+      "acceptable_number": null,
+      "execution_window": null,
+      "state_recorded_at_utc": "2026-11-30T12:21:45.546194+00:00",
+      "state_evidence": "CFB_MARKET_MONITOR_20261130T122145Z"
+    },
+    {
+      "game_id": "401858318",
+      "state": "INCONCLUSIVE",
+      "reason": "Wake +3.5 and over 58.5 are small directional screens. Need both QB reports, Miami defensive availability, possessions and qualified prices.",
+      "reconciliation_utc": "2026-12-05T13:00:00Z",
+      "planning_cutoff_utc": null,
+      "cutoff_authority": "UNVERIFIED",
+      "acceptable_number": null,
+      "execution_window": null,
+      "state_recorded_at_utc": "2026-11-30T12:21:45.546194+00:00",
+      "state_evidence": "CFB_MARKET_MONITOR_20261130T122145Z"
+    },
+    {
+      "game_id": "401869536",
+      "state": "INCONCLUSIVE",
+      "reason": "Buffalo +7.5 has 4.1 points of model cushion. Need Buffalo QB/line status and Toledo comparable-opponent drive margins; reprice near seven.",
+      "reconciliation_utc": "2026-12-05T13:00:00Z",
+      "planning_cutoff_utc": null,
+      "cutoff_authority": "UNVERIFIED",
+      "acceptable_number": null,
+      "execution_window": null,
+      "state_recorded_at_utc": "2026-11-30T12:21:45.546194+00:00",
+      "state_evidence": "CFB_MARKET_MONITOR_20261130T122145Z"
+    },
+    {
+      "game_id": "401869545",
+      "state": "INCONCLUSIVE",
+      "reason": "CBS opening capture has no priced spread, moneyline or total. Need both-sided prices, starting QB/skill availability and opponent-adjusted possessions.",
+      "reconciliation_utc": "2026-12-05T19:00:00Z",
+      "planning_cutoff_utc": null,
+      "cutoff_authority": "UNVERIFIED",
+      "acceptable_number": null,
+      "execution_window": null,
+      "state_recorded_at_utc": "2026-11-30T12:21:45.546194+00:00",
+      "state_evidence": "CFB_MARKET_MONITOR_20261130T122145Z"
+    },
+    {
+      "game_id": "401869532",
+      "state": "INCONCLUSIVE",
+      "reason": "North Texas +7.5 and over 54.5 have directional cushion. Need QB/skill availability, explosive-play/pace and finishing checks; corroborate spread at seven and total price.",
+      "reconciliation_utc": "2026-12-05T19:00:00Z",
+      "planning_cutoff_utc": null,
+      "cutoff_authority": "UNVERIFIED",
+      "acceptable_number": null,
+      "execution_window": null,
+      "state_recorded_at_utc": "2026-11-30T12:21:45.546194+00:00",
+      "state_evidence": "CFB_MARKET_MONITOR_20261130T122145Z"
+    },
+    {
+      "game_id": "401869534",
+      "state": "PASS",
+      "reason": "away_prior_pbp_missing",
+      "reconciliation_utc": null,
+      "planning_cutoff_utc": null,
+      "cutoff_authority": "UNVERIFIED",
+      "acceptable_number": null,
+      "execution_window": null,
+      "state_recorded_at_utc": "2026-11-30T12:21:45.546194+00:00",
+      "state_evidence": "CFB_MARKET_MONITOR_20261130T122145Z"
+    }
+  ]
+}
+```
