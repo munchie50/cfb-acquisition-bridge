@@ -547,3 +547,8 @@ Reviewed 2026-11-29T17:34:00Z. Source: [Week 13 CBS final reconciliation](CFB_WE
 ## Week 13 Saturday Caesars tickets — user-confirmed settlement
 
 Recorded 2026-11-30T04:48:44.217Z UTC. All 16 tickets CFB_NOV28-01 through CFB_NOV28-16 are USER_CONFIRMED_SETTLED. See [settlement reconciliation](CFB_WEEK13_NOV28_CAESARS_SETTLEMENT_RECONCILIATION.md). Prior score-based totals are retained: 9 wins, 7 losses, $91.15 staked, $130.90 calculated gross, +$39.75 calculated net. Exact sportsbook-paid amounts, redemption and cash movement remain unverified. No duplicate grading or financial posting.
+
+
+## Week 13 Saturday Caesars tickets — user-confirmed payout
+
+Recorded 2026-11-30T04:51:57.288Z. All 16 tickets CFB_NOV28-01 through CFB_NOV28-16 are USER_CONFIRMED_PAID at the amounts itemized in [the payout reconciliation](CFB_WEEK13_NOV28_CAESARS_PAYOUT_RECONCILIATION.md), using original ticket intake transcriptions and verified grades. Gross paid $130.90 on $91.15 staked, for +$39.75 net. No separate cash or funds posting. Original printed-clock timezone remains unverified.
