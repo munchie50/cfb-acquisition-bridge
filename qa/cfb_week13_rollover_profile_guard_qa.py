@@ -1,31 +1,52 @@
-"""Read-only regression test: preserve Week12 and register the approved Week13 boundary."""
-import ast
+"""Exercise the production profile resolver across approved collection boundaries."""
+import json
+import sys
 from datetime import datetime
 from pathlib import Path
+from tempfile import TemporaryDirectory
 
-SOURCE = Path(__file__).resolve().parents[1] / "scripts/cfb_monitor_collection.py"
-tree = ast.parse(SOURCE.read_text())
-profiles = next(n.value for n in tree.body if isinstance(n, ast.Assign)
-                and any(isinstance(t, ast.Name) and t.id == "PROFILES" for t in n.targets))
-entries = []
-for item in profiles.elts:
-    if not isinstance(item, ast.Call) or len(item.args) < 3:
-        raise AssertionError("unexpected profile constructor")
-    name = ast.literal_eval(item.args[0])
-    def clock(arg):
-        if not isinstance(arg, ast.Call) or len(arg.args) != 1:
-            raise AssertionError("unexpected profile clock")
-        return datetime.fromisoformat(ast.literal_eval(arg.args[0]))
-    entries.append((name, clock(item.args[1]), clock(item.args[2])))
-assert entries == [
-    ("WEEK11", datetime.fromisoformat("2026-11-10T00:00:00-06:00"),
-     datetime.fromisoformat("2026-11-16T00:00:00-06:00")),
-    ("WEEK12", datetime.fromisoformat("2026-11-16T00:00:00-06:00"),
-     datetime.fromisoformat("2026-11-23T00:00:00-06:00")),
-    ("WEEK13", datetime.fromisoformat("2026-11-23T00:00:00-06:00"),
-     datetime.fromisoformat("2026-11-30T00:00:00-06:00")),
-], "profile boundary or accepted profile set changed: independently review authority"
-active = next(n for n in tree.body if isinstance(n, ast.FunctionDef) and n.name == "active_profile")
-assert isinstance(active.body[-1], ast.Raise)
-assert "NO_ACCEPTED_COLLECTION_PROFILE" in ast.literal_eval(active.body[-1].exc.args[0])
-print("PASS: Week12 expires and approved Week13 window is registered")
+sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "scripts"))
+from cfb_monitor_collection import active_profile
+from cfb_active_slate import MANIFEST, resolve
+
+for clock, expected in (
+    ("2026-11-22T23:59:59-06:00", "WEEK12"),
+    ("2026-11-23T00:00:00-06:00", "WEEK13"),
+    ("2026-11-29T23:59:59-06:00", "WEEK13"),
+    ("2026-11-30T00:00:00-06:00", "WEEK14"),
+):
+    assert active_profile(datetime.fromisoformat(clock)).name == expected
+
+try:
+    active_profile(datetime.fromisoformat("2026-12-07T00:00:00-06:00"))
+except ValueError as exc:
+    assert "NO_ACCEPTED_COLLECTION_PROFILE" in str(exc)
+else:
+    raise AssertionError("Expired slate selected after the final approved window")
+
+clock = datetime.fromisoformat("2026-11-30T12:21:45+00:00")
+with TemporaryDirectory() as directory:
+    manifest = Path(directory) / "slates.json"
+    for expectation, contents in (
+        ("ACTIVE_SLATE_MANIFEST_UNAVAILABLE", None),
+        ("ACTIVE_SLATE_LINEAGE_MISMATCH", "lineage"),
+        ("ACTIVE_SLATE_COMPILER_BINDING_MISMATCH", "source_url"),
+    ):
+        if contents:
+            config = json.loads(MANIFEST.read_text())
+            config["slates"][1][contents] = config["slates"][0][contents]
+            manifest.write_text(json.dumps(config))
+        try:
+            resolve(clock, manifest)
+        except ValueError as exc:
+            assert expectation in str(exc), str(exc)
+        else:
+            raise AssertionError(f"Expected {expectation}")
+try:
+    resolve(clock).validate_sheet("evidence/operational/CFB_WEEK13_HOT_SHEET_old.md")
+except ValueError as exc:
+    assert "ACTIVE_SLATE_SELECTOR_MISMATCH" in str(exc)
+else:
+    raise AssertionError("Prior-week sheet accepted as current")
+
+print("PASS: approved boundaries switch Week12 to Week13 to Week14 and reject expired authority")

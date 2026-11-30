@@ -12,12 +12,10 @@ from urllib.parse import urljoin
 from urllib.request import Request, urlopen
 from zipfile import ZipFile
 
-from lxml import html
-
 import cfb_week11_publication as week
+from cfb_active_slate import resolve
 from cfb_cbs_full_board_normalizer import (
-    WEEK12_LINEAGE_SHA, WEEK12_URL, WEEK13_LINEAGE_PATH, WEEK13_LINEAGE_SHA,
-    WEEK13_URL, WEEK14_URL, WEEK14_LINEAGE_PATH, WEEK14_LINEAGE_SHA, normalize, week13_census,
+    WEEK12_LINEAGE_SHA, WEEK12_URL, normalize, week13_census,
 )
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -64,16 +62,7 @@ PROFILES = (
         ROOT / "evidence/audits/CFB_WEEK12_CBS_ORIGINAL_LINEAGE_PREFLIGHT_20261115.json",
         WEEK12_LINEAGE_SHA,
     ),
-    CollectionProfile(
-        "WEEK13", week.gate.clock("2026-11-23T00:00:00-06:00"),
-        week.gate.clock("2026-11-30T00:00:00-06:00"), WEEK13_URL,
-        ROOT / WEEK13_LINEAGE_PATH, WEEK13_LINEAGE_SHA,
-    ),
-    CollectionProfile(
-        'WEEK14', week.gate.clock('2026-11-30T00:00:00-06:00'),
-        week.gate.clock('2026-12-07T00:00:00-06:00'), WEEK14_URL,
-        ROOT / WEEK14_LINEAGE_PATH, WEEK14_LINEAGE_SHA,
-    ),
+
 )
 
 
@@ -81,7 +70,7 @@ def active_profile(observed):
     for profile in PROFILES:
         if profile.start <= observed < profile.end:
             return profile
-    raise ValueError("NO_ACCEPTED_COLLECTION_PROFILE: no accepted collection profile at this clock; do not extend a prior week or infer a new frozen lineage")
+    return resolve(observed)
 
 
 def git(*args):
@@ -111,6 +100,8 @@ def board_projection(payload, expected_events=None):
         return table.get("data-game-id"), table.get("data-game-abbrev")
 
     output = []
+    from lxml import html
+
     tables = html.fromstring(payload).xpath("//table")
     events = [event(table) for table in tables]
     if expected_events is not None:
@@ -190,6 +181,10 @@ def inspect(payload, recovered_by):
     board = normalize(capture, lineage, recovered_by,
                       source_url=profile.url, profile=profile.name,
                       retained_elapsed_kickoffs=elapsed)
+    expected_games = week.gate.profile_config(profile.name)["count"]
+    coverage = board["coverage"]
+    if (coverage["matched_games"], coverage["source_team_rows"]) != (expected_games, 2 * expected_games):
+        raise ValueError(f"ACTIVE_SLATE_CAPTURE_CENSUS_MISMATCH: {profile.name}")
     missing = {g["game_id"]: [f"{t['team']}:{k}" for t in g["team_offers"]
                             for k in ("spread", "moneyline", "total")
                             if t[k]["availability"] == "UNAVAILABLE"]
@@ -202,6 +197,8 @@ def digest(payload):
 
 
 def collect(out, run, attempt, event):
+    from lxml import html
+
     profile = active_profile(utc())
     raw, recovered_by = acquire(profile.url)
     if active_profile(week.gate.clock(recovered_by)) != profile:
