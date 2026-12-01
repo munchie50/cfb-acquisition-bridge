@@ -61051,3 +61051,141 @@ All remaining 60 governed games retain their recorded reconciliation deadlines a
   ]
 }
 ```
+
+```cfb-week14-source-v1
+{
+  "path": "evidence/operational/CFB_WEEK14_CBS_FBS_TABLES_20261201T043925Z_MANUAL.md",
+  "blob": "827187efe8e07df72710d92a692496c5ff01a8b4",
+  "recovered_by": "2026-12-01T04:39:25Z"
+}
+```
+
+```cfb-week14-decision-v1
+{
+  "schema": "CFB_NEUTRAL_WEEKLY_DECISION_PRESENTATION_V2",
+  "cycle_id": "CFB_MARKET_MONITOR_20261201T044051Z",
+  "as_of_utc": "2026-12-01T04:40:51Z",
+  "rows": [
+    {
+      "game_id": "401869535",
+      "state": "INCONCLUSIVE",
+      "reason": "CBS shows Jacksonville State +13.5 -112 and Liberty -12.5 -112 from the mixed display, so the spreads do not form a same-number pair. Jacksonville State +13.5 has 2.4 points of S0 cushion. Liberty lists Deshawn Purdie as season passing leader, with title-game usage unconfirmed. A three-point swing erases the spread cushion. Recheck +14 and confirm usage and price.",
+      "reconciliation_utc": "2026-12-04T19:00:00Z",
+      "planning_cutoff_utc": null,
+      "cutoff_authority": "UNVERIFIED",
+      "acceptable_number": null,
+      "execution_window": null,
+      "state_recorded_at_utc": "2026-12-01T04:40:51Z",
+      "state_evidence": "CFB_MARKET_MONITOR_20261201T044051Z"
+    },
+    {
+      "game_id": "401869546",
+      "state": "INCONCLUSIVE",
+      "reason": "CBS Georgia Southern -2.5 -115 crosses the key 3 and has 4.0 points of S0 cushion. Official preview confirms same-site rematch six days after the prior meeting. Protection and scoring repeatability remain open. A four-point change erases the nominal cushion.",
+      "reconciliation_utc": "2026-12-04T19:00:00Z",
+      "planning_cutoff_utc": null,
+      "cutoff_authority": "UNVERIFIED",
+      "acceptable_number": null,
+      "execution_window": null,
+      "state_recorded_at_utc": "2026-12-01T04:40:51Z",
+      "state_evidence": "CFB_MARKET_MONITOR_20261201T044051Z"
+    },
+    {
+      "game_id": "401869542",
+      "state": "PASS",
+      "reason": "away_prior_pbp_missing, home_prior_pbp_missing",
+      "reconciliation_utc": null,
+      "planning_cutoff_utc": null,
+      "cutoff_authority": "UNVERIFIED",
+      "acceptable_number": null,
+      "execution_window": null,
+      "state_recorded_at_utc": "2026-11-30T12:21:45.546194+00:00",
+      "state_evidence": "CFB_MARKET_MONITOR_20261130T122145Z"
+    },
+    {
+      "game_id": "401869533",
+      "state": "INCONCLUSIVE",
+      "reason": "Utah -2.5 -115 has 3.9 points of S0 cushion. Team notes document Dampier production and Texas Tech averaging 41.4 points since switching to Castellanos. A four-point uplift relative to S0 erases the edge. Confirm protection and test the offensive regime against comparable defenses before issuing a limit.",
+      "reconciliation_utc": "2026-12-04T19:00:00Z",
+      "planning_cutoff_utc": null,
+      "cutoff_authority": "UNVERIFIED",
+      "acceptable_number": null,
+      "execution_window": null,
+      "state_recorded_at_utc": "2026-12-01T04:40:51Z",
+      "state_evidence": "CFB_MARKET_MONITOR_20261201T044051Z"
+    },
+    {
+      "game_id": "CBS-50052289",
+      "state": "INCONCLUSIVE",
+      "reason": "NDSU-New Mexico over 39.5 -115 is displayed opposite under 40.5 -114, with no matched total pair. S0 cushion on over 39.5 is 5.9 points and a six-point pace or finishing swing erases it. Confirm QB usage, opponent-adjusted possessions and matching direct prices.",
+      "reconciliation_utc": "2026-12-04T19:00:00Z",
+      "planning_cutoff_utc": null,
+      "cutoff_authority": "UNVERIFIED",
+      "acceptable_number": null,
+      "execution_window": null,
+      "state_recorded_at_utc": "2026-12-01T04:40:51Z",
+      "state_evidence": "CFB_MARKET_MONITOR_20261201T044051Z"
+    },
+    {
+      "game_id": "401858318",
+      "state": "INCONCLUSIVE",
+      "reason": "Wake Forest +3.5 -114 has 1.9 S0 points of cushion. The ACC confirms Miami won the regular-season meeting. CBS totals span 57.5 and 58.5 on opposing sides. Two points of lineup or defensive impact erase the spread cushion. Confirm QB and Miami defensive availability.",
+      "reconciliation_utc": "2026-12-05T13:00:00Z",
+      "planning_cutoff_utc": null,
+      "cutoff_authority": "UNVERIFIED",
+      "acceptable_number": null,
+      "execution_window": null,
+      "state_recorded_at_utc": "2026-12-01T04:40:51Z",
+      "state_evidence": "CFB_MARKET_MONITOR_20261201T044051Z"
+    },
+    {
+      "game_id": "401869536",
+      "state": "INCONCLUSIVE",
+      "reason": "Buffalo +7.5 -111 has 4.1 S0 points of cushion. Buffalo lists Jason Wright as season passing leader and confirms its 23-8 October win against Toledo. That result supports rechecking the rematch but does not confirm current QB/protection or transferable drive efficiency. Five points of offensive adjustment erases the cushion.",
+      "reconciliation_utc": "2026-12-05T13:00:00Z",
+      "planning_cutoff_utc": null,
+      "cutoff_authority": "UNVERIFIED",
+      "acceptable_number": null,
+      "execution_window": null,
+      "state_recorded_at_utc": "2026-12-01T04:40:51Z",
+      "state_evidence": "CFB_MARKET_MONITOR_20261201T044051Z"
+    },
+    {
+      "game_id": "401869545",
+      "state": "INCONCLUSIVE",
+      "reason": "CBS now displays Georgia -9.5 -114 and over 44.5 -108, with S0 cushions of 2.6 and 7.2. Texas lists Arch Manning as season passing leader. Separate venue availability from quarterback and skill-position readiness. An eight-point reduction from the S0 scoring reference removes the total screen. Seek direct matched price and verify comparable-opponent offensive efficiency.",
+      "reconciliation_utc": "2026-12-05T19:00:00Z",
+      "planning_cutoff_utc": null,
+      "cutoff_authority": "UNVERIFIED",
+      "acceptable_number": null,
+      "execution_window": null,
+      "state_recorded_at_utc": "2026-12-01T04:40:51Z",
+      "state_evidence": "CFB_MARKET_MONITOR_20261201T044051Z"
+    },
+    {
+      "game_id": "401869532",
+      "state": "INCONCLUSIVE",
+      "reason": "North Texas +7.5 -110 has 6.2 S0 points of cushion and over 54.5 -105 has 5.0. Tyre took over at QB late in the season, while UTSA won the first game 35-16. A repeat beats neither screen. Confirm title-game QB usage and run-defense adjustment. Recheck +7 push risk and over 53.5 if offered.",
+      "reconciliation_utc": "2026-12-05T19:00:00Z",
+      "planning_cutoff_utc": null,
+      "cutoff_authority": "UNVERIFIED",
+      "acceptable_number": null,
+      "execution_window": null,
+      "state_recorded_at_utc": "2026-12-01T04:40:51Z",
+      "state_evidence": "CFB_MARKET_MONITOR_20261201T044051Z"
+    },
+    {
+      "game_id": "401869534",
+      "state": "PASS",
+      "reason": "away_prior_pbp_missing",
+      "reconciliation_utc": null,
+      "planning_cutoff_utc": null,
+      "cutoff_authority": "UNVERIFIED",
+      "acceptable_number": null,
+      "execution_window": null,
+      "state_recorded_at_utc": "2026-11-30T12:21:45.546194+00:00",
+      "state_evidence": "CFB_MARKET_MONITOR_20261130T122145Z"
+    }
+  ]
+}
+```
