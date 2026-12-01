@@ -61189,3 +61189,141 @@ All remaining 60 governed games retain their recorded reconciliation deadlines a
   ]
 }
 ```
+
+```cfb-week14-source-v1
+{
+  "path": "evidence/operational/CFB_WEEK14_CBS_FBS_TABLES_20261201T230631Z_MANUAL.md",
+  "blob": "cc8591f0772faaf7123637469b7b477fa9c8f61c",
+  "recovered_by": "2026-12-01T23:06:31Z"
+}
+```
+
+```cfb-week14-decision-v1
+{
+  "schema": "CFB_NEUTRAL_WEEKLY_DECISION_PRESENTATION_V2",
+  "cycle_id": "CFB_MARKET_MONITOR_20261201T230943Z",
+  "as_of_utc": "2026-12-01T23:09:43Z",
+  "rows": [
+    {
+      "game_id": "401869535",
+      "state": "INCONCLUSIVE",
+      "reason": "Jacksonville State +13.5 -115 on CBS has 2.4 S0 points of cushion. DraftKings +12.5 -105 loses a point. A three-point Liberty QB or protection adjustment erases the CBS cushion. Verify Liberty QB usage and check a priced +14 alternative.",
+      "reconciliation_utc": "2026-12-04T19:00:00Z",
+      "planning_cutoff_utc": null,
+      "cutoff_authority": "UNVERIFIED",
+      "acceptable_number": null,
+      "execution_window": null,
+      "state_recorded_at_utc": "2026-12-01T23:09:43Z",
+      "state_evidence": "CFB_MARKET_MONITOR_20261201T230943Z"
+    },
+    {
+      "game_id": "401869546",
+      "state": "INCONCLUSIVE",
+      "reason": "Georgia Southern -2.5 -115 on CBS and DraftKings is below key 3 with 4.0 S0 points of cushion. Team preview confirms the same-site rematch. A four-point protection or scoring change erases the cushion. Verify repeatable drives and protection before qualifying a price.",
+      "reconciliation_utc": "2026-12-04T19:00:00Z",
+      "planning_cutoff_utc": null,
+      "cutoff_authority": "UNVERIFIED",
+      "acceptable_number": null,
+      "execution_window": null,
+      "state_recorded_at_utc": "2026-12-01T23:09:43Z",
+      "state_evidence": "CFB_MARKET_MONITOR_20261201T230943Z"
+    },
+    {
+      "game_id": "401869542",
+      "state": "PASS",
+      "reason": "away_prior_pbp_missing, home_prior_pbp_missing",
+      "reconciliation_utc": null,
+      "planning_cutoff_utc": null,
+      "cutoff_authority": "UNVERIFIED",
+      "acceptable_number": null,
+      "execution_window": null,
+      "state_recorded_at_utc": "2026-11-30T12:21:45.546194+00:00",
+      "state_evidence": "CFB_MARKET_MONITOR_20261130T122145Z"
+    },
+    {
+      "game_id": "401869533",
+      "state": "INCONCLUSIVE",
+      "reason": "Utah -2.5 -115 CBS and -118 DraftKings preserves the key 3. Texas Tech team notes document the Castellanos offensive split and 38 sacks entering the week. A four-point adjustment erases the spread cushion. Verify Utah protection and opponent-adjusted Texas Tech production.",
+      "reconciliation_utc": "2026-12-04T19:00:00Z",
+      "planning_cutoff_utc": null,
+      "cutoff_authority": "UNVERIFIED",
+      "acceptable_number": null,
+      "execution_window": null,
+      "state_recorded_at_utc": "2026-12-01T23:09:43Z",
+      "state_evidence": "CFB_MARKET_MONITOR_20261201T230943Z"
+    },
+    {
+      "game_id": "CBS-50052289",
+      "state": "INCONCLUSIVE",
+      "reason": "Over 39.5 -114 CBS and -115 DraftKings shows 5.9 S0 points of cushion, with same-number totals displayed. Verify QB usage, opponent-adjusted possessions and red-zone finishing. Six fewer points erase the directional cushion.",
+      "reconciliation_utc": "2026-12-04T19:00:00Z",
+      "planning_cutoff_utc": null,
+      "cutoff_authority": "UNVERIFIED",
+      "acceptable_number": null,
+      "execution_window": null,
+      "state_recorded_at_utc": "2026-12-01T23:09:43Z",
+      "state_evidence": "CFB_MARKET_MONITOR_20261201T230943Z"
+    },
+    {
+      "game_id": "401858318",
+      "state": "INCONCLUSIVE",
+      "reason": "Wake Forest +3.5 -114 CBS and -115 DraftKings has 1.9 S0 points of cushion, and over 57.5 -118 has 2.9. A two-point lineup adjustment erases the spread cushion and a three-point drop erases the total cushion. Verify QB and Miami defensive availability.",
+      "reconciliation_utc": "2026-12-05T13:00:00Z",
+      "planning_cutoff_utc": null,
+      "cutoff_authority": "UNVERIFIED",
+      "acceptable_number": null,
+      "execution_window": null,
+      "state_recorded_at_utc": "2026-12-01T23:09:43Z",
+      "state_evidence": "CFB_MARKET_MONITOR_20261201T230943Z"
+    },
+    {
+      "game_id": "401869536",
+      "state": "INCONCLUSIVE",
+      "reason": "Buffalo +7.5 -118 on CBS and DraftKings has 4.1 S0 points of cushion at a worse price than the previous CBS snapshot. Buffalo won the regular-season meeting 23-8. Verify current QB and protection and transferability of drive results. A five-point swing erases the spread cushion.",
+      "reconciliation_utc": "2026-12-05T13:00:00Z",
+      "planning_cutoff_utc": null,
+      "cutoff_authority": "UNVERIFIED",
+      "acceptable_number": null,
+      "execution_window": null,
+      "state_recorded_at_utc": "2026-12-01T23:09:43Z",
+      "state_evidence": "CFB_MARKET_MONITOR_20261201T230943Z"
+    },
+    {
+      "game_id": "401869545",
+      "state": "INCONCLUSIVE",
+      "reason": "Over 44.5 -108 on CBS and DraftKings shows 7.2 S0 points of cushion. Georgia -9.5 shows 2.6. Confirm title-game availability and opponent-adjusted red-zone and pace assumptions. An eight-point drop erases the total cushion and a three-point spread change erases the side cushion.",
+      "reconciliation_utc": "2026-12-05T19:00:00Z",
+      "planning_cutoff_utc": null,
+      "cutoff_authority": "UNVERIFIED",
+      "acceptable_number": null,
+      "execution_window": null,
+      "state_recorded_at_utc": "2026-12-01T23:09:43Z",
+      "state_evidence": "CFB_MARKET_MONITOR_20261201T230943Z"
+    },
+    {
+      "game_id": "401869532",
+      "state": "INCONCLUSIVE",
+      "reason": "North Texas +7 -110 on CBS and DraftKings loses the prior +7.5 and shows 5.7 S0 points of cushion. Over 54.5 -108 CBS and -110 DraftKings shows 5.0. Verify QB and protection, tempo and red-zone efficiency. A six-point margin or scoring adjustment can erase the directional cushion.",
+      "reconciliation_utc": "2026-12-05T19:00:00Z",
+      "planning_cutoff_utc": null,
+      "cutoff_authority": "UNVERIFIED",
+      "acceptable_number": null,
+      "execution_window": null,
+      "state_recorded_at_utc": "2026-12-01T23:09:43Z",
+      "state_evidence": "CFB_MARKET_MONITOR_20261201T230943Z"
+    },
+    {
+      "game_id": "401869534",
+      "state": "PASS",
+      "reason": "away_prior_pbp_missing",
+      "reconciliation_utc": null,
+      "planning_cutoff_utc": null,
+      "cutoff_authority": "UNVERIFIED",
+      "acceptable_number": null,
+      "execution_window": null,
+      "state_recorded_at_utc": "2026-11-30T12:21:45.546194+00:00",
+      "state_evidence": "CFB_MARKET_MONITOR_20261130T122145Z"
+    }
+  ]
+}
+```
