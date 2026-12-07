@@ -10,6 +10,8 @@ on:
   push:
     branches: [main]
     paths:
+      - 'evidence/run_receipts/CFB_MARKET_MONITOR_*RUN_STARTED.*'
+      - 'evidence/run_receipts/CFB_EVENING_AVAILABILITY_*RUN_STARTED.*'
       - '.github/workflows/cfb_monitor_collection.yml'
       - 'scripts/cfb_monitor_collection.py'
       - 'scripts/cfb_week*_publication.py'

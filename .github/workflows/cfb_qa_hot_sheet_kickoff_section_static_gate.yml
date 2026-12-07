@@ -3,6 +3,11 @@ on:
   push:
     branches: [main]
     paths:
+      - 'evidence/run_receipts/CFB_MARKET_MONITOR_*RUN_STARTED.*'
+      - 'evidence/run_receipts/CFB_EVENING_AVAILABILITY_*RUN_STARTED.*'
+      - 'evidence/run_receipts/CFB_HEALTH_*RUN_STARTED.*'
+      - 'evidence/run_receipts/CFB_ENGINE_HEALTH_*RUN_STARTED.*'
+      - 'evidence/run_receipts/CFB_WEEKLY_QA_*RUN_STARTED.*'
       - 'scripts/cfb_week15_publication.py'
       - 'evidence/audits/CFB_WEEK15_APPROVED_PROSPECTIVE_BINDINGS_20261207.json'
       - 'evidence/operational/CFB_WEEK15_HOT_SHEET_*.md'
