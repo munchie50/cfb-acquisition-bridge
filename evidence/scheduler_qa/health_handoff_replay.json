@@ -1,0 +1,50 @@
+{
+  "source": "881ff5cfda3b006c2c3bc8f342a4712f80997126",
+  "path": "evidence/run_receipts/CFB_HEALTH_20261207T223208Z_AUTO11_RUN_STARTED.md",
+  "audit_id": 47935122023,
+  "packet": {
+    "health_scheduler": {
+      "id": "2a86f42d-2b74-8321-9ecd-d686df9c194a",
+      "recorded_status": "completed",
+      "scheduled_for": "2026-12-07T22:30:00Z",
+      "started_at": "2026-12-07T22:32:07.509731Z",
+      "completed_at": "2026-12-07T22:32:26.954917Z",
+      "chat_ref": {
+        "type": "chatgpt",
+        "id": "6ae7bdde-38bc-83ea-a16a-5a90c693f1b5"
+      },
+      "task_id": "6ae76df2ece4819197f91fb10076dea7"
+    },
+    "monitor_slots": [
+      {
+        "id": "723b016b-9d58-8321-9320-55eaf17cb82e",
+        "recorded_status": "completed",
+        "scheduled_for": "2026-12-07T19:00:00Z",
+        "started_at": "2026-12-07T19:02:18.543489Z",
+        "completed_at": "2026-12-07T19:02:37.104070Z",
+        "task_id": "6ae766e788d881919726d0eeb44450dd",
+        "receipt_paths": [
+          "evidence/run_receipts/CFB_MARKET_MONITOR_20261207T190219Z_13CT_AUTO11_RUN_STARTED.md"
+        ],
+        "result": "matched original result RUN_INCOMPLETE after startup"
+      },
+      {
+        "id": "fd9c54ab-4e64-832f-8aa4-e1da66979df3",
+        "recorded_status": "completed",
+        "scheduled_for": "2026-12-07T13:00:00Z",
+        "started_at": "2026-12-07T13:00:21.369496Z",
+        "completed_at": "2026-12-07T13:00:39.202931Z",
+        "task_id": "6ae766e788d881919726d0eeb44450dd",
+        "receipt_paths": [],
+        "result": "original result text unavailable"
+      }
+    ],
+    "seasonal_handoffs": [
+      "evidence/operational/CFB_BOWL_STAGING_20261207_HANDOFF.md",
+      "evidence/operational/CFB_BOWL_BATCH_A_20261207_PRETRIP_CARD.md"
+    ],
+    "open_items": [
+      "Historical coverage exceptions in manual Health closure 27c9f0bc retained."
+    ]
+  }
+}
