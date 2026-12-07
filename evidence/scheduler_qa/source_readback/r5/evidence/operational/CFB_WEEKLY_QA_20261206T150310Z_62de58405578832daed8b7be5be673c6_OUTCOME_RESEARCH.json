@@ -1,0 +1,66 @@
+{
+  "authority": {
+    "blob": "611f4fa6e9692d6a2d834cb5b81e5d5f80ec5fc5",
+    "path": "evidence/CFB_ENGINE_CURRENT_RECOVERY_INDEX_v1_319.md"
+  },
+  "classification": "PARTIAL",
+  "delivery_credit": false,
+  "games": [
+    {
+      "away": "Navy",
+      "deadline": "2026-12-11T19:00:00Z",
+      "home": "Army",
+      "id": "401862844",
+      "kickoff": "2026-12-12T20:00:00Z",
+      "status": "PREDICTION"
+    }
+  ],
+  "gaps": [],
+  "observations": [
+    {
+      "observed_at": "2026-12-07T22:52:59.933Z",
+      "queries": [
+        {
+          "id": "401862844",
+          "query": "Navy Army 2026-12-12 college football official final score scoreboard CBS NCAA"
+        },
+        {
+          "id": "Opening Buffalo single renewal or retirement",
+          "query": "December 2026 Buffalo North Texas bowl spread price Buffalo QB Burch offensive line North Texas quarterback bowl availability"
+        }
+      ],
+      "source_urls": [
+        "https://newsespn.pages.dev/college-football/game?gameId=401856753",
+        "https://navysports.com/news/2026/12/7/football-the-greatest-rivalry-in-sports-returns-saturday-as-army-and-navy-meet-for-127th-time.aspx?path=me",
+        "https://navysports.com/news/2026/12/7/football-the-greatest-rivalry-in-sports-returns-saturday-as-army-and-navy-meet-for-127th-time.aspx",
+        "https://ubbulls.com/news/2026/12/6/football-bulls-to-play-north-texas-in-frisco-bowl",
+        "https://www.collegefootballschedule.org/teams/navy",
+        "https://www.cftc.gov/filings/ptc/ptc11252659783.pdf#page=5",
+        "https://www.ncaa.com/",
+        "https://abcnews.com/Sports/wireStory/frisco-football-classic-features-north-texas-buffalo-138723019",
+        "https://app.ubbulls.com/UBBowlGame1",
+        "https://ubbulls.com/game-center/8599",
+        "https://littleelm.city/article/little-elm-daily-sports-column-2026-12-07"
+      ]
+    }
+  ],
+  "owner": "WEEKLY_QA",
+  "pending": "Independently reconcile CBS and official scores on fixture identities before scorecard and learning certification.",
+  "predecessor": {
+    "blob": "4fda914c30a128c1f349255537684c31395b31dd",
+    "path": "evidence/operational/CFB_WEEK15_HOT_SHEET_2026-12-07_1453CT.md",
+    "purpose": "CURRENT_HOT_SHEET: Monday decision review"
+  },
+  "role": "WEEKLY_QA",
+  "run": "CFB_WEEKLY_QA_20261206T150310Z_62de58405578832daed8b7be5be673c6",
+  "source": {
+    "blob": "75e34a9bf93381bcfab5434c37d4541376c6c35f",
+    "commit": "c88d46c3d2cffb28e0fae6b951724751b2d25871",
+    "path": "evidence/operational/CFB_WEEKLY_QA_20261206T150310Z_62de58405578832daed8b7be5be673c6_SOURCE_REVIEW.json"
+  },
+  "startup": {
+    "blob": "5123df6243ec582ec120b39a8214d50d55545c03",
+    "commit": "2bf9378391af2a8046086b1c08f8e76a57054573",
+    "path": "evidence/run_receipts/CFB_WEEKLY_QA_20261206T150310Z_62de58405578832daed8b7be5be673c6_RUN_STARTED.json"
+  }
+}
