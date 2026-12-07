@@ -1,8 +1,17 @@
 name: CFB QA Hot Sheet Kickoff Section Static Gate
 on:
   push:
-    branches: [main]
+    branches: [main, cfb-health-handoff-dec7]
     paths:
+      - 'evidence/scheduler_qa/health_handoff_replay.json'
+      - 'scripts/cfb_health_handoff.py'
+      - 'scripts/cfb_scheduler_handoff.js'
+      - 'evidence/operational/CFB_MARKET_MONITOR_*_SOURCE_REVIEW.json'
+      - 'evidence/operational/CFB_EVENING_AVAILABILITY_*_SOURCE_REVIEW.json'
+      - 'evidence/operational/CFB_WEEKLY_QA_*_SOURCE_REVIEW.json'
+      - 'evidence/run_receipts/CFB_MARKET_MONITOR_*_READY.json'
+      - 'evidence/run_receipts/CFB_EVENING_AVAILABILITY_*_READY.json'
+      - 'evidence/run_receipts/CFB_WEEKLY_QA_*_READY.json'
       - 'evidence/run_receipts/CFB_MARKET_MONITOR_*RUN_STARTED.*'
       - 'evidence/run_receipts/CFB_EVENING_AVAILABILITY_*RUN_STARTED.*'
       - 'evidence/run_receipts/CFB_HEALTH_*RUN_STARTED.*'
@@ -261,7 +270,20 @@ jobs:
       - name: Verify clean pinned runtime and immutable review ancestry
         # PR bootstrap checks accepted base; remaining checks use candidate workspace.
         # Main pushes still pin their own accepted main revision.
-        run: python scripts/cfb_runtime_checkout.py --destination "$RUNNER_TEMP/cfb_runtime_check" --expected-head "${{ github.event_name == 'pull_request' && github.event.pull_request.base.sha || github.sha }}"
+        env:
+          EXPECTED_MAIN: ${{ github.event_name == 'pull_request' && github.event.pull_request.base.sha || github.sha }}
+        run: |
+          expected="$EXPECTED_MAIN"
+          if [ "$GITHUB_REF_NAME" = "cfb-health-handoff-dec7" ]; then
+            expected="$(git merge-base "$GITHUB_SHA" refs/remotes/origin/main)"
+          fi
+          git merge-base --is-ancestor "$expected" refs/remotes/origin/main
+          git init --bare "$RUNNER_TEMP/accepted-main.git"
+          git -C "$RUNNER_TEMP/accepted-main.git" fetch "$GITHUB_WORKSPACE" "$expected:refs/heads/main"
+          bundle="$RUNNER_TEMP/accepted-main.bundle"
+          git -C "$RUNNER_TEMP/accepted-main.git" bundle create "$bundle" refs/heads/main
+          digest="$(sha256sum "$bundle" | cut -d ' ' -f 1)"
+          python scripts/cfb_runtime_checkout.py --destination "$RUNNER_TEMP/cfb_runtime_check" --expected-head "$expected" --bundle "$bundle" --bundle-sha256 "$digest"
       - name: Validate selected Week 14 saved publication and prospective lineage
         run: |
           cfb_current_sheet=$(python -c 'import json,sys; print(json.load(open(sys.argv[1]))["sheet_path"])' "$RUNNER_TEMP/cfb_current_sheet_binding.json")
@@ -407,3 +429,22 @@ jobs:
           cat "$RUNNER_TEMP/cfb_selected_sheets.jsonl"
           python scripts/cfb_week6_production_frozen_gate.py --archive "$RUNNER_TEMP/cfb_first_frozen.zip" --selection-file "$RUNNER_TEMP/cfb_selected_sheets.jsonl"
           python scripts/cfb_week6_market_total_display_gate.py --selection-file "$RUNNER_TEMP/cfb_selected_sheets.jsonl"
+
+  health-handoff:
+    needs: static-gate
+    if: always() && github.event_name == 'push'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    permissions:
+      contents: write
+      actions: read
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Complete and independently verify Health handoff
+        env:
+          GH_TOKEN: ${{ github.token }}
+          AUDIT_STATUS: ${{ needs.static-gate.result }}
+        run: python scripts/cfb_health_handoff.py

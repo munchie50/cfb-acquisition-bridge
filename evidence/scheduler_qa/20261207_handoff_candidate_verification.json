@@ -1,0 +1,117 @@
+{
+  "as_of": "2026-12-07T23:00:51.004Z",
+  "classification": "CANDIDATE_REPLAY_VERIFIED",
+  "tested_code": "796585bba7c0d33758106892a5218d104a0ee094",
+  "candidate_evidence_commit": "ef86bca1851a09fdc1a6b1d7e547b791d5b90f26",
+  "workflow_run": 47939267383,
+  "attempt": 1,
+  "static_job": 147048104902,
+  "continuation_job": 147049564369,
+  "bindings": {
+    "scripts/cfb_scheduler_handoff.js": "94ab52f006b4d81aa8f31da82d3629216dc2c006",
+    "scripts/cfb_health_handoff.py": "888d25d7ee32cdfdca0b4bc6f6a1b2093aae4e43",
+    ".github/workflows/cfb_qa_hot_sheet_kickoff_section_static_gate.yml": "aa93da0647d1f5525f2610aa3f11f8ea05e91bb2",
+    "evidence/scheduler_qa/CFB_SCHEDULED_HANDOFF.md": "7fe72d43a3aa6246ae9632701fa5144936717deb",
+    "evidence/scheduler_qa/health_followup.json": "4b6311f836b4f1cfdc6c12a2175038aece9ac1d0"
+  },
+  "fixtures": "Scheduler in-progress state replayed from original four completed scheduler records. Source discovery used current connector; role endpoints replayed verified manual outputs and candidate-only envelopes. No candidate output is natural or a live decision.",
+  "original_health_start": "881ff5cfda3b006c2c3bc8f342a4712f80997126",
+  "original_audit": {
+    "run": 47935122023,
+    "attempt": 1
+  },
+  "health_manual_recovery": {
+    "a": {
+      "path": "evidence/operational/CFB_HEALTH_20261207T223902Z_MANUAL_DEC7_FINDINGS.md",
+      "sha": "86e9ae9c543f451de195e78d36fa28d2c73ede2c",
+      "commit": "9457c0360659fd57c6165cbd1efb0421bf0760ac"
+    },
+    "c": {
+      "path": "evidence/run_receipts/CFB_HEALTH_20261207T223902Z_MANUAL_DEC7_TERMINAL_CANDIDATE.md",
+      "sha": "57e2eb27e357dfc6e4620bff4a460f147a6ee254",
+      "commit": "99444859254a571154d18e6a41863eb84c06e0de"
+    },
+    "d": {
+      "path": "evidence/run_receipts/CFB_HEALTH_20261207T223902Z_MANUAL_DEC7_RUN_CLOSURE.md",
+      "sha": "466f952b84f24a644947815ee6a18c2abe58e604",
+      "commit": "69c1509c3651aad8364f63fd7fc608803a36ba62"
+    }
+  },
+  "acceptance": {
+    "health_original": {
+      "path": "evidence/scheduler_qa/health_replay/r6/original/evidence/run_receipts/CFB_HEALTH_20261207T223208Z_AUTO11_RUN_CLOSURE.json",
+      "blob": "824c016981c056bf6537598d7fb6947443ef6fb9",
+      "state": "RUN_INCOMPLETE"
+    },
+    "health_missing": {
+      "path": "evidence/scheduler_qa/health_replay/r6/missing/evidence/run_receipts/CFB_HEALTH_20261207T223208Z_AUTO11_RUN_CLOSURE.json",
+      "blob": "bb9fe62dcdbdfb7a0515e8fee26682f541977b1f",
+      "state": "RUN_INCOMPLETE"
+    },
+    "health_failed": {
+      "path": "evidence/scheduler_qa/health_replay/r6/failed/evidence/run_receipts/CFB_HEALTH_20261207T223208Z_AUTO11_RUN_CLOSURE.json",
+      "blob": "758573c2412becf3c34007aad51422c99a331930",
+      "state": "RUN_INCOMPLETE"
+    },
+    "WEEKLY_QA": [
+      {
+        "path": "evidence/scheduler_qa/role_replay/r6/evidence/run_receipts/CFB_WEEKLY_QA_REPLAY_DEC7_RUN_CLOSURE.json",
+        "blob": "371dc6ce6eb647730ff95369363e93795e5f607c",
+        "state": "RUN_PASS"
+      },
+      {
+        "path": "evidence/scheduler_qa/role_replay/r6/early_exit/evidence/run_receipts/CFB_WEEKLY_QA_REPLAY_DEC7_ENDED_RECOVERY_RUN_CLOSURE.json",
+        "blob": "f28606d76f82647ec1d2f6b9d27cb1c252cd18b1",
+        "state": "RUN_INCOMPLETE"
+      }
+    ],
+    "MARKET_MONITOR": [
+      {
+        "path": "evidence/scheduler_qa/role_replay/r6/evidence/run_receipts/CFB_MARKET_MONITOR_REPLAY_DEC7_RUN_CLOSURE.json",
+        "blob": "28b00895f216b35d56b0bfa8b7fd8e9af932a9e4",
+        "state": "RUN_PASS"
+      },
+      {
+        "path": "evidence/scheduler_qa/role_replay/r6/early_exit/evidence/run_receipts/CFB_MARKET_MONITOR_REPLAY_DEC7_ENDED_RECOVERY_RUN_CLOSURE.json",
+        "blob": "d7e91983526ed04244d7086c4e935e71db0acd62",
+        "state": "RUN_INCOMPLETE"
+      }
+    ],
+    "EVENING_AVAILABILITY": [
+      {
+        "path": "evidence/scheduler_qa/role_replay/r6/evidence/run_receipts/CFB_EVENING_AVAILABILITY_REPLAY_DEC7_RUN_CLOSURE.json",
+        "blob": "3f32a4fef02e461689e48f290ebc58a222afba89",
+        "state": "RUN_INCOMPLETE"
+      },
+      {
+        "path": "evidence/scheduler_qa/role_replay/r6/early_exit/evidence/run_receipts/CFB_EVENING_AVAILABILITY_REPLAY_DEC7_ENDED_RECOVERY_RUN_CLOSURE.json",
+        "blob": "e9680e54de4e6b8b3c6ca7cbc0d59f3f5856fa7f",
+        "state": "RUN_INCOMPLETE"
+      }
+    ]
+  },
+  "source_handoffs": [
+    {
+      "role": "WEEKLY_QA",
+      "path": "evidence/scheduler_qa/source_readback/r6/evidence/operational/CFB_WEEKLY_QA_20261206T150310Z_62de58405578832daed8b7be5be673c6_OUTCOME_RESEARCH.json",
+      "blob": "ea983f5af18231b2e1ce81e22c2a84b66d4d378d"
+    },
+    {
+      "role": "EVENING_AVAILABILITY",
+      "path": "evidence/scheduler_qa/source_readback/r6/evidence/operational/CFB_EVENING_AVAILABILITY_20261205T012805Z_850ce544c57083289e3c807b78e3fdbc_AVAILABILITY_HANDOFF.json",
+      "blob": "c9875f3cdcf7aa60ea230390bb8348cbe006760d"
+    },
+    {
+      "role": "MARKET_MONITOR",
+      "path": "evidence/scheduler_qa/source_readback/r6/evidence/operational/CFB_MARKET_MONITOR_20261207T190218Z_723b016b9d588321932055eaf17cb82e_MARKET_RESEARCH.json",
+      "blob": "bd2c07c5e54d8dca2cf260d2a63edc0d0399f95b"
+    }
+  ],
+  "natural_status": "pending each applicable slot; actual new reader-facing decision requires current qualified review",
+  "comparison": {
+    "market_monitor": "Dec 7 13 CT e90d1fb4 versus reviewed canonical sheet 332cb181 and verified manual closure; first omitted authority. Reader and full frontier required.",
+    "evening": "Dec 4 evening 8403c9d4 versus Nov 26 governed partial handoff fc082b0a; first omitted predecessor/authority. Source discovery and full availability review distinguished.",
+    "weekly_qa": "Dec 6 eb8ec95c read v1.315, then omitted official outcomes, scorecard/learning and closure. Dec 7 manual R1 closure a6175a6e independently verified 572 bindings.",
+    "health": "Dec 7 881ff5cf versus Dec 1 27c9f0bc and Dec 7 manual 69c1509c. Independent audit continued after scheduler returned."
+  }
+}
