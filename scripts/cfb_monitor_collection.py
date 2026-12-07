@@ -16,6 +16,7 @@ from lxml import html
 
 import cfb_week11_publication as week
 from cfb_cbs_full_board_normalizer import (
+    BOWL16_URL, BOWL16_LINEAGE_SHA, BOWL16_LINEAGE_PATH,
     WEEK12_LINEAGE_SHA, WEEK12_URL, WEEK13_LINEAGE_PATH, WEEK13_LINEAGE_SHA,
     WEEK13_URL, WEEK14_URL, WEEK14_LINEAGE_PATH, WEEK14_LINEAGE_SHA,
     WEEK15_URL, WEEK15_LINEAGE_PATH, WEEK15_LINEAGE_SHA, normalize, week13_census,
@@ -80,6 +81,9 @@ PROFILES = (
         week.gate.clock('2026-12-14T00:00:00-06:00'), WEEK15_URL,
         ROOT / WEEK15_LINEAGE_PATH, WEEK15_LINEAGE_SHA,
     ),
+    CollectionProfile('BOWL16', week.gate.clock('2026-12-14T00:00:00-06:00'),
+                      week.gate.clock('2026-12-21T00:00:00-06:00'), BOWL16_URL,
+                      ROOT / BOWL16_LINEAGE_PATH, BOWL16_LINEAGE_SHA),
 )
 
 
@@ -177,19 +181,20 @@ def inspect(payload, recovered_by):
             (row["cbs_id"], row["cbs_abbrev"]): row["teams"]
             for row in week13_census(lineage).values()
         }
-    if profile.name in ('WEEK14', 'WEEK15'):
+    if profile.name in ('WEEK14', 'WEEK15', 'BOWL16'):
         expected_events = {
             (row['cbs_id'], row['cbs_abbrev']): [row['away_team'], row['home_team']]
             for row in json.loads(lineage)['rows']
         }
     capture = board_projection(payload, expected_events)
     elapsed = {}
-    market = MARKET.read_text()
-    tag = week.gate.profile_config(profile.name)["market_tag"]
+    tag = ("cfb-bowl16-market-v1" if profile.name == "BOWL16"
+           else week.gate.profile_config(profile.name)["market_tag"])
     source_date = observed.astimezone(ZoneInfo("America/New_York"))
     date_only = f"| {source_date:%a %b} {source_date.day} |"
     needs_elapsed_context = any(line.startswith(date_only) for line in capture.splitlines())
-    if (profile.name == "WEEK11" or needs_elapsed_context) and f"```{tag}\n" in market:
+    market = MARKET.read_text() if profile.name == "WEEK11" or needs_elapsed_context else ""
+    if f"```{tag}\n" in market:
         prior = week.gate.selected_block(market, tag, week.gate.WEEKLY_MARKET_SCHEMA, observed)
         elapsed = {r["game_id"]: r["kickoff_utc"] for r in prior["rows"]
                    if r["kickoff_utc"] and week.gate.clock(r["kickoff_utc"]) < observed}
