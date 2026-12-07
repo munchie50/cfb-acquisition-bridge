@@ -1,0 +1,108 @@
+{
+  "accepted_weekly_review": {
+    "blob": "fb53e6f798d3d058154cce52881f7c527a2d64d0",
+    "path": "evidence/CFB_ENGINE_WEEKLY_BETA_LEARNING_REVIEW_2026-12-07_WEEK14_R1.md",
+    "purpose": "CURRENT_WEEKLY_REVIEW: Week 14 prospective S0 QA"
+  },
+  "as_of": "2026-12-07T16:56:07-06:00",
+  "audit": {
+    "attempt": 1,
+    "head": "796585bba7c0d33758106892a5218d104a0ee094",
+    "run": 47939267383,
+    "status": "success"
+  },
+  "decision_timeliness": {
+    "as_of": "2026-12-07T16:56:07-06:00",
+    "games": [
+      {
+        "deadline": "2026-12-11T19:00:00+00:00",
+        "delivery": {
+          "decision": "PASS",
+          "mode": "manual",
+          "published_utc": "2026-12-07T20:54:56Z",
+          "receipt": "332cb181e3d5da5a5aedf18b5fceb02c6ada0dce"
+        },
+        "game_id": "401862844",
+        "status": "early_on_time"
+      }
+    ],
+    "totals": {
+      "due": 0,
+      "due_on_time": 0,
+      "due_unverified": 0,
+      "early_on_time": 1,
+      "exclusions": 0,
+      "later_manual_reconciliations": 0,
+      "missed": 0,
+      "pending": 0,
+      "timely_manual": 1,
+      "timely_natural": 0
+    }
+  },
+  "handoff": {
+    "blob": "d4f3c471f163b7f8a9895f13cb00d056cb45ea6e",
+    "path": "evidence/operational/CFB_WEEK15_DEC07_VERIFIED_DECISION_HANDOFF.md",
+    "purpose": "ACTIVE_WEEK15_MONITOR_HANDOFF: Monday decision review"
+  },
+  "historical_counts": {
+    "week14": {
+      "due": 8,
+      "due_on_time": 0,
+      "due_unverified": 0,
+      "early_on_time": 0,
+      "exclusions": 2,
+      "later_manual_reconciliations": 8,
+      "missed": 8,
+      "pending": 0,
+      "timely_manual": 0,
+      "timely_natural": 0
+    },
+    "week15": {
+      "due": 0,
+      "due_on_time": 0,
+      "due_unverified": 0,
+      "early_on_time": 1,
+      "exclusions": 0,
+      "later_manual_reconciliations": 0,
+      "missed": 0,
+      "pending": 0,
+      "timely_manual": 1,
+      "timely_natural": 0
+    }
+  },
+  "index": {
+    "blob": "611f4fa6e9692d6a2d834cb5b81e5d5f80ec5fc5",
+    "path": "evidence/CFB_ENGINE_CURRENT_RECOVERY_INDEX_v1_319.md"
+  },
+  "ledgers": {
+    "evidence/operational/CFB_DECISION_WAIT_LEDGER.md": "2471071d8085161491e73e6bbe0cbc365266d669",
+    "evidence/operational/CFB_EXECUTION_LEDGER.md": "3503530916e5ca4f0aaca92e3ea6203d28592328",
+    "evidence/operational/CFB_MARKET_MONITOR_STATE.md": "72b9792cc6d7f97c10aba803c78805a431c1d16a",
+    "evidence/operational/CFB_POSTGAME_FIRST_FROZEN_SCORECARD.md": "88babef9aa20801533c51d644849bb998ccf6254"
+  },
+  "lineage": {
+    "blob": "cafb9359d5661615c23269851807e2744e4093b8",
+    "path": "evidence/audits/CFB_WEEK15_APPROVED_PROSPECTIVE_BINDINGS_20261207.json",
+    "purpose": "ACTIVE_WEEK15_LINEAGE: approved Navy\u2013Army fixture, deadline, and verified prospective projection"
+  },
+  "natural_delivery_credit": false,
+  "next_operation": "Reconcile new official outcomes and original forecast IDs; verify scorecard admission or explicit exclusion.",
+  "retained_review": "# Week 14 Weekly Beta Learning Review \u2014 Dec. 7 manual Sunday QA recovery\n\nManual Weekly QA continuation CFB_WEEKLY_QA_20261207T192813Z_MANUAL_DEC06. Sunday run 62de5840-5578-832d-aed8-b7be5be673c6 remains RUN_INCOMPLETE.\n\n## Executive state\nWeek 14 used eight accepted prospective S0 opinions and two play-by-play exclusions. This review carries that cohort forward separately from Champion FIRST_FROZEN scoring. No Champion or source acceptance change. [Approved pregame lineage](audits/CFB_WEEK14_APPROVED_PROSPECTIVE_BINDINGS_20261129.json).\n\n## Prediction assessment\nAll ten directed finals reconcile. Eight modeled rows: 6/8 winner directions, margin MAE 6.641044, total MAE 9.975525, Brier 0.199034. The small cohort does not establish a systematic effect.\n\n## Game-level learning\n[Exact original figures, directed finals and decision deadlines](operational/CFB_WEEK14_OFFICIAL_OUTCOME_QA_20261207_R1.md). On the approved home-minus-away axis, Liberty\u2019s outcome was 14.10 points below projection and Toledo\u2013Buffalo finished 16.39 points below the projected total. Review pre-event QB/protection evidence and pace separately; the observed errors alone cannot identify causes.\n \n## Champion versus market\n[Dec. 1 publication](operational/CFB_WEEK14_HOT_SHEET_2026-12-01_1709CT.md) records mixed-book observations with consensus unavailable. No qualified closing benchmark recovered. CLV remains unavailable.\n\n## Decisions and execution\nEight modeled decision deadlines elapsed without a verified decision and two exclusions remained excluded. No verified Week 14 actual wager or qualified sportsbook settlement was recovered. No player or portfolio wager comparison qualifies.\n\n## Operational failure and control\nSunday startup and authority recovery succeeded. The scheduled run ended before official outcome reconciliation and terminal persistence. The manual outcomes and expired-window record repair the evidence gap while preserving Sunday\u2019s failure and the originally selected publication.\n\n## Exclusion learning\nSan Diego State\u2013Boise State and Indiana\u2013UCLA remain score-only. Missing qualifying play-by-play was preserved. Neutral-site scoreboard orientation was resolved by mapping final scores to the accepted directed team identities.\n\n## Challenger and Sandbox\nNo experiment was run. A future predeclared test could compare pace and quarterback-availability evidence against independently frozen predictions. No model change is supported by this slate.\n\n## Learning ledger\nOutcome identity and exact pregame strings verified for the eligible cohort. Missed pregame decisions and natural Weekly QA closure remain historical operational debt. Future proof requires a timely decision record and a natural QA run with both closure records.\n\n## Changes\nAdds a postgame QA review from saved official results. No freeze, historic deadline, decision ledger, money ledger, or production schedule changes.\n\n## Next evidence and what changed this week\nThe championship slate now has a verified ten-game outcome join. Preserve pre-slot authority and qualify availability and pace evidence ahead of decisions. Use the next applicable natural QA cycle to demonstrate a verified output-to-closure chain.\n",
+  "role": "WEEKLY_QA",
+  "run": "CFB_WEEKLY_QA_REPLAY_DEC7",
+  "selected_sheet": {
+    "blob": "4fda914c30a128c1f349255537684c31395b31dd",
+    "path": "evidence/operational/CFB_WEEK15_HOT_SHEET_2026-12-07_1453CT.md",
+    "purpose": "CURRENT_HOT_SHEET: Monday decision review"
+  },
+  "startup_commit": "796585bba7c0d33758106892a5218d104a0ee094",
+  "status": "PARTIAL",
+  "timeliness": {
+    "blob": "9c5ef2e6862a163d1910841fe1b70e8669d92746",
+    "path": "evidence/operational/CFB_HEALTH_WEEKLY_QA_20261207_DECISION_TIMELINESS.json",
+    "purpose": "DECISION_TIMELINESS_BASELINE: Health and Weekly QA dated supplement"
+  },
+  "unverified": [
+    "Current-run research and complete role-owned delivery require producer verification."
+  ]
+}
