@@ -17,7 +17,8 @@ from lxml import html
 import cfb_week11_publication as week
 from cfb_cbs_full_board_normalizer import (
     WEEK12_LINEAGE_SHA, WEEK12_URL, WEEK13_LINEAGE_PATH, WEEK13_LINEAGE_SHA,
-    WEEK13_URL, WEEK14_URL, WEEK14_LINEAGE_PATH, WEEK14_LINEAGE_SHA, normalize, week13_census,
+    WEEK13_URL, WEEK14_URL, WEEK14_LINEAGE_PATH, WEEK14_LINEAGE_SHA,
+    WEEK15_URL, WEEK15_LINEAGE_PATH, WEEK15_LINEAGE_SHA, normalize, week13_census,
 )
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -73,6 +74,11 @@ PROFILES = (
         'WEEK14', week.gate.clock('2026-11-30T00:00:00-06:00'),
         week.gate.clock('2026-12-07T00:00:00-06:00'), WEEK14_URL,
         ROOT / WEEK14_LINEAGE_PATH, WEEK14_LINEAGE_SHA,
+    ),
+    CollectionProfile(
+        'WEEK15', week.gate.clock('2026-12-07T00:00:00-06:00'),
+        week.gate.clock('2026-12-14T00:00:00-06:00'), WEEK15_URL,
+        ROOT / WEEK15_LINEAGE_PATH, WEEK15_LINEAGE_SHA,
     ),
 )
 
@@ -171,7 +177,7 @@ def inspect(payload, recovered_by):
             (row["cbs_id"], row["cbs_abbrev"]): row["teams"]
             for row in week13_census(lineage).values()
         }
-    if profile.name == 'WEEK14':
+    if profile.name in ('WEEK14', 'WEEK15'):
         expected_events = {
             (row['cbs_id'], row['cbs_abbrev']): [row['away_team'], row['home_team']]
             for row in json.loads(lineage)['rows']

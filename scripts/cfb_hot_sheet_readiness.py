@@ -130,7 +130,7 @@ def audit(market, decision, lineage, as_of, profile='WEEK7'):
     # its source, silently accept it as current, or reconstruct a decision.
     saved_at = selected['as_of_utc']
     m, d, census, markets, decisions = gate.inputs(market, decision, lineage, saved_at, profile)
-    if profile == 'WEEK14':
+    if profile in ('WEEK14', 'WEEK15'):
         census = {gid: {**row, 'first_frozen_status': row['status']}
                   for gid, row in census.items()}
     rows = []
@@ -228,7 +228,7 @@ if __name__ == '__main__':
     for name in ('market', 'decision', 'lineage'):
         p.add_argument('--' + name, type=Path, required=True)
     p.add_argument('--as-of', required=True)
-    p.add_argument('--profile', choices=('WEEK7','WEEK8','WEEK9','WEEK10','WEEK11','WEEK12','WEEK13','WEEK14'), default='WEEK7')
+    p.add_argument('--profile', choices=('WEEK7','WEEK8','WEEK9','WEEK10','WEEK11','WEEK12','WEEK13','WEEK14','WEEK15'), default='WEEK7')
     args = p.parse_args()
     print(json.dumps(audit(args.market.read_text(), args.decision.read_text(),
                            args.lineage.read_text(), args.as_of, args.profile), indent=2))

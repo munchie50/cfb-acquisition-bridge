@@ -61327,3 +61327,33 @@ All remaining 60 governed games retain their recorded reconciliation deadlines a
   ]
 }
 ```
+
+```cfb-week15-source-v1
+{
+  "path": "evidence/operational/CFB_WEEK15_CBS_FBS_TABLES_20261207T200459Z_MANUAL.md",
+  "blob": "d8ee9abd5678bfa4c84d915306a57012d62e8cbd",
+  "recovered_by": "2026-12-07T20:04:59Z"
+}
+```
+
+```cfb-week15-decision-v1
+{
+  "schema": "CFB_NEUTRAL_WEEKLY_DECISION_PRESENTATION_V2",
+  "cycle_id": "CFB_MARKET_MONITOR_20261207T200633Z",
+  "as_of_utc": "2026-12-07T20:06:33.108885+00:00",
+  "rows": [
+    {
+      "game_id": "401862844",
+      "state": "INCONCLUSIVE",
+      "reason": "Verify pregame availability, opponent-adjusted option pace, and matched same-book spreads, moneylines and totals before Friday 1 p.m. CT. CBS mixed-book display alone does not qualify an executable offer.",
+      "reconciliation_utc": "2026-12-11T19:00:00Z",
+      "planning_cutoff_utc": null,
+      "cutoff_authority": "UNVERIFIED",
+      "acceptable_number": null,
+      "execution_window": null,
+      "state_recorded_at_utc": "2026-12-07T20:06:33.108885+00:00",
+      "state_evidence": "CFB_MARKET_MONITOR_20261207T200633Z"
+    }
+  ]
+}
+```

@@ -11,7 +11,6 @@ from cfb_week8_publication import apply
 
 ROOT = Path(__file__).resolve().parents[1]
 PROFILE = 'WEEK14'
-CFG = gate.profile_config(PROFILE)
 SOURCE_TAG = 'cfb-week14-source-v1'
 MARKET_PARENT = '17e9513839ba52d57f6d2f5add83470b11a56f65'
 DECISION_PARENT = '062e2adaaf542da3eebce68d115fd0e15181235c'
@@ -21,21 +20,23 @@ KICKOFF_SOURCES = {
 }
 
 
-def source_rows(source, lineage, as_of, prior):
+def source_rows(source, lineage, as_of, prior, *, profile=PROFILE):
+    cfg = gate.profile_config(profile)
+    page = WEEK14_URL if profile == PROFILE else WEEK14_URL.replace('week-14', 'week-15')
     gate.keys(source, ['path', 'blob', 'recovered_by'])
     path = (ROOT / source['path']).resolve()
     if path.parent != ROOT / 'evidence/operational' or path.suffix != '.md':
-        raise ValueError('retained Week14 operational capture required')
+        raise ValueError('retained prospective operational capture required')
     capture = path.read_text()
     if gate.blob(capture) != source['blob']:
-        raise ValueError('Week14 capture blob mismatch')
+        raise ValueError('prospective capture blob mismatch')
     observed, now = map(gate.clock, (source['recovered_by'], as_of))
-    if not CFG['start'] <= observed < CFG['end'] or not 0 <= (now-observed).total_seconds() <= 900:
-        raise ValueError('fresh in-window Week14 capture required')
+    if not cfg['start'] <= observed < cfg['end'] or not 0 <= (now-observed).total_seconds() <= 900:
+        raise ValueError('fresh in-window prospective capture required')
     originals = {r['game_id']: r for r in json.loads(lineage)['rows']}
     elapsed = {gid:r['kickoff_utc'] for gid,r in prior.items() if gate.clock(r['kickoff_utc'])<observed}
-    board = normalize(capture, lineage, source['recovered_by'], WEEK14_URL,
-                      profile=PROFILE, retained_elapsed_kickoffs=elapsed)
+    board = normalize(capture, lineage, source['recovered_by'], page,
+                      profile=profile, retained_elapsed_kickoffs=elapsed)
     rows = []
     for game in board['games']:
         gid = game['game_id']
@@ -43,18 +44,18 @@ def source_rows(source, lineage, as_of, prior):
         kickoff = original['operational_kickoff_utc']
         raw_kick = game['source_kickoff_utc']
         if raw_kick is not None and gate.clock(raw_kick) != gate.clock(kickoff):
-            raise ValueError('Week14 kickoff differs from approved fixture')
+            raise ValueError('prospective kickoff differs from approved fixture')
         old = prior.get(gid)
         if gate.clock(kickoff) <= now and old is None:
-            raise ValueError('elapsed Week14 game lacks a prospective predecessor')
+            raise ValueError('elapsed prospective game lacks a prospective predecessor')
         row = dict(old) if old else dict(game_id=gid, first=None, current=None,
              current_availability='UNAVAILABLE', retained=None, diagnostic=None,
-             kickoff_utc=kickoff, kickoff_source_url=KICKOFF_SOURCES.get(gid, WEEK14_URL),
-             kickoff_status='QUALIFIED' if gid in KICKOFF_SOURCES else 'RETAINED_UNVERIFIED')
+             kickoff_utc=kickoff, kickoff_source_url=original.get('kickoff_source_url') or KICKOFF_SOURCES.get(gid, page),
+             kickoff_status='QUALIFIED' if gid in KICKOFF_SOURCES or original.get('kickoff_source_url') else 'RETAINED_UNVERIFIED')
         offer = None
         if gate.clock(kickoff) > now:
             offer = board_offer(game, source['recovered_by'])
-            offer['source_url'] = WEEK14_URL
+            offer['source_url'] = page
             if not any(offer[k] is not None for k in ('away_spread','home_spread','away_ml',
                      'home_ml','over_total','under_total')):
                 offer = None
@@ -72,51 +73,63 @@ def opening_rows(lineage):
             for r in json.loads(lineage)['rows']]
 
 
-def stream(content, tag, parent):
-    source_pattern = r'^\x60\x60\x60'+SOURCE_TAG+r'\n(.*?)^\x60\x60\x60[ \t]*$'
+def stream(content, tag, parent, source_tag=SOURCE_TAG):
+    source_pattern = r'^\x60\x60\x60'+source_tag+r'\n(.*?)^\x60\x60\x60[ \t]*$'
     packet_pattern = r'^\x60\x60\x60'+tag+r'\n(.*?)^\x60\x60\x60[ \t]*$'
     sources = list(re.finditer(source_pattern, content, re.M|re.S))
     packets = list(re.finditer(packet_pattern, content, re.M|re.S))
     if not sources or len(sources) != len(packets):
-        raise ValueError('Week14 source and packet history mismatch')
+        raise ValueError('prospective source and packet history mismatch')
     prefix = content[:sources[0].start()]
     if gate.blob(prefix) != parent and (not prefix.endswith('\n') or gate.blob(prefix[:-1]) != parent):
-        raise ValueError('Week14 opening does not bind the approved Week13 parent')
+        raise ValueError('prospective opening does not bind the approved prior publication')
     for source, saved in zip(sources, packets, strict=True):
         if not source.end() < saved.start() or content[source.end():saved.start()].strip():
-            raise ValueError('Week14 source packet order mismatch')
+            raise ValueError('prospective source packet order mismatch')
         yield json.loads(source[1]), json.loads(saved[1]), saved.end()
 
 
-def bootstrap_check(market, decision, lineage):
+def publication_boundary(profile):
+    if profile == PROFILE:
+        return SOURCE_TAG, MARKET_PARENT, DECISION_PARENT
+    if profile == 'WEEK15':
+        return 'cfb-week15-source-v1', 'fd203f82e15266aa1a87bc23a2a6778a3ba7f783', '0eda3a81e97c7e9c178f4fbf563c62b6dfabe504'
+    raise ValueError('unsupported prospective publication profile')
+
+
+def bootstrap_check(market, decision, lineage, *, profile=PROFILE):
+    cfg = gate.profile_config(profile)
+    source_tag, market_parent, decision_parent = publication_boundary(profile)
     previous = None
-    for (source,m,mi),(other,d,di) in zip(stream(market,CFG['market_tag'],MARKET_PARENT),
-                                          stream(decision,CFG['decision_tag'],DECISION_PARENT),strict=True):
+    for (source,m,mi),(other,d,di) in zip(stream(market,cfg['market_tag'],market_parent,source_tag),
+                                          stream(decision,cfg['decision_tag'],decision_parent,source_tag),strict=True):
         if source != other or (m['cycle_id'],m['as_of_utc']) != (d['cycle_id'],d['as_of_utc']):
-            raise ValueError('Week14 source and cycle mismatch')
+            raise ValueError('prospective source and cycle mismatch')
         if previous and gate.clock(source['recovered_by']) <= gate.clock(previous[0]['as_of_utc']):
-            raise ValueError('Week14 refresh must use a later capture')
-        expected = source_rows(source,lineage,m['as_of_utc'],previous[3] if previous else {})
+            raise ValueError('prospective refresh must use a later capture')
+        expected = source_rows(source,lineage,m['as_of_utc'],previous[3] if previous else {}, profile=profile)
         if m['rows'] != expected:
-            raise ValueError('Week14 market rows differ from retained capture')
-        previous = gate.inputs(market[:mi],decision[:di],lineage,m['as_of_utc'],PROFILE)
+            raise ValueError('prospective market rows differ from retained capture')
+        previous = gate.inputs(market[:mi],decision[:di],lineage,m['as_of_utc'],profile)
     return previous
 
 
-def compile(market, decision, source, lineage, cycle, as_of, decision_rows):
-    existing = f'\x60\x60\x60{SOURCE_TAG}\n' in market
-    prior = bootstrap_check(market,decision,lineage) if existing else None
-    rows = source_rows(source,lineage,as_of,prior[3] if prior else {})
+def compile(market, decision, source, lineage, cycle, as_of, decision_rows, *, profile=PROFILE):
+    cfg = gate.profile_config(profile)
+    source_tag, _, _ = publication_boundary(profile)
+    existing = f'\x60\x60\x60{source_tag}\n' in market
+    prior = bootstrap_check(market,decision,lineage,profile=profile) if existing else None
+    rows = source_rows(source,lineage,as_of,prior[3] if prior else {}, profile=profile)
     decisions = []
     for row in decision_rows:
         old = prior[4].get(row['game_id']) if prior else None
         same = old and all(old[k]==v for k,v in row.items())
         if row['state'] not in ('PASS','INCONCLUSIVE'):
-            raise ValueError('Week14 neutral compiler requires separate conditional qualification')
+            raise ValueError('prospective neutral compiler requires separate conditional qualification')
         decisions.append(old if same else dict(row,state_recorded_at_utc=as_of,state_evidence=cycle))
-    origin = packet(source,SOURCE_TAG)
+    origin = packet(source,source_tag)
     m = dict(schema=gate.WEEKLY_MARKET_SCHEMA,cycle_id=cycle,as_of_utc=as_of,rows=rows)
     d = dict(schema=gate.WEEKLY_DECISION_SCHEMA,cycle_id=cycle,as_of_utc=as_of,rows=decisions)
-    proposal = market+origin+packet(m,CFG['market_tag']), decision+origin+packet(d,CFG['decision_tag'])
-    bootstrap_check(*proposal,lineage)
+    proposal = market+origin+packet(m,cfg['market_tag']), decision+origin+packet(d,cfg['decision_tag'])
+    bootstrap_check(*proposal,lineage,profile=profile)
     return proposal
