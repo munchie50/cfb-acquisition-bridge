@@ -201,6 +201,29 @@ def quote(o):
     return ('away '+fmt(o['away_spread'])+' '+price(o['away_spread_price'])+', ML '+price(o['away_ml'])+'; home '+fmt(o['home_spread'])+' '+price(o['home_spread_price'])+', ML '+price(o['home_ml'])+'; o'+fmt(o['over_total'])+' '+price(o['over_price'])+' / u'+fmt(o['under_total'])+' '+price(o['under_price']))
 def source(o):return o['book']+(' single-book fallback' if o['source_type']=='IDENTIFIED_SINGLE_BOOK_FALLBACK' else ' mixed-book fallback, constituents unidentified')+(' response recovered by ' if o['retrieval_precision']=='RECOVERED_BY' else ' retrieved ')+o['retrieved_at']+' ('+o['retrieval_precision']+' precision) — '+quote(o)+'; offer-update UNKNOWN; execution UNVERIFIED; '+o['source_url']
 
+def conditional_offer_status(row, offer, as_of):
+    limit = row['acceptable_number']
+    if clock(as_of) < clock(row['execution_window']['start_utc']):
+        return 'WINDOW NOT OPEN'
+    if offer is None:
+        return 'OFFER UNVERIFIED'
+    market, side = limit['market'], limit['selection']
+    if market == 'TOTAL':
+        line, price = offer[side+'_total'], offer[side+'_price']
+    elif market == 'SPREAD':
+        line, price = offer[side+'_spread'], offer[side+'_spread_price']
+    else:
+        line, price = None, offer[side+'_ml']
+    if price is None or (market != 'MONEYLINE' and line is None):
+        return 'OFFER UNVERIFIED'
+    if price < limit['minimum_price'] or (
+        market != 'MONEYLINE' and
+        (line > limit['line'] if limit['direction'] == 'AT_MOST' else line < limit['line'])
+    ):
+        return 'NO PLAY AT DISPLAYED OFFER'
+    return 'DISPLAY WITHIN LIMITS; VERIFY LIVE BOOK'
+
+
 def closed_conditional(row,as_of):
     """An elapsed immutable final cutoff closes betting, not recorded history."""
     return (row['state']=='CONDITIONAL' and row.get('planning_cutoff_utc') is not None
@@ -246,7 +269,7 @@ def conditional_boundary(row,packet,market,decision,profile):
     recommendation, expired renewal or current execution is authorized here.
     """
     cfg=profile_config(profile)
-    if profile not in ('WEEK8','WEEK9','WEEK10','WEEK11','WEEK12','WEEK13') or not closed_conditional(row,packet['as_of_utc']):
+    if profile not in ('WEEK8','WEEK9','WEEK10','WEEK11','WEEK12','WEEK13','WEEK15') or not closed_conditional(row,packet['as_of_utc']):
         return packet['as_of_utc'],None
     if row['state_evidence']==packet['cycle_id']:
         raise ValueError('closed conditional cannot originate in current cycle')
@@ -428,11 +451,13 @@ def inputs(market,decision,lineage,as_of,profile='WEEK7'):
                     and r.get('state_evidence') == d['cycle_id'] and at >= clock(approved_deadline)):
                 raise ValueError('Week13 new decision exceeds approved deadline')
         if profile in ('WEEK14', 'WEEK15'):
-            if conditional:
+            if conditional and profile != 'WEEK15':
                 raise ValueError('prospective conditional profile requires separate qualification')
             if c[gid]['status'] == 'EXCLUSION':
                 allowed = ('PASS',)
             deadline = c[gid]['latest_decision_deadline_utc']
+            if r['state'] == 'CONDITIONAL' and (clock(r['state_recorded_at_utc']) >= clock(deadline) or clock(r['planning_cutoff_utc']) > clock(deadline)):
+                raise ValueError('prospective conditional exceeds approved decision deadline')
             if r['state'] == 'INCONCLUSIVE' and (
                 r['reconciliation_utc'] is None or clock(r['reconciliation_utc']) > clock(deadline)
             ):
@@ -513,7 +538,10 @@ def render(market,decision,execution,scorecard,lineage,as_of,profile='WEEK7'):
             row[3]=reference_context+'; Caesars NOT_CHECKED; fallback observation retained separately: '+current[len(roles):]
             row[6]='CONTROLLED BETA CONDITIONAL — '+y['reason']+'; review '+y['review_ref']['blob']
             row[7]=cutoff.replace('CUTOFF_AUTHORITY_UNVERIFIED','CUTOFF_REVIEW_EVIDENCED_NOT_EXECUTION_VERIFIED')
-            if original_source is not None:
+            if profile == 'WEEK15' and not closed_conditional(y, as_of):
+                status = conditional_offer_status(y, x['current'], as_of)
+                row[8] = status + '; ' + row[8]
+            if original_source is not None or (profile == 'WEEK15' and closed_conditional(y,as_of)):
                 row[5]='HISTORICAL CONDITIONAL — WINDOW CLOSED'
                 row[6]='RETAINED PRE-EVENT REVIEW ONLY — '+y['reason']+'; original review '+y['review_ref']['blob']
                 row[8]='WINDOW CLOSED; no new wager or chase; original limits retained in history; execution tracked separately'
@@ -534,7 +562,7 @@ def render(market,decision,execution,scorecard,lineage,as_of,profile='WEEK7'):
         lines[2]='**Presentation schema:** CFB_WEEKLY_CONDITIONAL_PUBLICATION_V3'
         lines[5]='**Scope:** canonical conditional display from immutable prospective review; no verified venue offer, automatic bet or full-run acceptance.'
         lines[8]='**Decision summary:** '+str(sum(r['state']=='INCONCLUSIVE' for r in dr.values()))+' INCONCLUSIVE; '+str(sum(r['state']=='PASS' for r in dr.values()))+' PASS; '+str(sum(r['state']=='CONDITIONAL' for r in dr.values()))+' CONDITIONAL; venue confirmation separate; no recorded execution created.'
-    closed_count=sum(profile in ('WEEK8','WEEK9','WEEK10','WEEK11','WEEK12','WEEK13') and closed_conditional(r,as_of) for r in dr.values())
+    closed_count=sum(profile in ('WEEK8','WEEK9','WEEK10','WEEK11','WEEK12','WEEK13','WEEK15') and closed_conditional(r,as_of) for r in dr.values())
     if closed_count:lines+=['**Closed conditional history:** '+str(closed_count)+' retained pre-event reviews; windows closed; excluded from current opportunities; actual executions remain separately recorded.','']
     unpublished_count=sum(r['state']==EXPIRED_UNPUBLISHED for r in dr.values())
     if unpublished_count:lines+=['**Expired before publication:** '+str(unpublished_count)+' immutable reviews; missed publication preserved; no originating canonical recommendation, active opportunity or execution.','']
@@ -545,7 +573,7 @@ def render(market,decision,execution,scorecard,lineage,as_of,profile='WEEK7'):
     if gap_count:lines+=['**Permanent coverage gaps:** '+str(gap_count)+' HISTORICAL_GAP; missing pre-event decisions, never PASS or recommendations. Remaining research and natural delivery are not certified by this display.','']
     section_order=SECTIONS
     if m['schema']==WEEKLY_MARKET_SCHEMA:
-        active=[s for s in SECTIONS if any(dr[gid]['state'] not in ('PASS','HISTORICAL_GAP','OBSERVATION_ONLY',EXPIRED_UNPUBLISHED) and not (profile in ('WEEK8','WEEK9','WEEK10','WEEK11','WEEK12','WEEK13') and closed_conditional(dr[gid],as_of)) for _,gid,_ in groups[s])]
+        active=[s for s in SECTIONS if any(dr[gid]['state'] not in ('PASS','HISTORICAL_GAP','OBSERVATION_ONLY',EXPIRED_UNPUBLISHED) and not (profile in ('WEEK8','WEEK9','WEEK10','WEEK11','WEEK12','WEEK13','WEEK15') and closed_conditional(dr[gid],as_of)) for _,gid,_ in groups[s])]
         primary=active[0] if active else 'NONE'
         lines+=['**Primary section:** '+primary+' — '+('earliest open neutral decision section; saved kickoff qualification labels remain applicable' if active else 'no open neutral decisions; all governed games remain visible below'), '']
         section_order=active+[s for s in SECTIONS if s not in active]
@@ -555,7 +583,7 @@ def render(market,decision,execution,scorecard,lineage,as_of,profile='WEEK7'):
         lines+=['| Kickoff CT | Game | Engine Prediction (Frozen) | Current qualified market / price | Movement from first observation | Decision state | Pending reason / information | Reconciliation deadline / final execution cutoff | Acceptable number / execution window |','|---|---|---|---|---|---|---|---|---|']
         for _,gid,r in sorted(groups[s]):lines+=['| '+' | '.join(r)+' |']
         lines+=['']
-    watchlist='Conditional recommendations are shown in their chronological rows; all original limits apply; venue confirmation pending.' if conditional and any(r['state']=='CONDITIONAL' and not (profile in ('WEEK8','WEEK9','WEEK10','WEEK11','WEEK12','WEEK13') and closed_conditional(r,as_of)) for r in dr.values()) else 'No actionable neutral-schema recommendations. See chronological rows for pending information.'
+    watchlist='Conditional recommendations are shown in their chronological rows; all original limits apply; venue confirmation pending.' if conditional and any(r['state']=='CONDITIONAL' and not (profile in ('WEEK8','WEEK9','WEEK10','WEEK11','WEEK12','WEEK13','WEEK15') and closed_conditional(r,as_of)) for r in dr.values()) else 'No actionable neutral-schema recommendations. See chronological rows for pending information.'
     lines+=['## PRIORITY WATCHLIST','',watchlist,'','## FULL WEEKLY SLATE','',str(cfg['count'])+' governed games; exactly once across chronological sections. Counts: '+json.dumps({s:len(groups[s]) for s in SECTIONS})+'.','']
     if profile in ('WEEK14', 'WEEK15'):
         lines = [line.replace('Engine Prediction (Frozen)', 'Prospective S0 projection')
