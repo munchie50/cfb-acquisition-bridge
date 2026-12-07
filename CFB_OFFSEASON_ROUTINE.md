@@ -15,6 +15,18 @@ While bowl and playoff obligations are open, live decisions, handoffs and offici
 
 These are work-session defaults. Use the existing Weekly QA learning review and Health records. This routine creates no scheduled task or cadence change.
 
+## Process and efficiency work in Weekly QA
+
+Use the existing weekly session and dated learning review. Start with a process session on the Week 14 missed deadlines. Then alternate process work with football or model learning, using the last completed session's subject to choose the next. An active delivery failure takes priority. Record any displaced question and resume it after recovery. During bowl season, log observed friction from due work without starting an offseason experiment.
+
+| First process experiments | What to test | What would make the change worth keeping? |
+|---|---|---|
+| Find where a playable decision lost time | For each of the eight Week 14 misses, trace the last verified pre-cutoff event through evidence collection, review, publication and reader delivery. Identify the earliest missing or late step, the practical trip cutoff and any unknown clock. | A replay using only then-available inputs delivers a supported decision earlier, or establishes the specific evidence that still prevented one. Count both outcomes. |
+| Stop redoing completed work | Compare the current path with restoring the last verified immutable capture after an interruption. Count repeated source calls, validations and manual restarts. Refresh prices and availability at the required clock. | Lower time or effort through verified reader delivery on the same slate, with the same decision and evidence coverage. A stale-price or changed-lineage case must force fresh work. |
+| Simplify a handoff | Trace one normal run and one early exit across the four existing roles. Identify repeated reads, ambiguous ownership, waiting on unrelated work or a step the user had to restart. Test one change at its producer. | Fewer manual interventions or failed handoffs, with the correct owner, output and closure in both cases. Remove a redundant check only after showing which surviving check catches its failure. |
+
+For each experiment, record baseline and candidate side by side: eligible slots, on-time reader deliveries, elapsed time to verified delivery, manual rescues, repeated calls or reruns, and any lost coverage. Distinguish unattended runtime from the user's hands-on time. Mark unavailable clocks unknown. Compare equivalent workloads and include the cost of the new step. At monthly review, show what improved, what regressed, what was retired, and the next bottleneck. Keep a replay gain provisional until an applicable natural run demonstrates it. If neither user effort nor delivery improves, close the experiment and retain the result for future sessions.
+
 ## First season scorecard
 
 Keep four questions visible side by side. Missing records belong in the denominator with a reason.
