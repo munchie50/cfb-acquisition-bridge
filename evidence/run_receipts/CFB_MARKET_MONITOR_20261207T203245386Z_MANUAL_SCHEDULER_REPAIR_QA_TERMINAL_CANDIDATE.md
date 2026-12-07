@@ -1,0 +1,7 @@
+# Terminal candidate for manual scheduler repair QA
+
+Implementation fe4b227b94272cc9d7b87253410794ef541ed30c. All four saved task prompts independently matched the requested revisions, with identical enabled state and schedules. Archived controls independently matched prior live prompt bytes. Latest observed natural results before installation were incomplete for all four roles.
+
+An isolated startup-only commit 815105fa488a6f750eedaba5d944f188840880b0, startup blob 4f7385324c46e75a35f1ef6bbdacfde5c420824a, dispatched Actions collection 47912632054 and selected-publication audit 47912632010. Both completed successfully. Collection, source verification, compiler audit, and both artifact uploads passed. Independently downloaded archives matched the Actions SHA-256 digests aa4b52dcb5785db5d3e781da0ce1288c4ab032f48be184c2bfa231b6127e9b66 and 8e6ee818314ca7bac5acc72554d8b07933cf4e900f620a615b409428595cc9f4. Their manifest/receipt bound run 47912632054 attempt 1 to the startup SHA, WEEK15, one game and two rows, no missing identity. Personnel page was unqualified. Draft bba33a229457d296cacf959a94c882da268197fd reused prior decisions. Historical receipt filenames from all four roles matched their intended dispatch filters.
+
+RUN_PASS for the manual dispatch, source, draft and saved-sheet audit test only. Production acceptance remains open for each role's next natural invocation, owned output, independent readback and two-phase terminal closure. No new Hot Sheet or wager issued. No scientific or Champion effect.
