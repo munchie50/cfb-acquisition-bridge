@@ -1,0 +1,65 @@
+{
+  "authority": {
+    "blob": "611f4fa6e9692d6a2d834cb5b81e5d5f80ec5fc5",
+    "path": "evidence/CFB_ENGINE_CURRENT_RECOVERY_INDEX_v1_319.md"
+  },
+  "classification": "PARTIAL",
+  "delivery_credit": false,
+  "games": [
+    {
+      "away": "Navy",
+      "deadline": "2026-12-11T19:00:00Z",
+      "home": "Army",
+      "id": "401862844",
+      "kickoff": "2026-12-12T20:00:00Z",
+      "status": "PREDICTION"
+    }
+  ],
+  "gaps": [],
+  "observations": [
+    {
+      "observed_at": "2026-12-07T22:55:38.877Z",
+      "queries": [
+        {
+          "id": "401862844",
+          "query": "Navy Army 2026-12-12 college football quarterback availability injuries opt outs weather team reports"
+        },
+        {
+          "id": "Opening Buffalo single renewal or retirement",
+          "query": "December 2026 Buffalo North Texas bowl spread price Buffalo QB Burch offensive line North Texas quarterback bowl availability"
+        }
+      ],
+      "source_urls": [
+        "https://kickoffstatus.com/games/2026-12-12-navy-at-army/",
+        "https://www.teamrankings.com/college-football/matchup/midshipmen-black-knights-week-15-2026/injuries",
+        "https://kickoffstatus.com/teams/navy/",
+        "https://www.boydsbets.com/college-football-injuries/",
+        "https://betiq.teamrankings.com/college-football/matchups/midshipmen-black-knights-week-15-2026/injury-report/",
+        "https://cleatz.com/college-football/weather/",
+        "https://ubbulls.com/news/2026/12/6/football-bulls-to-play-north-texas-in-frisco-bowl",
+        "https://www.covers.com/sport/football/ncaaf/matchup/379179",
+        "https://wageronweather.com/weatherboard/college-football?date=2026-12-12",
+        "https://navysports.com/news/2026/12/7/football-the-greatest-rivalry-in-sports-returns-saturday-as-army-and-navy-meet-for-127th-time.aspx"
+      ]
+    }
+  ],
+  "owner": "Market Monitor",
+  "pending": "Verify source observation clocks and material availability, price and weather changes before Monitor acts.",
+  "predecessor": {
+    "blob": "4fda914c30a128c1f349255537684c31395b31dd",
+    "path": "evidence/operational/CFB_WEEK15_HOT_SHEET_2026-12-07_1453CT.md",
+    "purpose": "CURRENT_HOT_SHEET: Monday decision review"
+  },
+  "role": "EVENING_AVAILABILITY",
+  "run": "CFB_EVENING_AVAILABILITY_20261205T012805Z_850ce544c57083289e3c807b78e3fdbc",
+  "source": {
+    "blob": "046ecf8cb36f9e88a4f8e1874f76e769504d8c69",
+    "commit": "796585bba7c0d33758106892a5218d104a0ee094",
+    "path": "evidence/operational/CFB_EVENING_AVAILABILITY_20261205T012805Z_850ce544c57083289e3c807b78e3fdbc_SOURCE_REVIEW.json"
+  },
+  "startup": {
+    "blob": "dcfec408c844173ed3991ae0f03c6ad299a9e1a6",
+    "commit": "6f59cb65d6ea86fbff95c370d5529f1fdbfcab83",
+    "path": "evidence/run_receipts/CFB_EVENING_AVAILABILITY_20261205T012805Z_850ce544c57083289e3c807b78e3fdbc_RUN_STARTED.json"
+  }
+}
