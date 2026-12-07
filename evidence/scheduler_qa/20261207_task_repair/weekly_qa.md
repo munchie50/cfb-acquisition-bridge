@@ -12,3 +12,5 @@ Include the three analyses in the existing dated Weekly QA output. Follow eviden
 ## Staged postseason work
 
 For the 2026–27 bowl staging period, resolve evidence/operational/CFB_BOWL_STAGING_20261207_HANDOFF.md and its dated card and batch calendar in addition to the current Recovery Index. Apply the saved postseason added-leg pilot and equal-stake singles comparison after matched finals; preserve actual and hypothetical outcomes separately. The active weekly selector remains authoritative for its slate. Follow any newer explicit successor.
+
+For the frozen-bin historical replication and eligibility counts, see [the December 7 multiweek QA supplement](../../CFB_ENGINE_WEEKLY_BETA_LEARNING_REVIEW_2026-12-07_MULTIWEEK_CONFIDENCE.md). Keep the bowl S0 cohort separate on the next review.
