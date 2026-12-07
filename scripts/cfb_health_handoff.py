@@ -407,7 +407,7 @@ def recover_ended(row, ref, branch, audit, prefix=""):
     sid = row["id"]
     if (row["task_id"] != role_ids[role] or not re.fullmatch(r"[a-f0-9-]{36}",sid)
         or row["recorded_status"] not in ("completed","failed","no_update")
-        or not row["completed_at"] or row["latest_result_run_id"] != sid):
+        or not row["completed_at"] or row.get("latest_result_run_id") not in (None,sid)):
         raise ValueError("missing matched producer termination")
     run = row["run"]
     if not re.fullmatch(r"CFB_"+role+r"_[A-Za-z0-9_]+",run) or "MANUAL" in run.upper():
@@ -484,7 +484,7 @@ def health_jobs():
                     packet["monitor_slots"] = []
                 if case == "failed":
                     result["status"] = "simulated_failure"
-                prefix = "evidence/scheduler_qa/health_replay/" + case + "/"
+                prefix = "evidence/scheduler_qa/health_replay/" + fixture.get("revision","initial") + "/" + case + "/"
                 finish(path,packet,result,ref,branch,prefix)
                 finish(path,packet,result,ref,branch,prefix)
             os.chdir(os.environ["GITHUB_WORKSPACE"])

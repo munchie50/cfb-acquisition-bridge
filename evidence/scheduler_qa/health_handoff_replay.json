@@ -3,48 +3,93 @@
   "path": "evidence/run_receipts/CFB_HEALTH_20261207T223208Z_AUTO11_RUN_STARTED.md",
   "audit_id": 47935122023,
   "packet": {
+    "schema": "CFB_HEALTH_HANDOFF_V1",
+    "trigger": "scheduled",
+    "run": "CFB_HEALTH_20261207T223207Z_2a86f42d2b7483219ecdd686df9c194a",
+    "role": "HEALTH",
+    "task_id": "6ae76df2ece4819197f91fb10076dea7",
+    "id": "2a86f42d-2b74-8321-9ecd-d686df9c194a",
+    "scheduled_for": "2026-12-07T22:30:00Z",
+    "started_at": "2026-12-07T22:32:07.509731Z",
+    "pinned_main": "881ff5cfda3b006c2c3bc8f342a4712f80997126",
     "health_scheduler": {
       "id": "2a86f42d-2b74-8321-9ecd-d686df9c194a",
-      "recorded_status": "completed",
       "scheduled_for": "2026-12-07T22:30:00Z",
-      "started_at": "2026-12-07T22:32:07.509731Z",
-      "completed_at": "2026-12-07T22:32:26.954917Z",
-      "chat_ref": {
-        "type": "chatgpt",
-        "id": "6ae7bdde-38bc-83ea-a16a-5a90c693f1b5"
-      },
       "task_id": "6ae76df2ece4819197f91fb10076dea7"
     },
     "monitor_slots": [
       {
-        "id": "723b016b-9d58-8321-9320-55eaf17cb82e",
-        "recorded_status": "completed",
-        "scheduled_for": "2026-12-07T19:00:00Z",
-        "started_at": "2026-12-07T19:02:18.543489Z",
-        "completed_at": "2026-12-07T19:02:37.104070Z",
         "task_id": "6ae766e788d881919726d0eeb44450dd",
+        "id": "723b016b-9d58-8321-9320-55eaf17cb82e",
+        "scheduled_for": "2026-12-07T19:00:00Z",
+        "recorded_status": "completed",
         "receipt_paths": [
-          "evidence/run_receipts/CFB_MARKET_MONITOR_20261207T190219Z_13CT_AUTO11_RUN_STARTED.md"
+          "evidence/run_receipts/CFB_MARKET_MONITOR_20261207T190219Z_13CT_AUTO11_RUN_STARTED.md",
+          "evidence/run_receipts/CFB_MARKET_MONITOR_20261207T190218Z_723b016b9d588321932055eaf17cb82e_RUN_STARTED.json"
         ],
-        "result": "matched original result RUN_INCOMPLETE after startup"
+        "result_text": "## CFB Market Monitor — Monday, December 7, 1 p.m. CT\n\n**RUN_INCOMPLETE — terminal closure unverified.**\n\nAuthenticated GitHub access, append-only startup receipt creation and independent exact-content readback succeeded this afternoon.\n\n| Production stage | Actual status |\n|---|---|\n| Authenticated main read | PASS |\n| Startup target absence check | PASS — expected HTTP 404 |\n| Append-only startup receipt | PASS |\n| Independent exact-content readback | PASS |\n| Recovery authority verification | NOT ATTEMPTED |\n| Next authorized slate verification | NOT ATTEMPTED |\n| CBS acquisition | NOT ATTEMPTED |\n| Normalization and retention | NOT ATTEMPTED |\n| Market reassessment | NOT ATTEMPTED |\n| Canonical publication | NOT ATTEMPTED |\n| Terminal candidate and closure | NOT ATTEMPTED |\n\n### Verified repository evidence\n\n- [Authenticated opening main — e8682028](https://github.com/munchie50/cfb-acquisition-bridge/commit/e8682028e39f5b4b18011349e176681d7cd1e5c9)\n- [Startup write commit — e90d1fb4](https://github.com/munchie50/cfb-acquisition-bridge/commit/e90d1fb4a2f52c5034b9b953c66e881bf448894d)\n- [Independently verified startup receipt](https://github.com/munchie50/cfb-acquisition-bridge/blob/e90d1fb4a2f52c5034b9b953c66e881bf448894d/evidence/run_receipts/CFB_MARKET_MONITOR_20261207T190219Z_13CT_AUTO11_RUN_STARTED.md)\n\nReturned startup blob: `acf91c5e2335ab028780b25b5398aea7b878397e`\n\nExact saved-content comparison: **PASS.**\n\n### Outstanding execution defect\n\nThe startup sequence worked without an authentication or infrastructure failure. Subsequent production operations were not dispatched. This remains an execution omission, not a demonstrated technical blocker.\n\nWeek 14 reconciliation and the next authorized slate remain unverified. No new betting recommendations were certified.\n\n**The unattended execution repair remains unaccepted.** Terminal persistence was not attempted, contrary to the required closure contract.\n\nOnly the startup receipt was written. No canonical publications, financial ledgers, frozen predictions, Champion settings or production schedules were changed.",
+        "delivery_lookup": "Error: [{\"type\":\"text\",\"text\":\"GitHub API error 404: {\\\"message\\\":\\\"Not Found\\\",\\\"documentation_url\\\":\\\"https://docs.github.com/rest/repos/contents#get-repository-content\\\",\\\"status\\\":\\\"404\\\"}\"}]"
       },
       {
-        "id": "fd9c54ab-4e64-832f-8aa4-e1da66979df3",
-        "recorded_status": "completed",
-        "scheduled_for": "2026-12-07T13:00:00Z",
-        "started_at": "2026-12-07T13:00:21.369496Z",
-        "completed_at": "2026-12-07T13:00:39.202931Z",
         "task_id": "6ae766e788d881919726d0eeb44450dd",
-        "receipt_paths": [],
-        "result": "original result text unavailable"
+        "id": "fd9c54ab-4e64-832f-8aa4-e1da66979df3",
+        "scheduled_for": "2026-12-07T13:00:00Z",
+        "recorded_status": "completed",
+        "receipt_paths": [
+          "evidence/run_receipts/CFB_MARKET_MONITOR_20261207T130021Z_fd9c54ab4e64832f8aa4e1da66979df3_RUN_STARTED.json"
+        ],
+        "result_text": "",
+        "delivery_lookup": "Error: [{\"type\":\"text\",\"text\":\"GitHub API error 404: {\\\"message\\\":\\\"Not Found\\\",\\\"documentation_url\\\":\\\"https://docs.github.com/rest/repos/contents#get-repository-content\\\",\\\"status\\\":\\\"404\\\"}\"}]"
+      },
+      {
+        "task_id": "6ae766e788d881919726d0eeb44450dd",
+        "id": "4c7145c0-9334-832f-baa6-ccb6e6eca825",
+        "scheduled_for": "2026-12-06T19:00:00Z",
+        "recorded_status": "completed",
+        "receipt_paths": [
+          "evidence/run_receipts/CFB_MARKET_MONITOR_20261206T185715Z_4c7145c09334832fbaa6ccb6e6eca825_RUN_STARTED.json"
+        ],
+        "result_text": "",
+        "delivery_lookup": "Error: [{\"type\":\"text\",\"text\":\"GitHub API error 404: {\\\"message\\\":\\\"Not Found\\\",\\\"documentation_url\\\":\\\"https://docs.github.com/rest/repos/contents#get-repository-content\\\",\\\"status\\\":\\\"404\\\"}\"}]"
+      },
+      {
+        "task_id": "6ae766e788d881919726d0eeb44450dd",
+        "id": "0f19f311-9548-8329-b565-a2bb8048d5fe",
+        "scheduled_for": "2026-12-06T13:00:00Z",
+        "recorded_status": "completed",
+        "receipt_paths": [
+          "evidence/run_receipts/CFB_MARKET_MONITOR_20261206T130222Z_0f19f31195488329b565a2bb8048d5fe_RUN_STARTED.json"
+        ],
+        "result_text": "",
+        "delivery_lookup": "Error: [{\"type\":\"text\",\"text\":\"GitHub API error 404: {\\\"message\\\":\\\"Not Found\\\",\\\"documentation_url\\\":\\\"https://docs.github.com/rest/repos/contents#get-repository-content\\\",\\\"status\\\":\\\"404\\\"}\"}]"
+      },
+      {
+        "task_id": "6ae766e788d881919726d0eeb44450dd",
+        "id": "1e9884b0-c100-8329-9926-42e20ca9e8f8",
+        "scheduled_for": "2026-12-05T19:00:00Z",
+        "recorded_status": "completed",
+        "receipt_paths": [
+          "evidence/run_receipts/CFB_MARKET_MONITOR_20261205T190407Z_1e9884b0c1008329992642e20ca9e8f8_RUN_STARTED.json"
+        ],
+        "result_text": "",
+        "delivery_lookup": "Error: [{\"type\":\"text\",\"text\":\"GitHub API error 404: {\\\"message\\\":\\\"Not Found\\\",\\\"documentation_url\\\":\\\"https://docs.github.com/rest/repos/contents#get-repository-content\\\",\\\"status\\\":\\\"404\\\"}\"}]"
+      },
+      {
+        "task_id": "6ae766e788d881919726d0eeb44450dd",
+        "id": "4fb80cd1-5704-8323-8e42-65814537e2a0",
+        "scheduled_for": "2026-12-05T13:00:00Z",
+        "recorded_status": "completed",
+        "receipt_paths": [
+          "evidence/run_receipts/CFB_MARKET_MONITOR_20261205T130141Z_4fb80cd1570483238e4265814537e2a0_RUN_STARTED.json"
+        ],
+        "result_text": "",
+        "delivery_lookup": "Error: [{\"type\":\"text\",\"text\":\"GitHub API error 404: {\\\"message\\\":\\\"Not Found\\\",\\\"documentation_url\\\":\\\"https://docs.github.com/rest/repos/contents#get-repository-content\\\",\\\"status\\\":\\\"404\\\"}\"}]"
       }
     ],
+    "completed_producers": [],
     "seasonal_handoffs": [
       "evidence/operational/CFB_BOWL_STAGING_20261207_HANDOFF.md",
       "evidence/operational/CFB_BOWL_BATCH_A_20261207_PRETRIP_CARD.md"
-    ],
-    "open_items": [
-      "Historical coverage exceptions in manual Health closure 27c9f0bc retained."
     ],
     "scheduled_reviews": [
       {
@@ -55,6 +100,9 @@
         "research_until_utc": "2026-12-15T00:00:00Z",
         "search_query": "December 2026 Buffalo North Texas bowl spread price Buffalo QB Burch offensive line North Texas quarterback bowl availability"
       }
+    ],
+    "open_items": [
+      "Historical coverage watermark retained per 27c9f0bc and Dec 7 manual recovery 69c1509c: Oct 9 Monitor terminal/rejection trace, Oct 10 QA artifact and terminal, Kansas–Oklahoma State printed-clock timezone."
     ]
   },
   "role_cases": [
@@ -104,46 +152,50 @@
       }
     }
   ],
-  "revision": "r5",
+  "revision": "r6",
   "first_research": [
     {
       "role": "WEEKLY_QA",
-      "prefix": "evidence/scheduler_qa/producer_replay/r5/WEEKLY_QA/",
+      "prefix": "evidence/scheduler_qa/producer_replay/r6/WEEKLY_QA/",
       "run": "CFB_WEEKLY_QA_20261206T150310Z_62de58405578832daed8b7be5be673c6",
       "path": "evidence/run_receipts/CFB_WEEKLY_QA_20261206T150310Z_62de58405578832daed8b7be5be673c6_RUN_STARTED.json",
-      "commit": "2bf9378391af2a8046086b1c08f8e76a57054573",
+      "commit": "9d444068c9f864e4e29408e39b0f754060a5f8e7",
       "blob": "5123df6243ec582ec120b39a8214d50d55545c03",
       "review": {
         "path": "evidence/operational/CFB_WEEKLY_QA_20261206T150310Z_62de58405578832daed8b7be5be673c6_SOURCE_REVIEW.json",
-        "blob": "75e34a9bf93381bcfab5434c37d4541376c6c35f"
+        "blob": "de536f9d726db63abd5ac1f4c400237fff4badd2"
       },
       "gaps": []
     },
     {
       "role": "EVENING_AVAILABILITY",
-      "prefix": "evidence/scheduler_qa/producer_replay/r5/EVENING_AVAILABILITY/",
+      "prefix": "evidence/scheduler_qa/producer_replay/r6/EVENING_AVAILABILITY/",
       "run": "CFB_EVENING_AVAILABILITY_20261205T012805Z_850ce544c57083289e3c807b78e3fdbc",
       "path": "evidence/run_receipts/CFB_EVENING_AVAILABILITY_20261205T012805Z_850ce544c57083289e3c807b78e3fdbc_RUN_STARTED.json",
-      "commit": "e77666866c143666be3e3923c2197cbab323d627",
+      "commit": "6f59cb65d6ea86fbff95c370d5529f1fdbfcab83",
       "blob": "dcfec408c844173ed3991ae0f03c6ad299a9e1a6",
       "review": {
         "path": "evidence/operational/CFB_EVENING_AVAILABILITY_20261205T012805Z_850ce544c57083289e3c807b78e3fdbc_SOURCE_REVIEW.json",
-        "blob": "0e06642d198f188a8876dadacc17719c64941b95"
+        "blob": "046ecf8cb36f9e88a4f8e1874f76e769504d8c69"
       },
       "gaps": []
     },
     {
       "role": "MARKET_MONITOR",
-      "prefix": "evidence/scheduler_qa/producer_replay/r5/MARKET_MONITOR/",
+      "prefix": "evidence/scheduler_qa/producer_replay/r6/MARKET_MONITOR/",
       "run": "CFB_MARKET_MONITOR_20261207T190218Z_723b016b9d588321932055eaf17cb82e",
       "path": "evidence/run_receipts/CFB_MARKET_MONITOR_20261207T190218Z_723b016b9d588321932055eaf17cb82e_RUN_STARTED.json",
-      "commit": "45eb15562d7fc0f8fadb9abe52f2a36da0118d25",
+      "commit": "fa62b74168649cbe9abb0f12cc18a8239517b267",
       "blob": "dd5cc7547ce0e572d927182f50e7b93c1e4f3b0d",
       "review": {
         "path": "evidence/operational/CFB_MARKET_MONITOR_20261207T190218Z_723b016b9d588321932055eaf17cb82e_SOURCE_REVIEW.json",
-        "blob": "d5e3d9ee2282ecc78d6f28fcb8dd6c2cf3f46e26"
+        "blob": "bcaa9dede34951739417edb163ed6efa74931941"
       },
       "gaps": []
     }
-  ]
+  ],
+  "producer_health_evidence": {
+    "path": "evidence/scheduler_qa/producer_replay/r6/HEALTH/evidence/run_receipts/CFB_HEALTH_20261207T223207Z_2a86f42d2b7483219ecdd686df9c194a_RUN_STARTED.json",
+    "blob": "2107a60db97c12b4d0c415cb3a67c949a3336ddb"
+  }
 }

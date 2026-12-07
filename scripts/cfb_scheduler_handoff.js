@@ -77,11 +77,11 @@ async function startCFB(role, tools, now = new Date()) {
           } catch (e) { slot.delivery_lookup = String(e).slice(0,350); }
           packet.monitor_slots.push(slot);
         }
-        if (result && row.completed_at && ["completed","failed","no_update"].includes(row.recorded_status)) {
+        if (row.completed_at && ["completed","failed","no_update"].includes(row.recorded_status)) {
           try {
             const original = JSON.parse((await file(start)).content);
             if (original.id === row.id && original.schema === "CFB_ROLE_HANDOFF_V1")
-              packet.completed_producers.push({...row,run:rid,role:k,task_id:ids[k],latest_result_run_id:latest.run_id});
+              packet.completed_producers.push({...row,run:rid,role:k,task_id:ids[k],latest_result_run_id:result?latest.run_id:null});
           } catch (e) { /* Earlier receipts use the original reconciliation route. */ }
         }
       }
@@ -146,12 +146,20 @@ async function startCFB(role, tools, now = new Date()) {
       review.lineage = pointer;
       review.fixtures = JSON.parse(lineage.content).rows.map(g=>({id:g.game_id,away:g.away_team,home:g.home_team,
         status:g.status,deadline:g.latest_decision_deadline_utc,kickoff:g.operational_kickoff_utc}));
-      const groups = review.fixtures.map(g=>({id:g.id,query:[g.away,g.home,g.kickoff?.slice(0,10),"college football",
+      const cohorts = role==="WEEKLY_QA" ? review.fixtures.filter(g=>g.kickoff && new Date(g.kickoff)<=now) : review.fixtures;
+      const groups = cohorts.map(g=>({id:g.id,query:[g.away,g.home,g.kickoff?.slice(0,10),"college football",
         role==="WEEKLY_QA"?"official final score scoreboard CBS NCAA":role==="EVENING_AVAILABILITY"?
         "quarterback availability injuries opt outs weather team reports":"spread moneyline total price sportsbook quarterback injuries"].join(" ")}));
+      if(role==="WEEKLY_QA") {
+        const currentReview=frontier.pointers.find(p=>p.purpose.startsWith("CURRENT_WEEKLY_REVIEW:"));
+        if(!currentReview || (await file(currentReview.path)).sha!==currentReview.blob)
+          throw Error("Accepted weekly outcome review unverified");
+        review.accepted_weekly_review=currentReview;
+        review.eligible_on_selected_slate=cohorts.map(g=>g.id);
+      }
       const control = JSON.parse((await file("evidence/scheduler_qa/health_followup.json")).content);
       for (const item of control.scheduled_reviews) {
-        if (item.search_query && item.research_until_utc && new Date(item.research_until_utc)>=now) {
+        if (role!=="WEEKLY_QA" && item.search_query && item.research_until_utc && new Date(item.research_until_utc)>=now) {
           groups.push({id:item.scope,query:item.search_query});
         }
       }
