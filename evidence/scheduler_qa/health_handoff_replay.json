@@ -45,6 +45,16 @@
     ],
     "open_items": [
       "Historical coverage exceptions in manual Health closure 27c9f0bc retained."
+    ],
+    "scheduled_reviews": [
+      {
+        "scope": "Opening Buffalo single renewal or retirement",
+        "deadline_utc": "2026-12-08T13:00:00Z",
+        "path": "evidence/operational/CFB_BOWL_BATCH_A_20261207_PRETRIP_CARD.md",
+        "blob": "b148bd69f4be373be3978357460f1beda38a662e",
+        "research_until_utc": "2026-12-15T00:00:00Z",
+        "search_query": "December 2026 Buffalo North Texas bowl spread price Buffalo QB Burch offensive line North Texas quarterback bowl availability"
+      }
     ]
   },
   "role_cases": [
@@ -94,5 +104,46 @@
       }
     }
   ],
-  "revision": "r3"
+  "revision": "r5",
+  "first_research": [
+    {
+      "role": "WEEKLY_QA",
+      "prefix": "evidence/scheduler_qa/producer_replay/r5/WEEKLY_QA/",
+      "run": "CFB_WEEKLY_QA_20261206T150310Z_62de58405578832daed8b7be5be673c6",
+      "path": "evidence/run_receipts/CFB_WEEKLY_QA_20261206T150310Z_62de58405578832daed8b7be5be673c6_RUN_STARTED.json",
+      "commit": "2bf9378391af2a8046086b1c08f8e76a57054573",
+      "blob": "5123df6243ec582ec120b39a8214d50d55545c03",
+      "review": {
+        "path": "evidence/operational/CFB_WEEKLY_QA_20261206T150310Z_62de58405578832daed8b7be5be673c6_SOURCE_REVIEW.json",
+        "blob": "75e34a9bf93381bcfab5434c37d4541376c6c35f"
+      },
+      "gaps": []
+    },
+    {
+      "role": "EVENING_AVAILABILITY",
+      "prefix": "evidence/scheduler_qa/producer_replay/r5/EVENING_AVAILABILITY/",
+      "run": "CFB_EVENING_AVAILABILITY_20261205T012805Z_850ce544c57083289e3c807b78e3fdbc",
+      "path": "evidence/run_receipts/CFB_EVENING_AVAILABILITY_20261205T012805Z_850ce544c57083289e3c807b78e3fdbc_RUN_STARTED.json",
+      "commit": "e77666866c143666be3e3923c2197cbab323d627",
+      "blob": "dcfec408c844173ed3991ae0f03c6ad299a9e1a6",
+      "review": {
+        "path": "evidence/operational/CFB_EVENING_AVAILABILITY_20261205T012805Z_850ce544c57083289e3c807b78e3fdbc_SOURCE_REVIEW.json",
+        "blob": "0e06642d198f188a8876dadacc17719c64941b95"
+      },
+      "gaps": []
+    },
+    {
+      "role": "MARKET_MONITOR",
+      "prefix": "evidence/scheduler_qa/producer_replay/r5/MARKET_MONITOR/",
+      "run": "CFB_MARKET_MONITOR_20261207T190218Z_723b016b9d588321932055eaf17cb82e",
+      "path": "evidence/run_receipts/CFB_MARKET_MONITOR_20261207T190218Z_723b016b9d588321932055eaf17cb82e_RUN_STARTED.json",
+      "commit": "45eb15562d7fc0f8fadb9abe52f2a36da0118d25",
+      "blob": "dd5cc7547ce0e572d927182f50e7b93c1e4f3b0d",
+      "review": {
+        "path": "evidence/operational/CFB_MARKET_MONITOR_20261207T190218Z_723b016b9d588321932055eaf17cb82e_SOURCE_REVIEW.json",
+        "blob": "d5e3d9ee2282ecc78d6f28fcb8dd6c2cf3f46e26"
+      },
+      "gaps": []
+    }
+  ]
 }

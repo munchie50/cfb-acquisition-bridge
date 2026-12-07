@@ -1,6 +1,6 @@
 """Finish a scheduled Health handoff after the producer exits."""
 import base64
-from datetime import datetime, timezone
+from datetime import datetime
 import hashlib
 import json
 import os
@@ -130,7 +130,12 @@ def slot_checks(packet, date):
                     and proof["candidate"]["blob"] in verified["closure"]
                     and proof["sheet"]["blob"] in verified["candidate"]
                     and "RUN_INCOMPLETE" not in verified["closure"]):
-                    result["status"] = "verified natural publication"
+                    first = git("log","-1","--diff-filter=A","--format=%cI","--",proof["sheet"]["path"]).decode().strip()
+                    start_time = datetime.fromisoformat(row["scheduled_for"].replace("Z","+00:00"))
+                    started = datetime.fromisoformat(json.loads(verified["startup"])["started_at"].replace("Z","+00:00"))
+                    if first and datetime.fromisoformat(first) >= started and started.astimezone(CT).date() == start_time.astimezone(CT).date():
+                        result["status"] = "verified natural publication"
+                        result["published_at"] = first
 
         else:
             result["gap"] = "Missing or ambiguous original Monitor scheduler record"
@@ -188,6 +193,15 @@ def inspect(packet, at, findings, gaps):
         data = Path(path).read_bytes()
         findings.setdefault("seasonal_handoffs", []).append({"path": path, "blob": blob(data),
                                                             "instructions": data.decode()})
+    for review in packet.get("scheduled_reviews", []):
+        deadline = datetime.fromisoformat(review["deadline_utc"].replace("Z","+00:00"))
+        state = "upcoming" if datetime.fromisoformat(at) < deadline else "pickup unresolved"
+        source = Path(review["path"])
+        if blob(source.read_bytes()) != review["blob"]:
+            state = "review binding changed; current pickup requires fresh reconciliation"
+        findings.setdefault("scheduled_reviews", []).append(dict(review,status=state))
+        if state != "upcoming":
+            gaps.append(review["scope"] + ": " + state)
     gaps.extend(packet.get("open_items", []))
 
 
@@ -222,7 +236,7 @@ def finish(path, packet, audit, ref, branch, prefix=""):
         for slot in facts["monitor_slots"]:
             if slot["status"] != "verified natural publication":
                 gaps.append(slot["slot"] + " " + slot["status"])
-    except (KeyError, ValueError, TypeError) as error:
+    except (KeyError, ValueError, TypeError, OSError) as error:
         gaps.append("Monitor evidence: " + str(error))
     try:
         inspect(packet, at, facts, gaps)
@@ -292,6 +306,31 @@ def role_checkpoint(role, run, ref, branch, audit, prefix=""):
     return publish(path,facts,branch)
 
 
+def source_handoff(path, ref, branch, prefix="", input_prefix=""):
+    raw = Path(input_prefix+path).read_bytes()
+    src = json.loads(raw)
+    run,role = src["run"],src["role"]
+    if role not in ("MARKET_MONITOR","EVENING_AVAILABILITY","WEEKLY_QA") or path != OPS+run+"_SOURCE_REVIEW.json":
+        raise ValueError("source review identity mismatch")
+    receipt = src["startup"]
+    if receipt["path"] != RECEIPTS+run+"_RUN_STARTED.json":
+        raise ValueError("unrelated startup path")
+    st = remote(input_prefix+receipt["path"],receipt["commit"])
+    if not st or blob(st) != receipt["blob"] or json.loads(st)["run"] != run:
+        raise ValueError("source review is not bound to startup")
+    out = {"role":role,"run":run,"classification":"PARTIAL","source":{"path":path,"blob":blob(raw),"commit":ref},
+           "startup":receipt,"games":src.get("fixtures",[]),"observations":src.get("groups",[]),
+           "authority":src.get("index"),"predecessor":src.get("sheet"),
+           "gaps":src.get("gaps",[]),"owner":"Market Monitor" if role=="EVENING_AVAILABILITY" else role,
+           "delivery_credit":False}
+    suffixes = {"MARKET_MONITOR":("MARKET_RESEARCH","Validate the offers and football evidence against current thresholds before the placement deadline."),
+                "EVENING_AVAILABILITY":("AVAILABILITY_HANDOFF","Verify source observation clocks and material availability, price and weather changes before Monitor acts."),
+                "WEEKLY_QA":("OUTCOME_RESEARCH","Independently reconcile CBS and official scores on fixture identities before scorecard and learning certification.")}
+    suffix, pending = suffixes[role]
+    out["pending"] = pending
+    return publish(prefix + OPS+run+"_"+suffix+".json",out,branch)
+
+
 def accept_ready(path, ref, branch, audit, prefix=""):
     """A task may delegate terminal writes only after its verified output transaction."""
     r = json.loads(Path(path).read_bytes())
@@ -339,7 +378,7 @@ def accept_ready(path, ref, branch, audit, prefix=""):
         gaps.append("integration audit " + audit["status"])
     if state == "RUN_PASS" and gaps:
         state = "RUN_INCOMPLETE"
-    result = dict(run=run,classification=state,outputs=verified,terminal_candidate=candidate,
+    result = dict(run=run,role=role,classification=state,outputs=verified,terminal_candidate=candidate,
                   gaps=gaps,audit=audit,scientific_effect="none",champion_effect="none",
                   closure_basis="Independent readback of prior immutable candidate and output bytes")
     # External readback at the event SHA is independent of checkout and binds the candidate.
@@ -449,6 +488,15 @@ def health_jobs():
                 finish(path,packet,result,ref,branch,prefix)
                 finish(path,packet,result,ref,branch,prefix)
             os.chdir(os.environ["GITHUB_WORKSPACE"])
+        for item in fixture.get("first_research",[]):
+            source = item["review"]
+            raw = Path(item["prefix"]+source["path"]).read_bytes()
+            if blob(raw) != source["blob"]:
+                raise ValueError("producer replay blob differs")
+            target = source_handoff(source["path"],head,branch,"evidence/scheduler_qa/source_readback/"+fixture["revision"]+"/",item["prefix"])
+            result = json.loads(remote(target["path"],branch))
+            if result["source"]["blob"] != source["blob"] or result["delivery_credit"] or not result["predecessor"]:
+                raise ValueError("role source handoff verification failed")
         if "role_cases" in fixture:
             for item in fixture["role_cases"]:
                 run,role = item["run"],item["role"]
@@ -473,6 +521,9 @@ def health_jobs():
     for path in paths:
         audit = {"head":head,"run":int(os.environ["GITHUB_RUN_ID"]),
                  "attempt":int(os.environ["GITHUB_RUN_ATTEMPT"]), "status":os.environ["AUDIT_STATUS"]}
+        if re.fullmatch(r"evidence/operational/CFB_(MARKET_MONITOR|EVENING_AVAILABILITY|WEEKLY_QA)_[A-Za-z0-9_]+_SOURCE_REVIEW\.json",path):
+            source_handoff(path,head,branch)
+            continue
         if "MANUAL" in path.upper():
             continue
         role_start = re.fullmatch(r"evidence/run_receipts/(CFB_(MARKET_MONITOR|EVENING_AVAILABILITY|WEEKLY_QA)_[A-Za-z0-9_]+)_RUN_STARTED\.(?:md|json)", path)

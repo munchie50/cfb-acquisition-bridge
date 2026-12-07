@@ -4,6 +4,11 @@ on:
     branches: [main, cfb-health-handoff-dec7]
     paths:
       - 'evidence/scheduler_qa/health_handoff_replay.json'
+      - 'scripts/cfb_health_handoff.py'
+      - 'scripts/cfb_scheduler_handoff.js'
+      - 'evidence/operational/CFB_MARKET_MONITOR_*_SOURCE_REVIEW.json'
+      - 'evidence/operational/CFB_EVENING_AVAILABILITY_*_SOURCE_REVIEW.json'
+      - 'evidence/operational/CFB_WEEKLY_QA_*_SOURCE_REVIEW.json'
       - 'evidence/run_receipts/CFB_MARKET_MONITOR_*_READY.json'
       - 'evidence/run_receipts/CFB_EVENING_AVAILABILITY_*_READY.json'
       - 'evidence/run_receipts/CFB_WEEKLY_QA_*_READY.json'
