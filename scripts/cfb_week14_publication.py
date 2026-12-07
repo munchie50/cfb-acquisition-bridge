@@ -120,16 +120,22 @@ def compile(market, decision, source, lineage, cycle, as_of, decision_rows, *, p
     existing = f'\x60\x60\x60{source_tag}\n' in market
     prior = bootstrap_check(market,decision,lineage,profile=profile) if existing else None
     rows = source_rows(source,lineage,as_of,prior[3] if prior else {}, profile=profile)
+    conditional = profile == 'WEEK15' and (
+        any(row['state'] == 'CONDITIONAL' for row in decision_rows)
+        or (prior and prior[1]['schema'] == gate.CONDITIONAL_DECISION_SCHEMA)
+    )
     decisions = []
     for row in decision_rows:
         old = prior[4].get(row['game_id']) if prior else None
-        same = old and all(old[k]==v for k,v in row.items())
-        if row['state'] not in ('PASS','INCONCLUSIVE'):
+        same = old and all(old.get(k)==v for k,v in row.items())
+        if row['state'] not in ('PASS','INCONCLUSIVE') and not (conditional and row['state'] == 'CONDITIONAL'):
             raise ValueError('prospective neutral compiler requires separate conditional qualification')
         decisions.append(old if same else dict(row,state_recorded_at_utc=as_of,state_evidence=cycle))
+    if conditional:
+        decisions = [dict(row, review_ref=row.get('review_ref')) for row in decisions]
     origin = packet(source,source_tag)
     m = dict(schema=gate.WEEKLY_MARKET_SCHEMA,cycle_id=cycle,as_of_utc=as_of,rows=rows)
-    d = dict(schema=gate.WEEKLY_DECISION_SCHEMA,cycle_id=cycle,as_of_utc=as_of,rows=decisions)
+    d = dict(schema=gate.CONDITIONAL_DECISION_SCHEMA if conditional else gate.WEEKLY_DECISION_SCHEMA,cycle_id=cycle,as_of_utc=as_of,rows=decisions)
     proposal = market+origin+packet(m,cfg['market_tag']), decision+origin+packet(d,cfg['decision_tag'])
     bootstrap_check(*proposal,lineage,profile=profile)
     return proposal
