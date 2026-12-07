@@ -1,0 +1,104 @@
+{
+  "accepted_predecessor": "# Week 15 Market Monitor and Evening handoff\n\nThe active source profile is WEEK15. The approved scope is Navy at Army, CBS 50028953 / schedule 401862844, kickoff Dec. 12 at 2 p.m. CT, decision deadline Dec. 11 at 1 p.m. CT. Only Market Monitor publishes. Evening should supply availability and verified market changes before that deadline. Health verifies the selected sheet, source bytes, decision boundary, and separate terminal closure.\n\nResolve the selected Week 15 lineage and capture from the current Recovery Index. Acquire a fresh in-window CBS package using the registered collector and validate the exact one-event, two-team source. The candidate projection and opening published market are separate. Use the existing weekly compiler in scripts/cfb_week14_publication.py with profile='WEEK15' and exact current market and decision parents, then render and audit with profile='WEEK15'. The compiler supports INCONCLUSIVE, PASS and an immutable, separately qualified Week 15 conditional review. A prospective change from PASS requires the governed reconsideration record bound to the prior row. Verify actual line, worst price, clock and venue. The candidate rehearsal at e15192c1e7235fb0ad94625610ad190535b7affa tested the two saved decision states, reader and offer limits. Its hypothetical reviews have no production authority. Preserve the approved Friday deadline and use neutral PASS only with an earned, supported disposition. An expired unresolved decision remains an actual-time exception.\n\nAfter retention, compilation, publication and exact readback, verify downstream selector and saved-source bindings and persist the terminal candidate and closure. Treat manual delivery separately from natural scheduler proof. Use the authenticated connector and verified runtime, with the GitHub archive and exact Git-tree verification available for manual static checks.\n\n## Monday Market Monitor decision\n\nPASS on the six reviewed offers. Sheet evidence/operational/CFB_WEEK15_HOT_SHEET_2026-12-07_1453CT.md (blob 4fda914c30a128c1f349255537684c31395b31dd). Current decision 2471071d8085161491e73e6bbe0cbc365266d669. Review evidence/operational/CFB_WEEK15_DEC07_SIX_MARKET_REVIEW.md (blob 6cb4165368e0fadd75e72153088f335320665503). Recheck material changes prospectively in the existing Monitor, first Tuesday 07 CT and Friday 07 CT before the 13 CT deadline. No executable price or placement window established.\n",
+  "as_of": "2026-12-07T16:56:07-06:00",
+  "audit": {
+    "attempt": 1,
+    "head": "796585bba7c0d33758106892a5218d104a0ee094",
+    "run": 47939267383,
+    "status": "success"
+  },
+  "collections": [],
+  "decision_timeliness": {
+    "as_of": "2026-12-07T16:56:07-06:00",
+    "games": [
+      {
+        "deadline": "2026-12-11T19:00:00+00:00",
+        "delivery": {
+          "decision": "PASS",
+          "mode": "manual",
+          "published_utc": "2026-12-07T20:54:56Z",
+          "receipt": "332cb181e3d5da5a5aedf18b5fceb02c6ada0dce"
+        },
+        "game_id": "401862844",
+        "status": "early_on_time"
+      }
+    ],
+    "totals": {
+      "due": 0,
+      "due_on_time": 0,
+      "due_unverified": 0,
+      "early_on_time": 1,
+      "exclusions": 0,
+      "later_manual_reconciliations": 0,
+      "missed": 0,
+      "pending": 0,
+      "timely_manual": 1,
+      "timely_natural": 0
+    }
+  },
+  "handoff": {
+    "blob": "d4f3c471f163b7f8a9895f13cb00d056cb45ea6e",
+    "path": "evidence/operational/CFB_WEEK15_DEC07_VERIFIED_DECISION_HANDOFF.md",
+    "purpose": "ACTIVE_WEEK15_MONITOR_HANDOFF: Monday decision review"
+  },
+  "historical_counts": {
+    "week14": {
+      "due": 8,
+      "due_on_time": 0,
+      "due_unverified": 0,
+      "early_on_time": 0,
+      "exclusions": 2,
+      "later_manual_reconciliations": 8,
+      "missed": 8,
+      "pending": 0,
+      "timely_manual": 0,
+      "timely_natural": 0
+    },
+    "week15": {
+      "due": 0,
+      "due_on_time": 0,
+      "due_unverified": 0,
+      "early_on_time": 1,
+      "exclusions": 0,
+      "later_manual_reconciliations": 0,
+      "missed": 0,
+      "pending": 0,
+      "timely_manual": 1,
+      "timely_natural": 0
+    }
+  },
+  "index": {
+    "blob": "611f4fa6e9692d6a2d834cb5b81e5d5f80ec5fc5",
+    "path": "evidence/CFB_ENGINE_CURRENT_RECOVERY_INDEX_v1_319.md"
+  },
+  "ledgers": {
+    "evidence/operational/CFB_DECISION_WAIT_LEDGER.md": "2471071d8085161491e73e6bbe0cbc365266d669",
+    "evidence/operational/CFB_EXECUTION_LEDGER.md": "3503530916e5ca4f0aaca92e3ea6203d28592328",
+    "evidence/operational/CFB_MARKET_MONITOR_STATE.md": "72b9792cc6d7f97c10aba803c78805a431c1d16a",
+    "evidence/operational/CFB_POSTGAME_FIRST_FROZEN_SCORECARD.md": "88babef9aa20801533c51d644849bb998ccf6254"
+  },
+  "lineage": {
+    "blob": "cafb9359d5661615c23269851807e2744e4093b8",
+    "path": "evidence/audits/CFB_WEEK15_APPROVED_PROSPECTIVE_BINDINGS_20261207.json",
+    "purpose": "ACTIVE_WEEK15_LINEAGE: approved Navy\u2013Army fixture, deadline, and verified prospective projection"
+  },
+  "natural_delivery_credit": false,
+  "next_operation": "Review fresh markets and supporting football evidence and retain current-run decision before canonical publication.",
+  "role": "MARKET_MONITOR",
+  "run": "CFB_MARKET_MONITOR_REPLAY_DEC7",
+  "selected_sheet": {
+    "blob": "4fda914c30a128c1f349255537684c31395b31dd",
+    "path": "evidence/operational/CFB_WEEK15_HOT_SHEET_2026-12-07_1453CT.md",
+    "purpose": "CURRENT_HOT_SHEET: Monday decision review"
+  },
+  "startup_commit": "796585bba7c0d33758106892a5218d104a0ee094",
+  "status": "PARTIAL",
+  "timeliness": {
+    "blob": "9c5ef2e6862a163d1910841fe1b70e8669d92746",
+    "path": "evidence/operational/CFB_HEALTH_WEEKLY_QA_20261207_DECISION_TIMELINESS.json",
+    "purpose": "DECISION_TIMELINESS_BASELINE: Health and Weekly QA dated supplement"
+  },
+  "unverified": [
+    "Current-run research and complete role-owned delivery require producer verification."
+  ]
+}
