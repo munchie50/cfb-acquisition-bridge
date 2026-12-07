@@ -250,6 +250,175 @@ def finish(path, packet, audit, ref, branch, prefix=""):
                    dict(terminal, terminal_candidate=candidate, closure_basis="Issued after independent candidate and findings readback", scientific_effect="none", champion_effect="none"), branch)
 
 
+def role_checkpoint(role, run, ref, branch, audit, prefix=""):
+    """Recover independently available work. The task retains research and publication ownership."""
+    at = git("show", "-s", "--format=%cI", ref).decode().strip()
+    facts = {"role":role, "run":run, "startup_commit":ref, "as_of":at, "audit":audit,
+             "status":"PARTIAL", "natural_delivery_credit":False}
+    gaps = []
+    try:
+        inspect({}, at, facts, gaps)
+        if role == "WEEKLY_QA":
+            index = Path(facts["index"]["path"]).read_text()
+            pointers = read(index, at)["frontier"]["pointers"]
+            review, data = get_pointer(pointers, lambda k: k == "CURRENT_WEEKLY_REVIEW")
+            facts["accepted_weekly_review"] = review
+            facts["retained_review"] = data.decode()
+            facts["next_operation"] = "Reconcile new official outcomes and original forecast IDs; verify scorecard admission or explicit exclusion."
+        else:
+            facts["next_operation"] = ("Review fresh markets and supporting football evidence and retain current-run decision before canonical publication."
+                                       if role == "MARKET_MONITOR" else
+                                       "Verify fresh availability and price changes against the selected publication; deliver typed findings to Monitor.")
+            facts["accepted_predecessor"] = Path(facts["handoff"]["path"]).read_text()
+            workflow = "cfb_monitor_collection.yml"
+            runs = api("actions/workflows/" + workflow + "/runs?event=push&head_sha=" + ref)["workflow_runs"]
+            facts["collections"] = []
+            for r in runs:
+                if r["head_sha"] == ref and r["event"] == "push" and r["path"].endswith("/" + workflow):
+                    arts = api("actions/runs/" + str(r["id"]) + "/artifacts")["artifacts"]
+                    facts["collections"].append({"run":r["id"], "attempt":r["run_attempt"], "status":r["status"],
+                                                 "conclusion":r["conclusion"], "artifacts":[
+                            {"id":a["id"],"name":a["name"],"expired":a["expired"]} for a in arts]})
+    except (StopIteration, KeyError, ValueError, OSError, AttributeError) as error:
+        gaps.append("Partial recovery: " + repr(error))
+    facts["unverified"] = gaps + ["Current-run research and complete role-owned delivery require producer verification."]
+    path = prefix + OPS + run + "_CONTINUATION.json"
+    old = remote(path, branch)
+    if old is not None:
+        stored = json.loads(old)
+        if stored["startup_commit"] != ref or stored["run"] != run or stored["role"] != role:
+            raise ValueError("checkpoint collision")
+        return {"path":path,"blob":blob(old)}
+    return publish(path,facts,branch)
+
+
+def accept_ready(path, ref, branch, audit, prefix=""):
+    """A task may delegate terminal writes only after its verified output transaction."""
+    r = json.loads(Path(path).read_bytes())
+    match = re.fullmatch(r"evidence/run_receipts/(CFB_(MARKET_MONITOR|EVENING_AVAILABILITY|WEEKLY_QA)_[A-Za-z0-9_]+)_READY.json", path)
+    if not match or r["run"] != match[1] or r["role"] != match[2]:
+        raise ValueError("invalid role or run")
+    run, role = match.groups()
+    startup = r["startup"]
+    if (startup["path"] not in (RECEIPTS+run+"_RUN_STARTED.md", RECEIPTS+run+"_RUN_STARTED.json")
+        or blob(Path(startup["path"]).read_bytes()) != startup["blob"]):
+        raise ValueError("missing exact startup")
+    # Only delegate final persistence for a verified terminal candidate. Full role controls run upstream.
+    candidate = r["terminal_candidate"]
+    if candidate["path"] not in (RECEIPTS+run+"_TERMINAL_CANDIDATE.md", RECEIPTS+run+"_TERMINAL_CANDIDATE.json"):
+        raise ValueError("candidate not owned by run")
+    content = Path(candidate["path"]).read_bytes()
+    state = r["classification"]
+    if (blob(content) != candidate["blob"] or run.encode() not in content or state.encode() not in content
+        or state not in ("RUN_PASS","RUN_INCOMPLETE","RUN_FAIL")):
+        raise ValueError("candidate invalid")
+    verified = {}
+    for kind, item in r["outputs"].items():
+        p = item["path"]
+        if not re.fullmatch(r"evidence/[A-Za-z0-9_./-]+",p) or ".." in p.split("/"):
+            raise ValueError("invalid output path")
+        if blob(Path(p).read_bytes()) != item["blob"] or item["blob"].encode() not in content:
+            raise ValueError("output not independently bound by terminal candidate: "+p)
+        verified[kind] = item
+    required = {"MARKET_MONITOR":{"sheet","decision","handoff","index"},
+                "EVENING_AVAILABILITY":{"handoff"}, "WEEKLY_QA":{"findings","scorecard","timeliness"}}[role]
+    gaps = list(r["gaps"])
+    if state == "RUN_PASS":
+        review = verified.get("review")
+        if not review or run not in Path(review["path"]).read_text():
+            gaps.append("Fresh run-owned reviewed evidence unverified")
+        if role == "MARKET_MONITOR" and required <= verified.keys():
+            navigation = read(Path(verified["index"]["path"]).read_text(), git("show","-s","--format=%cI",ref).decode().strip())
+            selected, data = get_pointer(navigation["frontier"]["pointers"],lambda k:k=="CURRENT_HOT_SHEET")
+            if selected["blob"] != verified["sheet"]["blob"] or verified["decision"]["blob"].encode() not in data:
+                gaps.append("Canonical selected sheet or decision mismatch")
+    missing = required - verified.keys()
+    if missing:
+        gaps.append("Missing role outputs: " + ", ".join(sorted(missing)))
+    if audit["status"] != "success":
+        gaps.append("integration audit " + audit["status"])
+    if state == "RUN_PASS" and gaps:
+        state = "RUN_INCOMPLETE"
+    result = dict(run=run,classification=state,outputs=verified,terminal_candidate=candidate,
+                  gaps=gaps,audit=audit,scientific_effect="none",champion_effect="none",
+                  closure_basis="Independent readback of prior immutable candidate and output bytes")
+    # External readback at the event SHA is independent of checkout and binds the candidate.
+    if remote(candidate["path"],ref) != content:
+        raise ValueError("candidate readback mismatch")
+    for kind,item in verified.items():
+        saved = remote(item["path"],ref) if Path(item["path"]).stat().st_size < 950000 else git("show",ref+":"+item["path"])
+        if saved is None or blob(saved) != item["blob"]:
+            raise ValueError("output readback failed: "+kind)
+    target = prefix + RECEIPTS + run + "_RUN_CLOSURE.json"
+    prior = remote(target,branch)
+    if prior is not None:
+        old = json.loads(prior)
+        if old["terminal_candidate"] != candidate or old["outputs"] != verified:
+            raise ValueError("incompatible previous terminal")
+        return {"path":target,"blob":blob(prior)}
+    return publish(target,result,branch)
+
+
+def recover_ended(row, ref, branch, audit, prefix=""):
+    """The scheduler observer certifies the producer has returned before recovering its terminal."""
+    role_ids = {"MARKET_MONITOR":"6ae766e788d881919726d0eeb44450dd",
+                "WEEKLY_QA":"6ae76c7a6d38819190b5cae3bdd6cc53",
+                "EVENING_AVAILABILITY":"6ae76df60e0c819182e2cfab1b83846a"}
+    role = row["role"]
+    sid = row["id"]
+    if (row["task_id"] != role_ids[role] or not re.fullmatch(r"[a-f0-9-]{36}",sid)
+        or row["recorded_status"] not in ("completed","failed","no_update")
+        or not row["completed_at"] or row["latest_result_run_id"] != sid):
+        raise ValueError("missing matched producer termination")
+    run = row["run"]
+    if not re.fullmatch(r"CFB_"+role+r"_[A-Za-z0-9_]+",run) or "MANUAL" in run.upper():
+        raise ValueError("invalid scheduled receipt")
+    path = RECEIPTS+run+"_RUN_STARTED.json"
+    start = json.loads(Path(path).read_bytes())
+    if (start["schema"] != "CFB_ROLE_HANDOFF_V1" or start["task_id"] != row["task_id"]
+        or start["id"] != sid or start["scheduled_for"] != row["scheduled_for"]):
+        raise ValueError("original scheduler-to-receipt binding mismatch")
+    # Never replace a producer's terminal or close over a pending finalization transaction.
+    for suffix in ("_RUN_CLOSURE.md","_RUN_CLOSURE.json","_READY.json"):
+        if remote(prefix+RECEIPTS+run+suffix,branch) is not None:
+            return
+    checkpoint = OPS+run+"_CONTINUATION.json"
+    saved = remote(prefix+checkpoint,branch)
+    if not saved:
+        raise ValueError("independent checkpoint pending")
+    facts = json.loads(saved)
+    if facts["run"] != run or facts["role"] != role:
+        raise ValueError("checkpoint role mismatch")
+    prior_path = prefix+RECEIPTS+run+"_ENDED_RECOVERY_RUN_CLOSURE.json"
+    prior = remote(prior_path,branch)
+    if prior:
+        terminal = json.loads(prior)
+        for name in ("terminal_candidate","findings"):
+            item = terminal[name]
+            content = remote(item["path"],branch)
+            if content is None or blob(content) != item["blob"]:
+                raise ValueError("prior recovery readback failed")
+        return {"path":prior_path,"blob":blob(prior)}
+    report = {"role":role,"run":run,"scheduler":row,"closure_mode":"later scheduler reconciliation",
+              "original_startup":path,"research_checkpoint":{"path":prefix+checkpoint,"blob":blob(saved)},
+              "gaps":["Original producer ended without verified role-owned delivery; no natural delivery credit."],
+              "observed":ref,"natural_delivery_credit":False}
+    # Dedicated recovery names keep the failed original and its real completion time intact.
+    stem = run+"_ENDED_RECOVERY"
+    report_path = prefix+OPS+stem+"_FINDINGS.json"
+    partial = remote(report_path,branch)
+    if partial:
+        earlier = json.loads(partial)
+        if earlier["scheduler"]["id"] != sid or earlier["run"] != run:
+            raise ValueError("partial recovery conflict")
+        report = earlier
+    out = publish(report_path,report,branch)
+    terminal = {"run":stem,"original":run,"classification":"RUN_INCOMPLETE","findings":out,"gaps":report["gaps"]}
+    cand = publish(prefix+RECEIPTS+stem+"_TERMINAL_CANDIDATE.json",terminal,branch)
+    return publish(prefix+RECEIPTS+stem+"_RUN_CLOSURE.json",dict(terminal,terminal_candidate=cand,
+                   closure_basis="issued after independent readback",scientific_effect="none",champion_effect="none"),branch)
+
+
 def health_jobs():
     event = json.loads(Path(os.environ["GITHUB_EVENT_PATH"]).read_text())
     branch = os.environ["GITHUB_REF_NAME"]
@@ -280,11 +449,44 @@ def health_jobs():
                 finish(path,packet,result,ref,branch,prefix)
                 finish(path,packet,result,ref,branch,prefix)
             os.chdir(os.environ["GITHUB_WORKSPACE"])
+        if "role_cases" in fixture:
+            for item in fixture["role_cases"]:
+                run,role = item["run"],item["role"]
+                prefix = "evidence/scheduler_qa/role_replay/"+fixture["revision"]+"/"
+                test_audit = {"head":head,"run":int(os.environ["GITHUB_RUN_ID"]),"attempt":int(os.environ["GITHUB_RUN_ATTEMPT"]),"status":os.environ["AUDIT_STATUS"]}
+                role_checkpoint(role,run,head,branch,test_audit,prefix)
+                ready = RECEIPTS+run+"_READY.json"
+                outcome = accept_ready(ready,head,branch,test_audit,prefix)
+                assert outcome == accept_ready(ready,head,branch,test_audit,prefix)
+                # Delayed collector or missing review can never create a qualified delivery.
+                saved = json.loads(remote(outcome["path"],branch))
+                assert saved["classification"] == item["expected"]
+                # Independent exit-recovery path, isolated from the positive READY output.
+                alternate = prefix + "early_exit/"
+                role_checkpoint(role,run,head,branch,test_audit,alternate)
+                recovery = recover_ended(item["ended"],head,branch,test_audit,alternate)
+                assert json.loads(remote(recovery["path"],branch))["classification"] == "RUN_INCOMPLETE"
+                assert recovery == recover_ended(item["ended"],head,branch,test_audit,alternate)
         return
     # Only newly added scheduled starts are eligible. Manual recoveries retain their own writer.
     paths = git("diff","--name-only","--diff-filter=A",event["before"],head).decode().splitlines()
     for path in paths:
-        if not re.fullmatch(r"evidence/run_receipts/CFB_HEALTH_[A-Za-z0-9_]+_RUN_STARTED\.json",path):
+        audit = {"head":head,"run":int(os.environ["GITHUB_RUN_ID"]),
+                 "attempt":int(os.environ["GITHUB_RUN_ATTEMPT"]), "status":os.environ["AUDIT_STATUS"]}
+        if "MANUAL" in path.upper():
+            continue
+        role_start = re.fullmatch(r"evidence/run_receipts/(CFB_(MARKET_MONITOR|EVENING_AVAILABILITY|WEEKLY_QA)_[A-Za-z0-9_]+)_RUN_STARTED\.(?:md|json)", path)
+        if role_start:
+            role_checkpoint(role_start[2],role_start[1],head,branch,audit)
+            continue
+        if re.fullmatch(r"evidence/run_receipts/CFB_(MARKET_MONITOR|EVENING_AVAILABILITY|WEEKLY_QA)_[A-Za-z0-9_]+_READY\.json", path):
+            accept_ready(path,head,branch,audit)
+            continue
+        if not re.fullmatch(r"evidence/run_receipts/CFB_HEALTH_[A-Za-z0-9_]+_RUN_STARTED\.(?:md|json)",path):
+            continue
+        if path.endswith(".md"):
+            if "scheduled" in Path(path).read_text().lower() or "AUTO" in path:
+                finish(path,{},audit,head,branch)
             continue
         packet = json.loads(Path(path).read_text())
         if packet.get("schema") != "CFB_HEALTH_HANDOFF_V1" or packet.get("trigger") != "scheduled":
@@ -292,6 +494,8 @@ def health_jobs():
         audit = {"head":head,"run":int(os.environ["GITHUB_RUN_ID"]),
                  "attempt":int(os.environ["GITHUB_RUN_ATTEMPT"]), "status":os.environ["AUDIT_STATUS"]}
         finish(path,packet,audit,head,branch)
+        for row in packet.get("completed_producers", []):
+            recover_ended(row,head,branch,audit)
 
 
 if __name__ == "__main__":

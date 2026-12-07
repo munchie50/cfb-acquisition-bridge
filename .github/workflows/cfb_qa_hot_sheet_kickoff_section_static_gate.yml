@@ -4,6 +4,9 @@ on:
     branches: [main, cfb-health-handoff-dec7]
     paths:
       - 'evidence/scheduler_qa/health_handoff_replay.json'
+      - 'evidence/run_receipts/CFB_MARKET_MONITOR_*_READY.json'
+      - 'evidence/run_receipts/CFB_EVENING_AVAILABILITY_*_READY.json'
+      - 'evidence/run_receipts/CFB_WEEKLY_QA_*_READY.json'
       - 'evidence/run_receipts/CFB_MARKET_MONITOR_*RUN_STARTED.*'
       - 'evidence/run_receipts/CFB_EVENING_AVAILABILITY_*RUN_STARTED.*'
       - 'evidence/run_receipts/CFB_HEALTH_*RUN_STARTED.*'
@@ -169,7 +172,6 @@ on:
   workflow_dispatch:
 jobs:
   static-gate:
-    if: github.ref_name == 'main'
     runs-on: ubuntu-latest
     permissions:
       contents: read
