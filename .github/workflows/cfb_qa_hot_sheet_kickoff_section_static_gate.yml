@@ -1,8 +1,9 @@
 name: CFB QA Hot Sheet Kickoff Section Static Gate
 on:
   push:
-    branches: [main]
+    branches: [main, cfb-health-handoff-dec7]
     paths:
+      - 'evidence/scheduler_qa/health_handoff_replay.json'
       - 'evidence/run_receipts/CFB_MARKET_MONITOR_*RUN_STARTED.*'
       - 'evidence/run_receipts/CFB_EVENING_AVAILABILITY_*RUN_STARTED.*'
       - 'evidence/run_receipts/CFB_HEALTH_*RUN_STARTED.*'
@@ -168,6 +169,7 @@ on:
   workflow_dispatch:
 jobs:
   static-gate:
+    if: github.ref_name == 'main'
     runs-on: ubuntu-latest
     permissions:
       contents: read
@@ -407,3 +409,22 @@ jobs:
           cat "$RUNNER_TEMP/cfb_selected_sheets.jsonl"
           python scripts/cfb_week6_production_frozen_gate.py --archive "$RUNNER_TEMP/cfb_first_frozen.zip" --selection-file "$RUNNER_TEMP/cfb_selected_sheets.jsonl"
           python scripts/cfb_week6_market_total_display_gate.py --selection-file "$RUNNER_TEMP/cfb_selected_sheets.jsonl"
+
+  health-handoff:
+    needs: static-gate
+    if: always() && github.event_name == 'push'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    permissions:
+      contents: write
+      actions: read
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Complete and independently verify Health handoff
+        env:
+          GH_TOKEN: ${{ github.token }}
+          AUDIT_STATUS: ${{ needs.static-gate.result }}
+        run: python scripts/cfb_health_handoff.py
