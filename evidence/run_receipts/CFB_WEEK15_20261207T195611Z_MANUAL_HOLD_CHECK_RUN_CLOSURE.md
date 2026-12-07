@@ -1,0 +1,3 @@
+# RUN_CLOSURE — RUN_INCOMPLETE
+
+Manual continuation CFB_WEEK15_20261207T195611Z_MANUAL_HOLD_CHECK, actual start 2026-12-07T19:56:11Z. Issued after exact independent readback of evidence/run_receipts/CFB_WEEK15_20261207T195611Z_MANUAL_HOLD_CHECK_TERMINAL_CANDIDATE.md at add003403ad554b130ca22f13bbfdfa210a3a13c, blob 3064167a188acb81dad35e18234c3bc56509fb34. Week 15 activation authority and executable profile/lineage/compiler/deadline remain missing. Historical Week 14 sheet is retained. No eligible publication, downstream handoff, or verified unattended completion. No active natural run to follow at review time. No task or scientific/Champion change.
