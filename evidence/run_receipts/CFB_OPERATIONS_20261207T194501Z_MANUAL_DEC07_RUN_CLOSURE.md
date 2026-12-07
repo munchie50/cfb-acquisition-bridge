@@ -1,0 +1,5 @@
+# RUN_CLOSURE — RUN_INCOMPLETE
+
+Manual continuation CFB_OPERATIONS_20261207T194501Z_MANUAL_DEC07, started 2026-12-07T19:45:01Z. Issued after independent exact readback of evidence/run_receipts/CFB_OPERATIONS_20261207T194501Z_MANUAL_DEC07_TERMINAL_CANDIDATE.md at bf51199747810d5f72f1b2313a45b4a74887da5b, blob 891f6ca9dc5a85ed62f9f97a55a87e5d9f57696e, and operating disposition and slot reconciliation evidence/operational/CFB_DEC07_OPERATING_DISPOSITION_AND_SLOT_RECONCILIATION.md at a27dc019c4dc01d0fde010c4334bb7a447288998, blob 41c21963f110b4981ad318e99c2b51a0e5fa3ba5.
+
+Week 14 Weekly QA remains accepted. Verified Health receipt reconciliation and bounded Evening/Monitor disposition are retained. Week 15 activation requires accepted slate authority and a current collection profile with qualified lineage, compiler and deadline. Historical receipt omissions and end-to-end natural proof remain open. No current authorized decision cutoff. The next scheduled Monitor proof opportunity is Dec. 8 07:00 CT. No cadence, financial, scientific or Champion changes.
