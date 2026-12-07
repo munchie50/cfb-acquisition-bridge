@@ -1,0 +1,3 @@
+# RUN_INCOMPLETE
+
+CFB_HEALTH_20261207T223902Z_MANUAL_DEC7. Independently read findings evidence/operational/CFB_HEALTH_20261207T223902Z_MANUAL_DEC7_FINDINGS.md at 9457c0360659fd57c6165cbd1efb0421bf0760ac, blob 86e9ae9c543f451de195e78d36fa28d2c73ede2c. Current audits delivered. Historical gaps and original slot defects retained. Manual recovery only.
