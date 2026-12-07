@@ -1,0 +1,90 @@
+{
+  "schema": "CFB_PROSPECTIVE_CONDITIONAL_REVIEW_V1",
+  "game_id": "401862844",
+  "state": "CONDITIONAL",
+  "recorded_at_utc": "2026-12-07T20:55:39.009Z",
+  "original_lineage_blob": "cafb9359d5661615c23269851807e2744e4093b8",
+  "maturity": "CONTROLLED_BETA_RECOMMENDATION",
+  "market": "TOTAL",
+  "selection": "over",
+  "rationale": "TEST ONLY hypothetical favorable availability and pace; no real play.",
+  "model_review": "TEST ONLY immutable prospective S0 fixture",
+  "uncertainty": "TEST ONLY pace sensitivity",
+  "decision_rule": "TEST ONLY assume independent football review supports the conditional number",
+  "source_qualification": "Synthetic test quotes; no production use",
+  "material_sources": [
+    {
+      "url": "https://example.org/test",
+      "retrieved_at": "2026-12-07T20:55:39.009Z",
+      "finding": "TEST ONLY synthetic personnel evidence"
+    }
+  ],
+  "acceptable_number": {
+    "market": "TOTAL",
+    "selection": "over",
+    "line": 36.5,
+    "minimum_price": -116,
+    "direction": "AT_MOST"
+  },
+  "reconciliation_utc": "2026-12-07T22:00:00Z",
+  "planning_cutoff_utc": "2026-12-07T22:00:00Z",
+  "cutoff_basis": "TEST ONLY hypothetical placement window",
+  "execution_window": {
+    "start_utc": "2026-12-07T20:55:39.009Z",
+    "end_utc": "2026-12-07T22:00:00Z"
+  },
+  "market_reference": {
+    "game_id": "401862844",
+    "market": "TOTAL",
+    "selection": "over",
+    "period": "PREGAME_FULL_GAME",
+    "kickoff_utc": "2026-12-12T20:00:00Z",
+    "kickoff_source_url": "https://www.cbssports.com/college-football/schedule/FBS/2026/regular/week-15/",
+    "collection_start": "2026-12-07T20:55:39.009Z",
+    "collection_end": "2026-12-07T20:55:39.009Z",
+    "quotes": [
+      {
+        "game_id": "401862844",
+        "market": "TOTAL",
+        "selection": "over",
+        "period": "PREGAME_FULL_GAME",
+        "book": "TEST_BOOK_1",
+        "operator": "TEST_OPERATOR_1",
+        "operator_evidence_url": "https://example.org/o/1",
+        "source_url": "https://example.org/q/1",
+        "retrieved_at": "2026-12-07T20:55:39.009Z",
+        "offer_updated_at": "2026-12-07T20:55:39.009Z",
+        "line": 36.5,
+        "price": -116
+      },
+      {
+        "game_id": "401862844",
+        "market": "TOTAL",
+        "selection": "over",
+        "period": "PREGAME_FULL_GAME",
+        "book": "TEST_BOOK_2",
+        "operator": "TEST_OPERATOR_2",
+        "operator_evidence_url": "https://example.org/o/2",
+        "source_url": "https://example.org/q/2",
+        "retrieved_at": "2026-12-07T20:55:39.009Z",
+        "offer_updated_at": "2026-12-07T20:55:39.009Z",
+        "line": 36.5,
+        "price": -116
+      },
+      {
+        "game_id": "401862844",
+        "market": "TOTAL",
+        "selection": "over",
+        "period": "PREGAME_FULL_GAME",
+        "book": "TEST_BOOK_3",
+        "operator": "TEST_OPERATOR_3",
+        "operator_evidence_url": "https://example.org/o/3",
+        "source_url": "https://example.org/q/3",
+        "retrieved_at": "2026-12-07T20:55:39.009Z",
+        "offer_updated_at": "2026-12-07T20:55:39.009Z",
+        "line": 36.5,
+        "price": -116
+      }
+    ]
+  }
+}
