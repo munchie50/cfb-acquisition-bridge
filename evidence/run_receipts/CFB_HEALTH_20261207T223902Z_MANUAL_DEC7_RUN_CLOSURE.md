@@ -1,0 +1,3 @@
+# RUN_CLOSURE — RUN_INCOMPLETE
+
+CFB_HEALTH_20261207T223902Z_MANUAL_DEC7. Candidate evidence/run_receipts/CFB_HEALTH_20261207T223902Z_MANUAL_DEC7_TERMINAL_CANDIDATE.md at 99444859254a571154d18e6a41863eb84c06e0de, independently verified blob 57e2eb27e357dfc6e4620bff4a460f147a6ee254. Findings evidence/operational/CFB_HEALTH_20261207T223902Z_MANUAL_DEC7_FINDINGS.md at 9457c0360659fd57c6165cbd1efb0421bf0760ac, verified blob 86e9ae9c543f451de195e78d36fa28d2c73ede2c. Health operational recovery only, historical and natural delivery boundaries in findings.
