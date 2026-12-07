@@ -1,0 +1,100 @@
+{
+  "verified_at": "2026-12-07T23:03:57.894Z",
+  "scope": "Installed and replay verified. Natural delivery pending separately for each role.",
+  "production": {
+    "commit": "8f52d675b3fee13347fe107fc1604730f903bf70",
+    "run": 47940062055,
+    "attempt": 1,
+    "workflow": ".github/workflows/cfb_qa_hot_sheet_kickoff_section_static_gate.yml",
+    "jobs": [
+      {
+        "id": 147050926340,
+        "name": "static-gate",
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "id": 147052375195,
+        "name": "health-handoff",
+        "status": "completed",
+        "conclusion": "success"
+      }
+    ]
+  },
+  "candidate": {
+    "head": "796585bba7c0d33758106892a5218d104a0ee094",
+    "run": 47939267383,
+    "evidence_head": "ef86bca1851a09fdc1a6b1d7e547b791d5b90f26",
+    "report": "evidence/scheduler_qa/20261207_handoff_candidate_verification.json"
+  },
+  "task_readback": [
+    {
+      "id": "6ae76c7a6d38819190b5cae3bdd6cc53",
+      "title": "CFB Weekly Engine QA Rebuilt",
+      "active": true,
+      "schedule": "BEGIN:VEVENT\nDTSTART;TZID=America/Chicago:20260927T090000\nRRULE:FREQ=WEEKLY;BYDAY=SA,SU;BYHOUR=9;BYMINUTE=0;BYSECOND=0\nEND:VEVENT",
+      "next_run": "2026-12-12T09:00:00-06:00",
+      "updated_at": "2026-12-07T23:01:32.747308+00:00",
+      "previous_run": "2026-12-06T15:04:10.795492+00:00",
+      "starter": "94ab52f006b4d81aa8f31da82d3629216dc2c006"
+    },
+    {
+      "id": "6ae76df2ece4819197f91fb10076dea7",
+      "title": "CFB Engine Health Rebuilt",
+      "active": true,
+      "schedule": "BEGIN:VEVENT\nDTSTART;TZID=America/Chicago:20260927T163000\nRRULE:FREQ=DAILY;BYHOUR=16;BYMINUTE=30;BYSECOND=0\nEND:VEVENT",
+      "next_run": "2026-12-08T16:30:00-06:00",
+      "updated_at": "2026-12-07T23:01:27.352445+00:00",
+      "previous_run": "2026-12-07T22:32:28.422882+00:00",
+      "starter": "94ab52f006b4d81aa8f31da82d3629216dc2c006"
+    },
+    {
+      "id": "6ae76df60e0c819182e2cfab1b83846a",
+      "title": "CFB Evening Availability Rebuilt",
+      "active": true,
+      "schedule": "BEGIN:VEVENT\nDTSTART;TZID=America/Chicago:20260923T193000\nRRULE:FREQ=WEEKLY;BYDAY=WE,TH,FR;BYHOUR=19;BYMINUTE=30;BYSECOND=0\nEND:VEVENT",
+      "next_run": "2026-12-09T19:30:00-06:00",
+      "updated_at": "2026-12-07T23:01:30.813497+00:00",
+      "previous_run": "2026-12-05T01:28:23.146116+00:00",
+      "starter": "94ab52f006b4d81aa8f31da82d3629216dc2c006"
+    },
+    {
+      "id": "6ae766e788d881919726d0eeb44450dd",
+      "title": "CFB Market Monitor Rebuilt",
+      "active": true,
+      "schedule": "BEGIN:VEVENT\nDTSTART;TZID=America/Chicago:20260930T070000\nRRULE:FREQ=WEEKLY;BYDAY=SU,MO,TU,WE,TH,FR,SA;BYHOUR=7,13;BYMINUTE=0;BYSECOND=0\nEND:VEVENT",
+      "next_run": "2026-12-08T07:00:00-06:00",
+      "updated_at": "2026-12-07T23:01:29.104206+00:00",
+      "previous_run": "2026-12-07T19:02:38.794069+00:00",
+      "starter": "94ab52f006b4d81aa8f31da82d3629216dc2c006"
+    }
+  ],
+  "production_role_count": 4,
+  "canonical_blobs": {
+    "evidence/operational/CFB_WEEK15_HOT_SHEET_2026-12-07_1453CT.md": "4fda914c30a128c1f349255537684c31395b31dd",
+    "evidence/operational/CFB_WEEK15_DEC07_VERIFIED_DECISION_HANDOFF.md": "d4f3c471f163b7f8a9895f13cb00d056cb45ea6e",
+    "evidence/operational/CFB_BOWL_STAGING_20261207_HANDOFF.md": "4f7a40dfabad1815d7d82e711e333cfc3b884a42",
+    "evidence/CFB_ENGINE_CURRENT_RECOVERY_INDEX_v1_319.md": "611f4fa6e9692d6a2d834cb5b81e5d5f80ec5fc5",
+    "evidence/operational/CFB_DECISION_WAIT_LEDGER.md": "2471071d8085161491e73e6bbe0cbc365266d669",
+    "evidence/operational/CFB_EXECUTION_LEDGER.md": "3503530916e5ca4f0aaca92e3ea6203d28592328",
+    "evidence/operational/CFB_MARKET_MONITOR_STATE.md": "72b9792cc6d7f97c10aba803c78805a431c1d16a",
+    "evidence/operational/CFB_POSTGAME_FIRST_FROZEN_SCORECARD.md": "88babef9aa20801533c51d644849bb998ccf6254"
+  },
+  "verified_code_blobs": {
+    "scripts/cfb_scheduler_handoff.js": "94ab52f006b4d81aa8f31da82d3629216dc2c006",
+    "scripts/cfb_health_handoff.py": "888d25d7ee32cdfdca0b4bc6f6a1b2093aae4e43",
+    ".github/workflows/cfb_qa_hot_sheet_kickoff_section_static_gate.yml": "aa93da0647d1f5525f2610aa3f11f8ea05e91bb2",
+    "evidence/scheduler_qa/CFB_SCHEDULED_HANDOFF.md": "7fe72d43a3aa6246ae9632701fa5144936717deb",
+    "evidence/scheduler_qa/health_followup.json": "4b6311f836b4f1cfdc6c12a2175038aece9ac1d0"
+  },
+  "manual_health_closure": {
+    "path": "evidence/run_receipts/CFB_HEALTH_20261207T223902Z_MANUAL_DEC7_RUN_CLOSURE.md",
+    "sha": "466f952b84f24a644947815ee6a18c2abe58e604",
+    "commit": "69c1509c3651aad8364f63fd7fc608803a36ba62"
+  },
+  "limits": [
+    "Natural post-activation runs have not occurred. Candidate role endpoint proofs replay prior verified role outputs; current-run source discovery alone does not complete substantive analysis.",
+    "Original Dec 7 Health and Monitor slot dispositions preserved. No late credit. Health historical gaps remain open.",
+    "Tested delayed successful audit, simulated failure, unavailable Monitor evidence, duplicate delivery, interrupted producer and independent output/candidate/closure readback. Production deployment push verified compatibility; it was not a scheduled receipt."
+  ]
+}
