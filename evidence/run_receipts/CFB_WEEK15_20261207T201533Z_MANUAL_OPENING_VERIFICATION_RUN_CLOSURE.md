@@ -1,0 +1,5 @@
+# RUN_CLOSURE — RUN_PASS for manual opening verification
+
+Manual continuation CFB_WEEK15_20261207T201533Z_MANUAL_OPENING_VERIFICATION, actual start 2026-12-07T20:15:33Z. Issued after independent exact candidate readback at 535e3197757df037fff848b0792183568efa7500, path evidence/run_receipts/CFB_WEEK15_20261207T201533Z_MANUAL_OPENING_VERIFICATION_TERMINAL_CANDIDATE.md, Git blob 2ee81038f1b97cd8c420e642d6c821cbaf28c245. Week 15 is active on main; v1_317 selects the verified Navy–Army opening and downstream handoff. Selected-publication static gate 47909622890 passed. Collector/compiler read-only replay 47909992344 passed with one qualified event and two team rows.
+
+The opening review remains INCONCLUSIVE with no actionable recommendation. Friday 2026-12-11 13:00 CT is the authorized decision deadline. Scheduled proof is independently pending the next natural invocation, scheduled Dec. 8 at 07 CT. The Dec. 7 13 CT RUN_INCOMPLETE remains the original unattended result. This manual receipt closes opening verification only.
