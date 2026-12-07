@@ -1,0 +1,5 @@
+# TERMINAL_CANDIDATE — RUN_INCOMPLETE
+
+Manual continuation CFB_WEEK15_20261207T195611Z_MANUAL_HOLD_CHECK; actual start 2026-12-07T19:56:11Z; opening main fbaba86206db9aeea2ab1833692f7d8bde6c740a. Reused exact Week 15 preflight at 012bde47 (bf2f77faca1eec84378500bf7927d711c91a3023) and closure fbaba862. Main v1.316 readback bbedd912eebfd644fde4e2324f752457cceae058; v1.317, active slate registry and Week 15 compiler fetches returned NOT_FOUND. Authenticated week15 branch search returned no match. No accepted Week 15 slate/profile, authorized prospective lineage or exclusion, compiler, or decision cutoff recovered. Prior fail-closed collector test remains applicable. Retain Dec. 1 historical Hot Sheet. No production publication or downstream handoff.
+
+Actual task lookups returned Dec. 6 Health and Dec. 7 13 CT Monitor as latest. Dec. 7 16:30 CT Health and Dec. 8 07 CT Monitor were future; neither was active. Dec. 7 Monitor 723b016b-9d58-8321-9320-55eaf17cb82e retains startup-only proof, no newly demonstrated causal defect or qualified natural completion. No task or scientific/Champion change.
