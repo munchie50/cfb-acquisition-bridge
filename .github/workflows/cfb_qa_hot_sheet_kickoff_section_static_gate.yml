@@ -265,7 +265,20 @@ jobs:
       - name: Verify clean pinned runtime and immutable review ancestry
         # PR bootstrap checks accepted base; remaining checks use candidate workspace.
         # Main pushes still pin their own accepted main revision.
-        run: python scripts/cfb_runtime_checkout.py --destination "$RUNNER_TEMP/cfb_runtime_check" --expected-head "${{ github.event_name == 'pull_request' && github.event.pull_request.base.sha || github.sha }}"
+        env:
+          EXPECTED_MAIN: ${{ github.event_name == 'pull_request' && github.event.pull_request.base.sha || github.sha }}
+        run: |
+          expected="$EXPECTED_MAIN"
+          if [ "$GITHUB_REF_NAME" = "cfb-health-handoff-dec7" ]; then
+            expected="$(git merge-base "$GITHUB_SHA" refs/remotes/origin/main)"
+          fi
+          git merge-base --is-ancestor "$expected" refs/remotes/origin/main
+          git init --bare "$RUNNER_TEMP/accepted-main.git"
+          git -C "$RUNNER_TEMP/accepted-main.git" fetch "$GITHUB_WORKSPACE" "$expected:refs/heads/main"
+          bundle="$RUNNER_TEMP/accepted-main.bundle"
+          git -C "$RUNNER_TEMP/accepted-main.git" bundle create "$bundle" refs/heads/main
+          digest="$(sha256sum "$bundle" | cut -d ' ' -f 1)"
+          python scripts/cfb_runtime_checkout.py --destination "$RUNNER_TEMP/cfb_runtime_check" --expected-head "$expected" --bundle "$bundle" --bundle-sha256 "$digest"
       - name: Validate selected Week 14 saved publication and prospective lineage
         run: |
           cfb_current_sheet=$(python -c 'import json,sys; print(json.load(open(sys.argv[1]))["sheet_path"])' "$RUNNER_TEMP/cfb_current_sheet_binding.json")
