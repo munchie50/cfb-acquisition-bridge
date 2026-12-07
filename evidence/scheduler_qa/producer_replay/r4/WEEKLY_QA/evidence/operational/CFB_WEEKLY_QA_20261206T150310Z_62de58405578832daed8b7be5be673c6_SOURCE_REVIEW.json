@@ -1,0 +1,65 @@
+{
+  "run": "CFB_WEEKLY_QA_20261206T150310Z_62de58405578832daed8b7be5be673c6",
+  "role": "WEEKLY_QA",
+  "startup": {
+    "path": "evidence/run_receipts/CFB_WEEKLY_QA_20261206T150310Z_62de58405578832daed8b7be5be673c6_RUN_STARTED.json",
+    "blob": "5123df6243ec582ec120b39a8214d50d55545c03",
+    "commit": "9d89bd9bbd8e46a81812f81a5d0698f32e3bb273"
+  },
+  "authority_commit": "881ff5cfda3b006c2c3bc8f342a4712f80997126",
+  "fetched_at": "2026-12-07T22:52:04.783Z",
+  "groups": [
+    {
+      "queries": [
+        {
+          "id": "401862844",
+          "query": "Navy Army 2026-12-12 college football official final score scoreboard CBS NCAA"
+        },
+        {
+          "id": "Opening Buffalo single renewal or retirement",
+          "query": "December 2026 Buffalo North Texas bowl spread price Buffalo QB Burch offensive line North Texas quarterback bowl availability"
+        }
+      ],
+      "observed_at": "2026-12-07T22:52:14.611Z",
+      "source_urls": [
+        "https://newsespn.pages.dev/college-football/game?gameId=401856753",
+        "https://navysports.com/news/2026/12/7/football-the-greatest-rivalry-in-sports-returns-saturday-as-army-and-navy-meet-for-127th-time.aspx?path=me",
+        "https://navysports.com/news/2026/12/7/football-the-greatest-rivalry-in-sports-returns-saturday-as-army-and-navy-meet-for-127th-time.aspx",
+        "https://ubbulls.com/news/2026/12/6/football-bulls-to-play-north-texas-in-frisco-bowl",
+        "https://www.collegefootballschedule.org/teams/navy",
+        "https://www.cftc.gov/filings/ptc/ptc11252659783.pdf#page=5",
+        "https://www.ncaa.com/",
+        "https://abcnews.com/Sports/wireStory/frisco-football-classic-features-north-texas-buffalo-138723019",
+        "https://app.ubbulls.com/UBBowlGame1",
+        "https://ubbulls.com/game-center/8599",
+        "https://littleelm.city/article/little-elm-daily-sports-column-2026-12-07"
+      ]
+    }
+  ],
+  "gaps": [],
+  "index": {
+    "path": "evidence/CFB_ENGINE_CURRENT_RECOVERY_INDEX_v1_319.md",
+    "blob": "611f4fa6e9692d6a2d834cb5b81e5d5f80ec5fc5"
+  },
+  "sheet": {
+    "path": "evidence/operational/CFB_WEEK15_HOT_SHEET_2026-12-07_1453CT.md",
+    "blob": "4fda914c30a128c1f349255537684c31395b31dd",
+    "purpose": "CURRENT_HOT_SHEET: Monday decision review"
+  },
+  "lineage": {
+    "path": "evidence/audits/CFB_WEEK15_APPROVED_PROSPECTIVE_BINDINGS_20261207.json",
+    "blob": "cafb9359d5661615c23269851807e2744e4093b8",
+    "purpose": "ACTIVE_WEEK15_LINEAGE: approved Navy–Army fixture, deadline, and verified prospective projection"
+  },
+  "fixtures": [
+    {
+      "id": "401862844",
+      "away": "Navy",
+      "home": "Army",
+      "status": "PREDICTION",
+      "deadline": "2026-12-11T19:00:00Z",
+      "kickoff": "2026-12-12T20:00:00Z"
+    }
+  ],
+  "scope": "Source discovery. Verify original source clocks, matched prices or official results before making a decision."
+}
