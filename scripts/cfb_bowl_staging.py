@@ -90,6 +90,12 @@ def compile_opening(as_of, capture, recovered_by):
         return ("# Candidate replay • first bowl trip\n\n## Singles\n\nBuffalo opening review expired. "
                 "Market Monitor renewal required.\n\n## Parlays\n\nNone.\n\n## Counter price checks\n\nNone active."
                 "\n\n## Closest passes\n\nTulsa and San Juan require fresh review.\n")
+    buffalo = next(game for game in board["games"] if game["game_id"] == "401874404")
+    offer = buffalo["team_offers"][1]["spread"]
+    if (offer["availability"] != "DISPLAYED" or offer["line"] < 11.5 or offer["price"] < -112):
+        return ("# Candidate replay • first bowl trip\n\n## Singles\n\nNo qualifying Buffalo pair in this capture.\n"
+                "\n## Parlays\n\nNone.\n\n## Counter price checks\n\nVerify Buffalo +11.5 or more "
+                "at −112 or better at the book before expiry.\n\n## Closest passes\n\nTulsa and San Juan.\n")
     source = source.replace("](CFB_WEEK15_", "](../../operational/CFB_WEEK15_")
     return "# Candidate replay • dated opening decision\n\n" + source
 
