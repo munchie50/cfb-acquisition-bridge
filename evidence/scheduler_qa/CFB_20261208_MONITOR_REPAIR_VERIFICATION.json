@@ -1,0 +1,112 @@
+{
+  "as_of": "2026-12-08T13:33:35.954Z",
+  "repair": "e50b3b1e7a4adc8ab340f7d865e12b98d5e18bcc",
+  "manual_recovery": {
+    "run": "CFB_MARKET_MONITOR_20261208T131952Z_MANUAL",
+    "publication": {
+      "path": "evidence/operational/CFB_WEEK15_HOT_SHEET_2026-12-08_0732CT.md",
+      "blob": "542fddd0d1ddcdc003bda9f9d8d2040c84bff2dd"
+    },
+    "closure": "evidence/run_receipts/CFB_MARKET_MONITOR_20261208T131952Z_MANUAL_RUN_CLOSURE.json",
+    "classification": "RUN_PASS",
+    "verified_at": "6fb9e584331e72841018ff66993d14b6998f63bc"
+  },
+  "original_slot": {
+    "task_id": "6ae766e788d881919726d0eeb44450dd",
+    "id": "9173d474-afb8-8321-ab42-fe8f8624ed0a",
+    "recorded_status": "completed",
+    "scheduled_for": "2026-12-08T13:00:00Z",
+    "started_at": "2026-12-08T13:03:44.747077Z",
+    "completed_at": "2026-12-08T13:05:01.750697Z",
+    "engine_receipt": "CFB_MARKET_MONITOR_20261208T130401Z_NO_SCHED_ID",
+    "classification": "RUN_INCOMPLETE",
+    "association": "The scheduler result with this run_id links the exact producer's READY and terminal candidate. The startup task_id matches and its recorded clock is inside the scheduler interval.",
+    "closure_commit": "6215424a627160cb486d8cf98687bd87cb34f363",
+    "collection": 48066130881,
+    "draft_uploaded_utc": "2026-12-08T13:04:30Z",
+    "first_error": "TypeError: tools[n] is not a function",
+    "conclusion": "Source search failed. Secondary research proceeded. The producer submitted a partial terminal without consuming the available draft; the closure worker correctly certified only the saved review. No evidence identifies the private cause of the model's choice."
+  },
+  "checks": {
+    "source_routes": [
+      {
+        "provider": "web",
+        "links": 12,
+        "prior_errors": []
+      },
+      {
+        "provider": "firecrawl",
+        "links": 4,
+        "prior_errors": [
+          "web: TypeError: tools[n] is not a function"
+        ]
+      }
+    ],
+    "delayed_collection": [
+      2,
+      48070427919,
+      "e5b16219d1c765f4993a07fdf9fadeabd7353f30"
+    ],
+    "branch_publication_and_same_input_retry": 48070594178,
+    "independent_closure_replay": 48070841711,
+    "negative_missing_outputs": "6215424a",
+    "four_enabled": true,
+    "now_due": "Natural 13 CT Monitor on December 8; no manual credit"
+  },
+  "other_roles": [
+    {
+      "title": "CFB Weekly Engine QA Rebuilt",
+      "task_id": "6ae76c7a6d38819190b5cae3bdd6cc53",
+      "last_slot": {
+        "id": "62de5840-5578-832d-aed8-b7be5be673c6",
+        "recorded_status": "completed",
+        "scheduled_for": "2026-12-06T15:00:00Z",
+        "started_at": "2026-12-06T15:03:10.322783Z",
+        "completed_at": "2026-12-06T15:04:09.619244Z",
+        "chat_ref": {
+          "type": "chatgpt",
+          "id": "6aef3e5c-1008-83ea-9a69-8d35b7ef73c8"
+        }
+      },
+      "next": "2026-12-12T09:00:00-06:00",
+      "schedule_verified": true,
+      "actual": "Sunday startup verified, no terminal. Week 14 subsequently closed manually RUN_PASS; all ten official results, eight projections and two exclusions. No eligible new Week 15 final."
+    },
+    {
+      "title": "CFB Evening Availability Rebuilt",
+      "task_id": "6ae76df60e0c819182e2cfab1b83846a",
+      "last_slot": {
+        "id": "850ce544-c570-8328-9e3c-807b78e3fdbc",
+        "recorded_status": "completed",
+        "scheduled_for": "2026-12-05T01:30:00Z",
+        "started_at": "2026-12-05T01:28:05.488727Z",
+        "completed_at": "2026-12-05T01:28:21.858540Z",
+        "chat_ref": {
+          "type": "chatgpt",
+          "id": "6aebdbec-d088-83ea-b11a-57952ef0d515"
+        }
+      },
+      "next": "2026-12-09T19:30:00-06:00",
+      "schedule_verified": true,
+      "actual": "Dec 4 startup only. Late manual handoff and missed historical windows preserved in Dec 7 reconciliation; no Tuesday Evening slot."
+    },
+    {
+      "title": "CFB Engine Health Rebuilt",
+      "task_id": "6ae76df2ece4819197f91fb10076dea7",
+      "last_slot": {
+        "id": "2a86f42d-2b74-8321-9ecd-d686df9c194a",
+        "recorded_status": "completed",
+        "scheduled_for": "2026-12-07T22:30:00Z",
+        "started_at": "2026-12-07T22:32:07.509731Z",
+        "completed_at": "2026-12-07T22:32:26.954917Z",
+        "chat_ref": {
+          "type": "chatgpt",
+          "id": "6ae7bdde-38bc-83ea-a16a-5a90c693f1b5"
+        }
+      },
+      "next": "2026-12-08T16:30:00-06:00",
+      "schedule_verified": true,
+      "actual": "Dec 7 startup only. Same-day manual findings and incomplete closure. Historical Oct 9 Monitor terminal, Oct 10 QA artifact/terminal and Kansas–Oklahoma State printed clock remain unverified."
+    }
+  ]
+}
