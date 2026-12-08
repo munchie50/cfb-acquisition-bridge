@@ -58,12 +58,12 @@ def publish(request_path):
     branch = os.environ["GITHUB_REF_NAME"]
     git("fetch", "origin", branch)
     git("checkout", "--detach", "origin/" + branch)
-    if not subprocess.run(["git","merge-base","--is-ancestor",os.environ["GITHUB_SHA"],"HEAD"]).returncode == 0:
+    if subprocess.run(["git","merge-base","--is-ancestor",os.environ["GITHUB_SHA"],"HEAD"]).returncode:
         raise ValueError("Request event outside active branch history")
     delivery_path = RECEIPTS / (run + "_PUBLICATION.json")
     if delivery_path.exists():
         saved = json.loads(delivery_path.read_text())
-        if saved["request"] != binding(request_path):
+        if saved["request"]["blob"] != binding(request_path)["blob"]:
             raise ValueError("Conflicting request for a delivered run")
         print("Previously delivered", delivery_path)
         return
@@ -148,5 +148,55 @@ def publish(request_path):
     print("Verified publication transaction",git("rev-parse","HEAD"),delivery_path)
 
 
+def close(request_path):
+    from cfb_health_handoff import accept_ready, publish as persist
+    from cfb_saved_publication_audit import audit_repository
+
+    branch = os.environ["GITHUB_REF_NAME"]
+    git("fetch","origin",branch)
+    git("checkout","--detach","origin/"+branch)
+    req = json.loads(request_path.read_text())
+    run = req["run"]
+    delivery_path = RECEIPTS / (run+"_PUBLICATION.json")
+    delivery = json.loads(delivery_path.read_text())
+    if delivery["request"]["blob"] != binding(request_path)["blob"] or delivery["run"] != run:
+        raise ValueError("Receipt and publication request differ")
+    outputs = delivery["outputs"]
+    publication = git("log","-1","--format=%H","--diff-filter=A","--",delivery_path)
+    git("checkout","--detach",publication)
+    for item in outputs.values():
+        if binding(Path(item["path"])) != item:
+            raise ValueError("Publication output readback mismatch")
+    profile = active_profile(gate.clock(delivery["at"]))
+    sheet = Path(outputs["sheet"]["path"]).read_text()
+    result = audit_repository(sheet,MARKET.read_text(),DECISION.read_text(),EXECUTION.read_text(),
+                              SCORECARD.read_text(),profile.lineage.read_text(),datetime.now(timezone.utc).isoformat(),
+                              Path.cwd(),profile.name)
+    if result["verdict"] != "PASS_SAVED_PUBLICATION_INTEGRITY_ONLY":
+        raise ValueError("Saved publication audit failed")
+    nav = read(Path(outputs["index"]["path"]).read_text(),delivery["at"])["frontier"]
+    for key,kind in (("sheet","CURRENT_HOT_SHEET"),("handoff","ACTIVE_"+profile.name+"_MONITOR_HANDOFF"),("review","CURRENT_"+profile.name+"_SCREEN"),("companion","CURRENT_BOWL_COMPANION")):
+        if [dict(path=i["path"],blob=i["blob"]) for i in nav["pointers"] if i["purpose"].split(":")[0]==kind] != [outputs[key]]:
+            raise ValueError("Reader pointer mismatch: "+key)
+    candidate = dict(run=run,role="MARKET_MONITOR",classification="RUN_PASS",outputs=outputs,
+                     publication=publication,publication_receipt=binding(delivery_path),
+                     saved_audit=result["verdict"],gaps=[])
+    terminal = persist(str(RECEIPTS/(run+"_TERMINAL_CANDIDATE.json")),candidate,branch)
+    ready = dict(run=run,role="MARKET_MONITOR",startup=req["startup"],classification="RUN_PASS",
+                 terminal_candidate=terminal,outputs=outputs,gaps=[])
+    path = str(RECEIPTS/(run+"_READY.json"))
+    persist(path,ready,branch)
+    git("fetch","origin",branch)
+    ref = git("log","-1","--format=%H","--diff-filter=A","origin/"+branch,"--",path)
+    git("checkout","--detach",ref)
+    audit = dict(head=publication,run=int(os.environ["GITHUB_RUN_ID"]),attempt=int(os.environ["GITHUB_RUN_ATTEMPT"]),
+                 status="success",basis="Independent saved publication audit and reader pointer readback")
+    outcome = accept_ready(path,ref,branch,audit)
+    print("Verified Monitor closure",outcome)
+
+
 if __name__ == "__main__":
-    publish(Path(sys.argv[1]))
+    if sys.argv[1] == "--close":
+        close(Path(sys.argv[2]))
+    else:
+        publish(Path(sys.argv[1]))
