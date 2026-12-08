@@ -241,4 +241,6 @@ jobs:
         run: |
           python -m pip install lxml==5.4.0
           python scripts/cfb_reviewed_monitor_publication.py --close "$REQUEST"
-          PYTHONPATH=scripts python evidence/scheduler_qa/dec8_missing_output_replay.py "$REQUEST"
+          git show "$GITHUB_SHA:evidence/scheduler_qa/dec8_missing_output_replay.py" > "$RUNNER_TEMP/negative.py"
+          git show "$GITHUB_SHA:$REQUEST" > "$RUNNER_TEMP/negative-request.json"
+          PYTHONPATH=scripts python "$RUNNER_TEMP/negative.py" "$RUNNER_TEMP/negative-request.json"
