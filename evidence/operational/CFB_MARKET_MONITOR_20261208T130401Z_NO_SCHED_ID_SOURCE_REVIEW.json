@@ -1,0 +1,52 @@
+{
+  "run": "CFB_MARKET_MONITOR_20261208T130401Z_NO_SCHED_ID",
+  "role": "MARKET_MONITOR",
+  "startup": {
+    "path": "evidence/run_receipts/CFB_MARKET_MONITOR_20261208T130401Z_NO_SCHED_ID_RUN_STARTED.json",
+    "blob": "2f4186af97f2b37f2656961e43849c68769c9392",
+    "commit": "b2f5572ff1a32aeb3753f9405882fd2a1b1e9578"
+  },
+  "authority_commit": "c179e070ae4fb23e8a62c6241326e52c0d23bad7",
+  "fetched_at": "2026-12-08T13:04:01.038Z",
+  "groups": [],
+  "gaps": [
+    {
+      "queries": [
+        {
+          "id": "401862844",
+          "query": "Navy Army 2026-12-12 college football spread moneyline total price sportsbook quarterback injuries"
+        },
+        {
+          "id": "Opening Buffalo single renewal or retirement",
+          "query": "December 2026 Buffalo North Texas bowl spread price Buffalo QB Burch offensive line North Texas quarterback bowl availability"
+        }
+      ],
+      "error": "TypeError: tools[n] is not a function"
+    }
+  ],
+  "index": {
+    "path": "evidence/CFB_ENGINE_CURRENT_RECOVERY_INDEX_v1_319.md",
+    "blob": "611f4fa6e9692d6a2d834cb5b81e5d5f80ec5fc5"
+  },
+  "sheet": {
+    "path": "evidence/operational/CFB_WEEK15_HOT_SHEET_2026-12-07_1453CT.md",
+    "blob": "4fda914c30a128c1f349255537684c31395b31dd",
+    "purpose": "CURRENT_HOT_SHEET: Monday decision review"
+  },
+  "lineage": {
+    "path": "evidence/audits/CFB_WEEK15_APPROVED_PROSPECTIVE_BINDINGS_20261207.json",
+    "blob": "cafb9359d5661615c23269851807e2744e4093b8",
+    "purpose": "ACTIVE_WEEK15_LINEAGE: approved Navy–Army fixture, deadline, and verified prospective projection"
+  },
+  "fixtures": [
+    {
+      "id": "401862844",
+      "away": "Navy",
+      "home": "Army",
+      "status": "PREDICTION",
+      "deadline": "2026-12-11T19:00:00Z",
+      "kickoff": "2026-12-12T20:00:00Z"
+    }
+  ],
+  "scope": "Source discovery. Verify original source clocks, matched prices or official results before making a decision."
+}
