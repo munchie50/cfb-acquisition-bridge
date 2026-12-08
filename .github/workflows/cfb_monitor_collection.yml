@@ -212,3 +212,8 @@ jobs:
           git config user.name 'CFB Market Monitor'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
           python scripts/cfb_reviewed_monitor_publication.py "$REQUEST"
+          if [[ "$GITHUB_REF_NAME" != main ]]; then
+            first=$(git rev-parse HEAD)
+            python scripts/cfb_reviewed_monitor_publication.py "$REQUEST"
+            test "$first" = "$(git rev-parse HEAD)"
+          fi
