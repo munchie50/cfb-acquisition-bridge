@@ -1,0 +1,53 @@
+{
+  "authority": {
+    "blob": "723db8e88da01dea886d8c7edbc7dc4699ec0e7d",
+    "path": "evidence/CFB_ENGINE_CURRENT_RECOVERY_INDEX_v1_320.md"
+  },
+  "classification": "PARTIAL",
+  "delivery_credit": false,
+  "games": [
+    {
+      "away": "Navy",
+      "deadline": "2026-12-11T19:00:00Z",
+      "home": "Army",
+      "id": "401862844",
+      "kickoff": "2026-12-12T20:00:00Z",
+      "status": "PREDICTION"
+    }
+  ],
+  "gaps": [
+    {
+      "error": "Error: web: TypeError: tools[webName] is not a function | firecrawl: TypeError: tools[searchName] is not a function",
+      "queries": [
+        {
+          "id": "401862844",
+          "query": "Navy Army 2026-12-12 college football spread moneyline total price sportsbook quarterback injuries"
+        },
+        {
+          "id": "Opening bowl batch before projected December 14 trip; prior Buffalo terms expired Dec 8 at 07 CT",
+          "query": "December 2026 Buffalo North Texas bowl spread price Buffalo QB Burch offensive line North Texas quarterback bowl availability"
+        }
+      ]
+    }
+  ],
+  "observations": [],
+  "owner": "MARKET_MONITOR",
+  "pending": "Validate the offers and football evidence against current thresholds before the placement deadline.",
+  "predecessor": {
+    "blob": "542fddd0d1ddcdc003bda9f9d8d2040c84bff2dd",
+    "path": "evidence/operational/CFB_WEEK15_HOT_SHEET_2026-12-08_0732CT.md",
+    "purpose": "CURRENT_HOT_SHEET: CFB_MARKET_MONITOR_20261208T131952Z_MANUAL"
+  },
+  "role": "MARKET_MONITOR",
+  "run": "CFB_MARKET_MONITOR_20261208T185708Z_NO_SCHED_ID",
+  "source": {
+    "blob": "2710ac6ab11e461d5eb23251cf2f1a151d55ff97",
+    "commit": "3f756dd8461d16e4e675b7f72a789e616ccdbe7f",
+    "path": "evidence/operational/CFB_MARKET_MONITOR_20261208T185708Z_NO_SCHED_ID_SOURCE_REVIEW.json"
+  },
+  "startup": {
+    "blob": "93b18aab6890029a0ddde283dc0eab1074f9c60d",
+    "commit": "e574c0663f707325eacba1a07859b3e49d49c359",
+    "path": "evidence/run_receipts/CFB_MARKET_MONITOR_20261208T185708Z_NO_SCHED_ID_RUN_STARTED.json"
+  }
+}
