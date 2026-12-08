@@ -1,0 +1,52 @@
+{
+  "run": "CFB_MARKET_MONITOR_20261208T185708Z_NO_SCHED_ID",
+  "role": "MARKET_MONITOR",
+  "startup": {
+    "path": "evidence/run_receipts/CFB_MARKET_MONITOR_20261208T185708Z_NO_SCHED_ID_RUN_STARTED.json",
+    "blob": "93b18aab6890029a0ddde283dc0eab1074f9c60d",
+    "commit": "e574c0663f707325eacba1a07859b3e49d49c359"
+  },
+  "authority_commit": "2dfbd0f63a8ae7ef891b41793d7ee20d6f2033c6",
+  "fetched_at": "2026-12-08T18:57:08.490Z",
+  "groups": [],
+  "gaps": [
+    {
+      "queries": [
+        {
+          "id": "401862844",
+          "query": "Navy Army 2026-12-12 college football spread moneyline total price sportsbook quarterback injuries"
+        },
+        {
+          "id": "Opening bowl batch before projected December 14 trip; prior Buffalo terms expired Dec 8 at 07 CT",
+          "query": "December 2026 Buffalo North Texas bowl spread price Buffalo QB Burch offensive line North Texas quarterback bowl availability"
+        }
+      ],
+      "error": "Error: web: TypeError: tools[webName] is not a function | firecrawl: TypeError: tools[searchName] is not a function"
+    }
+  ],
+  "index": {
+    "path": "evidence/CFB_ENGINE_CURRENT_RECOVERY_INDEX_v1_320.md",
+    "blob": "723db8e88da01dea886d8c7edbc7dc4699ec0e7d"
+  },
+  "sheet": {
+    "path": "evidence/operational/CFB_WEEK15_HOT_SHEET_2026-12-08_0732CT.md",
+    "blob": "542fddd0d1ddcdc003bda9f9d8d2040c84bff2dd",
+    "purpose": "CURRENT_HOT_SHEET: CFB_MARKET_MONITOR_20261208T131952Z_MANUAL"
+  },
+  "lineage": {
+    "path": "evidence/audits/CFB_WEEK15_APPROVED_PROSPECTIVE_BINDINGS_20261207.json",
+    "blob": "cafb9359d5661615c23269851807e2744e4093b8",
+    "purpose": "ACTIVE_WEEK15_LINEAGE: approved Navy–Army fixture, deadline, and verified prospective projection"
+  },
+  "fixtures": [
+    {
+      "id": "401862844",
+      "away": "Navy",
+      "home": "Army",
+      "status": "PREDICTION",
+      "deadline": "2026-12-11T19:00:00Z",
+      "kickoff": "2026-12-12T20:00:00Z"
+    }
+  ],
+  "scope": "Source discovery. Verify original source clocks, matched prices or official results before making a decision."
+}
