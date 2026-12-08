@@ -1,0 +1,150 @@
+{
+  "verified_at": "2026-12-08T21:35:21.719Z",
+  "original": {
+    "run": "CFB_MARKET_MONITOR_20261208T185708Z_NO_SCHED_ID",
+    "slot_id": "c09e2333-9ba0-8327-baef-943ab5dd339d",
+    "startup": "e574c066",
+    "source_review": "evidence/operational/CFB_MARKET_MONITOR_20261208T185708Z_NO_SCHED_ID_SOURCE_REVIEW.json",
+    "collector": 48136295594,
+    "partial": "1bbc9962",
+    "scheduler_result": "Code Mode exceeded the maximum number of tool calls. Producer reported it did not perform consecutive-operation fallback or submit a publication request.",
+    "attribution": "Original JSON receipt has no scheduler ID; scheduler's own thread records its ID, slot, interval and cap. Original receipt and PARTIAL preserved."
+  },
+  "repair": {
+    "research_start": "a4380d09185ffb9a10b4b282f8023cd97222ba08",
+    "health_batches": "06d84388f86bb15e82e78efa88692c259db68d3b",
+    "incomplete_writer": "e99dd461ffa1757ddf2bb45b9fd75f358bd3b9df",
+    "contract": "2908527ae9a1d7cc0cca5fb91b728436333e411f",
+    "cause": "Legacy startup combined repository and source discovery with a polling loop of up to 18 collection checks. Both dynamically resolved source calls failed and the scheduled orchestration hit its call ceiling. Exact call that crossed the limit is unavailable.",
+    "fallback": "Fresh native source calls opened dated school, comparison and operator pages outside startup. Morning scheduled follow-up had independently recorded secondary sources. Morning manual and earlier component tests did not prove afternoon natural execution."
+  },
+  "tests": {
+    "scheduled_replays": [
+      [
+        "EVENING_AVAILABILITY",
+        [
+          "peek",
+          "create",
+          "readback"
+        ],
+        "Open native research in a fresh tool call. Retrieve the collection by this startup commit in a separate call."
+      ],
+      [
+        "WEEKLY_QA",
+        [
+          "peek",
+          "create",
+          "readback"
+        ],
+        "Open native research in a fresh tool call. Retrieve the collection by this startup commit in a separate call."
+      ],
+      [
+        "MARKET_MONITOR",
+        [
+          "peek",
+          "create",
+          "readback"
+        ],
+        "Open native research in a fresh tool call. Retrieve the collection by this startup commit in a separate call."
+      ]
+    ],
+    "health": {
+      "candidate": "isolated writes; actual scheduler observations and verified tree",
+      "slots": 6,
+      "seasonal": 2,
+      "batches": [
+        6,
+        1,
+        2
+      ],
+      "prior_io_attempts": 32
+    },
+    "negative": {
+      "method": "Isolated local replay with real afternoon source errors plus injected exhaustion of native search and direct open. Pinned JS incomplete writer generated candidate and READY; repository Python accept_ready independently validated saved fixture bytes. Network and repository writes replaced by isolated fixture storage.",
+      "roles": [
+        "MARKET_MONITOR",
+        "EVENING_AVAILABILITY",
+        "WEEKLY_QA"
+      ],
+      "result": "All three RUN_INCOMPLETE with exact research gaps, retry idempotent, pending publication request blocked a competing terminal."
+    },
+    "positive": {
+      "mode": "Manual production entry and writer; both in-starter searches unavailable. Scheduled branch additionally exercised with run-history fixtures and isolated writes.",
+      "run": "CFB_MARKET_MONITOR_20261208T212846Z_MANUAL",
+      "collector": 48165643184,
+      "request_commit": "9b27db0f48455df70127a4a186589153993203d0",
+      "workflow": 48165883396,
+      "closure": {
+        "path": "evidence/run_receipts/CFB_MARKET_MONITOR_20261208T212846Z_MANUAL_RUN_CLOSURE.json",
+        "blob": "99d2deeb50d54feef4cd9031daedb168053229b4",
+        "classification": "RUN_PASS"
+      },
+      "outputs": {
+        "companion": {
+          "blob": "e7646ed8d9a76f72c08a3c16732970a073bef8ba",
+          "path": "evidence/operational/CFB_MARKET_MONITOR_20261208T212846Z_MANUAL_BOWL_CARD.md"
+        },
+        "decision": {
+          "blob": "ecd9081eb5cf50fd463ad5a434de8015df9731b4",
+          "path": "evidence/operational/CFB_DECISION_WAIT_LEDGER.md"
+        },
+        "handoff": {
+          "blob": "e7a676b8b3f5928929dbd3c8250f7011701c5653",
+          "path": "evidence/operational/CFB_MARKET_MONITOR_20261208T212846Z_MANUAL_MONITOR_HANDOFF.md"
+        },
+        "index": {
+          "blob": "4b211a4d96746964291e15b708af5eced33d5610",
+          "path": "evidence/CFB_ENGINE_CURRENT_RECOVERY_INDEX_v1_321.md"
+        },
+        "market": {
+          "blob": "dca185e7695232327a2a0b02e041e3e715a4ce94",
+          "path": "evidence/operational/CFB_MARKET_MONITOR_STATE.md"
+        },
+        "review": {
+          "blob": "7087142b5e4cfbb3a1cd2ed6d359d42b4cd0fe5c",
+          "path": "evidence/operational/CFB_MARKET_MONITOR_20261208T212846Z_MANUAL_REVIEW.md"
+        },
+        "sheet": {
+          "blob": "05188fad2889b459498f9063ffeb04ca8d18741e",
+          "path": "evidence/operational/CFB_WEEK15_HOT_SHEET_2026-12-08_1530CT.md"
+        },
+        "source": {
+          "blob": "41330c90c8a02c4458b8c831e83f04ec22f6d6e9",
+          "path": "evidence/operational/CFB_MARKET_MONITOR_20261208T212846Z_MANUAL_CBS_CAPTURE.md"
+        }
+      },
+      "readback": "Eight output blob identities checked; four active reader pointer bindings checked plus sheet, downstream handoff and companion contents."
+    }
+  },
+  "tasks": [
+    {
+      "title": "CFB Engine Health Rebuilt",
+      "task_id": "6ae76df2ece4819197f91fb10076dea7",
+      "next": "2026-12-08T16:30:00-06:00",
+      "settings_verified": true,
+      "last_run": "2a86f42d-2b74-8321-9ecd-d686df9c194a"
+    },
+    {
+      "title": "CFB Evening Availability Rebuilt",
+      "task_id": "6ae76df60e0c819182e2cfab1b83846a",
+      "next": "2026-12-09T19:30:00-06:00",
+      "settings_verified": true,
+      "last_run": "850ce544-c570-8328-9e3c-807b78e3fdbc"
+    },
+    {
+      "title": "CFB Weekly Engine QA Rebuilt",
+      "task_id": "6ae76c7a6d38819190b5cae3bdd6cc53",
+      "next": "2026-12-12T09:00:00-06:00",
+      "settings_verified": true,
+      "last_run": "62de5840-5578-832d-aed8-b7be5be673c6"
+    },
+    {
+      "title": "CFB Market Monitor Rebuilt",
+      "task_id": "6ae766e788d881919726d0eeb44450dd",
+      "next": "2026-12-09T07:00:00-06:00",
+      "settings_verified": true,
+      "last_run": "c09e2333-9ba0-8327-baef-943ab5dd339d"
+    }
+  ],
+  "unattended_acceptance": "Pending each next natural invocation. No schedule changed. No natural delivery credit for this recovery."
+}
