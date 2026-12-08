@@ -61417,3 +61417,33 @@ All remaining 60 governed games retain their recorded reconciliation deadlines a
   ]
 }
 ```
+
+```cfb-week15-source-v1
+{
+  "path": "evidence/operational/CFB_MARKET_MONITOR_20261208T212846Z_MANUAL_CBS_CAPTURE.md",
+  "blob": "41330c90c8a02c4458b8c831e83f04ec22f6d6e9",
+  "recovered_by": "2026-12-08T21:30:20.184654+00:00"
+}
+```
+
+```cfb-week15-decision-v1
+{
+  "schema": "CFB_NEUTRAL_WEEKLY_DECISION_PRESENTATION_V2",
+  "cycle_id": "CFB_MARKET_MONITOR_20261208T213038Z",
+  "as_of_utc": "2026-12-08T21:30:38.230419+00:00",
+  "rows": [
+    {
+      "game_id": "401862844",
+      "state": "PASS",
+      "reason": "No wager at reviewed prices. Nine drives each at two points per drive gives 36; one field goal reverses Army +1.50 projected margin. Revisit only on material pregame personnel, pace or price evidence before Friday 13 CT.",
+      "reconciliation_utc": null,
+      "planning_cutoff_utc": null,
+      "cutoff_authority": "UNVERIFIED",
+      "acceptable_number": null,
+      "execution_window": null,
+      "state_recorded_at_utc": "2026-12-07T20:53:50.622110+00:00",
+      "state_evidence": "CFB_MARKET_MONITOR_20261207T205350Z"
+    }
+  ]
+}
+```

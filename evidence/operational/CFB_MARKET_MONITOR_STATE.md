@@ -219012,3 +219012,70 @@ No acceptable number or price was earned, no wager or trip was authorized, and n
   ]
 }
 ```
+
+```cfb-week15-source-v1
+{
+  "path": "evidence/operational/CFB_MARKET_MONITOR_20261208T212846Z_MANUAL_CBS_CAPTURE.md",
+  "blob": "41330c90c8a02c4458b8c831e83f04ec22f6d6e9",
+  "recovered_by": "2026-12-08T21:30:20.184654+00:00"
+}
+```
+
+```cfb-week15-market-v1
+{
+  "schema": "CFB_NEUTRAL_WEEKLY_MARKET_PRESENTATION_V2",
+  "cycle_id": "CFB_MARKET_MONITOR_20261208T213038Z",
+  "as_of_utc": "2026-12-08T21:30:38.230419+00:00",
+  "rows": [
+    {
+      "game_id": "401862844",
+      "first": {
+        "book": "CBS Sports multi-book display",
+        "source_type": "UNIDENTIFIED_MIXED_BOOK_FALLBACK",
+        "source_url": "https://www.cbssports.com/college-football/odds/FBS/2026/regular/week-15/",
+        "event_id": "EVENT_ID_UNAVAILABLE",
+        "retrieved_at": "2026-12-07T20:04:59Z",
+        "retrieval_precision": "RECOVERED_BY",
+        "offer_updated_at": null,
+        "execution": "UNVERIFIED",
+        "away_spread": -1.5,
+        "away_spread_price": 100,
+        "home_spread": 1.5,
+        "home_spread_price": -116,
+        "away_ml": -110,
+        "home_ml": -108,
+        "over_total": 36.5,
+        "over_price": -116,
+        "under_total": 36.5,
+        "under_price": 100
+      },
+      "current": {
+        "book": "CBS Sports multi-book display",
+        "source_type": "UNIDENTIFIED_MIXED_BOOK_FALLBACK",
+        "source_url": "https://www.cbssports.com/college-football/odds/FBS/2026/regular/week-15/",
+        "event_id": "EVENT_ID_UNAVAILABLE",
+        "retrieved_at": "2026-12-08T21:30:20.184654+00:00",
+        "retrieval_precision": "RECOVERED_BY",
+        "offer_updated_at": null,
+        "execution": "UNVERIFIED",
+        "away_spread": -1.5,
+        "away_spread_price": -114,
+        "home_spread": 2.5,
+        "home_spread_price": -115,
+        "away_ml": -122,
+        "home_ml": 105,
+        "over_total": 37.5,
+        "over_price": -102,
+        "under_total": 37.5,
+        "under_price": -116
+      },
+      "current_availability": "AVAILABLE",
+      "retained": null,
+      "diagnostic": null,
+      "kickoff_utc": "2026-12-12T20:00:00Z",
+      "kickoff_source_url": "https://www.cbssports.com/college-football/schedule/FBS/2026/regular/15/",
+      "kickoff_status": "QUALIFIED"
+    }
+  ]
+}
+```
