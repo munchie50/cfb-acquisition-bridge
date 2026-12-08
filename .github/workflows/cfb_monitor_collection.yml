@@ -137,6 +137,9 @@ jobs:
           }
           (proof / 'receipt.json').write_text(json.dumps(receipt, indent=2) + '\n')
           print(json.dumps(receipt))
+          print("CFB_REVIEW_INPUT="+json.dumps(dict(capture_blob=gate.blob(capture),capture=capture,
+                source=manifest["recovered_by"],run=manifest["run_id"],attempt=manifest["run_attempt"],
+                head=manifest["producer_head"],profile=profile.name,decision_rows=rows)))
           PY
           echo 'Read-only preflight draft compiled and audited with retained decisions' >> "$GITHUB_STEP_SUMMARY"
       - uses: actions/upload-artifact@v4
@@ -196,6 +199,10 @@ jobs:
         with:
           name: cfb-monitor-preflight-${{ github.run_id }}-${{ github.run_attempt }}
           path: ${{ runner.temp }}/preflight
+      - uses: actions/setup-python@v5
+        if: steps.request.outputs.path != ''
+        with:
+          python-version: '3.12'
       - name: Compile, audit and deliver reviewed decision
         if: steps.request.outputs.path != ''
         env:
