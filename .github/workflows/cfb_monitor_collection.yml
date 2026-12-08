@@ -8,10 +8,11 @@ on:
       timezone: America/Chicago
   workflow_dispatch:
   push:
-    branches: [main]
+    branches: [main, cfb-monitor-dec8-delivery]
     paths:
       - 'evidence/run_receipts/CFB_MARKET_MONITOR_*RUN_STARTED.*'
       - 'evidence/run_receipts/CFB_EVENING_AVAILABILITY_*RUN_STARTED.*'
+      - 'evidence/run_receipts/CFB_MARKET_MONITOR_*_PUBLICATION_REQUEST*.json'
       - '.github/workflows/cfb_monitor_collection.yml'
       - 'scripts/cfb_monitor_collection.py'
       - 'scripts/cfb_week*_publication.py'
@@ -161,3 +162,46 @@ jobs:
           message="Optional preflight incomplete (verify=$SOURCE_OUTCOME, compile=$COMPILE_OUTCOME, upload=$UPLOAD_OUTCOME). Collection upload succeeded."
           echo "::warning::$message"
           echo "$message" >> "$GITHUB_STEP_SUMMARY"
+
+  publish-reviewed:
+    needs: collect
+    if: github.event_name == 'push'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: write
+      actions: read
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Locate reviewed Market Monitor request
+        id: request
+        env:
+          BEFORE: ${{ github.event.before }}
+        run: |
+          requests=$(git diff --diff-filter=A --name-only "$BEFORE" "$GITHUB_SHA" -- 'evidence/run_receipts/CFB_MARKET_MONITOR_*_PUBLICATION_REQUEST*.json')
+          if [[ -n "$requests" ]]; then
+            [[ $(wc -l <<< "$requests") == 1 ]]
+            [[ "$requests" =~ ^evidence/run_receipts/CFB_MARKET_MONITOR_[A-Za-z0-9_]+_PUBLICATION_REQUEST[A-Za-z0-9_]*\.json$ ]]
+            echo "path=$requests" >> "$GITHUB_OUTPUT"
+          fi
+      - uses: actions/download-artifact@v4
+        if: steps.request.outputs.path != ''
+        with:
+          name: cfb-monitor-collection-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/collection
+      - uses: actions/download-artifact@v4
+        if: steps.request.outputs.path != ''
+        with:
+          name: cfb-monitor-preflight-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/preflight
+      - name: Compile, audit and deliver reviewed decision
+        if: steps.request.outputs.path != ''
+        env:
+          REQUEST: ${{ steps.request.outputs.path }}
+        run: |
+          python -m pip install lxml==5.4.0
+          git config user.name 'CFB Market Monitor'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          python scripts/cfb_reviewed_monitor_publication.py "$REQUEST"
