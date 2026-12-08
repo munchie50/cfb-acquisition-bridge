@@ -31,6 +31,33 @@ async function startCFB(role, tools, now = new Date()) {
       }
     }
   }
+  async function monitorCollection(commit) {
+    const root = "https://api.github.com/repos/"+repo+"/";
+    const get = async route => JSON.parse(value(await tools.mcp__codex_apps__github_fetch({url:root+route})).content);
+    for (let attempt=0; attempt<18; attempt++) {
+      const listing = await get("actions/runs?head_sha="+commit+"&per_page=40");
+      const matches = listing.workflow_runs.filter(job=>job.head_sha===commit && job.event==="push" &&
+        job.head_branch==="main" && job.path===".github/workflows/cfb_monitor_collection.yml");
+      if(matches.length>1) throw Error("Ambiguous receipt-triggered collection");
+      const job = matches[0];
+      if(job) {
+        const jobs = await get("actions/runs/"+job.id+"/jobs");
+        const collect = jobs.jobs.find(row=>row.name==="collect" && row.status==="completed");
+        if(collect) {
+          if(collect.conclusion!=="success") throw Error("Collection "+job.id+" ended "+collect.conclusion);
+          const log = value(await tools.mcp__codex_apps__github_fetch_workflow_job_logs({repo_full_name:repo,job_id:collect.id})).content;
+          const marker = log.split("\n").find(line=>/^\S+ CFB_REVIEW_INPUT=\{/.test(line));
+          if(!marker) throw Error("No verified input in collector "+job.id);
+          const input = JSON.parse(marker.slice(marker.indexOf("CFB_REVIEW_INPUT=")+17));
+          if(input.head!==commit || input.run!==job.id || input.attempt!==job.run_attempt)
+            throw Error("Collection input provenance mismatch");
+          return input;
+        }
+      }
+      if(attempt<17) await new Promise(resolve=>setTimeout(resolve,4000));
+    }
+    return {pending:true,commit,operation:"Resume receipt-triggered collection by exact head; defer READY until dependency resolves."};
+  }
   const roles = role === "HEALTH" ? Object.keys(ids) : [role];
   const gaps = [], observations = {};
   await Promise.all(roles.map(async k => {
@@ -40,7 +67,8 @@ async function startCFB(role, tools, now = new Date()) {
     } catch (e) { gaps.push(k + " scheduler lookup: " + String(e)); }
   }));
   const own = observations[role]?.last_run;
-  const active = own?.recorded_status === "in_progress" ? own : null;
+  const running = (observations[role]?.run_history?.runs ?? []).filter(row=>row.recorded_status==="in_progress");
+  const active = own?.recorded_status === "in_progress" ? own : running.length===1 ? running[0] : null;
   if (!active) gaps.push("Current scheduler invocation ID unverified");
   const clock = active?.started_at ?? now.toISOString();
   const slug = clock.replace(/[-:]/g,"").replace(/\.\d+Z$/,"Z");
@@ -167,13 +195,41 @@ async function startCFB(role, tools, now = new Date()) {
       for (let offset=0;offset<groups.length;offset+=6) {
         const batch=groups.slice(offset,offset+6);
         try {
-          const response=await tools.mcp__codex_apps__search_service_web_run({system2_search_query:batch.map(g=>({q:g.query})),n_tokens:4000});
-          if (response.isError) throw Error(JSON.stringify(response.content).slice(0,400));
-          const sources=(response.content??[]).filter(x=>x.type==="text").map(x=>x.text).join("\n");
-          if (!sources) throw Error("No usable research response");
-          const links=[...new Set(sources.match(/https?:\/\/[^\s)<>"]+/g)??[])];
-          if (!links.length) throw Error("No attributable source URLs in response");
-          review.groups.push({queries:batch,observed_at:new Date().toISOString(),source_urls:links});
+          const errors = [];
+          let links = [], provider;
+          for (const route of ["web", "firecrawl"]) {
+            try {
+              if (route === "web") {
+                const webName = (typeof ALL_TOOLS === "undefined" ? [] : ALL_TOOLS).find(t=>t.name.endsWith("search_service_web_run"))?.name ?? "mcp__codex_apps__search_service_web_run";
+                const response = await tools[webName]({
+                  system2_search_query: batch.map(g => ({q:g.query})), n_tokens:4000
+                });
+                if (response.isError) throw Error(JSON.stringify(response.content).slice(0,400));
+                const sources = (response.content ?? []).filter(x => x.type === "text").map(x => x.text).join("\n");
+                links = [...new Set(sources.match(/https?:\/\/[^\s)<>"]+/g) ?? [])];
+              } else {
+                for (const group of batch) {
+                  const searchName = (typeof ALL_TOOLS === "undefined" ? [] : ALL_TOOLS).find(t=>t.name.endsWith("firecrawl_firecrawl_search"))?.name ?? "mcp__codex_apps__firecrawl_firecrawl_search";
+                  const response = await tools[searchName]({
+                    query:group.query, objective:"Find dated public football evidence for this scheduled review", limit:4
+                  });
+                  const data = value(response);
+                  const urls = (data.data?.web ?? []).map(hit=>hit.url).filter(url=>/^https?:\/\//.test(url));
+                  if (!urls.length) throw Error("No source URLs for "+group.id);
+                  links.push(...urls);
+                }
+              }
+              if (!links.length) throw Error("No attributable sources");
+              provider = route;
+              break;
+            } catch (error) {
+              errors.push(route+": "+String(error));
+              links = [];
+            }
+          }
+          if (!provider) throw Error(errors.join(" | "));
+          review.groups.push({queries:batch,observed_at:new Date().toISOString(),provider,
+                              source_urls:[...new Set(links)],prior_errors:errors});
         } catch(e) { review.gaps.push({queries:batch,error:String(e)}); }
       }
     } catch(e) { review.gaps.push({operation:"authority and first research",error:String(e)}); }
@@ -183,7 +239,13 @@ async function startCFB(role, tools, now = new Date()) {
     const w=await create({repository_full_name:repo,path:reviewPath,content:body,branch:"main",message:"Retain "+role+" first research for "+run});
     const checked=await file(reviewPath,w.commit_sha);
     if(checked.content!==body) throw Error("First research readback mismatch");
-    return {run,path,commit:ref,blob:saved.sha,review:{path:reviewPath,blob:checked.sha},gaps:review.gaps};
+    const result = {run,path,commit:ref,blob:saved.sha,review:{path:reviewPath,blob:checked.sha},gaps:review.gaps};
+    if(role==="MARKET_MONITOR") {
+      result.publication_contract="evidence/scheduler_qa/CFB_SCHEDULED_HANDOFF.md";
+      try { result.collection = await monitorCollection(ref); }
+      catch(error) { result.collection = {commit:ref,error:String(error)}; }
+    }
+    return result;
   }
   return {run,path,commit:ref,blob:saved.sha,gaps};
 }
