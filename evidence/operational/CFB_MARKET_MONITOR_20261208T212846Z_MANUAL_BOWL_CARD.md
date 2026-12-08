@@ -1,0 +1,11 @@
+# Opening bowl trip • Dec 8 afternoon
+
+CFB_MARKET_MONITOR_20261208T212846Z_MANUAL. Retrieved 2026-12-08T21:29:49.348Z. Zero active singles and zero eligible parlay legs. Retain the Dec 14 7 a.m. CT review or earlier on material news. No extra trip.
+
+**Frisco.** Buffalo +11.5 −112 remains expired. The opened comparison showed +11.5 −112, Buffalo ML +340, North Texas −11.5 −108 / −440, over 57.5 −118 and under 57.5 −102. Its feed clock was 04:45 ET. The later 09:14 CT comparison supported +11.5 and 57.5. No fresh local execution quote. Buffalo lists Jason Wright and Messiah Burch as statistical leaders. The bowl announcement and game center do not establish their snap plans or offensive line continuity. North Texas used James Tyre in the title game; bowl starter and Tayven Jackson's status remain unresolved. That uncertainty can consume the original 9.97-point spread cushion. No renewal on the old price, moneyline or total.
+
+**Salute to Veterans.** DraftKings Network showed Kennesaw +7 −110 / +220, Tulsa −7 −110 / −270 and both sides of 53.5 −110. Tulsa S0 by 7.45, total 55.01. Neither spread nor over survives a field goal of model error. The priced moneyline requires about 73% against 64% S0. Watch without a bet.
+
+**San Juan.** DraftKings Network showed Fresno −6 −110 / −218 and South Alabama +6 −110 / +180. A comparison board reversed the favorite; the operator display resolves which side was quoted. The operator page did not show a priced total. S0 Fresno by 2.94, total 55.63. Keep South Alabama on watch for a priced +7.5 with verified rushing-unit continuity; +6 has only a field goal of cushion. Neither moneyline nor the roughly 55.5 total earned a play.
+
+[Buffalo game center](https://ubbulls.com/game-center/8599) · [Buffalo announcement](https://ubbulls.com/news/2026/12/6/football-bulls-to-play-north-texas-in-frisco-bowl) · [Quarterback reporting](https://littleelm.city/article/little-elm-daily-sports-column-2026-12-07) · [Frisco comparison](https://linesmart.app/ncaaf/games/buffalo-bulls-at-north-texas-mean-green-2026-12-15/) · [Book comparisons](https://thirdanddata.com/matchups) · [DraftKings Network](https://dknetwork.draftkings.com/moneyline-total-spread/?tb_eg=87637)
