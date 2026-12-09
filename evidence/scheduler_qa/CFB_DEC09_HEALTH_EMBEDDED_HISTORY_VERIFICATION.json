@@ -1,0 +1,229 @@
+{
+  "natural_health": {
+    "scheduler": {
+      "id": "37f35045-1c38-832d-9252-acbba20fe84d",
+      "mode": "scheduled",
+      "scheduled_for": "2026-12-09T22:30:00Z",
+      "task_id": "6ae76df2ece4819197f91fb10076dea7"
+    },
+    "started_at": "2026-12-09T22:26:02.969061Z",
+    "completed_at": "2026-12-09T22:26:16.775933Z",
+    "original_push": "f1cc554654a3005d8cac18d87b52d4ca62bb155e",
+    "workflow": 48420188157,
+    "trigger": "automatic push",
+    "started": "22:26:13Z",
+    "static_gate_finished": "22:28:37Z",
+    "worker_finished": "22:28:56Z",
+    "result": {
+      "ref": "main",
+      "path": "evidence/run_receipts/CFB_HEALTH_20261209_1630CT_STARTUP_ONLY_RUN_CLOSURE.json",
+      "blob": "0477c8fd788c14dd26d75d863d740add2423224e"
+    },
+    "intervention": "none"
+  },
+  "manual": {
+    "observation": {
+      "actor": "Manual recovery by Codex at user request",
+      "observed_at": "2026-12-09T22:30:52.144Z",
+      "original_scheduler_run": "37f35045-1c38-832d-9252-acbba20fe84d",
+      "automatic_before_intervention": "5036fb00 startup-only RUN_INCOMPLETE"
+    },
+    "commit": "a8ee1d57f3f6891f02540fa52b4f39d477af5e10",
+    "worker_trigger": "automatic push of manually supplied scheduler observation",
+    "workflow": 48421030549,
+    "closure": {
+      "ref": "main",
+      "path": "evidence/run_receipts/CFB_HEALTH_20261209_1630CT_RUN_CLOSURE.json",
+      "blob": "63d160d297b389950ec311da7b54c8664088247d"
+    },
+    "outputs_verified": [
+      "findings",
+      "terminal candidate",
+      "closure",
+      "four ledger bindings",
+      "selected publication",
+      "timing",
+      "two Monitor slots"
+    ],
+    "monitor_slots": [
+      [
+        "2026-12-09T07:00:00-06:00",
+        "78cd91e8-b42c-8327-8ca4-6365bbde6517",
+        "scheduler record recovered; natural delivery requires matched owned output and closure"
+      ],
+      [
+        "2026-12-09T13:00:00-06:00",
+        "2ce11d00-8ec8-832d-8d65-82ce85a6d170",
+        "scheduler record recovered; natural delivery requires matched owned output and closure"
+      ]
+    ],
+    "manual_monitor_closures": [
+      "f629d7fa16be195622c4781951ea250ce599b283",
+      "ad22b9365b0d5401432f6aa3cf8d3c5a1acadcd8"
+    ],
+    "gaps": [
+      "2026-12-09T07:00:00-06:00 scheduler record recovered; natural delivery requires matched owned output and closure",
+      "2026-12-09T13:00:00-06:00 scheduler record recovered; natural delivery requires matched owned output and closure",
+      "Historical coverage watermark retained per 27c9f0bc and Dec 7 manual recovery 69c1509c: Oct 9 Monitor terminal/rejection trace, Oct 10 QA artifact and terminal, Kansas–Oklahoma State printed-clock timezone."
+    ]
+  },
+  "tests": {
+    "isolated_branch": "cfb-health-observation-dec9",
+    "producer": "Manually initiated isolated replay and live history reads; replay of original startup clock; no producer operation after creation required for closure",
+    "normal": {
+      "path": "evidence/run_receipts/CFB_HEALTH_20261209_1630CT_REPLAY_GATED_RUN_CLOSURE.json",
+      "blob": "0cadeed403cddcaaa863b38e084d5c6dbf60ae6f",
+      "workflow": {
+        "attempt": 1,
+        "head": "f7c5926ebce7b073deb3639005cc787ddef76a83",
+        "run": 48421491437,
+        "status": "success"
+      },
+      "match": {
+        "monitor_slots": true,
+        "ledgers": true,
+        "decision_timeliness": false,
+        "selected_sheet": true,
+        "historical_counts": true,
+        "seasonal_handoffs": true,
+        "health_scheduler": true,
+        "gaps": true
+      }
+    },
+    "comparison_delta": [
+      [
+        "timeliness.as_of",
+        "2026-12-09T16:30:52-06:00",
+        "2026-12-09T16:33:27-06:00"
+      ]
+    ],
+    "duplicate": {
+      "startup": {
+        "ref": "cfb-health-observation-dec9",
+        "path": "evidence/run_receipts/CFB_HEALTH_20261209_1630CT_REPLAY_RUN_STARTED.json",
+        "blob": "4f54a81556822979b1c90a54134fc43e6cb3908a"
+      },
+      "original_timestamp_preserved": true,
+      "second_trigger": false
+    },
+    "unavailable": {
+      "test": "Weekly QA lookup pointed at nonexistent task in isolated connector adapter. Other three actual histories recovered. Real connector unavailability was confined to test lookup.",
+      "closure": {
+        "ref": "cfb-health-observation-dec9",
+        "path": "evidence/run_receipts/CFB_HEALTH_20261209_1630CT_REPLAY_MISSING_PARTIAL_HISTORY_RUN_CLOSURE.json",
+        "blob": "5ae5bbd531bebf2aa5dedf6c37bd2e29fb42d1ff"
+      }
+    },
+    "first_test_gate": "Candidate initially used main-only ancestry check. Corrected branch-only pin to accepted merge base, reran through full production static gate.",
+    "independent_delivery": {
+      "path": "evidence/run_receipts/CFB_HEALTH_20261209_1630CT_REPLAY_VERIFIED_DELIVERY_VERIFICATION.json",
+      "blob": "e4ec4050e0c797b7aeb87e380cd6fe7bc2df43ae",
+      "record": {
+        "active_scheduler_matched_at_start": false,
+        "classification": "RUN_INCOMPLETE",
+        "closure": {
+          "blob": "33021652239e0b86a18bc91381336a5d0c7ca4a6",
+          "path": "evidence/run_receipts/CFB_HEALTH_20261209_1630CT_REPLAY_VERIFIED_RUN_CLOSURE.json"
+        },
+        "complete_audit_from_first_write": true,
+        "missing_roles": [],
+        "natural_delivery_verified": false,
+        "run": "CFB_HEALTH_20261209_1630CT_REPLAY_VERIFIED",
+        "scheduler": {
+          "id": "37f35045-1c38-832d-9252-acbba20fe84d",
+          "mode": "scheduled",
+          "scheduled_for": "2026-12-09T22:30:00Z",
+          "task_id": "6ae76df2ece4819197f91fb10076dea7"
+        },
+        "startup": {
+          "blob": "8a9fef9afb897bbb4bf318892a55932851b62022",
+          "commit": "9a08a4e1351d7a2a3534ae78e0b82d62f16f28c9",
+          "path": "evidence/run_receipts/CFB_HEALTH_20261209_1630CT_REPLAY_VERIFIED_RUN_STARTED.json"
+        },
+        "trigger": "startup push",
+        "workflow": 48422250463
+      }
+    },
+    "partial_delivery": {
+      "path": "evidence/run_receipts/CFB_HEALTH_20261209_1630CT_REPLAY_VERIFIED_MISSING_PARTIAL_HISTORY_DELIVERY_VERIFICATION.json",
+      "blob": "418f76f3b36a155a8842468a05fc0b2a446be433",
+      "workflow": 48422327608
+    },
+    "late_observation": {
+      "path": "evidence/run_receipts/CFB_HEALTH_20261209_1630CT_REPLAY_MISSING_RUN_CLOSURE.json",
+      "blob": "81483cfd3d341bfe881770701e429dd4b2738484",
+      "workflow": 48422331546,
+      "trigger": "automatic push of manually supplied test recovery observation; original partial preserved"
+    }
+  },
+  "activation": {
+    "worker": {
+      "commit_sha": "d1cd411115a5dc5e7eba5c2b1910ab16086d7d0e",
+      "content_sha": "ba3edde3a75ebaa854bc1109d2b946bdc8f6c8a1"
+    },
+    "live_health_updated_at": "2026-12-09T22:36:39.027461+00:00",
+    "rollback": "9db26266c809c15ad9cc6b1267d9101cdad15c40",
+    "schedules": {
+      "HEALTH": {
+        "schedule": true,
+        "model": true,
+        "enabled": true,
+        "prompt_expected": true,
+        "starter": "inline",
+        "next": "2026-12-10T16:30:00-06:00"
+      },
+      "MARKET_MONITOR": {
+        "schedule": true,
+        "model": true,
+        "enabled": true,
+        "prompt_expected": true,
+        "starter": true,
+        "next": "2026-12-10T07:00:00-06:00"
+      },
+      "EVENING_AVAILABILITY": {
+        "schedule": true,
+        "model": true,
+        "enabled": true,
+        "prompt_expected": true,
+        "starter": true,
+        "next": "2026-12-09T19:30:00-06:00"
+      },
+      "WEEKLY_QA": {
+        "schedule": true,
+        "model": true,
+        "enabled": true,
+        "prompt_expected": true,
+        "starter": true,
+        "next": "2026-12-12T09:00:00-06:00"
+      }
+    },
+    "main_regression": 48422044652,
+    "independent_verifier": {
+      "commit_sha": "d9a90e55d06007723abd0a558491a4519352b3cd",
+      "content_sha": "982770ba6210889e57b321008274c8dde25b8500"
+    },
+    "verified_installed_files": [
+      {
+        "path": "scripts/cfb_verify_health_delivery.py",
+        "blob": "f747ab7ed6fb33b5a4607a2696fa1c3e5e68b968"
+      },
+      {
+        "path": ".github/workflows/cfb_qa_hot_sheet_kickoff_section_static_gate.yml",
+        "blob": "982770ba6210889e57b321008274c8dde25b8500"
+      },
+      {
+        "path": "scripts/cfb_health_handoff.py",
+        "blob": "ba3edde3a75ebaa854bc1109d2b946bdc8f6c8a1"
+      }
+    ]
+  },
+  "roles": {
+    "MARKET_MONITOR": "Dec 9 original 7 and 13 CT scheduler results lack natural review and publication. Manual reviewed deliveries verified separately. Receipt filename defect already fixed at 3d98b6fc and tested at 48380750253. Source worker at 48379088536 cannot independently originate all qualitative football decisions. Prior forced exit 48378108148. Residual early-exit exposure remains open.",
+    "EVENING_AVAILABILITY": "Most recent natural Dec 4 evening exited early before current release. Current live prompt uses receipt-owned worker. Forced-exit handoff and terminal tested by push 48380076424. Next natural slot Dec 9 19:30 CT.",
+    "WEEKLY_QA": "Most recent natural Dec 6 exited early before current release. Current live prompt uses receipt-owned worker. Forced exit 48378357383 and official replay 48380399445. Missing Saturday natural Monitor proof remains a gap; next natural slot Dec 12 09:00 CT."
+  },
+  "next": "Dec 10 16:30 America/Chicago. A future natural delivery can be accepted only on its actual matched scheduler run and canonical output. No manual dispatch for production Health or other production tasks.",
+  "sighting": "The per-commit workflow helper returned an empty array even after the run had finished. The Actions runs endpoint filtered by head SHA and the bound findings both independently identify push run 48420188157. The underlying reason for the helper discrepancy is unknown.",
+  "as_of": "2026-12-09T22:41:52.864Z",
+  "next_verification_path": "evidence/run_receipts/CFB_HEALTH_20261210_1630CT_DELIVERY_VERIFICATION.json"
+}
