@@ -1,0 +1,32 @@
+{
+  "as_of": "2026-12-09T18:31:20.713Z",
+  "original_run": "CFB_MARKET_MONITOR_20261209T130033Z_NO_SCHED_ID",
+  "task": "6ae766e788d881919726d0eeb44450dd",
+  "scheduler": {
+    "id": "78cd91e8-b42c-8327-8ca4-6365bbde6517",
+    "recorded_status": "completed",
+    "scheduled_for": "2026-12-09T13:00:00Z",
+    "started_at": "2026-12-09T13:00:32.710699Z",
+    "completed_at": "2026-12-09T13:00:53.116798Z",
+    "chat_ref": {
+      "type": "chatgpt",
+      "id": "6ae76939-5964-83ea-bb3c-d67cbe383a22"
+    }
+  },
+  "matched_result_id": "78cd91e8-b42c-8327-8ca4-6365bbde6517",
+  "receipt": {
+    "path": "evidence/run_receipts/CFB_MARKET_MONITOR_20261209T130033Z_NO_SCHED_ID_RUN_STARTED.json",
+    "blob": "9f208ca39ffbceb37cb59bcbd573ad483874f6a1",
+    "commit": "68d626cbd5b4394964211e6e0028a49cd3aa5b91"
+  },
+  "basis": "The same scheduler result linked the exact startup commit, receipt path and blob. The original receipt used NO_SCHED_ID. Original trigger remains scheduled and incomplete.",
+  "natural_delivery_credit": false,
+  "manual_delivery": "CFB_MARKET_MONITOR_20261209T181758Z_MANUAL",
+  "verified_manual_closure": {
+    "attempt": 1,
+    "basis": "Independent saved publication audit and reader pointer readback",
+    "head": "d232218211e46deaf8b043b3a0a55af923c0211a",
+    "run": 48372548424,
+    "status": "success"
+  }
+}
