@@ -448,3 +448,7 @@ jobs:
           GH_TOKEN: ${{ github.token }}
           AUDIT_STATUS: ${{ needs.static-gate.result }}
         run: python scripts/cfb_health_handoff.py
+      - name: Verify Health delivery against the original push and scheduler observation
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python scripts/cfb_verify_health_delivery.py
