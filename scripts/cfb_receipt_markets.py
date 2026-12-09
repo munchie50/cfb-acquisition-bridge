@@ -29,6 +29,10 @@ def six(quote, margin, total, win):
     return results
 
 
+def stages_fixture(pair, companion):
+    return all(team in companion or (team.endswith(" State") and team[:-6] in companion) for team in pair)
+
+
 def bowl_offers(companion):
     archive = json.loads((BOWL/"opening_markets.json").read_text())
     with (BOWL/"challenger_b_2026_refresh_fair_predictions_v1_246.csv").open() as f:
@@ -39,7 +43,7 @@ def bowl_offers(companion):
         fields = [x.strip() for x in line.strip("|").split("|")]
         if len(fields)!=7 or " / " not in fields[-1] or " vs. " not in fields[3]:
             continue
-        if not all(t in companion for t in fields[3].split(" vs. ")):
+        if not stages_fixture(fields[3].split(" vs. "), companion):
             continue
         cbs_id, game = fields[-1].split(" / ")
         model = models[game]
