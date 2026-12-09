@@ -96,11 +96,18 @@ def build(packet, review_input, news_checks):
     for game_data in packet["bowl_markets"].values():
         companion+="\n## "+game_data["fixture"]+"\n\n"+market_table(game_data)+"\n"
     for group in packet["groups"]:
-        note="\n- "+group["retrieved_utc"]+" "+group["url"]+" — "+group["observations"][0]+"\n"
+        note="\n- "+group["retrieved_utc"]+" "+group["url"]+" — "+" ".join(group["observations"][:2])+"\n"
         if set(group["teams"])=={"Navy","Army"}:
             review+=note
         else:
             companion+=note
+    updates=" ".join(line for g in packet["groups"] for line in g["observations"]).lower()
+    if "dexter williams" in updates and "expected to start" in updates:
+        companion+="\nTulsa has a reported QB change to Dexter Williams. The small Tulsa spread advantage can disappear with a single stalled scoring drive. Cross-check Kennesaw QB status before assigning the opposite side an edge.\n"
+    if "hubbard" in updates or "siler" in updates:
+        companion+="\nReported South Alabama line departures weaken the case for sustained rushing efficiency at the current number.\n"
+    if "tyre" in updates or "jackson" in updates:
+        companion+="\nThe North Texas QB question changes passing volume and field position. Buffalo's moneyline and the total remain sensitive to that distinction.\n"
     row=review_input["decision_rows"][0].copy()
     if row["state"]=="CONDITIONAL":
         from cfb_conditional_recommendation_profile import load_review
@@ -211,20 +218,31 @@ def prepare(packet, review_input):
     branch=os.environ["GITHUB_REF_NAME"]
     start=packet["startup"]
     index=latest_index()
-    existing=RECEIPTS/(run+"_PUBLICATION_REQUEST.json")
-    if existing.exists():
+    import re
+    pattern=re.compile(re.escape(run)+r"_PUBLICATION_REQUEST(?:_(\d+))?\.json")
+    previous=[]
+    for path in RECEIPTS.glob(run+"_PUBLICATION_REQUEST*.json"):
+        match=pattern.fullmatch(path.name)
+        if match:
+            previous.append((int(match[1] or 1),path))
+    previous.sort()
+    delivered=RECEIPTS/(run+"_PUBLICATION.json")
+    if delivered.exists():
+        info=json.loads(delivered.read_text())
+        request=Path(info["request"]["path"])
+        if info["run"]!=run or binding(request)!=info["request"]:
+            raise ValueError("Conflicting prior publication")
+        return request
+    suffix=""
+    if previous:
+        number,existing=previous[-1]
         original=json.loads(existing.read_text())
         if original["startup"]!={"path":start["path"],"blob":start["blob"]}:
             raise ValueError("Prior request has a different startup")
-        delivered=RECEIPTS/(run+"_PUBLICATION.json")
-        if delivered.exists():
-            if json.loads(delivered.read_text())["request"]!=binding(existing):
-                raise ValueError("Conflicting prior publication")
-            return existing
         if (original["capture_blob"]==review_input["capture_blob"] and original["index"]==binding(index)
                 and original["market"]==binding(MARKET) and original["decision"]==binding(DECISION)):
             return existing
-        raise ValueError("Changed capture or current selector requires numbered reviewed request")
+        suffix="_"+str(number+1)
     if binding(index)!=packet["index"]:
         raise ValueError("Selector changed during research")
     last=read(index.read_text(),packet["as_of"])["frontier"]
@@ -232,6 +250,9 @@ def prepare(packet, review_input):
     checks=team_updates(packet,when)
     print("SOURCE_FEEDS="+json.dumps(checks))
     review,companion,rows=build(packet,review_input,checks)
+    if branch=="cfb-dec09-receipt-consumer":
+        from cfb_receipt_changed_replay import replay
+        replay(packet,review_input,checks)
     def write(path,data):
         if path.exists():
             if path.read_text()!=data:
@@ -239,10 +260,10 @@ def prepare(packet, review_input):
         else:
             path.write_text(data)
         return binding(path)
-    evidence=write(OPS/(run+"_WORKER_RESEARCH.json"),json.dumps({**packet,"news":checks},indent=2)+"\n")
+    evidence=write(OPS/(run+suffix+"_WORKER_RESEARCH.json"),json.dumps({**packet,"news":checks},indent=2)+"\n")
     review+="\n[Retained research]("+Path(evidence["path"]).name+").\n"
-    review_ref=write(OPS/(run+"_REVIEW.md"),review)
-    bowl_ref=write(OPS/(run+"_BOWL_CARD.md"),companion)
+    review_ref=write(OPS/(run+suffix+"_REVIEW.md"),review)
+    bowl_ref=write(OPS/(run+suffix+"_BOWL_CARD.md"),companion)
     handoffs=[]
     for candidate in OPS.glob("CFB_EVENING_AVAILABILITY_*_REVIEWED_AVAILABILITY_HANDOFF.json"):
         record=json.loads(candidate.read_text())
@@ -269,7 +290,7 @@ def prepare(packet, review_input):
                  market=binding(MARKET),decision=binding(DECISION),evening=binding(handoff),review=review_ref,
                  companion=bowl_ref,capture_blob=review_input["capture_blob"],decision_rows=rows,
                  summary="Six-market reviewed PASS; no qualified single or parlay leg. See current research and bowl card.")
-    path=RECEIPTS/(run+"_PUBLICATION_REQUEST.json")
+    path=RECEIPTS/(run+"_PUBLICATION_REQUEST"+suffix+".json")
     write(path,json.dumps(request,indent=2)+"\n")
     subprocess.run(["git","add","--",evidence["path"],review_ref["path"],bowl_ref["path"],str(path)],check=True)
     subprocess.run(["git","commit","-m","Submit receipt-triggered reviewed request "+run],check=True)

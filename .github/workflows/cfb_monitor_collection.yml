@@ -252,6 +252,7 @@ jobs:
           from cfb_receipt_delivery import close, close_gap
           tmp=Path(os.environ['RUNNER_TEMP'])
           subprocess.run(['python','scripts/test_cfb_receipt_consumer.py'],check=True)
+          subprocess.run(['node','scripts/test_cfb_producer_worker_start.js'],check=True)
           packet=json.loads((tmp/'research/fixture-research.json').read_text())
           branch=os.environ['GITHUB_REF_NAME']
           subprocess.run(['git','fetch','origin',branch],check=True)

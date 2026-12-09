@@ -78,6 +78,24 @@ def inspect_source(url, teams):
     priority = re.compile(r"yards per (rush|carry|game)|quarterback|yards rushing|seconds per|possessions|out for|will (miss|start)|inactive|uncertain|wind", re.I)
     evidence.sort(key=lambda line: bool(priority.search(line)), reverse=True)
     evidence = evidence[:8]
+    if urlparse(url).hostname=="www.actionnetwork.com":
+        for heading in root.xpath("//h2|//h3"):
+            title=" ".join(heading.text_content().split())
+            if not all(team in title or team.replace(" State"," St") in title for team in teams):
+                continue
+            subsection=""
+            scoped=[]
+            for block in heading.xpath("following::h2|following::h3|following::p|following::li"):
+                if block.tag in ("h2","h3"):
+                    break
+                line=" ".join(block.text_content().split())
+                if len(line)<65 and any(t in line for t in teams) and not block.xpath(".//a"):
+                    subsection=line
+                elif re.search(r"quarterback|\bQB\b|starting [A-Z]|expected to start|offensive line|missed|hasn't played",line,re.I):
+                    scoped.append((subsection+" — " if subsection else "")+line[:260])
+            if scoped:
+                evidence=scoped[:8]
+                break
     for team in teams:
         alias=team.replace(" State"," St")
         statement=re.search(re.escape(alias)+r"(?:ate)? has no reported injuries at this time",body,re.I)
