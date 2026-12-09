@@ -77,7 +77,9 @@ def reconcile(row, week):
                 ncaa_game=matches[0][0],teams=teams,final_away_home=cbsscore,retrieved_utc=datetime.now(timezone.utc).isoformat())
     if row.get("status")=="PREDICTION":
         model=row["numeric"]
-        result["prospective_s0"]=dict(margin_error=round(home-away-float(model["pred_margin"]),5),
-                                      total_error=round(home+away-float(model["pred_total"]),5),
+        from cfb_weekly_learning_diagnostics import forecast_errors
+        margin,_,total,_=forecast_errors(float(model["pred_margin"]),float(model["pred_total"]),away,home)
+        result["prospective_s0"]=dict(margin_error=round(margin,5),
+                                      total_error=round(total,5),
                                       brier=round((int(home>away)-float(model["pred_win"]))**2,6))
     return result

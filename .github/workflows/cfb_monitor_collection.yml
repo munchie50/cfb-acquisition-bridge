@@ -254,6 +254,7 @@ jobs:
               row=next(r for r in source['rows'] if r['game_id']=='401869535')
               replay=reconcile(row,'14')
               assert replay['final_away_home']==[20,17]
+              assert replay['prospective_s0']['margin_error']==14.10204 and replay['prospective_s0']['total_error']==15.57266
               print('Archived official final verified:', replay)
           PY
 
