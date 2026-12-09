@@ -1,7 +1,7 @@
 name: CFB QA Hot Sheet Kickoff Section Static Gate
 on:
   push:
-    branches: [main, cfb-health-handoff-dec7]
+    branches: [main, cfb-health-handoff-dec7, cfb-health-observation-dec9]
     paths:
       - 'evidence/scheduler_qa/health_handoff_replay.json'
       - 'scripts/cfb_health_handoff.py'
