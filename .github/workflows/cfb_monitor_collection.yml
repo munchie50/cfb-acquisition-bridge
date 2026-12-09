@@ -249,7 +249,7 @@ jobs:
           import json, os, subprocess
           from pathlib import Path
           from cfb_receipt_monitor import prepare
-          from cfb_receipt_delivery import close
+          from cfb_receipt_delivery import close, close_gap
           tmp=Path(os.environ['RUNNER_TEMP'])
           subprocess.run(['python','scripts/test_cfb_receipt_consumer.py'],check=True)
           packet=json.loads((tmp/'research/fixture-research.json').read_text())
@@ -257,9 +257,14 @@ jobs:
           subprocess.run(['git','fetch','origin',branch],check=True)
           subprocess.run(['git','checkout','--detach','origin/'+branch],check=True)
           if packet['role']=='MARKET_MONITOR':
-              request=prepare(packet,json.loads((tmp/'preflight/review_input.json').read_text()))
-              with open(os.environ['GITHUB_OUTPUT'],'a') as out:
-                  print('path='+str(request),file=out)
+              try:
+                  request=prepare(packet,json.loads((tmp/'preflight/review_input.json').read_text()))
+              except ValueError as error:
+                  print('Unresolved Monitor review:', error)
+                  close_gap(packet,branch,error)
+              else:
+                  with open(os.environ['GITHUB_OUTPUT'],'a') as out:
+                      print('path='+str(request),file=out)
           else:
               close(packet,branch)
           PY

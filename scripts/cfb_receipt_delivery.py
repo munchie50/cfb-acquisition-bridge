@@ -110,6 +110,7 @@ def close(packet, branch):
         raise ValueError("Worker/startup identity differs")
     base={"run":run,"role":role,"startup":startup}
     packet_ref=save(OPS+run+"_WORKER_SOURCE.json",packet,branch)
+    packet=json.loads(remote(packet_ref["path"],branch))
     outputs={"review":packet_ref}
     gaps=[]
     if role=="EVENING_AVAILABILITY":
@@ -151,6 +152,11 @@ def close(packet, branch):
         outputs["findings"]=save(OPS+run+"_WORKER_WEEKLY_FINDINGS.json",report,branch)
     else:
         raise ValueError("Market Monitor uses the reviewed publication writer")
+    return terminal(base,branch,audit,outputs,gaps)
+
+
+def terminal(base,branch,audit,outputs,gaps):
+    run=base["run"]
     state="RUN_INCOMPLETE" if gaps else "RUN_PASS"
     candidate=save(RECEIPTS+run+"_TERMINAL_CANDIDATE.json",
                    {**base,"classification":state,"outputs":outputs,"gaps":gaps},branch)
@@ -160,6 +166,20 @@ def close(packet, branch):
     ref=subprocess.check_output(["git","log","-1","--format=%H","--diff-filter=A","origin/"+branch,"--",path],text=True).strip()
     subprocess.run(["git","checkout","--detach",ref],check=True)
     print("Independent closure:",accept_ready(path,ref,branch,audit))
+
+
+def close_gap(packet, branch, error):
+    run=packet["run"]
+    base={"run":run,"role":packet["role"],"startup":packet["startup"]}
+    ref=save(OPS+run+"_WORKER_SOURCE.json",packet,branch)
+    import subprocess
+    subprocess.run(["git","fetch","origin",branch],check=True)
+    pending=subprocess.check_output(["git","ls-tree","-r","--name-only","origin/"+branch,"--",RECEIPTS],text=True).splitlines()
+    if any(path.startswith(RECEIPTS+run+"_PUBLICATION_REQUEST") or path==RECEIPTS+run+"_PUBLICATION.json" for path in pending):
+        raise ValueError("A reviewed request already owns the terminal")
+    audit=dict(run=int(os.environ["GITHUB_RUN_ID"]),attempt=int(os.environ["GITHUB_RUN_ATTEMPT"]),
+               head=os.environ["GITHUB_SHA"],status="success",basis="Verified receipt and retained partial research")
+    return terminal(base,branch,audit,{"review":ref},[str(error)])
 
 
 if __name__=="__main__":

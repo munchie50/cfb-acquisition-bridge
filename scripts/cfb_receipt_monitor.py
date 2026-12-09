@@ -193,7 +193,13 @@ def team_updates(packet, last_review):
                 elif not re.search(r"tickets?|uniforms?|all.america|academic|award|fan guide|on sale",story["title"],re.I):
                     pending.append(story)
             except (ValueError,OSError,etree.ParserError) as exc:
-                pending.append({**story,"error":str(exc)})
+                # The team's dated listing itself describes a uniform design or ticket release.
+                # Retain the failed article read; a marketing link does not block independent football research.
+                admin=re.search(r"making of .*uniform|uniform reveal|tickets? (?:now )?on sale",story["title"],re.I)
+                if admin and not relevant.search(story["title"]):
+                    result["reviewed_stories"].append({**story,"basis":"Official listing identifies equipment or ticket release","article_error":str(exc)})
+                else:
+                    pending.append({**story,"error":str(exc)})
         result["needs_review"]=pending
         return result
     with ThreadPoolExecutor(max_workers=8) as pool:
@@ -205,6 +211,20 @@ def prepare(packet, review_input):
     branch=os.environ["GITHUB_REF_NAME"]
     start=packet["startup"]
     index=latest_index()
+    existing=RECEIPTS/(run+"_PUBLICATION_REQUEST.json")
+    if existing.exists():
+        original=json.loads(existing.read_text())
+        if original["startup"]!={"path":start["path"],"blob":start["blob"]}:
+            raise ValueError("Prior request has a different startup")
+        delivered=RECEIPTS/(run+"_PUBLICATION.json")
+        if delivered.exists():
+            if json.loads(delivered.read_text())["request"]!=binding(existing):
+                raise ValueError("Conflicting prior publication")
+            return existing
+        if (original["capture_blob"]==review_input["capture_blob"] and original["index"]==binding(index)
+                and original["market"]==binding(MARKET) and original["decision"]==binding(DECISION)):
+            return existing
+        raise ValueError("Changed capture or current selector requires numbered reviewed request")
     if binding(index)!=packet["index"]:
         raise ValueError("Selector changed during research")
     last=read(index.read_text(),packet["as_of"])["frontier"]
