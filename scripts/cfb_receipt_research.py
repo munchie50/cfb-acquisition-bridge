@@ -163,7 +163,7 @@ def collect(receipt, capture):
                     entries.append(pair)
         for pair in entries:
             bowl_urls = urls_of(bowl)
-            bowl_urls.append("https://www.actionnetwork.com/ncaaf/2026-college-football-bowl-news-tracker-opt-outs-transfer-portal-injuries-coaching-changes-updates/embed")
+            bowl_urls.append("https://www.actionnetwork.com/content/2026-college-football-bowl-news-tracker-opt-outs-transfer-portal-injuries-coaching-changes-updates/embed")
             for team, official in (
                 ("Buffalo","https://ubbulls.com/game-center/8599"),
                 ("North Texas","https://littleelm.city/article/little-elm-daily-sports-column-2026-12-07"),
