@@ -191,7 +191,9 @@ jobs:
           eligible=[]
           for name in names:
               r=json.loads(Path(name).read_text())
-              if r.get('role') in ('EVENING_AVAILABILITY','WEEKLY_QA') and r.get('continuation_owner')=='CFB_RECEIPT_WORKER_V1':
+              owned=r.get('role') in ('EVENING_AVAILABILITY','WEEKLY_QA') and r.get('continuation_owner')=='CFB_RECEIPT_WORKER_V1'
+              monitor=r.get('role')=='MARKET_MONITOR' and r.get('trigger') in ('scheduled','isolated')
+              if owned or monitor:
                   if not re.fullmatch(r'evidence/run_receipts/CFB_[A-Z0-9_]+_RUN_STARTED\.json',name):
                       raise ValueError('Receipt filename mismatch')
                   eligible.append(name)
@@ -239,7 +241,12 @@ jobs:
                   verified=None
           packet=collect(Path(os.environ['START']),verified)
           packet['gaps'].extend(errors)
-          close(packet,os.environ['GITHUB_REF_NAME'])
+          if packet['role']=='MARKET_MONITOR':
+              from cfb_receipt_delivery import save
+              dest='evidence/operational/'+packet['run']+'_WORKER_SOURCE.json'
+              print('Retained current Monitor evidence:',save(dest,packet,os.environ['GITHUB_REF_NAME']))
+          else:
+              close(packet,os.environ['GITHUB_REF_NAME'])
           if packet['role']=='WEEKLY_QA' and os.environ['GITHUB_REF_NAME']=='cfb-dec09-role-release':
               import json
               from cfb_receipt_outcomes import reconcile

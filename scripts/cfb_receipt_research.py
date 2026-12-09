@@ -3,6 +3,7 @@ import hashlib
 import json
 import os
 from concurrent.futures import ThreadPoolExecutor
+from functools import lru_cache
 import re
 from datetime import datetime, timezone
 from pathlib import Path
@@ -36,6 +37,7 @@ class SportRedirect(HTTPRedirectHandler):
         return super().redirect_request(req, fp, code, msg, headers, newurl)
 
 
+@lru_cache(maxsize=64)
 def fetch(url):
     parsed = urlparse(url)
     if parsed.scheme != "https" or parsed.hostname not in HOSTS:
@@ -142,7 +144,11 @@ def collect(receipt, capture):
     work = []
     for fixture in fixtures:
         pair = [fixture["away_team"], fixture["home_team"]]
-        for url in urls_of(review):
+        urls=urls_of(review)
+        if fixture["game_id"]=="401862844":
+            urls.extend(urls_of(OPS/"CFB_WEEK15_DEC07_SIX_MARKET_REVIEW.md"))
+            urls.append("https://goarmywestpoint.com/game-center/20144")
+        for url in dict.fromkeys(urls):
             if urlparse(url).hostname in HOSTS:
                 work.append((url, pair))
     calendar = OPS/"CFB_2026_27_BOWL_CALENDAR.md"
@@ -157,6 +163,7 @@ def collect(receipt, capture):
                     entries.append(pair)
         for pair in entries:
             bowl_urls = urls_of(bowl)
+            bowl_urls.append("https://www.actionnetwork.com/ncaaf/2026-college-football-bowl-news-tracker-opt-outs-transfer-portal-injuries-coaching-changes-updates/embed")
             for team, official in (
                 ("Buffalo","https://ubbulls.com/game-center/8599"),
                 ("North Texas","https://littleelm.city/article/little-elm-daily-sports-column-2026-12-07"),
@@ -167,7 +174,7 @@ def collect(receipt, capture):
                 ("Fresno State","https://gobulldogs.com/game-center/19486")):
                 if team in pair:
                     bowl_urls.append(official)
-            for url in bowl_urls:
+            for url in dict.fromkeys(bowl_urls):
                 if urlparse(url).hostname in HOSTS:
                     work.append((url,pair))
     with ThreadPoolExecutor(max_workers=6) as pool:
