@@ -11,7 +11,7 @@ from urllib.request import HTTPRedirectHandler, Request, build_opener
 
 from lxml import html
 from cfb_monitor_collection import active_profile
-from cfb_receipt_markets import bowl_offers, weekly_offers
+from cfb_receipt_markets import bowl_offers, weekly_offers, stages_fixture
 from cfb_recovery_navigation_reader import read
 from cfb_reviewed_monitor_publication import binding, latest_index
 
@@ -74,10 +74,9 @@ def inspect_source(url, teams):
                 continue
             if line[:230] not in evidence:
                 evidence.append(line[:230])
-            if len(evidence) == 8:
-                break
-        if len(evidence) == 8:
-            break
+    priority = re.compile(r"yards per (rush|carry|game)|quarterback|yards rushing|seconds per|possessions|out for|will (miss|start)|inactive|uncertain|wind", re.I)
+    evidence.sort(key=lambda line: bool(priority.search(line)), reverse=True)
+    evidence = evidence[:8]
     if not evidence:
         raise ValueError("No team-attributed football evidence in readable source")
     return dict(url=url, retrieved_utc=now(), page_sha256=hashlib.sha256(data).hexdigest(),
@@ -130,10 +129,14 @@ def collect(receipt, capture):
             if len(fields) == 7 and len(fields[0]) == 1 and " vs. " in fields[3]:
                 pair = fields[3].split(" vs. ")
                 # Only games named by the live selected bowl companion.
-                if all(re.search(r"\b"+re.escape(t)+r"\b",bowl.read_text(),re.I) for t in pair):
+                if stages_fixture(pair, bowl.read_text()):
                     entries.append(pair)
         for pair in entries:
-            for url in urls_of(bowl):
+            bowl_urls = urls_of(bowl)
+            for team, official in (("Kennesaw State","https://ksuowls.com/news/2026/12/6/football-owls-accept-invitational-to-is4s-salute-to-veterans-bowl.aspx"),):
+                if team in pair:
+                    bowl_urls.append(official)
+            for url in bowl_urls:
                 if urlparse(url).hostname in HOSTS:
                     work.append((url,pair))
     with ThreadPoolExecutor(max_workers=6) as pool:
