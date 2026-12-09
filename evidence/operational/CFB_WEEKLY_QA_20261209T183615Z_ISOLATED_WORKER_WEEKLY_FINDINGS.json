@@ -1,0 +1,50 @@
+{
+  "as_of": "2026-12-09T18:36:35.434447+00:00",
+  "gaps": [
+    "Unverified natural Saturday Monitor delivery 2026-12-05T07:00:00-06:00",
+    "Unverified natural Saturday Monitor delivery 2026-12-05T13:00:00-06:00"
+  ],
+  "report": {
+    "fixtures": {
+      "401862844": "Pregame at review clock; no official final eligible."
+    },
+    "learning_summary": "# Week 14 Weekly Beta Learning Review \u2014 Dec. 7 manual Sunday QA recovery\n\nManual Weekly QA continuation CFB_WEEKLY_QA_20261207T192813Z_MANUAL_DEC06. Sunday run 62de5840-5578-832d-aed8-b7be5be673c6 remains RUN_INCOMPLETE.\n\n## Executive state\nWeek 14 used eight accepted prospective S0 opinions and two play-by-play exclusions. This review carries that cohort forward separately from Champion FIRST_FROZEN scoring. No Champion or source acceptance change. [Approved pregame lineage](audits/CFB_WEEK14_APPROVED_PROSPECTIVE_BINDINGS_20261129.json).\n\n## Prediction assessment\nAll ten directed finals reconcile. Eight modeled rows: 6/8 winner directions, margin MAE 6.641044, total MAE 9.975525, Brier 0.199034. The small cohort does not establish a systematic effect.\n\n",
+    "previous_learning": {
+      "blob": "fb53e6f798d3d058154cce52881f7c527a2d64d0",
+      "path": "evidence/CFB_ENGINE_WEEKLY_BETA_LEARNING_REVIEW_2026-12-07_WEEK14_R1.md"
+    },
+    "prior_timeliness": {
+      "blob": "9c5ef2e6862a163d1910841fe1b70e8669d92746",
+      "path": "evidence/operational/CFB_HEALTH_WEEKLY_QA_20261207_DECISION_TIMELINESS.json"
+    },
+    "saturday_slots": [
+      {
+        "slot": "2026-12-05T07:00:00-06:00",
+        "verified_delivery": []
+      },
+      {
+        "slot": "2026-12-05T13:00:00-06:00",
+        "verified_delivery": []
+      }
+    ],
+    "scorecard": {
+      "blob": "88babef9aa20801533c51d644849bb998ccf6254",
+      "path": "evidence/operational/CFB_POSTGAME_FIRST_FROZEN_SCORECARD.md"
+    }
+  },
+  "review": {
+    "blob": "69a6e0af2332ec3e25907f85b584181e81532dac",
+    "path": "evidence/operational/CFB_WEEKLY_QA_20261209T183615Z_ISOLATED_WORKER_SOURCE.json"
+  },
+  "role": "WEEKLY_QA",
+  "run": "CFB_WEEKLY_QA_20261209T183615Z_ISOLATED",
+  "startup": {
+    "blob": "57454bf2d64bc6f10efd38d7b711e913eb708475",
+    "commit": "884c4bbe1444232d83b72b8c74081282111d9e2c",
+    "path": "evidence/run_receipts/CFB_WEEKLY_QA_20261209T183615Z_ISOLATED_RUN_STARTED.json"
+  },
+  "timeliness": {
+    "blob": "138cc32afa5a5560978fd6f67319e06a23f5895b",
+    "path": "evidence/operational/CFB_WEEKLY_QA_20261209T183615Z_ISOLATED_WORKER_TIMELINESS.json"
+  }
+}
