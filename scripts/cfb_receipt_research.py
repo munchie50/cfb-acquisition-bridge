@@ -1,0 +1,125 @@
+"""Read live fixture evidence on the receipt event, independently of the scheduled chat."""
+import hashlib
+import json
+import os
+import re
+import subprocess
+from datetime import datetime, timezone
+from pathlib import Path
+from urllib.parse import urlparse
+from urllib.request import Request, urlopen
+
+from lxml import html
+from cfb_monitor_collection import active_profile
+from cfb_recovery_navigation_reader import read
+from cfb_reviewed_monitor_publication import binding, latest_index
+
+OPS = Path("evidence/operational")
+ROLES = ("MARKET_MONITOR", "EVENING_AVAILABILITY", "WEEKLY_QA")
+HOSTS = frozenset(("navysports.com", "goarmywestpoint.com", "ubbulls.com", "ksuowls.com",
+                   "linesmart.app", "dknetwork.draftkings.com", "earlydowns.com",
+                   "www.cbssports.com", "www.ncaa.com", "www.actionnetwork.com",
+                   "www.ourlads.com", "thirdanddata.com", "littleelm.city"))
+TERMS = re.compile(r"rush|quarterback|starter|injur|opt.out|offensive line|possessions|wind|pace|yards|score|kickoff", re.I)
+
+
+def now():
+    return datetime.now(timezone.utc).isoformat()
+
+
+def fetch(url):
+    parsed = urlparse(url)
+    if parsed.scheme != "https" or parsed.hostname not in HOSTS:
+        raise ValueError("Source outside registered public sports hosts")
+    req = Request(url, headers={"User-Agent": "Mozilla/5.0 (compatible; CFB Engine research)"})
+    with urlopen(req, timeout=15) as response:
+        if urlparse(response.url).hostname not in HOSTS:
+            raise ValueError("Unregistered final source host")
+        data = response.read(4_000_001)
+        if len(data) > 4_000_000:
+            raise ValueError("Source exceeds retained page limit")
+        return data
+
+
+def inspect_source(url, teams):
+    data = fetch(url)
+    root = html.fromstring(data)
+    for node in root.xpath("//script|//style|//nav|//header|//footer"):
+        node.drop_tree()
+    body = " ".join(root.text_content().split())
+    matches = [team for team in teams if re.search(r"\b"+re.escape(team)+r"\b", body, re.I)]
+    if len(matches) < 2:
+        raise ValueError("Fixture opponents not both identifiable on source page")
+    evidence = []
+    for node in root.xpath("//p|//li|//tr|//article//div[not(div)]|//section//div[not(div)]"):
+        line = " ".join(node.text_content().split())
+        if not 22 <= len(line) <= 1600 or not TERMS.search(line):
+            continue
+        if not any(re.search(r"\b"+re.escape(t)+r"\b", line, re.I) for t in matches):
+            continue
+        if line[:230] not in evidence:
+            evidence.append(line[:230])
+        if len(evidence) == 5:
+            break
+    if not evidence:
+        raise ValueError("No team-attributed football evidence in readable source")
+    return dict(url=url, retrieved_utc=now(), page_sha256=hashlib.sha256(data).hexdigest(),
+                teams=matches, observations=evidence)
+
+
+def collect(receipt, capture):
+    info = json.loads(receipt.read_text())
+    run, role = info["run"], info["role"]
+    if role not in ROLES or not re.fullmatch(r"CFB_"+role+r"_[A-Za-z0-9_]+", run):
+        raise ValueError("Unrecognized receipt identity")
+    if receipt != Path("evidence/run_receipts")/(run+"_RUN_STARTED.json"):
+        raise ValueError("Receipt filename and identity differ")
+    head = os.environ["GITHUB_SHA"]
+    clock = datetime.now(timezone.utc)
+    index = latest_index()
+    nav = read(index.read_text(), clock.isoformat())["frontier"]["pointers"]
+    profile = active_profile(clock)
+    def pointer(kind):
+        items = [p for p in nav if p["purpose"].split(":")[0] == kind]
+        if len(items) != 1 or binding(Path(items[0]["path"]))["blob"] != items[0]["blob"]:
+            raise ValueError("Unverified selector "+kind)
+        return Path(items[0]["path"])
+    lineage = pointer("ACTIVE_"+profile.name+"_LINEAGE")
+    sheet = pointer("CURRENT_HOT_SHEET")
+    review = pointer("CURRENT_"+profile.name+"_SCREEN")
+    bowl = pointer("CURRENT_BOWL_COMPANION")
+    fixtures = json.loads(lineage.read_text())["rows"]
+    teams = sorted({r[k] for r in fixtures for k in ("away_team", "home_team")})
+    groups, gaps = [], []
+    urls = list(dict.fromkeys(re.findall(r"\]\((https://[^\s)]+)\)", review.read_text())))
+    for url in urls:
+        if urlparse(url).hostname not in HOSTS:
+            continue
+        try:
+            groups.append(inspect_source(url, teams))
+        except Exception as exc:
+            gaps.append(dict(url=url, observed_at=now(), error=str(exc)))
+    packet = dict(run=run, role=role, as_of=now(), startup={**binding(receipt),"commit":head},
+                  index=binding(index), sheet=binding(sheet), companion=binding(bowl),
+                  fixtures=[dict(game_id=r["game_id"],teams=[r["away_team"],r["home_team"]]) for r in fixtures],
+                  groups=groups,gaps=gaps)
+    if capture:
+        m = json.loads((capture/"manifest.json").read_text())
+        if (m["producer_head"],int(m["run_id"]),int(m["run_attempt"])) != (
+                head,int(os.environ["GITHUB_RUN_ID"]),int(os.environ["GITHUB_RUN_ATTEMPT"])):
+            raise ValueError("Qualified capture does not belong to this Actions attempt")
+        packet["collection"] = dict(run=m["run_id"],attempt=m["run_attempt"],head=head,
+                                    recovered_by=m["recovered_by"],capture=binding(capture/"capture.md")["blob"])
+    return packet
+
+
+if __name__ == "__main__":
+    import argparse
+    parser = argparse.ArgumentParser()
+    parser.add_argument("receipt", type=Path)
+    parser.add_argument("--capture", type=Path)
+    parser.add_argument("--output", type=Path, required=True)
+    args = parser.parse_args()
+    packet = collect(args.receipt, args.capture)
+    args.output.write_text(json.dumps(packet, indent=2)+"\n")
+    print(json.dumps({k:packet[k] for k in ("run","as_of","groups","gaps")}))
