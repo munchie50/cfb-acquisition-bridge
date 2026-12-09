@@ -1,0 +1,177 @@
+{
+  "audit": {
+    "attempt": 1,
+    "head": "6ce69bdd3f59857d3a7bf77d18c628247c5cd9c2",
+    "run": 48421310827,
+    "status": "failure"
+  },
+  "classification": "RUN_INCOMPLETE",
+  "decision_timeliness": {
+    "as_of": "2026-12-09T16:32:27-06:00",
+    "games": [
+      {
+        "deadline": "2026-12-11T19:00:00+00:00",
+        "delivery": {
+          "decision": "PASS",
+          "mode": "manual",
+          "published_utc": "2026-12-07T20:54:56Z",
+          "receipt": "332cb181e3d5da5a5aedf18b5fceb02c6ada0dce"
+        },
+        "game_id": "401862844",
+        "status": "early_on_time"
+      }
+    ],
+    "totals": {
+      "due": 0,
+      "due_on_time": 0,
+      "due_unverified": 0,
+      "early_on_time": 1,
+      "exclusions": 0,
+      "later_manual_reconciliations": 0,
+      "missed": 0,
+      "pending": 0,
+      "timely_manual": 1,
+      "timely_natural": 0
+    }
+  },
+  "evidence_as_of": "2026-12-09T16:32:27-06:00",
+  "gaps": [
+    "2026-12-09T07:00:00-06:00 scheduler record recovered; natural delivery requires matched owned output and closure",
+    "2026-12-09T13:00:00-06:00 scheduler record recovered; natural delivery requires matched owned output and closure",
+    "Historical coverage watermark retained per 27c9f0bc and Dec 7 manual recovery 69c1509c: Oct 9 Monitor terminal/rejection trace, Oct 10 QA artifact and terminal, Kansas\u2013Oklahoma State printed-clock timezone.",
+    "selected publication audit failure"
+  ],
+  "handoff": {
+    "blob": "8f588870cd0191b96b619f4f1720b91699277db1",
+    "path": "evidence/operational/CFB_MARKET_MONITOR_20261209T190100Z_MANUAL_MONITOR_HANDOFF.md",
+    "purpose": "ACTIVE_WEEK15_MONITOR_HANDOFF: CFB_MARKET_MONITOR_20261209T190100Z_MANUAL"
+  },
+  "health_scheduler": {
+    "id": "37f35045-1c38-832d-9252-acbba20fe84d",
+    "mode": "scheduled",
+    "scheduled_for": "2026-12-09T22:30:00Z",
+    "task_id": "6ae76df2ece4819197f91fb10076dea7"
+  },
+  "historical_counts": {
+    "week14": {
+      "due": 8,
+      "due_on_time": 0,
+      "due_unverified": 0,
+      "early_on_time": 0,
+      "exclusions": 2,
+      "later_manual_reconciliations": 8,
+      "missed": 8,
+      "pending": 0,
+      "timely_manual": 0,
+      "timely_natural": 0
+    },
+    "week15": {
+      "due": 0,
+      "due_on_time": 0,
+      "due_unverified": 0,
+      "early_on_time": 1,
+      "exclusions": 0,
+      "later_manual_reconciliations": 0,
+      "missed": 0,
+      "pending": 0,
+      "timely_manual": 1,
+      "timely_natural": 0
+    }
+  },
+  "index": {
+    "blob": "3e1426f53dee7a65c0295b02f498c3c1be6a4abf",
+    "path": "evidence/CFB_ENGINE_CURRENT_RECOVERY_INDEX_v1_323.md"
+  },
+  "ledgers": {
+    "evidence/operational/CFB_DECISION_WAIT_LEDGER.md": "2292634816815a4c9073f8ae3d63579c577b1c25",
+    "evidence/operational/CFB_EXECUTION_LEDGER.md": "3503530916e5ca4f0aaca92e3ea6203d28592328",
+    "evidence/operational/CFB_MARKET_MONITOR_STATE.md": "aee521f5112b5bcb8a8be9e8bb7179803294e41e",
+    "evidence/operational/CFB_POSTGAME_FIRST_FROZEN_SCORECARD.md": "88babef9aa20801533c51d644849bb998ccf6254"
+  },
+  "lineage": {
+    "blob": "cafb9359d5661615c23269851807e2744e4093b8",
+    "path": "evidence/audits/CFB_WEEK15_APPROVED_PROSPECTIVE_BINDINGS_20261207.json",
+    "purpose": "ACTIVE_WEEK15_LINEAGE: approved Navy\u2013Army fixture, deadline, and verified prospective projection"
+  },
+  "monitor_slots": [
+    {
+      "original_receipts": [],
+      "scheduler": {
+        "completed_at": "2026-12-09T13:00:53.116798Z",
+        "id": "78cd91e8-b42c-8327-8ca4-6365bbde6517",
+        "receipt_paths": [],
+        "recorded_status": "completed",
+        "scheduled_for": "2026-12-09T13:00:00Z",
+        "started_at": "2026-12-09T13:00:32.710699Z",
+        "task_id": "6ae766e788d881919726d0eeb44450dd"
+      },
+      "slot": "2026-12-09T07:00:00-06:00",
+      "status": "scheduler record recovered; natural delivery requires matched owned output and closure"
+    },
+    {
+      "original_receipts": [
+        {
+          "blob": "ec9fe82d77489af379ae0a54aaaf75866d6365d2",
+          "path": "evidence/run_receipts/CFB_MARKET_MONITOR_20261209T185853Z_2ce11d008ec8832d8d6582ce85a6d170_RUN_STARTED.json"
+        }
+      ],
+      "scheduler": {
+        "completed_at": "2026-12-09T18:59:18.828979Z",
+        "id": "2ce11d00-8ec8-832d-8d65-82ce85a6d170",
+        "receipt_paths": [
+          "evidence/run_receipts/CFB_MARKET_MONITOR_20261209T185853Z_2ce11d008ec8832d8d6582ce85a6d170_RUN_STARTED.json"
+        ],
+        "recorded_status": "completed",
+        "scheduled_for": "2026-12-09T19:00:00Z",
+        "started_at": "2026-12-09T18:58:53.506991Z",
+        "task_id": "6ae766e788d881919726d0eeb44450dd"
+      },
+      "slot": "2026-12-09T13:00:00-06:00",
+      "status": "scheduler record recovered; natural delivery requires matched owned output and closure"
+    }
+  ],
+  "run": "CFB_HEALTH_20261209_1630CT_REPLAY",
+  "scheduled_reviews": [
+    {
+      "blob": "794b8c12151769b8e84bfb53ca97c4cae90f56bc",
+      "deadline_utc": "2026-12-14T13:00:00Z",
+      "path": "evidence/operational/CFB_BOWL_BATCH_A_20261208_MORNING_CARD.md",
+      "research_until_utc": "2026-12-15T00:00:00Z",
+      "scope": "Opening bowl batch before projected December 14 trip; prior Buffalo terms expired Dec 8 at 07 CT",
+      "search_query": "December 2026 Buffalo North Texas bowl spread price Buffalo QB Burch offensive line North Texas quarterback bowl availability",
+      "status": "upcoming"
+    }
+  ],
+  "scheduler_observation": {
+    "blob": "4f54a81556822979b1c90a54134fc43e6cb3908a",
+    "commit": "6ce69bdd3f59857d3a7bf77d18c628247c5cd9c2",
+    "path": "evidence/run_receipts/CFB_HEALTH_20261209_1630CT_REPLAY_RUN_STARTED.json"
+  },
+  "seasonal_handoffs": [
+    {
+      "blob": "4f7a40dfabad1815d7d82e711e333cfc3b884a42",
+      "instructions": "# Postseason staging handoff \u2022 December 7, 2026\n\n[Current opening-trip card](CFB_BOWL_BATCH_A_20261207_PRETRIP_CARD.md) and [complete placement calendar](CFB_2026_27_BOWL_CALENDAR.md). The verified Week 15 sheet 4fda914c30a128c1f349255537684c31395b31dd and Week 15 handoff d4f3c471f163b7f8a9895f13cb00d056cb45ea6e retain Navy\u2013Army Friday Dec 11 at 1 p.m. CT. Bowl research is parallel staged work. No slate selector replacement. First bowl S0 freeze 21:55:03Z, 40 model forecasts, 80 team-side records, 40 CBS ids, seven future CFP slots reserved. Opening CBS normalized display preserved by event under evidence/audits/CFB_BOWL_OPENING_20261207/opening_markets.json. Prices and S0 are independent. The funded/ticket ledgers receive no entries.\n\nMarket Monitor: next Dec 8 at 7 a.m. CT, renew or retire the single from the dated companion at actual time after price and bowl personnel checks. Expired terms carry no active authority. Keep one prior card and one dated successor, report the new one, and update navigation on actual change. Populate the active bowl selector/collector/compiler through the established rollover after Week 15 obligations permit it. No later than Mon Dec 14, 7 a.m. CT review both Tuesday bowls and Wednesday San Juan; 1 p.m. backup before assumed 3 p.m. departure. Each batch's first kickoff, provisional trip and last Monitor slot appear in the calendar. Any earlier actual departure supersedes the planning assumption.\n\nEvening: prioritize Buffalo QB, Burch and OL, North Texas QB and offensive scheme, and relevant departures or coaching changes. Source and timestamp material changes; Monitor owns recommendations. Health: check Week 15 separately from postseason companion, identify overdue or expired lines, verify current decision and pickup by task run, report a miss if a real deadline passes. Weekly QA: on first eligible finalist retain full and shorter quotes, rules, review time and unchanged total stake; after official finals compare hypothetical equal-stake singles with both ticket sizes. When the longer ticket wins only when the shorter wins and no pushes, voids or boosts apply, required conditional probability for adding the leg is shorter decimal return divided by full decimal return. For other rules evaluate actual settlement states. Keep unavailable comparisons visible. Current batch has zero finalists, zero comparison time and zero executions.\n",
+      "path": "evidence/operational/CFB_BOWL_STAGING_20261207_HANDOFF.md"
+    },
+    {
+      "blob": "794b8c12151769b8e84bfb53ca97c4cae90f56bc",
+      "instructions": "# Opening bowl trip \u2022 Tuesday morning update\n\nCFB_MARKET_MONITOR_20261208T131952Z_MANUAL. Observed by 2026-12-08T13:21:51.406Z. **Zero active singles. Zero qualified parlay legs.** The Buffalo +11.5 at \u2212112 authorization expired Dec 8 at 07:00 CT. The scheduled response reported the expiration. This is a later manual review.\n\nLineSmart's DraftKings comparison showed Buffalo +11.5 \u2212112, ML +340, and a total of 57.5. The spread matches the expired terms. Total fell one point from the prior 58.5. Operator update time and live local offer unknown. UB lists Jason Wright and Messiah Burch as season leaders. The school\u2019s bowl announcement does not confirm their participation, snap limits or offensive line continuity. James Tyre started the AAC title game. North Texas has not been verified to have named Tyre or Tayven Jackson for the bowl. Those changes could exhaust the model\u2019s 9.97-point spread cushion. No renewal. Reopen on timestamped QB, Burch, OL and North Texas personnel evidence and a matched offer before the placement window. No separate trip. Tulsa and San Juan retain their prior watch status. Next opening-batch review by Dec 14 at 7 a.m. CT or earlier on material news.\n\n[Previous three-game card](CFB_BOWL_BATCH_A_20261207_PRETRIP_CARD.md) \u00b7 [DraftKings comparison](https://linesmart.app/ncaaf/games/buffalo-bulls-at-north-texas-mean-green-2026-12-15/) \u00b7 [Buffalo bowl game center](https://ubbulls.com/game-center/8599) \u00b7 [Buffalo announcement](https://ubbulls.com/news/2026/12/6/football-bulls-to-play-north-texas-in-frisco-bowl) \u00b7 [UNT title-game box](https://meangreensports.com/sports/football/stats/2026/utsa/boxscore/7552)\n",
+      "path": "evidence/operational/CFB_BOWL_BATCH_A_20261208_MORNING_CARD.md"
+    }
+  ],
+  "selected_sheet": {
+    "blob": "7e119bae35865d13f7243b164cc19d0a1fbf6e9e",
+    "path": "evidence/operational/CFB_WEEK15_HOT_SHEET_2026-12-09_1303CT.md",
+    "purpose": "CURRENT_HOT_SHEET: CFB_MARKET_MONITOR_20261209T190100Z_MANUAL"
+  },
+  "startup": {
+    "blob": "4f54a81556822979b1c90a54134fc43e6cb3908a",
+    "commit": "6ce69bdd3f59857d3a7bf77d18c628247c5cd9c2",
+    "path": "evidence/run_receipts/CFB_HEALTH_20261209_1630CT_REPLAY_RUN_STARTED.json"
+  },
+  "timeliness": {
+    "blob": "9c5ef2e6862a163d1910841fe1b70e8669d92746",
+    "path": "evidence/operational/CFB_HEALTH_WEEKLY_QA_20261207_DECISION_TIMELINESS.json",
+    "purpose": "DECISION_TIMELINESS_BASELINE: Health and Weekly QA dated supplement"
+  }
+}
