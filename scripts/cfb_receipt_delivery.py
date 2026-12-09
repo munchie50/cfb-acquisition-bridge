@@ -91,6 +91,9 @@ def weekly_result(packet):
                 status[gid]=reconcile(game,profile.name.removeprefix("WEEK"))
             except (OSError,ValueError,KeyError,etree.ParserError) as exc:
                 gaps.append("Official outcome/scorecard reconciliation for "+gid+": "+str(exc))
+    scored=[gid for gid,value in status.items() if isinstance(value,dict) and "prospective_s0" in value]
+    if scored:
+        gaps.append("Current finals calculated; canonical cohort admission and scorecard readback required for "+", ".join(scored))
     learning=Path(prior["path"]).read_text()
     slots=due_monitor_evidence(clock)
     gaps.extend("Unverified natural Saturday Monitor delivery "+s["slot"] for s in slots if not s["verified_delivery"])
@@ -122,6 +125,11 @@ def close(packet, branch):
         for g in packet.get("bowl_markets",{}).values():
             if not any(set(pair)==set(g["fixture"].split(" vs. ")) for pair in teams):
                 gaps.append("No dated availability findings for "+g["fixture"])
+        for game in packet.get("weekly_markets",{}).values():
+            if not any(set(pair)=={game["away"],game["home"]} for pair in teams):
+                gaps.append("No dated availability findings for "+game["fixture"])
+        if not packet.get("weekly_markets") or not packet.get("collection"):
+            gaps.append("Qualified active-slate offer comparison unavailable")
         profile=active_profile(datetime.fromisoformat(packet["as_of"]))
         next_slot=next_monitor(datetime.fromisoformat(packet["as_of"]))
         collisions=[{"game":r["game_id"],"deadline":r["latest_decision_deadline_utc"]}
