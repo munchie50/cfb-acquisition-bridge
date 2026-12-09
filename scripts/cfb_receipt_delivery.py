@@ -4,7 +4,8 @@ import os
 from pathlib import Path
 import re
 import subprocess
-from datetime import datetime, timezone
+from datetime import datetime, timezone, timedelta, time
+from zoneinfo import ZoneInfo
 from cfb_health_handoff import accept_ready, publish, remote
 from cfb_recovery_navigation_reader import read
 from cfb_reviewed_monitor_publication import binding
@@ -23,6 +24,37 @@ def save(path, record, branch):
         from cfb_health_handoff import blob
         return {"path":path,"blob":blob(existing)}
     return publish(path, record, branch)
+
+
+def next_monitor(clock):
+    local=clock.astimezone(ZoneInfo("America/Chicago"))
+    slots=[datetime.combine(local.date()+timedelta(days=d),time(hour),tzinfo=local.tzinfo)
+           for d in (0,1) for hour in (7,13)]
+    return next(slot for slot in slots if slot > local)
+
+
+def due_monitor_evidence(clock):
+    local=clock.astimezone(ZoneInfo("America/Chicago"))
+    saturday=local.date()-timedelta(days=(local.weekday()-5)%7)
+    result=[]
+    for hour in (7,13):
+        slot=datetime.combine(saturday,time(hour),tzinfo=local.tzinfo)
+        if slot>local:
+            continue
+        matched=[]
+        for path in Path(RECEIPTS).glob("CFB_MARKET_MONITOR_"+slot.strftime("%Y%m%d")+"*_RUN_STARTED.json"):
+            data=json.loads(path.read_text())
+            if not data.get("id") or not data.get("scheduled_for"):
+                continue
+            if datetime.fromisoformat(data["scheduled_for"].replace("Z","+00:00"))!=slot:
+                continue
+            closure=path.with_name(data["run"]+"_RUN_CLOSURE.json")
+            if closure.is_file():
+                record=json.loads(closure.read_text())
+                if record.get("classification")=="RUN_PASS" and record.get("run")==data["run"] and "sheet" in record.get("outputs",{}):
+                    matched.append({"receipt":binding(path),"closure":binding(closure),"id":data["id"]})
+        result.append({"slot":slot.isoformat(),"verified_delivery":matched if len(matched)==1 else []})
+    return result
 
 
 def weekly_result(packet):
@@ -55,7 +87,9 @@ def weekly_result(packet):
             status[gid]="Kickoff elapsed; reconcile official CBS and NCAA scores by team and game identity."
             gaps.append("Official outcome/scorecard reconciliation pending for "+gid)
     learning=Path(prior["path"]).read_text()
-    return ({"fixtures":status,"previous_learning":prior,"learning_summary":learning.split("## Game-level learning")[0][-850:],
+    slots=due_monitor_evidence(clock)
+    gaps.extend("Unverified natural Saturday Monitor delivery "+s["slot"] for s in slots if not s["verified_delivery"])
+    return ({"fixtures":status,"saturday_slots":slots,"previous_learning":prior,"learning_summary":learning.split("## Game-level learning")[0][-850:],
              "prior_timeliness":baseline,"scorecard":scorecard},gaps)
 
 
@@ -82,7 +116,14 @@ def close(packet, branch):
         for g in packet.get("bowl_markets",{}).values():
             if not any(set(pair)==set(g["fixture"].split(" vs. ")) for pair in teams):
                 gaps.append("No dated availability findings for "+g["fixture"])
+        profile=active_profile(datetime.fromisoformat(packet["as_of"]))
+        next_slot=next_monitor(datetime.fromisoformat(packet["as_of"]))
+        collisions=[{"game":r["game_id"],"deadline":r["latest_decision_deadline_utc"]}
+                    for r in json.loads(profile.lineage.read_text())["rows"]
+                    if datetime.fromisoformat(r["latest_decision_deadline_utc"].replace("Z","+00:00"))<=next_slot]
         report={**base,"as_of":packet["as_of"],"owner":"Market Monitor","review":packet_ref,
+                "next_monitor_ct":next_slot.isoformat(),"deadline_collisions":collisions,
+                "selector":packet["index"],"predecessor_sheet":packet["sheet"],"qualified_collection":packet.get("collection"),
                 "observations":packet["groups"],"source_errors":packet["gaps"],"gaps":gaps,
                 "weekly_markets":packet.get("weekly_markets"),"bowl_markets":packet.get("bowl_markets")}
         outputs["handoff"]=save(OPS+run+"_REVIEWED_AVAILABILITY_HANDOFF.json",report,branch)
@@ -94,6 +135,7 @@ def close(packet, branch):
         current={}
         audit_gaps=[]
         inspect({},packet["as_of"],current,audit_gaps)
+        gaps.extend(audit_gaps)
         if "decision_timeliness" not in current:
             gaps.append("Current deadline classifications unavailable")
         timing={**base,"as_of":packet["as_of"],"current":current.get("decision_timeliness"),
