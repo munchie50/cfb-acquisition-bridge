@@ -1,0 +1,32 @@
+{
+  "audit": {
+    "attempt": 1,
+    "basis": "Receipt and qualified collection readback",
+    "head": "74681c4679b146e63eade5b9e5f7cc066959e95f",
+    "run": 48375853969,
+    "status": "success"
+  },
+  "champion_effect": "none",
+  "classification": "RUN_INCOMPLETE",
+  "closure_basis": "Independent readback of prior immutable candidate and output bytes",
+  "gaps": [
+    "No dated availability findings for North Texas vs. Buffalo"
+  ],
+  "outputs": {
+    "handoff": {
+      "blob": "fa640cc4a66c15b4005133d192edb51b1041a782",
+      "path": "evidence/operational/CFB_EVENING_AVAILABILITY_20261209T183618Z_ISOLATED_REVIEWED_AVAILABILITY_HANDOFF.json"
+    },
+    "review": {
+      "blob": "5dcda9615d0e4a37ae605fdbbf76465d3d77314e",
+      "path": "evidence/operational/CFB_EVENING_AVAILABILITY_20261209T183618Z_ISOLATED_WORKER_SOURCE.json"
+    }
+  },
+  "role": "EVENING_AVAILABILITY",
+  "run": "CFB_EVENING_AVAILABILITY_20261209T183618Z_ISOLATED",
+  "scientific_effect": "none",
+  "terminal_candidate": {
+    "blob": "d6425de8739297600ec1cf99034d3586c3a7b433",
+    "path": "evidence/run_receipts/CFB_EVENING_AVAILABILITY_20261209T183618Z_ISOLATED_TERMINAL_CANDIDATE.json"
+  }
+}
