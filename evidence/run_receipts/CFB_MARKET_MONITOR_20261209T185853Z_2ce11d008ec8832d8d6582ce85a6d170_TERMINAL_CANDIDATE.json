@@ -1,0 +1,19 @@
+{
+  "run": "CFB_MARKET_MONITOR_20261209T185853Z_2ce11d008ec8832d8d6582ce85a6d170",
+  "role": "MARKET_MONITOR",
+  "startup": {
+    "path": "evidence/run_receipts/CFB_MARKET_MONITOR_20261209T185853Z_2ce11d008ec8832d8d6582ce85a6d170_RUN_STARTED.json",
+    "blob": "ec9fe82d77489af379ae0a54aaaf75866d6365d2"
+  },
+  "classification": "RUN_INCOMPLETE",
+  "outputs": {
+    "review": {
+      "path": "evidence/operational/CFB_MARKET_MONITOR_20261209T185853Z_2ce11d008ec8832d8d6582ce85a6d170_FOLLOWUP_REVIEW.json",
+      "blob": "2d1d6620c4e4f58c4288103ce58c6cea7c3f5cae"
+    }
+  },
+  "gaps": [
+    "The scheduled assistant began source research and exited before verifying collection, reviewing six markets, resolving the Evening handoff and bowls, submitting a reviewed request or closing.",
+    "The research-role job rejected the lowercase scheduler ID in the receipt path. Collection succeeded."
+  ]
+}
