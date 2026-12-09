@@ -25,6 +25,27 @@ def pair_score(raw, teams):
     return [scores[nteam(t)] for t in teams]
 
 
+from functools import lru_cache
+
+
+@lru_cache(maxsize=4)
+def ncaa_games(ncaa):
+    doc=html.fromstring(fetch(ncaa))
+    games=doc.xpath("//a[contains(@class,'gamePod-link')]")
+    if not games:
+        import shutil
+        import subprocess
+        browser=shutil.which("google-chrome") or shutil.which("chromium")
+        if browser:
+            try:
+                rendered=subprocess.run([browser,"--headless","--disable-gpu","--no-sandbox","--virtual-time-budget=16000","--dump-dom",ncaa],capture_output=True,timeout=50,check=True)
+            except (subprocess.SubprocessError,OSError) as exc:
+                raise ValueError("Official NCAA scoreboard rendering failed: "+str(exc)) from exc
+            doc=html.fromstring(rendered.stdout)
+            games=doc.xpath("//a[contains(@class,'gamePod-link')]")
+    return games
+
+
 def reconcile(row, week):
     teams=[row["away_team"],row["home_team"]]
     season=row["operational_kickoff_utc"][:4]
@@ -38,19 +59,7 @@ def reconcile(row, week):
         raise ValueError("CBS has not marked this event final")
     crows=card[0].xpath(".//tr[td[@class='total']]")
     cbsscore=pair_score([(r.xpath("string(.//a[@class='team-name-link'])"),r.xpath("string(td[@class='total'])")) for r in crows],teams)
-    doc=html.fromstring(fetch(ncaa))
-    games=doc.xpath("//a[contains(@class,'gamePod-link')]")
-    if not games:
-        import shutil
-        import subprocess
-        browser=shutil.which("google-chrome") or shutil.which("chromium")
-        if browser:
-            rendered=subprocess.run([browser,"--headless","--disable-gpu","--no-sandbox","--virtual-time-budget=16000","--dump-dom",ncaa],capture_output=True,timeout=50,check=True)
-            doc=html.fromstring(rendered.stdout)
-            games=doc.xpath("//a[contains(@class,'gamePod-link')]")
-    print("Official NCAA cards",len(games), "matching fragments", [e.getparent().getparent().text_content()[:450] for e in doc.xpath("//*[not(*) and contains(text(),'Liberty')]")][:3])
-    if games:
-        print("First card",html.tostring(games[0],encoding="unicode")[:2500])
+    games=ncaa_games(ncaa)
     matches=[]
     for game in games:
         rr=game.xpath(".//li")
