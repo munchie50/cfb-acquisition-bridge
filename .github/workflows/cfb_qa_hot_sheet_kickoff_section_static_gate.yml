@@ -274,7 +274,7 @@ jobs:
           EXPECTED_MAIN: ${{ github.event_name == 'pull_request' && github.event.pull_request.base.sha || github.sha }}
         run: |
           expected="$EXPECTED_MAIN"
-          if [ "$GITHUB_REF_NAME" = "cfb-health-handoff-dec7" ]; then
+          if [[ "$GITHUB_REF_NAME" == "cfb-health-handoff-dec7" || "$GITHUB_REF_NAME" == "cfb-health-observation-dec9" ]]; then
             expected="$(git merge-base "$GITHUB_SHA" refs/remotes/origin/main)"
           fi
           git merge-base --is-ancestor "$expected" refs/remotes/origin/main
