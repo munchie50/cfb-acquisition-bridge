@@ -38,7 +38,19 @@ def reconcile(row, week):
         raise ValueError("CBS has not marked this event final")
     crows=card[0].xpath(".//tr[td[@class='total']]")
     cbsscore=pair_score([(r.xpath("string(.//a[@class='team-name-link'])"),r.xpath("string(td[@class='total'])")) for r in crows],teams)
-    games=html.fromstring(fetch(ncaa)).xpath("//a[contains(@class,'gamePod-link')]")
+    doc=html.fromstring(fetch(ncaa))
+    games=doc.xpath("//a[contains(@class,'gamePod-link')]")
+    if not games:
+        import shutil
+        import subprocess
+        browser=shutil.which("google-chrome") or shutil.which("chromium")
+        if browser:
+            rendered=subprocess.run([browser,"--headless","--disable-gpu","--no-sandbox","--virtual-time-budget=16000","--dump-dom",ncaa],capture_output=True,timeout=50,check=True)
+            doc=html.fromstring(rendered.stdout)
+            games=doc.xpath("//a[contains(@class,'gamePod-link')]")
+    print("Official NCAA cards",len(games), "matching fragments", [e.getparent().getparent().text_content()[:450] for e in doc.xpath("//*[not(*) and contains(text(),'Liberty')]")][:3])
+    if games:
+        print("First card",html.tostring(games[0],encoding="unicode")[:2500])
     matches=[]
     for game in games:
         rr=game.xpath(".//li")
