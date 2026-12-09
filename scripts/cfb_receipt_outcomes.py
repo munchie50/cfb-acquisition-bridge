@@ -25,6 +25,27 @@ def pair_score(raw, teams):
     return [scores[nteam(t)] for t in teams]
 
 
+from functools import lru_cache
+
+
+@lru_cache(maxsize=4)
+def ncaa_games(ncaa):
+    doc=html.fromstring(fetch(ncaa))
+    games=doc.xpath("//a[contains(@class,'gamePod-link')]")
+    if not games:
+        import shutil
+        import subprocess
+        browser=shutil.which("google-chrome") or shutil.which("chromium")
+        if browser:
+            try:
+                rendered=subprocess.run([browser,"--headless","--disable-gpu","--no-sandbox","--virtual-time-budget=16000","--dump-dom",ncaa],capture_output=True,timeout=50,check=True)
+            except (subprocess.SubprocessError,OSError) as exc:
+                raise ValueError("Official NCAA scoreboard rendering failed: "+str(exc)) from exc
+            doc=html.fromstring(rendered.stdout)
+            games=doc.xpath("//a[contains(@class,'gamePod-link')]")
+    return games
+
+
 def reconcile(row, week):
     teams=[row["away_team"],row["home_team"]]
     season=row["operational_kickoff_utc"][:4]
@@ -38,7 +59,7 @@ def reconcile(row, week):
         raise ValueError("CBS has not marked this event final")
     crows=card[0].xpath(".//tr[td[@class='total']]")
     cbsscore=pair_score([(r.xpath("string(.//a[@class='team-name-link'])"),r.xpath("string(td[@class='total'])")) for r in crows],teams)
-    games=html.fromstring(fetch(ncaa)).xpath("//a[contains(@class,'gamePod-link')]")
+    games=ncaa_games(ncaa)
     matches=[]
     for game in games:
         rr=game.xpath(".//li")
@@ -56,7 +77,9 @@ def reconcile(row, week):
                 ncaa_game=matches[0][0],teams=teams,final_away_home=cbsscore,retrieved_utc=datetime.now(timezone.utc).isoformat())
     if row.get("status")=="PREDICTION":
         model=row["numeric"]
-        result["prospective_s0"]=dict(margin_error=round(home-away-float(model["pred_margin"]),5),
-                                      total_error=round(home+away-float(model["pred_total"]),5),
+        from cfb_weekly_learning_diagnostics import forecast_errors
+        margin,_,total,_=forecast_errors(float(model["pred_margin"]),float(model["pred_total"]),away,home)
+        result["prospective_s0"]=dict(margin_error=round(margin,5),
+                                      total_error=round(total,5),
                                       brier=round((int(home>away)-float(model["pred_win"]))**2,6))
     return result

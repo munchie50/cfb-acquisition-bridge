@@ -194,7 +194,7 @@ jobs:
               owned=r.get('role') in ('EVENING_AVAILABILITY','WEEKLY_QA') and r.get('continuation_owner')=='CFB_RECEIPT_WORKER_V1'
               monitor=r.get('role')=='MARKET_MONITOR' and r.get('trigger') in ('scheduled','isolated')
               if owned or monitor:
-                  if not re.fullmatch(r'evidence/run_receipts/CFB_[A-Z0-9_]+_RUN_STARTED\.json',name):
+                  if not re.fullmatch(r'evidence/run_receipts/CFB_[A-Za-z0-9_]+_RUN_STARTED\.json',name) or name!='evidence/run_receipts/'+r['run']+'_RUN_STARTED.json':
                       raise ValueError('Receipt filename mismatch')
                   eligible.append(name)
           if len(eligible)>1: raise ValueError('Ambiguous role receipts')
