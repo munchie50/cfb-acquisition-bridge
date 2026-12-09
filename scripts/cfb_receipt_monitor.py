@@ -112,7 +112,9 @@ def build(packet, review_input, news_checks):
 
 def team_updates(packet, last_review):
     from email.utils import parsedate_to_datetime
-    from lxml import etree
+    from lxml import etree, html
+    import re
+    from urllib.parse import urljoin, urlparse
     from cfb_receipt_research import fetch
     from concurrent.futures import ThreadPoolExecutor
     feeds = {"Navy":"navysports.com", "Army":"goarmywestpoint.com", "Buffalo":"ubbulls.com",
@@ -135,7 +137,38 @@ def team_updates(packet, last_review):
                 result["needs_review"].append({"title":title,"published":when.isoformat(),"url":story.findtext("link")})
             result["observed"]=True
         except (ValueError,TypeError,OSError,etree.XMLSyntaxError) as exc:
-            result["error"]=str(exc)
+            result["feed_error"]=str(exc)
+            # Sidearm and WMT use different feed APIs. Read the team's ordinary football archive.
+            for route in ("/sports/football/archives", "/sports/football"):
+                archive="https://"+host+route
+                try:
+                    root=html.fromstring(fetch(archive))
+                    dated={}
+                    for link in root.xpath("//a[@href]"):
+                        url=urljoin(archive,link.get("href"))
+                        if urlparse(url).hostname!=host:
+                            continue
+                        match=re.search(r"/news/(\d{4})/(\d{1,2})/(\d{1,2})/([^/?#]+)",url)
+                        if not match:
+                            continue
+                        year,month,day=map(int,match.groups()[:3])
+                        date=datetime(year,month,day,tzinfo=timezone.utc).date()
+                        if "football" not in match[4].lower() and route!="/sports/football/archives":
+                            continue
+                        dated[url]=(date," ".join(link.text_content().split()) or match[4])
+                    if not dated:
+                        raise ValueError("No dated official stories in archive")
+                    result.update(url=archive,observed=True,latest_archive_date=str(max(v[0] for v in dated.values())))
+                    for url,(day,title) in dated.items():
+                        if day>=last_review.date():
+                            result["needs_review"].append({"title":title,"published":str(day),"url":url})
+                    break
+                except (ValueError,OSError,etree.ParserError) as archive_error:
+                    result["archive_error"]=str(archive_error)
+        # Ignore administrative releases only after actual classified entries were examined.
+        # New football/availability coverage remains an explicit material review item.
+        result["needs_review"]=[story for story in result["needs_review"] if not re.search(
+            r"tickets?|all.america|all.conference|academic|award|fan guide|on sale|media guide",story["title"],re.I)]
         return result
     with ThreadPoolExecutor(max_workers=8) as pool:
         return list(pool.map(check,feeds.items()))
