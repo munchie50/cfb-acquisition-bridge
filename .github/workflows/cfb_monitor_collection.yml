@@ -240,6 +240,14 @@ jobs:
           packet=collect(Path(os.environ['START']),verified)
           packet['gaps'].extend(errors)
           close(packet,os.environ['GITHUB_REF_NAME'])
+          if packet['role']=='WEEKLY_QA' and os.environ['GITHUB_REF_NAME']=='cfb-dec09-role-release':
+              import json
+              from cfb_receipt_outcomes import reconcile
+              source=json.loads(Path('evidence/audits/CFB_WEEK14_APPROVED_PROSPECTIVE_BINDINGS_20261129.json').read_text())
+              row=next(r for r in source['rows'] if r['game_id']=='401869535')
+              replay=reconcile(row,'14')
+              assert replay['final_away_home']==[20,17]
+              print('Archived official final verified:', replay)
           PY
 
   publish-reviewed:
