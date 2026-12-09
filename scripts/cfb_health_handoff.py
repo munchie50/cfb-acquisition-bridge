@@ -224,7 +224,8 @@ def finish(path, packet, audit, ref, branch, prefix="", phase="", audit_day=None
             if key == "findings" and json.loads(saved)["startup"]["commit"] != ref:
                 raise ValueError("different startup commit for existing closure")
         return {"path":closure_path,"blob":blob(prior)}
-    at = git("show", "-s", "--format=%cI", ref).decode().strip()
+    evidence_ref = observation["commit"] if observation else ref
+    at = git("show", "-s", "--format=%cI", evidence_ref).decode().strip()
     date = datetime.fromisoformat(at).astimezone(CT)
     facts = {"run": run, "startup": {"path":path,"commit":ref,"blob":blob(Path(path).read_bytes())},
              "audit":audit, "evidence_as_of":at, "health_scheduler":packet.get("health_scheduler")}
