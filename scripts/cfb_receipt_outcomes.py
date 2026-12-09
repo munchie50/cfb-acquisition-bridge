@@ -1,0 +1,62 @@
+"""Reconcile provider-designated finals by fixture identity, independent of display order."""
+import re
+from datetime import datetime, timezone
+from lxml import html
+from cfb_receipt_research import fetch
+
+
+def nteam(value):
+    return {"army west point":"army","jacksonville state":"jacksonville st",
+            "georgia southern":"ga southern"}.get(value.lower().replace(".","").strip(),
+                                                    value.lower().replace(".","").strip())
+
+
+def pair_score(raw, teams):
+    scores={}
+    for name,score in raw:
+        if not re.fullmatch(r"\d{1,3}",score.strip()):
+            raise ValueError("Final score unavailable")
+        norm=nteam(name)
+        if norm in scores:
+            raise ValueError("Duplicate team in official result")
+        scores[norm]=int(score)
+    if set(scores)!={nteam(t) for t in teams}:
+        raise ValueError("Directed teams do not match official score")
+    return [scores[nteam(t)] for t in teams]
+
+
+def reconcile(row, week):
+    teams=[row["away_team"],row["home_team"]]
+    season=row["operational_kickoff_utc"][:4]
+    cbs=f"https://www.cbssports.com/college-football/scoreboard/FBS/{season}/regular/{week}/"
+    ncaa=f"https://www.ncaa.com/scoreboard/football/fbs/{season}/{week}/all-conf"
+    card=html.fromstring(fetch(cbs)).xpath("//*[@id=$gid]",gid="game-"+row["cbs_id"])
+    if len(card)!=1 or card[0].get("data-abbrev")!=row["cbs_abbrev"]:
+        raise ValueError("CBS exact event identity unavailable")
+    state=" ".join(card[0].xpath(".//*[contains(@class,'game-status')]//text()")).lower()
+    if "final" not in state:
+        raise ValueError("CBS has not marked this event final")
+    crows=card[0].xpath(".//tr[td[@class='total']]")
+    cbsscore=pair_score([(r.xpath("string(.//a[@class='team-name-link'])"),r.xpath("string(td[@class='total'])")) for r in crows],teams)
+    games=html.fromstring(fetch(ncaa)).xpath("//a[contains(@class,'gamePod-link')]")
+    matches=[]
+    for game in games:
+        rr=game.xpath(".//li")
+        names=[r.xpath("string(.//span[@class='gamePod-game-team-name'])") for r in rr]
+        if {nteam(t) for t in names}!={nteam(t) for t in teams}:
+            continue
+        if "final" not in game.xpath("string(.//*[contains(@class,'gamePod-status')])").lower():
+            raise ValueError("NCAA has not marked this event final")
+        values=[r.xpath("string(.//span[@class='gamePod-game-team-score'])") for r in rr]
+        matches.append((game.get("href"),pair_score(zip(names,values),teams)))
+    if len(matches)!=1 or matches[0][1]!=cbsscore:
+        raise ValueError("Unique NCAA/CBS final agreement unavailable")
+    away,home=cbsscore
+    result=dict(game_id=row["game_id"],cbs_id=row["cbs_id"],cbs_url=cbs,ncaa_scoreboard=ncaa,
+                ncaa_game=matches[0][0],teams=teams,final_away_home=cbsscore,retrieved_utc=datetime.now(timezone.utc).isoformat())
+    if row.get("status")=="PREDICTION":
+        model=row["numeric"]
+        result["prospective_s0"]=dict(margin_error=round(home-away-float(model["pred_margin"]),5),
+                                      total_error=round(home+away-float(model["pred_total"]),5),
+                                      brier=round((int(home>away)-float(model["pred_win"]))**2,6))
+    return result

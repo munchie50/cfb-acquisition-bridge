@@ -140,6 +140,8 @@ def collect(receipt, capture):
         for pair in entries:
             bowl_urls = urls_of(bowl)
             for team, official in (
+                ("Buffalo","https://ubbulls.com/game-center/8599"),
+                ("North Texas","https://littleelm.city/article/little-elm-daily-sports-column-2026-12-07"),
                 ("Kennesaw State","https://ksuowls.com/news/2026/12/6/football-owls-accept-invitational-to-is4s-salute-to-veterans-bowl.aspx"),
                 ("Kennesaw State","https://betiq.teamrankings.com/college-football/matchups/2026-salute-to-veterans-bowl-kennesaw-state-tulsa/injury-report/"),
                 ("Tulsa","https://tulsahurricane.com/news/2026/12/7/football-watch-tre-lamb-previews-tulsas-is4s-salute-to-veterans-bowl-matchup"),

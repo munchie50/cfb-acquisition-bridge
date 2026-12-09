@@ -102,9 +102,20 @@ def build(packet, review_input, news_checks):
         else:
             companion+=note
     row=review_input["decision_rows"][0].copy()
-    if row["state"]!="PASS":
+    if row["state"]=="CONDITIONAL":
+        from cfb_conditional_recommendation_profile import load_review
+        from cfb_receipt_limits import conditional_status
+        signed=json.loads(load_review(row["review_ref"])[0])
+        # Unidentified CBS mixed-book rows cannot renew a named-book condition.
+        status=conditional_status(signed,{"game_id":signed["game_id"],"market":signed["market"],
+                                  "selection":signed["selection"]},datetime.fromisoformat(packet["as_of"]))
+        if status!="EXPIRED":
+            raise ValueError("Existing conditional needs fresh qualified named-book review")
+        row.update(state="PASS",reason="Original conditional expired at its verified cutoff; six current markets reviewed.")
+        row.pop("review_ref",None)
+    elif row["state"]!="PASS":
         if row["state"]!="INCONCLUSIVE":
-            raise ValueError("Existing recommendation requires its specific review")
+            raise ValueError("Unrecognized starting decision")
         row.update(state="PASS",reason="No six-market opportunity survived the current pace and margin review.",
                    reconciliation_utc=None)
     return review,companion,[row]
@@ -165,10 +176,25 @@ def team_updates(packet, last_review):
                     break
                 except (ValueError,OSError,etree.ParserError) as archive_error:
                     result["archive_error"]=str(archive_error)
-        # Ignore administrative releases only after actual classified entries were examined.
-        # New football/availability coverage remains an explicit material review item.
-        result["needs_review"]=[story for story in result["needs_review"] if not re.search(
-            r"tickets?|all.america|all.conference|academic|award|fan guide|on sale|media guide",story["title"],re.I)]
+        relevant=re.compile(r"ruled out|questionable|doubtful|will (?:start|miss)|opt(?:s|ed)?[ -]out|injur(?:ed|y|ies)|transfer portal|starting quarterback|offensive line|play.call|pace changes|wind gust",re.I)
+        result["reviewed_stories"]=[]
+        pending=[]
+        for story in result["needs_review"]:
+            try:
+                page=html.fromstring(fetch(story["url"]))
+                main=page.xpath("//article|//*[@itemprop='articleBody']|//main") or [page]
+                body=" ".join(main[0].text_content().split())
+                if not body:
+                    raise ValueError("Empty football story")
+                matches=[body[max(0,m.start()-45):m.end()+85] for m in relevant.finditer(body)]
+                result["reviewed_stories"].append({**story,"material_excerpts":matches[:5]})
+                if matches:
+                    pending.append(story)
+                elif not re.search(r"tickets?|uniforms?|all.america|academic|award|fan guide|on sale",story["title"],re.I):
+                    pending.append(story)
+            except (ValueError,OSError,etree.ParserError) as exc:
+                pending.append({**story,"error":str(exc)})
+        result["needs_review"]=pending
         return result
     with ThreadPoolExecutor(max_workers=8) as pool:
         return list(pool.map(check,feeds.items()))
@@ -197,9 +223,17 @@ def prepare(packet, review_input):
     review+="\n[Retained research]("+Path(evidence["path"]).name+").\n"
     review_ref=write(OPS/(run+"_REVIEW.md"),review)
     bowl_ref=write(OPS/(run+"_BOWL_CARD.md"),companion)
-    handoffs=sorted(OPS.glob("CFB_EVENING_AVAILABILITY_*_REVIEWED_AVAILABILITY_HANDOFF.json"))
+    handoffs=[]
+    for candidate in OPS.glob("CFB_EVENING_AVAILABILITY_*_REVIEWED_AVAILABILITY_HANDOFF.json"):
+        record=json.loads(candidate.read_text())
+        done=RECEIPTS/(record["run"]+"_RUN_CLOSURE.json")
+        if done.is_file():
+            closure=json.loads(done.read_text())
+            if (record["role"]=="EVENING_AVAILABILITY" and closure.get("outputs",{}).get("handoff")==binding(candidate)
+                and datetime.fromisoformat(record["as_of"])<=datetime.fromisoformat(packet["as_of"])):
+                handoffs.append((datetime.fromisoformat(record["as_of"]),candidate))
     if handoffs:
-        handoff=handoffs[-1]
+        handoff=max(handoffs)[1]
     else:
         # Resolve the last independently accepted Monitor request via the selected handoff.
         pointers=[p for p in last["pointers"] if p["purpose"].startswith("ACTIVE_WEEK15_MONITOR_HANDOFF:")]

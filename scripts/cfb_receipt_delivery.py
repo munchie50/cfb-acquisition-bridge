@@ -85,7 +85,12 @@ def weekly_result(packet):
             status[gid]="Pregame at review clock; no official final eligible."
         else:
             status[gid]="Kickoff elapsed; reconcile official CBS and NCAA scores by team and game identity."
-            gaps.append("Official outcome/scorecard reconciliation pending for "+gid)
+            from cfb_receipt_outcomes import reconcile
+            from lxml import etree
+            try:
+                status[gid]=reconcile(game,profile.name.removeprefix("WEEK"))
+            except (OSError,ValueError,KeyError,etree.ParserError) as exc:
+                gaps.append("Official outcome/scorecard reconciliation for "+gid+": "+str(exc))
     learning=Path(prior["path"]).read_text()
     slots=due_monitor_evidence(clock)
     gaps.extend("Unverified natural Saturday Monitor delivery "+s["slot"] for s in slots if not s["verified_delivery"])
