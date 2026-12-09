@@ -8,9 +8,10 @@ on:
       timezone: America/Chicago
   workflow_dispatch:
   push:
-    branches: [main]
+    branches: [main, cfb-dec09-receipt-consumer]
     paths:
       - 'evidence/run_receipts/CFB_MARKET_MONITOR_*RUN_STARTED.*'
+      - 'evidence/run_receipts/CFB_WEEKLY_QA_*RUN_STARTED.json'
       - 'evidence/run_receipts/CFB_EVENING_AVAILABILITY_*RUN_STARTED.*'
       - 'evidence/run_receipts/CFB_MARKET_MONITOR_*_PUBLICATION_REQUEST*.json'
       - '.github/workflows/cfb_monitor_collection.yml'
@@ -152,6 +153,24 @@ jobs:
           path: ${{ runner.temp }}/proof/
           if-no-files-found: error
           retention-days: 7
+      - name: Research the fixture on the startup event
+        id: role_research
+        if: github.event_name == 'push' && steps.preflight_compile.outcome == 'success'
+        env:
+          BEFORE: ${{ github.event.before }}
+        run: |
+          mapfile -t starts < <(git diff --diff-filter=A --name-only "$BEFORE" "$GITHUB_SHA" -- 'evidence/run_receipts/*_RUN_STARTED.json')
+          if [[ ${#starts[@]} -eq 0 ]]; then exit 0; fi
+          test "${#starts[@]}" -eq 1
+          python scripts/cfb_receipt_research.py "${starts[0]}" --capture "$RUNNER_TEMP/verified" --output "$RUNNER_TEMP/fixture-research.json"
+          echo "retained=true" >> "$GITHUB_OUTPUT"
+      - name: Retain unattended source observations
+        if: steps.role_research.outputs.retained == 'true'
+        uses: actions/upload-artifact@v4
+        with:
+          name: cfb-receipt-research-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/fixture-research.json
+          if-no-files-found: error
       - name: Report optional preflight failure
         if: >-
           steps.preflight_source.outcome == 'failure' ||
