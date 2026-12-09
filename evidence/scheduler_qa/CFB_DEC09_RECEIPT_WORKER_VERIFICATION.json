@@ -1,0 +1,230 @@
+{
+  "as_of": "2026-12-09T19:04:33.574Z",
+  "original": {
+    "scheduled_id": "78cd91e8-b42c-8327-8ca4-6365bbde6517",
+    "startup": "68d626cb",
+    "collection": 48307629746,
+    "audit": 48307629811,
+    "continuation": "1fc8e3c8",
+    "attribution": {
+      "path": "evidence/scheduler_qa/CFB_MARKET_MONITOR_20261209T130033Z_NO_SCHED_ID_ATTRIBUTION.json",
+      "blob": "64ec979673b9f6c56e997e8380061a2343dc9411",
+      "commit": "4f7a96dac8484d4ab31ac4f445b40865ee57456b"
+    },
+    "first_missing": "Scheduled assistant stopped before first football source read. Original partial preserved."
+  },
+  "recovery": {
+    "audit": {
+      "attempt": 1,
+      "basis": "Independent saved publication audit and reader pointer readback",
+      "head": "d232218211e46deaf8b043b3a0a55af923c0211a",
+      "run": 48372548424,
+      "status": "success"
+    },
+    "champion_effect": "none",
+    "classification": "RUN_PASS",
+    "closure_basis": "Independent readback of prior immutable candidate and output bytes",
+    "gaps": [],
+    "outputs": {
+      "companion": {
+        "blob": "a87407dea1ce07372247309302b2cbc8ac27ecd4",
+        "path": "evidence/operational/CFB_MARKET_MONITOR_20261209T181758Z_MANUAL_BOWL_CARD.md"
+      },
+      "decision": {
+        "blob": "a8f5bd6d6f078a571b495c95edae6df1b16ba74c",
+        "path": "evidence/operational/CFB_DECISION_WAIT_LEDGER.md"
+      },
+      "handoff": {
+        "blob": "6bd5abbbcdeaf5cb1deec05980392eb3a90bebe4",
+        "path": "evidence/operational/CFB_MARKET_MONITOR_20261209T181758Z_MANUAL_MONITOR_HANDOFF.md"
+      },
+      "index": {
+        "blob": "e0f28ae543f92bccefabb9322d869c42993c935d",
+        "path": "evidence/CFB_ENGINE_CURRENT_RECOVERY_INDEX_v1_322.md"
+      },
+      "market": {
+        "blob": "2e2f0735830010280bb5a04968d8982151b13aac",
+        "path": "evidence/operational/CFB_MARKET_MONITOR_STATE.md"
+      },
+      "review": {
+        "blob": "44c13ef37e2e19b250c6ae6b1f993748736ae607",
+        "path": "evidence/operational/CFB_MARKET_MONITOR_20261209T181758Z_MANUAL_REVIEW.md"
+      },
+      "sheet": {
+        "blob": "8064241d2aaab77bd1afec9a654c360905cf01fc",
+        "path": "evidence/operational/CFB_WEEK15_HOT_SHEET_2026-12-09_1220CT.md"
+      },
+      "source": {
+        "blob": "6d5903873a880cb4be3f9a5d6d44abeb6e8409f2",
+        "path": "evidence/operational/CFB_MARKET_MONITOR_20261209T181758Z_MANUAL_CBS_CAPTURE.md"
+      }
+    },
+    "role": "MARKET_MONITOR",
+    "run": "CFB_MARKET_MONITOR_20261209T181758Z_MANUAL",
+    "scientific_effect": "none",
+    "terminal_candidate": {
+      "blob": "06e5afd544befd773ca71bef50f14044342e1886",
+      "path": "evidence/run_receipts/CFB_MARKET_MONITOR_20261209T181758Z_MANUAL_TERMINAL_CANDIDATE.json"
+    }
+  },
+  "settings": [
+    {
+      "role": "monitor",
+      "id": "6ae766e788d881919726d0eeb44450dd",
+      "next": "2026-12-09T13:00:00-06:00",
+      "last": "78cd91e8-b42c-8327-8ca4-6365bbde6517",
+      "settings_match": true,
+      "source_worker_prompt": true
+    },
+    {
+      "role": "health",
+      "id": "6ae76df2ece4819197f91fb10076dea7",
+      "next": "2026-12-09T16:30:00-06:00",
+      "last": "50e7fc61-6674-8327-a32b-46962b3bf00c",
+      "settings_match": true,
+      "source_worker_prompt": false
+    },
+    {
+      "role": "evening",
+      "id": "6ae76df60e0c819182e2cfab1b83846a",
+      "next": "2026-12-09T19:30:00-06:00",
+      "last": "850ce544-c570-8328-9e3c-807b78e3fdbc",
+      "settings_match": true,
+      "source_worker_prompt": true
+    },
+    {
+      "role": "weekly",
+      "id": "6ae76c7a6d38819190b5cae3bdd6cc53",
+      "next": "2026-12-12T09:00:00-06:00",
+      "last": "62de5840-5578-832d-aed8-b7be5be673c6",
+      "settings_match": true,
+      "source_worker_prompt": true
+    }
+  ],
+  "monitor": {
+    "forced_exit": 48378108148,
+    "source_only_test": 48379088536,
+    "activation": "9154cf4a28c5bd5610f332c2b593b9650be16dfc",
+    "limitations": "Production worker gathers evidence. Native Monitor owns qualitative decision and reviewed submission. Isolated INCONCLUSIVE to PASS and historical price and expiry tests do not prove originating a new playable recommendation.",
+    "afternoon": {
+      "id": "2ce11d00-8ec8-832d-8d65-82ce85a6d170",
+      "started_at": "2026-12-09T18:58:53.506991Z",
+      "actual_result": "Incomplete. Native football source read; collection verification, six-market review, handoff, request and terminal omitted.",
+      "collection": 48380399419,
+      "worker_error": "ValueError: Receipt filename mismatch",
+      "candidate_replay": 48380750253,
+      "corrected_activation": "3d98b6fce9ecc03a8b173d7aa87db19b17d7cf91",
+      "manual_recovery": "CFB_MARKET_MONITOR_20261209T190100Z_MANUAL",
+      "next_slot_ct": "2026-12-10T07:00:00-06:00",
+      "publication": {
+        "audit": {
+          "attempt": 1,
+          "basis": "Independent saved publication audit and reader pointer readback",
+          "head": "38c0bc344c5bf659841dd9d6c72824878883af8b",
+          "run": 48381163244,
+          "status": "success"
+        },
+        "champion_effect": "none",
+        "classification": "RUN_PASS",
+        "closure_basis": "Independent readback of prior immutable candidate and output bytes",
+        "gaps": [],
+        "outputs": {
+          "companion": {
+            "blob": "3a12a580ca950c3e46ba8646558743c7c1370988",
+            "path": "evidence/operational/CFB_MARKET_MONITOR_20261209T190100Z_MANUAL_BOWL_CARD.md"
+          },
+          "decision": {
+            "blob": "2292634816815a4c9073f8ae3d63579c577b1c25",
+            "path": "evidence/operational/CFB_DECISION_WAIT_LEDGER.md"
+          },
+          "handoff": {
+            "blob": "8f588870cd0191b96b619f4f1720b91699277db1",
+            "path": "evidence/operational/CFB_MARKET_MONITOR_20261209T190100Z_MANUAL_MONITOR_HANDOFF.md"
+          },
+          "index": {
+            "blob": "3e1426f53dee7a65c0295b02f498c3c1be6a4abf",
+            "path": "evidence/CFB_ENGINE_CURRENT_RECOVERY_INDEX_v1_323.md"
+          },
+          "market": {
+            "blob": "aee521f5112b5bcb8a8be9e8bb7179803294e41e",
+            "path": "evidence/operational/CFB_MARKET_MONITOR_STATE.md"
+          },
+          "review": {
+            "blob": "e6c6886b571868536ad92ce0830c30a66ad05777",
+            "path": "evidence/operational/CFB_MARKET_MONITOR_20261209T190100Z_MANUAL_REVIEW.md"
+          },
+          "sheet": {
+            "blob": "7e119bae35865d13f7243b164cc19d0a1fbf6e9e",
+            "path": "evidence/operational/CFB_WEEK15_HOT_SHEET_2026-12-09_1303CT.md"
+          },
+          "source": {
+            "blob": "6d5903873a880cb4be3f9a5d6d44abeb6e8409f2",
+            "path": "evidence/operational/CFB_MARKET_MONITOR_20261209T190100Z_MANUAL_CBS_CAPTURE.md"
+          }
+        },
+        "role": "MARKET_MONITOR",
+        "run": "CFB_MARKET_MONITOR_20261209T190100Z_MANUAL",
+        "scientific_effect": "none",
+        "terminal_candidate": {
+          "blob": "4f94b92b22f73df0f76934442bd0cb6dbb29bd52",
+          "path": "evidence/run_receipts/CFB_MARKET_MONITOR_20261209T190100Z_MANUAL_TERMINAL_CANDIDATE.json"
+        }
+      },
+      "selected_reader_pointers": [
+        {
+          "path": "evidence/operational/CFB_WEEK15_HOT_SHEET_2026-12-09_1303CT.md",
+          "blob": "7e119bae35865d13f7243b164cc19d0a1fbf6e9e",
+          "purpose": "CURRENT_HOT_SHEET: CFB_MARKET_MONITOR_20261209T190100Z_MANUAL"
+        },
+        {
+          "path": "evidence/operational/CFB_MARKET_MONITOR_20261209T190100Z_MANUAL_BOWL_CARD.md",
+          "blob": "3a12a580ca950c3e46ba8646558743c7c1370988",
+          "purpose": "CURRENT_BOWL_COMPANION: staged decisions"
+        }
+      ],
+      "incomplete_ready": {
+        "path": "evidence/run_receipts/CFB_MARKET_MONITOR_20261209T185853Z_2ce11d008ec8832d8d6582ce85a6d170_READY.json",
+        "blob": "73976b260e4cafae7b0da9f05a6e14ed98f04e3c",
+        "commit": "0baa9e4ea1a1dbf355913e609aa1699209215db7"
+      },
+      "incomplete_closure": "evidence/run_receipts/CFB_MARKET_MONITOR_20261209T185853Z_2ce11d008ec8832d8d6582ce85a6d170_RUN_CLOSURE.json",
+      "incomplete_verifier": 48380931494
+    }
+  },
+  "health": {
+    "change": "Prior Health repair retained",
+    "proof": "evidence/scheduler_qa/CFB_DEC08_HEALTH_RECEIPT_FIRST_VERIFICATION.json"
+  },
+  "evening": {
+    "forced_exit": 48380076424,
+    "output": {
+      "handoff": {
+        "blob": "e0331fbed7ff1c700c495d27318fbd1221f75955",
+        "path": "evidence/operational/CFB_EVENING_AVAILABILITY_20261209T184843Z_ISOLATED_REVIEWED_AVAILABILITY_HANDOFF.json"
+      },
+      "review": {
+        "blob": "1dbb08ece097cd2d2fc700aba71c56eae275faf2",
+        "path": "evidence/operational/CFB_EVENING_AVAILABILITY_20261209T184843Z_ISOLATED_WORKER_SOURCE.json"
+      }
+    },
+    "classification": "RUN_PASS",
+    "final_regression": 48380076424
+  },
+  "weekly": {
+    "forced_exit": 48378357383,
+    "missing": [
+      "Unverified natural Saturday Monitor delivery 2026-12-05T07:00:00-06:00",
+      "Unverified natural Saturday Monitor delivery 2026-12-05T13:00:00-06:00"
+    ],
+    "official_replay": 48380399445,
+    "canonical_postgame_admission": "Open until an eligible natural run delivers the governed scorecard.",
+    "official_replay_result": "Exact CBS 50052254 and NCAA 6679554, 20-17; signed S0 error and probability score independently checked.",
+    "elapsed_final_check": "Future governed reconciliation remains open; working postgame diagnostic and stored scorecard verified separately."
+  },
+  "role_activation": "86eecc256017506ab25596d8984f016487313a96",
+  "final_activation": "3d98b6fce9ecc03a8b173d7aa87db19b17d7cf91",
+  "source_limitations": [
+    "Worker real-source test successfully read team-matched material but both URLs tested for the third-party bowl tracker returned empty to the runner. Manual review used public source alternatives."
+  ],
+  "acceptance": "Open for all four natural role deliveries. Morning and afternoon manual catch-ups independently closed. No metered Copilot fallback invoked."
+}
