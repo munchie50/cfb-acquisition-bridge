@@ -233,7 +233,9 @@ def finish(path, packet, audit, ref, branch, prefix="", phase="", audit_day=None
         date = datetime.fromisoformat(audit_day).replace(tzinfo=CT)
     if observation:
         facts["scheduler_observation"] = observation
-    if phase:
+    if phase == "_PARTIAL_HISTORY":
+        facts["scope"] = "Partial scheduler history. A later bound observation can complete the audit."
+    elif phase:
         facts["scope"] = "Startup-only checkpoint. A bound observation produces the canonical closure independently."
     if packet.get("reconciliation"):
         facts["later_manual_recovery"] = packet["reconciliation"]
@@ -486,19 +488,22 @@ def receipt_first(path, head, branch, audit):
     if start["mode"] == "scheduled" and day != stamp.astimezone(CT).date().isoformat():
         raise ValueError("Health slot date mismatch")
     control = json.loads(Path("evidence/scheduler_qa/health_followup.json").read_text())
-    if suffix == "json":
+    embedded = suffix == "json" and "histories" in start
+    if suffix == "json" and not embedded:
         finish(path,control,audit,head,branch,phase="_STARTUP_ONLY",audit_day=day)
         return True
-    observed = json.loads(Path(path).read_bytes())
+    observed = start if embedded else json.loads(Path(path).read_bytes())
     original = git("log","-1","--diff-filter=A","--format=%H",head,"--",start_path).decode().strip()
     binding = {"path":start_path,"blob":blob(Path(start_path).read_bytes()),"commit":original}
-    if observed.get("run") != run or observed.get("startup") != binding:
+    if observed.get("run") != run or (not embedded and observed.get("startup") != binding):
         raise ValueError("Observation belongs to another start")
     ids = {"HEALTH":HEALTH,"MARKET_MONITOR":MONITOR,"EVENING_AVAILABILITY":"6ae76df60e0c819182e2cfab1b83846a","WEEKLY_QA":"6ae76c7a6d38819190b5cae3bdd6cc53"}
     packet = dict(control, monitor_slots=[], completed_producers=[])
+    incomplete_history = False
     for role, task in ids.items():
         batch = observed.get("histories",{}).get(role,{})
-        if batch.get("task_id") != task:
+        if batch.get("task_id") != task or not batch.get("runs"):
+            incomplete_history = True
             packet["open_items"].append(role+" scheduler history unverified")
             continue
         for row in batch.get("runs",[]):
@@ -537,7 +542,8 @@ def receipt_first(path, head, branch, audit):
             if not re.fullmatch(r"evidence/(run_receipts|operational|scheduler_qa)/[A-Za-z0-9_.-]+",str(p)) or blob(p.read_bytes())!=proof["blob"]:
                 raise ValueError("Unverified catch-up reference")
     packet["reconciliation"] = observed.get("reconciliation",[])
-    finish(start_path,packet,audit,original,branch,audit_day=day,observation={"path":path,"blob":blob(Path(path).read_bytes()),"commit":head})
+    phase = "_PARTIAL_HISTORY" if embedded and incomplete_history else ""
+    finish(start_path,packet,audit,original,branch,phase=phase,audit_day=day,observation={"path":path,"blob":blob(Path(path).read_bytes()),"commit":head})
     for row in packet["completed_producers"]:
         recover_ended(row,head,branch,audit)
     return True
@@ -546,7 +552,7 @@ def health_jobs():
     event = json.loads(Path(os.environ["GITHUB_EVENT_PATH"]).read_text())
     branch = os.environ["GITHUB_REF_NAME"]
     head = os.environ["GITHUB_SHA"]
-    if branch != "main":
+    if branch not in ("main", "cfb-health-observation-dec9"):
         replay = "evidence/scheduler_qa/health_handoff_replay.json"
         if branch != "cfb-health-handoff-dec7" or not Path(replay).exists():
             return
