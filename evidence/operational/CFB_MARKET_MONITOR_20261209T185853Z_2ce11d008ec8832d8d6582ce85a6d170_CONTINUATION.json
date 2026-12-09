@@ -1,0 +1,123 @@
+{
+  "accepted_predecessor": "# WEEK15 Market Monitor handoff\n\nCFB_MARKET_MONITOR_20261209T181758Z_MANUAL at 2026-12-09T18:20:59.623569+00:00. Read the [selected sheet](CFB_WEEK15_HOT_SHEET_2026-12-09_1220CT.md), [decision review](CFB_MARKET_MONITOR_20261209T181758Z_MANUAL_REVIEW.md) and [postseason card](CFB_MARKET_MONITOR_20261209T181758Z_MANUAL_BOWL_CARD.md). Latest reviewed Evening evidence [CFB_DEC07_MANUAL_HEALTH_EVENING_QA_RECONCILIATION.md](CFB_DEC07_MANUAL_HEALTH_EVENING_QA_RECONCILIATION.md).\n\nNavy\u2013Army remains PASS after six-market review. Buffalo +11.5 has not been renewed. Zero active singles or eligible parlay legs.\n",
+  "as_of": "2026-12-09T12:59:05-06:00",
+  "audit": {
+    "attempt": 1,
+    "head": "eef48f81dd498fda3fa83121165d0d6494171455",
+    "run": 48380399187,
+    "status": "success"
+  },
+  "collections": [
+    {
+      "artifacts": [
+        {
+          "expired": false,
+          "id": 16324031021,
+          "name": "cfb-monitor-preflight-48380399419-1"
+        },
+        {
+          "expired": false,
+          "id": 16322933914,
+          "name": "cfb-monitor-collection-48380399419-1"
+        }
+      ],
+      "attempt": 1,
+      "conclusion": "failure",
+      "run": 48380399419,
+      "status": "completed"
+    }
+  ],
+  "decision_timeliness": {
+    "as_of": "2026-12-09T12:59:05-06:00",
+    "games": [
+      {
+        "deadline": "2026-12-11T19:00:00+00:00",
+        "delivery": {
+          "decision": "PASS",
+          "mode": "manual",
+          "published_utc": "2026-12-07T20:54:56Z",
+          "receipt": "332cb181e3d5da5a5aedf18b5fceb02c6ada0dce"
+        },
+        "game_id": "401862844",
+        "status": "early_on_time"
+      }
+    ],
+    "totals": {
+      "due": 0,
+      "due_on_time": 0,
+      "due_unverified": 0,
+      "early_on_time": 1,
+      "exclusions": 0,
+      "later_manual_reconciliations": 0,
+      "missed": 0,
+      "pending": 0,
+      "timely_manual": 1,
+      "timely_natural": 0
+    }
+  },
+  "handoff": {
+    "blob": "6bd5abbbcdeaf5cb1deec05980392eb3a90bebe4",
+    "path": "evidence/operational/CFB_MARKET_MONITOR_20261209T181758Z_MANUAL_MONITOR_HANDOFF.md",
+    "purpose": "ACTIVE_WEEK15_MONITOR_HANDOFF: CFB_MARKET_MONITOR_20261209T181758Z_MANUAL"
+  },
+  "historical_counts": {
+    "week14": {
+      "due": 8,
+      "due_on_time": 0,
+      "due_unverified": 0,
+      "early_on_time": 0,
+      "exclusions": 2,
+      "later_manual_reconciliations": 8,
+      "missed": 8,
+      "pending": 0,
+      "timely_manual": 0,
+      "timely_natural": 0
+    },
+    "week15": {
+      "due": 0,
+      "due_on_time": 0,
+      "due_unverified": 0,
+      "early_on_time": 1,
+      "exclusions": 0,
+      "later_manual_reconciliations": 0,
+      "missed": 0,
+      "pending": 0,
+      "timely_manual": 1,
+      "timely_natural": 0
+    }
+  },
+  "index": {
+    "blob": "e0f28ae543f92bccefabb9322d869c42993c935d",
+    "path": "evidence/CFB_ENGINE_CURRENT_RECOVERY_INDEX_v1_322.md"
+  },
+  "ledgers": {
+    "evidence/operational/CFB_DECISION_WAIT_LEDGER.md": "a8f5bd6d6f078a571b495c95edae6df1b16ba74c",
+    "evidence/operational/CFB_EXECUTION_LEDGER.md": "3503530916e5ca4f0aaca92e3ea6203d28592328",
+    "evidence/operational/CFB_MARKET_MONITOR_STATE.md": "2e2f0735830010280bb5a04968d8982151b13aac",
+    "evidence/operational/CFB_POSTGAME_FIRST_FROZEN_SCORECARD.md": "88babef9aa20801533c51d644849bb998ccf6254"
+  },
+  "lineage": {
+    "blob": "cafb9359d5661615c23269851807e2744e4093b8",
+    "path": "evidence/audits/CFB_WEEK15_APPROVED_PROSPECTIVE_BINDINGS_20261207.json",
+    "purpose": "ACTIVE_WEEK15_LINEAGE: approved Navy\u2013Army fixture, deadline, and verified prospective projection"
+  },
+  "natural_delivery_credit": false,
+  "next_operation": "Review fresh markets and supporting football evidence and retain current-run decision before canonical publication.",
+  "role": "MARKET_MONITOR",
+  "run": "CFB_MARKET_MONITOR_20261209T185853Z_2ce11d008ec8832d8d6582ce85a6d170",
+  "selected_sheet": {
+    "blob": "8064241d2aaab77bd1afec9a654c360905cf01fc",
+    "path": "evidence/operational/CFB_WEEK15_HOT_SHEET_2026-12-09_1220CT.md",
+    "purpose": "CURRENT_HOT_SHEET: CFB_MARKET_MONITOR_20261209T181758Z_MANUAL"
+  },
+  "startup_commit": "eef48f81dd498fda3fa83121165d0d6494171455",
+  "status": "PARTIAL",
+  "timeliness": {
+    "blob": "9c5ef2e6862a163d1910841fe1b70e8669d92746",
+    "path": "evidence/operational/CFB_HEALTH_WEEKLY_QA_20261207_DECISION_TIMELINESS.json",
+    "purpose": "DECISION_TIMELINESS_BASELINE: Health and Weekly QA dated supplement"
+  },
+  "unverified": [
+    "Current-run research and complete role-owned delivery require producer verification."
+  ]
+}
