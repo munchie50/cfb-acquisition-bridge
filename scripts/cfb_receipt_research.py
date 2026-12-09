@@ -17,7 +17,7 @@ from cfb_reviewed_monitor_publication import binding, latest_index
 
 OPS = Path("evidence/operational")
 ROLES = ("MARKET_MONITOR", "EVENING_AVAILABILITY", "WEEKLY_QA")
-HOSTS = frozenset(("navysports.com", "goarmywestpoint.com", "ubbulls.com", "ksuowls.com",
+HOSTS = frozenset(("navysports.com", "goarmywestpoint.com", "ubbulls.com", "ksuowls.com", "meangreensports.com", "usajaguars.com", "gobulldogs.com", "tulsahurricane.com",
                    "linesmart.app", "dknetwork.draftkings.com", "earlydowns.com",
                    "www.cbssports.com", "www.ncaa.com", "www.actionnetwork.com",
                    "www.ourlads.com", "thirdanddata.com", "littleelm.city"))
@@ -133,7 +133,11 @@ def collect(receipt, capture):
                     entries.append(pair)
         for pair in entries:
             bowl_urls = urls_of(bowl)
-            for team, official in (("Kennesaw State","https://ksuowls.com/news/2026/12/6/football-owls-accept-invitational-to-is4s-salute-to-veterans-bowl.aspx"),):
+            for team, official in (
+                ("Kennesaw State","https://ksuowls.com/news/2026/12/6/football-owls-accept-invitational-to-is4s-salute-to-veterans-bowl.aspx"),
+                ("Tulsa","https://tulsahurricane.com/news/2026/12/7/football-watch-tre-lamb-previews-tulsas-is4s-salute-to-veterans-bowl-matchup"),
+                ("South Alabama","https://usajaguars.com/news/2026/12/6/football-south-alabama-accept-invite-to-transperfect-san-juan-bowl-in-puerto-rico.aspx"),
+                ("Fresno State","https://gobulldogs.com/game-center/19486")):
                 if team in pair:
                     bowl_urls.append(official)
             for url in bowl_urls:
