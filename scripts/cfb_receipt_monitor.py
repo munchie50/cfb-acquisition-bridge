@@ -273,5 +273,6 @@ def prepare(packet, review_input):
     write(path,json.dumps(request,indent=2)+"\n")
     subprocess.run(["git","add","--",evidence["path"],review_ref["path"],bowl_ref["path"],str(path)],check=True)
     subprocess.run(["git","commit","-m","Submit receipt-triggered reviewed request "+run],check=True)
-    subprocess.run(["git","push","origin","HEAD:refs/heads/"+branch],check=True)
+    from cfb_receipt_push import push_review
+    push_review(branch,[r["path"] for r in request.values() if isinstance(r,dict) and "path" in r])
     return path

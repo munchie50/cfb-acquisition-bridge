@@ -144,7 +144,8 @@ def publish(request_path):
     create(delivery_path,json.dumps(dict(run=run,request=binding(request_path),collection=receipt,outputs=outputs,at=at),indent=2)+"\n")
     git("add","--",source,MARKET,DECISION,sheet,next_handoff,successor,delivery_path)
     git("commit","-m","Deliver reviewed Market Monitor "+run)
-    git("push","origin","HEAD:refs/heads/"+branch)
+    from cfb_receipt_push import push_review
+    push_review(branch, [item["path"] for item in req.values() if isinstance(item, dict) and "path" in item])
     print("Verified publication transaction",git("rev-parse","HEAD"),delivery_path)
 
 
