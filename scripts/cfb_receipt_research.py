@@ -17,7 +17,7 @@ from cfb_reviewed_monitor_publication import binding, latest_index
 
 OPS = Path("evidence/operational")
 ROLES = ("MARKET_MONITOR", "EVENING_AVAILABILITY", "WEEKLY_QA")
-HOSTS = frozenset(("navysports.com", "goarmywestpoint.com", "ubbulls.com", "ksuowls.com", "meangreensports.com", "usajaguars.com", "gobulldogs.com", "tulsahurricane.com",
+HOSTS = frozenset(("navysports.com", "goarmywestpoint.com", "ubbulls.com", "ksuowls.com", "meangreensports.com", "betiq.teamrankings.com", "usajaguars.com", "gobulldogs.com", "tulsahurricane.com",
                    "linesmart.app", "dknetwork.draftkings.com", "earlydowns.com",
                    "www.cbssports.com", "www.ncaa.com", "www.actionnetwork.com",
                    "www.ourlads.com", "thirdanddata.com", "littleelm.city"))
@@ -56,6 +56,7 @@ def inspect_source(url, teams):
     for node in root.xpath("//script|//style|//nav|//header|//footer"):
         node.drop_tree()
     body = " ".join(root.text_content().split())
+    body = re.sub(r"\bKennesaw St\.?(?![a-z])","Kennesaw State",body)
     matches = [team for team in teams if re.search(r"\b"+re.escape(team)+r"\b", body, re.I)]
     if len(matches) < 2:
         raise ValueError("Fixture opponents not both identifiable on source page")
@@ -77,6 +78,11 @@ def inspect_source(url, teams):
     priority = re.compile(r"yards per (rush|carry|game)|quarterback|yards rushing|seconds per|possessions|out for|will (miss|start)|inactive|uncertain|wind", re.I)
     evidence.sort(key=lambda line: bool(priority.search(line)), reverse=True)
     evidence = evidence[:8]
+    for team in teams:
+        alias=team.replace(" State"," St")
+        statement=re.search(re.escape(alias)+r"(?:ate)? has no reported injuries at this time",body,re.I)
+        if statement:
+            evidence.insert(0,statement[0]+". Reported status only; projected bowl participation remains unverified.")
     if not evidence:
         raise ValueError("No team-attributed football evidence in readable source")
     return dict(url=url, retrieved_utc=now(), page_sha256=hashlib.sha256(data).hexdigest(),
@@ -135,6 +141,7 @@ def collect(receipt, capture):
             bowl_urls = urls_of(bowl)
             for team, official in (
                 ("Kennesaw State","https://ksuowls.com/news/2026/12/6/football-owls-accept-invitational-to-is4s-salute-to-veterans-bowl.aspx"),
+                ("Kennesaw State","https://betiq.teamrankings.com/college-football/matchups/2026-salute-to-veterans-bowl-kennesaw-state-tulsa/injury-report/"),
                 ("Tulsa","https://tulsahurricane.com/news/2026/12/7/football-watch-tre-lamb-previews-tulsas-is4s-salute-to-veterans-bowl-matchup"),
                 ("South Alabama","https://usajaguars.com/news/2026/12/6/football-south-alabama-accept-invite-to-transperfect-san-juan-bowl-in-puerto-rico.aspx"),
                 ("Fresno State","https://gobulldogs.com/game-center/19486")):
