@@ -138,9 +138,11 @@ jobs:
           }
           (proof / 'receipt.json').write_text(json.dumps(receipt, indent=2) + '\n')
           print(json.dumps(receipt))
-          print("CFB_REVIEW_INPUT="+json.dumps(dict(capture_blob=gate.blob(capture),capture=capture,
+          review_input = dict(capture_blob=gate.blob(capture),capture=capture,
                 source=manifest["recovered_by"],run=manifest["run_id"],attempt=manifest["run_attempt"],
-                head=manifest["producer_head"],profile=profile.name,decision_rows=rows)))
+                head=manifest["producer_head"],profile=profile.name,decision_rows=rows)
+          (proof/"review_input.json").write_text(json.dumps(review_input))
+          print("CFB_REVIEW_INPUT="+json.dumps(review_input))
           PY
           echo 'Read-only preflight draft compiled and audited with retained decisions' >> "$GITHUB_STEP_SUMMARY"
       - uses: actions/upload-artifact@v4
@@ -187,7 +189,7 @@ jobs:
 
   publish-reviewed:
     outputs:
-      request: ${{ steps.request.outputs.path }}
+      request: ${{ steps.request.outputs.path || steps.consume.outputs.path }}
     needs: collect
     if: github.event_name == 'push'
     runs-on: ubuntu-latest
@@ -205,29 +207,65 @@ jobs:
           BEFORE: ${{ github.event.before }}
         run: |
           requests=$(git diff --diff-filter=A --name-only "$BEFORE" "$GITHUB_SHA" -- 'evidence/run_receipts/CFB_MARKET_MONITOR_*_PUBLICATION_REQUEST*.json')
+          starts=$(git diff --diff-filter=A --name-only "$BEFORE" "$GITHUB_SHA" -- 'evidence/run_receipts/*_RUN_STARTED.json')
+          if [[ -n "$starts" && "$GITHUB_REF_NAME" == cfb-dec09-receipt-consumer ]]; then
+            echo "startup=true" >> "$GITHUB_OUTPUT"
+          fi
           if [[ -n "$requests" ]]; then
             [[ $(wc -l <<< "$requests") == 1 ]]
             [[ "$requests" =~ ^evidence/run_receipts/CFB_MARKET_MONITOR_[A-Za-z0-9_]+_PUBLICATION_REQUEST[A-Za-z0-9_]*\.json$ ]]
             echo "path=$requests" >> "$GITHUB_OUTPUT"
           fi
       - uses: actions/download-artifact@v4
-        if: steps.request.outputs.path != ''
+        if: steps.request.outputs.path != '' || steps.request.outputs.startup == 'true'
         with:
           name: cfb-monitor-collection-${{ github.run_id }}-${{ github.run_attempt }}
           path: ${{ runner.temp }}/collection
       - uses: actions/download-artifact@v4
-        if: steps.request.outputs.path != ''
+        if: steps.request.outputs.path != '' || steps.request.outputs.startup == 'true'
         with:
           name: cfb-monitor-preflight-${{ github.run_id }}-${{ github.run_attempt }}
           path: ${{ runner.temp }}/preflight
       - uses: actions/setup-python@v5
-        if: steps.request.outputs.path != ''
+        if: steps.request.outputs.path != '' || steps.request.outputs.startup == 'true'
         with:
           python-version: '3.12'
-      - name: Compile, audit and deliver reviewed decision
-        if: steps.request.outputs.path != ''
+      - uses: actions/download-artifact@v4
+        if: steps.request.outputs.startup == 'true'
+        with:
+          name: cfb-receipt-research-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/research
+      - name: Consume completed research for the originating role
+        id: consume
+        if: steps.request.outputs.startup == 'true'
         env:
-          REQUEST: ${{ steps.request.outputs.path }}
+          GH_TOKEN: ${{ github.token }}
+          PYTHONPATH: scripts
+        run: |
+          python -m pip install lxml==5.4.0
+          git config user.name 'CFB receipt worker'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          python - <<'PY'
+          import json, os, subprocess
+          from pathlib import Path
+          from cfb_receipt_monitor import prepare
+          from cfb_receipt_delivery import close
+          tmp=Path(os.environ['RUNNER_TEMP'])
+          packet=json.loads((tmp/'research/fixture-research.json').read_text())
+          branch=os.environ['GITHUB_REF_NAME']
+          subprocess.run(['git','fetch','origin',branch],check=True)
+          subprocess.run(['git','checkout','--detach','origin/'+branch],check=True)
+          if packet['role']=='MARKET_MONITOR':
+              request=prepare(packet,json.loads((tmp/'preflight/review_input.json').read_text()))
+              with open(os.environ['GITHUB_OUTPUT'],'a') as out:
+                  print('path='+str(request),file=out)
+          else:
+              close(packet,branch)
+          PY
+      - name: Compile, audit and deliver reviewed decision
+        if: steps.request.outputs.path != '' || steps.consume.outputs.path != ''
+        env:
+          REQUEST: ${{ steps.request.outputs.path || steps.consume.outputs.path }}
         run: |
           python -m pip install lxml==5.4.0
           git config user.name 'CFB Market Monitor'
