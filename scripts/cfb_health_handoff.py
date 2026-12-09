@@ -205,10 +205,11 @@ def inspect(packet, at, findings, gaps):
     gaps.extend(packet.get("open_items", []))
 
 
-def finish(path, packet, audit, ref, branch, prefix=""):
+def finish(path, packet, audit, ref, branch, prefix="", phase="", audit_day=None, observation=None):
     if not re.fullmatch(r"evidence/run_receipts/CFB_HEALTH_[A-Za-z0-9_]+_RUN_STARTED\.(json|md)",path):
         raise ValueError("unexpected Health startup path")
     run = Path(path).name.rsplit("_RUN_STARTED", 1)[0]
+    run += phase
     closure_path = prefix + RECEIPTS + run + "_RUN_CLOSURE.json"
     prior = remote(closure_path, branch)
     if prior is not None:
@@ -227,6 +228,14 @@ def finish(path, packet, audit, ref, branch, prefix=""):
     date = datetime.fromisoformat(at).astimezone(CT)
     facts = {"run": run, "startup": {"path":path,"commit":ref,"blob":blob(Path(path).read_bytes())},
              "audit":audit, "evidence_as_of":at, "health_scheduler":packet.get("health_scheduler")}
+    if audit_day:
+        date = datetime.fromisoformat(audit_day).replace(tzinfo=CT)
+    if observation:
+        facts["scheduler_observation"] = observation
+    if phase:
+        facts["scope"] = "Startup-only checkpoint. A bound observation produces the canonical closure independently."
+    if packet.get("reconciliation"):
+        facts["later_manual_recovery"] = packet["reconciliation"]
     gaps = []
     identity = packet.get("health_scheduler") or {}
     if identity.get("task_id") != HEALTH or not identity.get("id") or not identity.get("scheduled_for"):
@@ -458,6 +467,80 @@ def recover_ended(row, ref, branch, audit, prefix=""):
                    closure_basis="issued after independent readback",scientific_effect="none",champion_effect="none"),branch)
 
 
+
+def receipt_first(path, head, branch, audit):
+    """Immutable startup and observation transactions have disjoint terminal names."""
+    match = re.fullmatch(r"(evidence/run_receipts/(CFB_HEALTH_[A-Za-z0-9_]+)_RUN_STARTED)\.(json|observation\.json)", path)
+    if not match:
+        return False
+    base, run, suffix = match.groups()
+    start_path = base + ".json"
+    start = json.loads(Path(start_path).read_bytes())
+    if start.get("schema") != "CFB_HEALTH_START_V2":
+        return False
+    if start.get("task_id") != HEALTH or start.get("run") != run or start.get("mode") not in ("scheduled","manual"):
+        raise ValueError("Health start identity mismatch")
+    day = start["audit_day"]
+    stamp = datetime.fromisoformat(start["started_at"].replace("Z","+00:00"))
+    if start["mode"] == "scheduled" and day != stamp.astimezone(CT).date().isoformat():
+        raise ValueError("Health slot date mismatch")
+    control = json.loads(Path("evidence/scheduler_qa/health_followup.json").read_text())
+    if suffix == "json":
+        finish(path,control,audit,head,branch,phase="_STARTUP_ONLY",audit_day=day)
+        return True
+    observed = json.loads(Path(path).read_bytes())
+    original = git("log","-1","--diff-filter=A","--format=%H",head,"--",start_path).decode().strip()
+    binding = {"path":start_path,"blob":blob(Path(start_path).read_bytes()),"commit":original}
+    if observed.get("run") != run or observed.get("startup") != binding:
+        raise ValueError("Observation belongs to another start")
+    ids = {"HEALTH":HEALTH,"MARKET_MONITOR":MONITOR,"EVENING_AVAILABILITY":"6ae76df60e0c819182e2cfab1b83846a","WEEKLY_QA":"6ae76c7a6d38819190b5cae3bdd6cc53"}
+    packet = dict(control, monitor_slots=[], completed_producers=[])
+    for role, task in ids.items():
+        batch = observed.get("histories",{}).get(role,{})
+        if batch.get("task_id") != task:
+            packet["open_items"].append(role+" scheduler history unverified")
+            continue
+        for row in batch.get("runs",[]):
+            sid = row["id"]
+            if not re.fullmatch(r"[a-f0-9-]{36}",sid):
+                raise ValueError("Invalid scheduler ID")
+            when = datetime.fromisoformat(row["scheduled_for"].replace("Z","+00:00")).astimezone(CT)
+            began = datetime.fromisoformat(row["started_at"].replace("Z","+00:00"))
+            if role == "HEALTH":
+                if when.date().isoformat() == day and when.hour == 16 and when.minute == 30:
+                    end = row.get("completed_at")
+                    if start["mode"] == "manual" or (began <= stamp and (not end or stamp <= datetime.fromisoformat(end.replace("Z","+00:00")))):
+                        if "health_scheduler" in packet:
+                            raise ValueError("Ambiguous Health invocation")
+                        packet["health_scheduler"] = dict(task_id=task,id=sid,scheduled_for=row["scheduled_for"],mode=start["mode"])
+                continue
+            rid = "CFB_"+role+"_"+began.strftime("%Y%m%dT%H%M%SZ")+"_"+sid.replace("-","")
+            st = Path(RECEIPTS+rid+"_RUN_STARTED.json")
+            entry = dict(row,task_id=task,receipt_paths=[])
+            if st.is_file():
+                src = json.loads(st.read_bytes())
+                if src.get("id")==sid and src.get("task_id")==task and src.get("scheduled_for")==row["scheduled_for"]:
+                    entry["receipt_paths"].append(str(st))
+                    if row.get("completed_at") and row["recorded_status"] in ("completed","failed","no_update"):
+                        packet["completed_producers"].append(dict(row,task_id=task,run=rid,role=role))
+                    closure = Path(RECEIPTS+rid+"_RUN_CLOSURE.json")
+                    if role=="MARKET_MONITOR" and closure.is_file():
+                        end = json.loads(closure.read_bytes())
+                        if end.get("classification")=="RUN_PASS" and end.get("run")==rid:
+                            entry["verified_delivery"] = dict(startup={"path":str(st),"blob":blob(st.read_bytes())},sheet=end["outputs"]["sheet"],candidate=end["terminal_candidate"],closure={"path":str(closure),"blob":blob(closure.read_bytes())})
+            if role=="MARKET_MONITOR":
+                packet["monitor_slots"].append(entry)
+    for item in observed.get("reconciliation",[]):
+        for proof in item["references"]:
+            p = Path(proof["path"])
+            if not re.fullmatch(r"evidence/(run_receipts|operational|scheduler_qa)/[A-Za-z0-9_.-]+",str(p)) or blob(p.read_bytes())!=proof["blob"]:
+                raise ValueError("Unverified catch-up reference")
+    packet["reconciliation"] = observed.get("reconciliation",[])
+    finish(start_path,packet,audit,original,branch,audit_day=day,observation={"path":path,"blob":blob(Path(path).read_bytes()),"commit":head})
+    for row in packet["completed_producers"]:
+        recover_ended(row,head,branch,audit)
+    return True
+
 def health_jobs():
     event = json.loads(Path(os.environ["GITHUB_EVENT_PATH"]).read_text())
     branch = os.environ["GITHUB_REF_NAME"]
@@ -523,6 +606,8 @@ def health_jobs():
                  "attempt":int(os.environ["GITHUB_RUN_ATTEMPT"]), "status":os.environ["AUDIT_STATUS"]}
         if re.fullmatch(r"evidence/operational/CFB_(MARKET_MONITOR|EVENING_AVAILABILITY|WEEKLY_QA)_[A-Za-z0-9_]+_SOURCE_REVIEW\.json",path):
             source_handoff(path,head,branch)
+            continue
+        if receipt_first(path,head,branch,audit):
             continue
         if "MANUAL" in path.upper():
             continue
