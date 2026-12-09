@@ -1,0 +1,65 @@
+{
+  "as_of": "2026-12-09T18:56:43.902349+00:00",
+  "audit_observations": [],
+  "current": {
+    "as_of": "2026-12-09T18:56:43.902349+00:00",
+    "games": [
+      {
+        "deadline": "2026-12-11T19:00:00+00:00",
+        "delivery": {
+          "decision": "PASS",
+          "mode": "manual",
+          "published_utc": "2026-12-07T20:54:56Z",
+          "receipt": "332cb181e3d5da5a5aedf18b5fceb02c6ada0dce"
+        },
+        "game_id": "401862844",
+        "status": "early_on_time"
+      }
+    ],
+    "totals": {
+      "due": 0,
+      "due_on_time": 0,
+      "due_unverified": 0,
+      "early_on_time": 1,
+      "exclusions": 0,
+      "later_manual_reconciliations": 0,
+      "missed": 0,
+      "pending": 0,
+      "timely_manual": 1,
+      "timely_natural": 0
+    }
+  },
+  "historical": {
+    "week14": {
+      "due": 8,
+      "due_on_time": 0,
+      "due_unverified": 0,
+      "early_on_time": 0,
+      "exclusions": 2,
+      "later_manual_reconciliations": 8,
+      "missed": 8,
+      "pending": 0,
+      "timely_manual": 0,
+      "timely_natural": 0
+    },
+    "week15": {
+      "due": 0,
+      "due_on_time": 0,
+      "due_unverified": 0,
+      "early_on_time": 1,
+      "exclusions": 0,
+      "later_manual_reconciliations": 0,
+      "missed": 0,
+      "pending": 0,
+      "timely_manual": 1,
+      "timely_natural": 0
+    }
+  },
+  "role": "WEEKLY_QA",
+  "run": "CFB_WEEKLY_QA_20261209T185601Z_ISOLATED",
+  "startup": {
+    "blob": "36244396b2570c3a37fad1a591a6e8deb8a1d4c0",
+    "commit": "59123f27d9323323f52e27688b2148d7cb0f6e38",
+    "path": "evidence/run_receipts/CFB_WEEKLY_QA_20261209T185601Z_ISOLATED_RUN_STARTED.json"
+  }
+}
