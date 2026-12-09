@@ -9,7 +9,7 @@ from pathlib import Path
 from urllib.parse import urlparse
 from urllib.request import HTTPRedirectHandler, Request, build_opener
 
-from lxml import html
+from lxml import html, etree
 from cfb_monitor_collection import active_profile
 from cfb_receipt_markets import bowl_offers, weekly_offers, stages_fixture
 from cfb_recovery_navigation_reader import read
@@ -119,7 +119,7 @@ def collect(receipt, capture):
         url, pair = args
         try:
             return True, inspect_source(url, pair)
-        except (ValueError, OSError) as exc:
+        except (ValueError, OSError, etree.ParserError, etree.XMLSyntaxError) as exc:
             return False, dict(url=url, teams=pair, observed_at=now(), error=str(exc))
     work = []
     for fixture in fixtures:
