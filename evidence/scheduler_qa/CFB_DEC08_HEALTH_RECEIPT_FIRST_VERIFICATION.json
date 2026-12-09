@@ -1,0 +1,164 @@
+{
+  "as_of": "2026-12-09T00:22:41.239Z",
+  "original_slot": "50e7fc61-6674-8327-a32b-46962b3bf00c",
+  "baseline": "3e8299da9794bb4063e7c1a783ad53c93b1b0f5c",
+  "diagnosis": "The Dec 8 Health producer read two scripts but never attempted observation or receipt creation. The repaired native first write has no script or history prerequisite.",
+  "startup": {
+    "run": "CFB_HEALTH_20261209T001733830Z_MANUAL",
+    "path": "evidence/run_receipts/CFB_HEALTH_20261209T001733830Z_MANUAL_RUN_STARTED.json",
+    "blob": "f93047a52f58896767ef147ac04104b418fc44b8",
+    "commit": "6d5f0ebca9f80afe7989d9506ad7db168eaaca04"
+  },
+  "interruption": {
+    "path": "evidence/run_receipts/CFB_HEALTH_20261209T001733830Z_MANUAL_STARTUP_ONLY_RUN_CLOSURE.json",
+    "blob": "35694b6faae311e6165158608899337f38421114",
+    "findings": {
+      "blob": "9326c7c877eead5094153b67542584fbaf4b565a",
+      "path": "evidence/operational/CFB_HEALTH_20261209T001733830Z_MANUAL_STARTUP_ONLY_FINDINGS.json"
+    }
+  },
+  "late_observation": {
+    "path": "evidence/run_receipts/CFB_HEALTH_20261209T001733830Z_MANUAL_RUN_STARTED.observation.json",
+    "blob": "bc88a45e3777738f19a04721af654bbb02a05eb6",
+    "commit": "bf22aac4fef0c1488dd54458781a40921923c578"
+  },
+  "manual_recovery": {
+    "closure": {
+      "path": "evidence/run_receipts/CFB_HEALTH_20261209T001733830Z_MANUAL_RUN_CLOSURE.json",
+      "blob": "59c5fd1013f798efe6a9820e85729549474e260e"
+    },
+    "candidate": {
+      "blob": "f0154f682b802ad8810bf5a2fa1fd77f2b166769",
+      "path": "evidence/run_receipts/CFB_HEALTH_20261209T001733830Z_MANUAL_TERMINAL_CANDIDATE.json"
+    },
+    "findings": {
+      "blob": "6511f9d196253db229f0102b63c825216881d120",
+      "path": "evidence/operational/CFB_HEALTH_20261209T001733830Z_MANUAL_FINDINGS.json"
+    },
+    "slots": [
+      "9173d474-afb8-8321-ab42-fe8f8624ed0a",
+      "c09e2333-9ba0-8327-baef-943ab5dd339d"
+    ],
+    "gaps": [
+      "2026-12-08T07:00:00-06:00 scheduler record recovered; natural delivery requires matched owned output and closure",
+      "2026-12-08T13:00:00-06:00 scheduler record recovered; natural delivery requires matched owned output and closure",
+      "Historical coverage watermark retained per 27c9f0bc and Dec 7 manual recovery 69c1509c: Oct 9 Monitor terminal/rejection trace, Oct 10 QA artifact and terminal, Kansas–Oklahoma State printed-clock timezone."
+    ]
+  },
+  "actions": [
+    {
+      "id": 48194691452,
+      "jobs": [
+        {
+          "name": "static-gate",
+          "result": "success",
+          "executed": []
+        },
+        {
+          "name": "health-handoff",
+          "result": "success",
+          "executed": [
+            "success"
+          ]
+        }
+      ]
+    },
+    {
+      "id": 48194957733,
+      "jobs": [
+        {
+          "name": "static-gate",
+          "result": "success",
+          "executed": []
+        },
+        {
+          "name": "health-handoff",
+          "result": "success",
+          "executed": [
+            "success"
+          ]
+        }
+      ]
+    }
+  ],
+  "tests": {
+    "startup_retry": "Real duplicate create, same original commit and blob, one startup event",
+    "isolation": "Scheduled-mode isolated worker exercised interruption, missing evidence, rejection of another run, late observation, duplicate and reordered events; immutable phase outputs verified. Repository inspection independently executed by both live Actions workers.",
+    "live_scope": "Manual native GitHub write/readback, late evidence, both jobs executed; independently verified final findings, candidate, closure, both slot IDs, four ledger identities and all 13 reconciliation references. The final observation-clock refinement was exercised in isolated replay.",
+    "siblings": [
+      [
+        "CFB Market Monitor Rebuilt",
+        "canonical",
+        "MARKET_MONITOR",
+        "one create + receipt readback"
+      ],
+      [
+        "CFB Market Monitor Rebuilt",
+        "native-alias-text",
+        "MARKET_MONITOR",
+        "one create + receipt readback"
+      ],
+      [
+        "CFB Weekly Engine QA Rebuilt",
+        "canonical",
+        "WEEKLY_QA",
+        "one create + receipt readback"
+      ],
+      [
+        "CFB Weekly Engine QA Rebuilt",
+        "native-alias-text",
+        "WEEKLY_QA",
+        "one create + receipt readback"
+      ],
+      [
+        "CFB Evening Availability Rebuilt",
+        "canonical",
+        "EVENING_AVAILABILITY",
+        "one create + receipt readback"
+      ],
+      [
+        "CFB Evening Availability Rebuilt",
+        "native-alias-text",
+        "EVENING_AVAILABILITY",
+        "one create + receipt readback"
+      ]
+    ],
+    "sibling_defect": "Exact saved bootstrap reproduced a pre-receipt TypeError on a content-only reply. Sibling tests used isolated writes and the real pinned entry script; full unattended delivery still needs a natural run."
+  },
+  "historical_scope": "Oct 9 morning 07:01 start has no qualifying terminal/rejection trace. The Dec 8 catch-up does not substitute the Oct 9 13:01 RUN_PASS or Evening closure. Oct 10 QA artifact/terminal and Kansas–Oklahoma State ticket-clock timezone remain unresolved.",
+  "activation": [
+    {
+      "task_id": "6ae76df2ece4819197f91fb10076dea7",
+      "title": "CFB Engine Health Rebuilt",
+      "enabled": true,
+      "schedule": "BEGIN:VEVENT\nDTSTART;TZID=America/Chicago:20260927T163000\nRRULE:FREQ=DAILY;BYHOUR=16;BYMINUTE=30;BYSECOND=0\nEND:VEVENT",
+      "next": "2026-12-09T16:30:00-06:00",
+      "last_scheduler_run": "50e7fc61-6674-8327-a32b-46962b3bf00c"
+    },
+    {
+      "task_id": "6ae766e788d881919726d0eeb44450dd",
+      "title": "CFB Market Monitor Rebuilt",
+      "enabled": true,
+      "schedule": "BEGIN:VEVENT\nDTSTART;TZID=America/Chicago:20260930T070000\nRRULE:FREQ=WEEKLY;BYDAY=SU,MO,TU,WE,TH,FR,SA;BYHOUR=7,13;BYMINUTE=0;BYSECOND=0\nEND:VEVENT",
+      "next": "2026-12-09T07:00:00-06:00",
+      "last_scheduler_run": "c09e2333-9ba0-8327-baef-943ab5dd339d"
+    },
+    {
+      "task_id": "6ae76c7a6d38819190b5cae3bdd6cc53",
+      "title": "CFB Weekly Engine QA Rebuilt",
+      "enabled": true,
+      "schedule": "BEGIN:VEVENT\nDTSTART;TZID=America/Chicago:20260927T090000\nRRULE:FREQ=WEEKLY;BYDAY=SA,SU;BYHOUR=9;BYMINUTE=0;BYSECOND=0\nEND:VEVENT",
+      "next": "2026-12-12T09:00:00-06:00",
+      "last_scheduler_run": "62de5840-5578-832d-aed8-b7be5be673c6"
+    },
+    {
+      "task_id": "6ae76df60e0c819182e2cfab1b83846a",
+      "title": "CFB Evening Availability Rebuilt",
+      "enabled": true,
+      "schedule": "BEGIN:VEVENT\nDTSTART;TZID=America/Chicago:20260923T193000\nRRULE:FREQ=WEEKLY;BYDAY=WE,TH,FR;BYHOUR=19;BYMINUTE=30;BYSECOND=0\nEND:VEVENT",
+      "next": "2026-12-09T19:30:00-06:00",
+      "last_scheduler_run": "850ce544-c570-8328-9e3c-807b78e3fdbc"
+    }
+  ],
+  "unattended_credit": false
+}
