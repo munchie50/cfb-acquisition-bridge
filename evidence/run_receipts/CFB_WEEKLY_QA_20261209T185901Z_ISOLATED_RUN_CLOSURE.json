@@ -1,0 +1,41 @@
+{
+  "audit": {
+    "attempt": 1,
+    "basis": "Receipt and qualified collection readback",
+    "head": "7e598835edbfd84017aa44eae1c78b54bfa0d117",
+    "run": 48380399445,
+    "status": "success"
+  },
+  "champion_effect": "none",
+  "classification": "RUN_INCOMPLETE",
+  "closure_basis": "Independent readback of prior immutable candidate and output bytes",
+  "gaps": [
+    "Unverified natural Saturday Monitor delivery 2026-12-05T07:00:00-06:00",
+    "Unverified natural Saturday Monitor delivery 2026-12-05T13:00:00-06:00"
+  ],
+  "outputs": {
+    "findings": {
+      "blob": "ed900f3e5c6ac8ad276523e65181d39388e16103",
+      "path": "evidence/operational/CFB_WEEKLY_QA_20261209T185901Z_ISOLATED_WORKER_WEEKLY_FINDINGS.json"
+    },
+    "review": {
+      "blob": "718fd5021ddaf394757a764fd6551a9c4102800d",
+      "path": "evidence/operational/CFB_WEEKLY_QA_20261209T185901Z_ISOLATED_WORKER_SOURCE.json"
+    },
+    "scorecard": {
+      "blob": "88babef9aa20801533c51d644849bb998ccf6254",
+      "path": "evidence/operational/CFB_POSTGAME_FIRST_FROZEN_SCORECARD.md"
+    },
+    "timeliness": {
+      "blob": "ccfd611c103d4eafb83ad0fe62c995fa553ce70b",
+      "path": "evidence/operational/CFB_WEEKLY_QA_20261209T185901Z_ISOLATED_WORKER_TIMELINESS.json"
+    }
+  },
+  "role": "WEEKLY_QA",
+  "run": "CFB_WEEKLY_QA_20261209T185901Z_ISOLATED",
+  "scientific_effect": "none",
+  "terminal_candidate": {
+    "blob": "57b01f769ae6ed285d3ec37dc5cc19bbf703c99f",
+    "path": "evidence/run_receipts/CFB_WEEKLY_QA_20261209T185901Z_ISOLATED_TERMINAL_CANDIDATE.json"
+  }
+}
