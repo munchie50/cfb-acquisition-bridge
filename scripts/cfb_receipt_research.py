@@ -1,0 +1,204 @@
+"""Read live fixture evidence on the receipt event, independently of the scheduled chat."""
+import hashlib
+import json
+import os
+from concurrent.futures import ThreadPoolExecutor
+import re
+from datetime import datetime, timezone
+from pathlib import Path
+from urllib.parse import urlparse
+from urllib.request import HTTPRedirectHandler, Request, build_opener
+
+from lxml import html, etree
+from cfb_monitor_collection import active_profile
+from cfb_receipt_markets import bowl_offers, weekly_offers, stages_fixture
+from cfb_recovery_navigation_reader import read
+from cfb_reviewed_monitor_publication import binding, latest_index
+
+OPS = Path("evidence/operational")
+ROLES = ("MARKET_MONITOR", "EVENING_AVAILABILITY", "WEEKLY_QA")
+HOSTS = frozenset(("navysports.com", "goarmywestpoint.com", "ubbulls.com", "ksuowls.com", "meangreensports.com", "betiq.teamrankings.com", "usajaguars.com", "gobulldogs.com", "tulsahurricane.com",
+                   "linesmart.app", "dknetwork.draftkings.com", "earlydowns.com",
+                   "www.cbssports.com", "www.ncaa.com", "www.actionnetwork.com",
+                   "www.ourlads.com", "thirdanddata.com", "littleelm.city"))
+TERMS = re.compile(r"rush|quarterback|starter|injur|opt.out|offensive line|possessions|wind|pace|yards|score|kickoff", re.I)
+
+
+def now():
+    return datetime.now(timezone.utc).isoformat()
+
+
+class SportRedirect(HTTPRedirectHandler):
+    def redirect_request(self, req, fp, code, msg, headers, newurl):
+        parsed = urlparse(newurl)
+        if parsed.scheme != "https" or parsed.hostname not in HOSTS:
+            raise ValueError("Redirect outside registered public sports hosts")
+        return super().redirect_request(req, fp, code, msg, headers, newurl)
+
+
+def fetch(url):
+    parsed = urlparse(url)
+    if parsed.scheme != "https" or parsed.hostname not in HOSTS:
+        raise ValueError("Source outside registered public sports hosts")
+    req = Request(url, headers={"User-Agent": "Mozilla/5.0 (compatible; CFB Engine research)"})
+    with build_opener(SportRedirect()).open(req, timeout=12) as response:
+        if urlparse(response.url).hostname not in HOSTS:
+            raise ValueError("Unregistered final source host")
+        data = response.read(4_000_001)
+        if len(data) > 4_000_000:
+            raise ValueError("Source exceeds retained page limit")
+        return data
+
+
+def inspect_source(url, teams):
+    data = fetch(url)
+    root = html.fromstring(data)
+    for node in root.xpath("//script|//style|//nav|//header|//footer"):
+        node.drop_tree()
+    body = " ".join(root.text_content().split())
+    body = re.sub(r"\bKennesaw St\.?(?![a-z])","Kennesaw State",body)
+    matches = [team for team in teams if re.search(r"\b"+re.escape(team)+r"\b", body, re.I)]
+    if len(matches) < 2:
+        raise ValueError("Fixture opponents not both identifiable on source page")
+    evidence = []
+    # Some school notes are a single div with br-delimited paragraphs.
+    title = " ".join(root.xpath("//title/text()")).lower()
+    fixture_page = all(t.lower() in title for t in teams)
+    for node in root.xpath("//br"):
+        node.tail = "\n" + (node.tail or "")
+    for node in root.xpath("//article|//main|//*[@itemprop='articleBody']") or [root]:
+        for part in re.split(r"[\r\n•]+|(?<=[.!?])\s+", node.text_content()):
+            line = " ".join(part.split())
+            if not 30 <= len(line) <= 950 or not TERMS.search(line):
+                continue
+            if not fixture_page and not any(re.search(r"\b"+re.escape(t)+r"\b",line,re.I) for t in matches):
+                continue
+            if line[:230] not in evidence:
+                evidence.append(line[:230])
+    priority = re.compile(r"yards per (rush|carry|game)|quarterback|yards rushing|seconds per|possessions|out for|will (miss|start)|inactive|uncertain|wind", re.I)
+    evidence.sort(key=lambda line: bool(priority.search(line)), reverse=True)
+    evidence = evidence[:8]
+    if urlparse(url).hostname=="www.actionnetwork.com":
+        for heading in root.xpath("//h2|//h3"):
+            title=" ".join(heading.text_content().split())
+            if not all(team in title or team.replace(" State"," St") in title for team in teams):
+                continue
+            subsection=""
+            scoped=[]
+            for block in heading.xpath("following::h2|following::h3|following::p|following::li"):
+                if block.tag in ("h2","h3"):
+                    break
+                line=" ".join(block.text_content().split())
+                if len(line)<65 and any(t in line for t in teams) and not block.xpath(".//a"):
+                    subsection=line
+                elif re.search(r"quarterback|\bQB\b|starting [A-Z]|expected to start|offensive line|missed|hasn't played",line,re.I):
+                    scoped.append((subsection+" — " if subsection else "")+line[:260])
+            if scoped:
+                evidence=scoped[:8]
+                break
+    for team in teams:
+        alias=team.replace(" State"," St")
+        statement=re.search(re.escape(alias)+r"(?:ate)? has no reported injuries at this time",body,re.I)
+        if statement:
+            evidence.insert(0,statement[0]+". Reported status only; projected bowl participation remains unverified.")
+    if not evidence:
+        raise ValueError("No team-attributed football evidence in readable source")
+    return dict(url=url, retrieved_utc=now(), page_sha256=hashlib.sha256(data).hexdigest(),
+                teams=matches, observations=evidence)
+
+
+def collect(receipt, capture):
+    info = json.loads(receipt.read_text())
+    run, role = info["run"], info["role"]
+    if role not in ROLES or not re.fullmatch(r"CFB_"+role+r"_[A-Za-z0-9_]+", run):
+        raise ValueError("Unrecognized receipt identity")
+    if receipt != Path("evidence/run_receipts")/(run+"_RUN_STARTED.json"):
+        raise ValueError("Receipt filename and identity differ")
+    head = os.environ["GITHUB_SHA"]
+    clock = datetime.now(timezone.utc)
+    index = latest_index()
+    nav = read(index.read_text(), clock.isoformat())["frontier"]["pointers"]
+    profile = active_profile(clock)
+    def pointer(kind):
+        items = [p for p in nav if p["purpose"].split(":")[0] == kind]
+        if len(items) != 1 or binding(Path(items[0]["path"]))["blob"] != items[0]["blob"]:
+            raise ValueError("Unverified selector "+kind)
+        return Path(items[0]["path"])
+    lineage = pointer("ACTIVE_"+profile.name+"_LINEAGE")
+    sheet = pointer("CURRENT_HOT_SHEET")
+    review = pointer("CURRENT_"+profile.name+"_SCREEN")
+    bowl = pointer("CURRENT_BOWL_COMPANION")
+    fixtures = json.loads(lineage.read_text())["rows"]
+    teams = sorted({r[k] for r in fixtures for k in ("away_team", "home_team")})
+    groups, gaps = [], []
+    def urls_of(path):
+        return list(dict.fromkeys(re.findall(r"https://[^\s)>]+", path.read_text())))
+    def inspect(args):
+        url, pair = args
+        try:
+            return True, inspect_source(url, pair)
+        except (ValueError, OSError, etree.ParserError, etree.XMLSyntaxError) as exc:
+            return False, dict(url=url, teams=pair, observed_at=now(), error=str(exc))
+    work = []
+    for fixture in fixtures:
+        pair = [fixture["away_team"], fixture["home_team"]]
+        for url in urls_of(review):
+            if urlparse(url).hostname in HOSTS:
+                work.append((url, pair))
+    calendar = OPS/"CFB_2026_27_BOWL_CALENDAR.md"
+    if calendar.exists():
+        entries = []
+        for line in calendar.read_text().splitlines():
+            fields = [f.strip() for f in line.strip("|").split("|")]
+            if len(fields) == 7 and len(fields[0]) == 1 and " vs. " in fields[3]:
+                pair = fields[3].split(" vs. ")
+                # Only games named by the live selected bowl companion.
+                if stages_fixture(pair, bowl.read_text()):
+                    entries.append(pair)
+        for pair in entries:
+            bowl_urls = urls_of(bowl)
+            for team, official in (
+                ("Buffalo","https://ubbulls.com/game-center/8599"),
+                ("North Texas","https://littleelm.city/article/little-elm-daily-sports-column-2026-12-07"),
+                ("Kennesaw State","https://ksuowls.com/news/2026/12/6/football-owls-accept-invitational-to-is4s-salute-to-veterans-bowl.aspx"),
+                ("Kennesaw State","https://betiq.teamrankings.com/college-football/matchups/2026-salute-to-veterans-bowl-kennesaw-state-tulsa/injury-report/"),
+                ("Tulsa","https://tulsahurricane.com/news/2026/12/7/football-watch-tre-lamb-previews-tulsas-is4s-salute-to-veterans-bowl-matchup"),
+                ("South Alabama","https://usajaguars.com/news/2026/12/6/football-south-alabama-accept-invite-to-transperfect-san-juan-bowl-in-puerto-rico.aspx"),
+                ("Fresno State","https://gobulldogs.com/game-center/19486")):
+                if team in pair:
+                    bowl_urls.append(official)
+            for url in bowl_urls:
+                if urlparse(url).hostname in HOSTS:
+                    work.append((url,pair))
+    with ThreadPoolExecutor(max_workers=6) as pool:
+        for good, result in pool.map(inspect, work):
+            (groups if good else gaps).append(result)
+    packet = dict(run=run, role=role, as_of=now(), startup={**binding(receipt),"commit":head},
+                  index=binding(index), sheet=binding(sheet), companion=binding(bowl),
+                  fixtures=[dict(game_id=r["game_id"],teams=[r["away_team"],r["home_team"]]) for r in fixtures],
+                  groups=groups,gaps=gaps)
+    if capture:
+        m = json.loads((capture/"manifest.json").read_text())
+        if (m["producer_head"],int(m["run_id"]),int(m["run_attempt"])) != (
+                head,int(os.environ["GITHUB_RUN_ID"]),int(os.environ["GITHUB_RUN_ATTEMPT"])):
+            raise ValueError("Qualified capture does not belong to this Actions attempt")
+        packet["collection"] = dict(run=m["run_id"],attempt=m["run_attempt"],head=head,
+                                    recovered_by=m["recovered_by"],capture=binding(capture/"capture.md")["blob"])
+        packet["weekly_markets"] = weekly_offers(profile,lineage,(capture/"capture.md").read_text(),m)
+    try:
+        packet["bowl_markets"] = bowl_offers(bowl.read_text())
+    except (ValueError,KeyError,OSError,IndexError) as exc:
+        gaps.append(dict(scope="staged bowl markets", observed_at=now(), error=str(exc)))
+    return packet
+
+
+if __name__ == "__main__":
+    import argparse
+    parser = argparse.ArgumentParser()
+    parser.add_argument("receipt", type=Path)
+    parser.add_argument("--capture", type=Path)
+    parser.add_argument("--output", type=Path, required=True)
+    args = parser.parse_args()
+    packet = collect(args.receipt, args.capture)
+    args.output.write_text(json.dumps(packet, indent=2)+"\n")
+    print(json.dumps({k:packet[k] for k in ("run","as_of","groups","gaps","weekly_markets","bowl_markets") if k in packet}))

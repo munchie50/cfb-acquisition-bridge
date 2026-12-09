@@ -11,6 +11,7 @@ on:
     branches: [main]
     paths:
       - 'evidence/run_receipts/CFB_MARKET_MONITOR_*RUN_STARTED.*'
+      - 'evidence/run_receipts/CFB_WEEKLY_QA_*RUN_STARTED.json'
       - 'evidence/run_receipts/CFB_EVENING_AVAILABILITY_*RUN_STARTED.*'
       - 'evidence/run_receipts/CFB_MARKET_MONITOR_*_PUBLICATION_REQUEST*.json'
       - '.github/workflows/cfb_monitor_collection.yml'
@@ -165,6 +166,81 @@ jobs:
           message="Optional preflight incomplete (verify=$SOURCE_OUTCOME, compile=$COMPILE_OUTCOME, upload=$UPLOAD_OUTCOME). Collection upload succeeded."
           echo "::warning::$message"
           echo "$message" >> "$GITHUB_STEP_SUMMARY"
+
+  research-role:
+    needs: collect
+    if: always() && github.event_name == 'push'
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    permissions:
+      contents: write
+      actions: read
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Match an explicitly delegated producer receipt
+        id: role
+        env:
+          BEFORE: ${{ github.event.before }}
+        run: |
+          python - <<'PY'
+          import json,os,re,subprocess
+          from pathlib import Path
+          names=subprocess.check_output(['git','diff','--diff-filter=A','--name-only',os.environ['BEFORE'],os.environ['GITHUB_SHA'],'--','evidence/run_receipts/*_RUN_STARTED.json'],text=True).splitlines()
+          eligible=[]
+          for name in names:
+              r=json.loads(Path(name).read_text())
+              if r.get('role') in ('EVENING_AVAILABILITY','WEEKLY_QA') and r.get('continuation_owner')=='CFB_RECEIPT_WORKER_V1':
+                  if not re.fullmatch(r'evidence/run_receipts/CFB_[A-Z0-9_]+_RUN_STARTED\.json',name):
+                      raise ValueError('Receipt filename mismatch')
+                  eligible.append(name)
+          if len(eligible)>1: raise ValueError('Ambiguous role receipts')
+          if eligible:
+              with open(os.environ['GITHUB_OUTPUT'],'a') as f: print('path='+eligible[0],file=f)
+          PY
+      - uses: actions/setup-python@v5
+        if: steps.role.outputs.path != ''
+        with:
+          python-version: '3.12'
+      - name: Download same-run CBS collection
+        if: steps.role.outputs.path != '' && needs.collect.result == 'success'
+        uses: actions/download-artifact@v4
+        with:
+          name: cfb-monitor-collection-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/role-collection
+      - name: Research, retain and independently verify owned delivery
+        if: steps.role.outputs.path != ''
+        env:
+          START: ${{ steps.role.outputs.path }}
+          GH_TOKEN: ${{ github.token }}
+          PYTHONPATH: scripts
+        run: |
+          python -m pip install lxml==5.4.0
+          python - <<'PY'
+          import os,zipfile
+          from pathlib import Path
+          from cfb_monitor_collection import verify
+          from cfb_receipt_research import collect
+          from cfb_receipt_delivery import close
+          tmp=Path(os.environ['RUNNER_TEMP'])
+          payload=tmp/'role-collection'
+          verified=None
+          errors=[]
+          if payload.is_dir():
+              try:
+                  archive=tmp/'role.zip'
+                  with zipfile.ZipFile(archive,'w') as z:
+                      for member in payload.iterdir(): z.write(member,member.name)
+                  verified=tmp/'qualified-role'
+                  verify(archive,verified,int(os.environ['GITHUB_RUN_ID']),int(os.environ['GITHUB_RUN_ATTEMPT']),os.environ['GITHUB_SHA'],'push')
+              except (OSError,ValueError) as e:
+                  errors.append({'scope':'CBS verification','error':str(e)})
+                  verified=None
+          packet=collect(Path(os.environ['START']),verified)
+          packet['gaps'].extend(errors)
+          close(packet,os.environ['GITHUB_REF_NAME'])
+          PY
 
   publish-reviewed:
     outputs:
