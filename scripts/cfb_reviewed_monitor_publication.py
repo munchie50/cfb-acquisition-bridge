@@ -148,6 +148,35 @@ def publish(request_path):
     print("Verified publication transaction",git("rev-parse","HEAD"),delivery_path)
 
 
+def research_completion(req):
+    """Fail closed on missing or inconsistent producer completion evidence."""
+    evidence = req.get("research_completion")
+    fallback = ("RUN_INCOMPLETE", ["Required research completion evidence missing or inconsistent"])
+    if not isinstance(evidence, dict) or evidence.get("review") != req.get("review") or evidence.get("companion") != req.get("companion"):
+        return fallback
+    gaps = evidence.get("gaps")
+    if not isinstance(gaps, list) or any(not isinstance(g, str) or not g.strip() for g in gaps):
+        return fallback
+    # Require a concrete, current-run account of each owned research responsibility.
+    required = {"six_market_review", "personnel_review", "venue_price_review", "opportunity_screen", "postseason_review"}
+    stages = evidence.get("stages")
+    if evidence.get("run") != req.get("run") or not isinstance(stages, dict) or set(stages) != required:
+        return fallback
+    for name, stage in stages.items():
+        if not isinstance(stage, dict) or stage.get("status") not in ("COMPLETE", "NOT_APPLICABLE", "INCOMPLETE") or not isinstance(stage.get("basis"), str) or not stage["basis"].strip():
+            return fallback
+        if stage["status"] == "NOT_APPLICABLE" and name != "postseason_review":
+            return fallback
+        if stage["status"] == "INCOMPLETE" and not gaps:
+            return fallback
+    state = evidence.get("classification")
+    if state == "RUN_PASS" and not gaps:
+        return state, gaps
+    if state == "RUN_INCOMPLETE" and gaps:
+        return state, gaps
+    return fallback
+
+
 def close(request_path):
     from cfb_health_handoff import accept_ready, publish as persist
     from cfb_saved_publication_audit import audit_repository
@@ -178,12 +207,13 @@ def close(request_path):
     for key,kind in (("sheet","CURRENT_HOT_SHEET"),("handoff","ACTIVE_"+profile.name+"_MONITOR_HANDOFF"),("review","CURRENT_"+profile.name+"_SCREEN"),("companion","CURRENT_BOWL_COMPANION")):
         if [dict(path=i["path"],blob=i["blob"]) for i in nav["pointers"] if i["purpose"].split(":")[0]==kind] != [outputs[key]]:
             raise ValueError("Reader pointer mismatch: "+key)
-    candidate = dict(run=run,role="MARKET_MONITOR",classification="RUN_PASS",outputs=outputs,
+    classification, gaps = research_completion(req)
+    candidate = dict(run=run,role="MARKET_MONITOR",classification=classification,outputs=outputs,
                      publication=publication,publication_receipt=binding(delivery_path),
-                     saved_audit=result["verdict"],gaps=[])
+                     saved_audit=result["verdict"],gaps=gaps)
     terminal = persist(str(RECEIPTS/(run+"_TERMINAL_CANDIDATE.json")),candidate,branch)
-    ready = dict(run=run,role="MARKET_MONITOR",startup=req["startup"],classification="RUN_PASS",
-                 terminal_candidate=terminal,outputs=outputs,gaps=[])
+    ready = dict(run=run,role="MARKET_MONITOR",startup=req["startup"],classification=classification,
+                 terminal_candidate=terminal,outputs=outputs,gaps=gaps)
     path = str(RECEIPTS/(run+"_READY.json"))
     persist(path,ready,branch)
     git("fetch","origin",branch)
