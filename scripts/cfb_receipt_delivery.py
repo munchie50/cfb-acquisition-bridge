@@ -115,7 +115,7 @@ def close(packet, branch):
     packet_ref=save(OPS+run+"_WORKER_SOURCE.json",packet,branch)
     packet=json.loads(remote(packet_ref["path"],branch))
     outputs={"review":packet_ref}
-    gaps=[]
+    gaps=["Unresolved source evidence: "+json.dumps(item, sort_keys=True) for item in packet.get("gaps", [])]
     if role=="EVENING_AVAILABILITY":
         if not packet.get("groups"):
             gaps.append("No source supplied a dated team-matched finding.")
@@ -142,7 +142,8 @@ def close(packet, branch):
                 "weekly_markets":packet.get("weekly_markets"),"bowl_markets":packet.get("bowl_markets")}
         outputs["handoff"]=save(OPS+run+"_REVIEWED_AVAILABILITY_HANDOFF.json",report,branch)
     elif role=="WEEKLY_QA":
-        findings,gaps=weekly_result(packet)
+        findings,weekly_gaps=weekly_result(packet)
+        gaps.extend(weekly_gaps)
         outputs["scorecard"]=findings["scorecard"]
         # Compute timeliness as of this receipt through the same audit as Health.
         from cfb_health_handoff import inspect
