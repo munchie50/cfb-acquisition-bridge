@@ -157,6 +157,18 @@ def research_completion(req):
     gaps = evidence.get("gaps")
     if not isinstance(gaps, list) or any(not isinstance(g, str) or not g.strip() for g in gaps):
         return fallback
+    # Require a concrete, current-run account of each owned research responsibility.
+    required = {"six_market_review", "personnel_review", "venue_price_review", "opportunity_screen", "postseason_review"}
+    stages = evidence.get("stages")
+    if evidence.get("run") != req.get("run") or not isinstance(stages, dict) or set(stages) != required:
+        return fallback
+    for name, stage in stages.items():
+        if not isinstance(stage, dict) or stage.get("status") not in ("COMPLETE", "NOT_APPLICABLE", "INCOMPLETE") or not isinstance(stage.get("basis"), str) or not stage["basis"].strip():
+            return fallback
+        if stage["status"] == "NOT_APPLICABLE" and name != "postseason_review":
+            return fallback
+        if stage["status"] == "INCOMPLETE" and not gaps:
+            return fallback
     state = evidence.get("classification")
     if state == "RUN_PASS" and not gaps:
         return state, gaps
