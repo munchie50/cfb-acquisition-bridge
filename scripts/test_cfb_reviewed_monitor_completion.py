@@ -39,5 +39,25 @@ class CompletionTests(unittest.TestCase):
         self.req["research_completion"]["stages"]["personnel_review"]["basis"] = "Primary sources checked; starter remains unconfirmed; PASS retained"
         self.assertEqual(research_completion(self.req), ("RUN_PASS", []))
 
+    def test_close_propagates_and_audits_before_terminal(self):
+        import ast
+        from pathlib import Path
+        tree = ast.parse(Path(__file__).with_name("cfb_reviewed_monitor_publication.py").read_text())
+        close = next(n for n in tree.body if isinstance(n, ast.FunctionDef) and n.name == "close")
+        source = ast.unparse(close)
+        self.assertLess(source.index("Saved publication audit failed"), source.index("research_completion(req)"))
+        self.assertLess(source.index("Reader pointer mismatch"), source.index("research_completion(req)"))
+        self.assertEqual(source.count("classification=classification"), 2)
+        self.assertEqual(source.count("gaps=gaps"), 2)
+        self.assertIn("accept_ready(path, ref, branch, audit)", source)
+
+    def test_historical_request_fails_closed_without_mutation(self):
+        from pathlib import Path
+        import json
+        path = Path("evidence/run_receipts/CFB_MARKET_MONITOR_20261210T145901Z_MANUAL_PUBLICATION_REQUEST.json")
+        before = path.read_bytes()
+        self.assertEqual(research_completion(json.loads(before))[0], "RUN_INCOMPLETE")
+        self.assertEqual(path.read_bytes(), before)
+
 if __name__ == "__main__":
     unittest.main()
