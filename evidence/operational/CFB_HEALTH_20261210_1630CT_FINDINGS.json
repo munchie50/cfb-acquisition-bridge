@@ -1,0 +1,63 @@
+{
+  "audit": {
+    "attempt": 1,
+    "head": "354d625510258502f84404064755b52e826c0225",
+    "run": 48662870644,
+    "status": "failure"
+  },
+  "classification": "RUN_INCOMPLETE",
+  "evidence_as_of": "2026-12-10T16:29:18-06:00",
+  "gaps": [
+    "2026-12-10T07:00:00-06:00 scheduler record recovered; natural delivery requires matched owned output and closure",
+    "2026-12-10T13:00:00-06:00 scheduler record recovered; natural delivery requires matched owned output and closure",
+    "Authority audit: ValueError('current doorway missing')",
+    "selected publication audit failure"
+  ],
+  "health_scheduler": {
+    "id": "33fdbf15-15d8-8320-b60d-105c681616c1",
+    "mode": "scheduled",
+    "scheduled_for": "2026-12-10T22:30:00Z",
+    "task_id": "6ae76df2ece4819197f91fb10076dea7"
+  },
+  "monitor_slots": [
+    {
+      "original_receipts": [],
+      "scheduler": {
+        "completed_at": "2026-12-10T13:02:39.505948Z",
+        "id": "b0e8f81c-5eac-832e-a95b-555661ef08ad",
+        "receipt_paths": [],
+        "recorded_status": "completed",
+        "scheduled_for": "2026-12-10T13:00:00Z",
+        "started_at": "2026-12-10T13:02:27.305959Z",
+        "task_id": "6ae766e788d881919726d0eeb44450dd"
+      },
+      "slot": "2026-12-10T07:00:00-06:00",
+      "status": "scheduler record recovered; natural delivery requires matched owned output and closure"
+    },
+    {
+      "original_receipts": [],
+      "scheduler": {
+        "completed_at": "2026-12-10T19:00:55.979375Z",
+        "id": "9e146803-cb04-8320-85ed-93cef48205d2",
+        "receipt_paths": [],
+        "recorded_status": "completed",
+        "scheduled_for": "2026-12-10T19:00:00Z",
+        "started_at": "2026-12-10T19:00:49.937316Z",
+        "task_id": "6ae766e788d881919726d0eeb44450dd"
+      },
+      "slot": "2026-12-10T13:00:00-06:00",
+      "status": "scheduler record recovered; natural delivery requires matched owned output and closure"
+    }
+  ],
+  "run": "CFB_HEALTH_20261210_1630CT",
+  "scheduler_observation": {
+    "blob": "0fc43fc8128891adda66a7939e2d0a8b11877e8f",
+    "commit": "354d625510258502f84404064755b52e826c0225",
+    "path": "evidence/run_receipts/CFB_HEALTH_20261210_1630CT_RUN_STARTED.json"
+  },
+  "startup": {
+    "blob": "0fc43fc8128891adda66a7939e2d0a8b11877e8f",
+    "commit": "354d625510258502f84404064755b52e826c0225",
+    "path": "evidence/run_receipts/CFB_HEALTH_20261210_1630CT_RUN_STARTED.json"
+  }
+}
