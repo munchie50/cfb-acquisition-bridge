@@ -1,0 +1,55 @@
+{
+  "schema": "CFB_MANUAL_RESEARCH_FOLLOWUP_V1",
+  "observed_at": "2026-12-11T02:12:54.290Z",
+  "parent_run": "CFB_MARKET_MONITOR_20261211T013430Z_MANUAL",
+  "scope": "supplemental evidence only; no canonical decision mutation",
+  "sources": [
+    {
+      "url": "https://www.fanduel.com/research/college-football-bowl-schedule-betting-odds-every-game",
+      "findings": {
+        "kennesaw_tulsa": {
+          "date": "2026-12-15",
+          "spread": "Tulsa -6.5 -124 / Kennesaw +6.5 +104",
+          "ml": "Tulsa -275 / Kennesaw +225",
+          "total": "53.5 -110 both"
+        },
+        "north_texas_buffalo": {
+          "date": "2026-12-15",
+          "spread": "North Texas -11.5 -110 / Buffalo +11.5 -110",
+          "ml": "North Texas -480 / Buffalo +365",
+          "total": "O56.5 -105 U56.5 -115"
+        },
+        "fresno_south_alabama": {
+          "date": "2026-12-16",
+          "spread": "Fresno -4.5 -115 / South Alabama +4.5 -105",
+          "ml": "Fresno -200 / South Alabama +164",
+          "total": "55.5 -110 both"
+        }
+      },
+      "limits": "Embedded offers lack exact quote clock; article prose differs; reference only."
+    },
+    {
+      "url": "https://thirdanddata.com/matchups?completed=1",
+      "findings": "Dec 10 09:15 CT Tulsa -7 and North Texas -11.5 median; South Alabama -4.5 conflicts with FanDuel Fresno favorite; quarantine conflicting fixture prices."
+    },
+    {
+      "url": "https://kickoffstatus.com/games/2026-12-12-navy-at-army/",
+      "findings": "Dec 9 11:45 PT update: official conference report pending; prior Nov 28 absences historical only; unofficial Brasfield out attributed to Dec 7 Navy preview."
+    },
+    {
+      "url": "https://linesmart.app/ncaaf/games/navy-midshipmen-at-army-black-knights-2026-12-12/",
+      "findings": "Dec 10 14:45 ET DK Army +3 -115 ML +124; Navy -3 -105 ML -148; O36.5 -120 U36.5 +100. Hard Rock/FanDuel Army +2.5 +100, Navy -2.5 -120. Reference only, not local venue."
+    },
+    {
+      "url": "https://www.koogaprops.com/blog/bowl-games-this-week-schedule-odds-picks-dec-12-17",
+      "findings": "Dec 9 secondary reporting North Texas Jackson/Tyre QB unresolved; Kennesaw Varnes recent starter; bowl opt-outs unknown. External picks excluded."
+    }
+  ],
+  "gaps": [
+    "Primary current participation not confirmed",
+    "Local executable venue quote absent",
+    "CBS fixture mismatch 50052503 not resolved; alternate bowl offers reference only",
+    "Fresno favorite direction conflict quarantined"
+  ],
+  "disposition": "No canonical change or renewed limit; preserve existing closure and next decision deadline."
+}
