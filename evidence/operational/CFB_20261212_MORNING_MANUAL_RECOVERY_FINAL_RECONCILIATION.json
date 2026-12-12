@@ -1,0 +1,92 @@
+{
+  "scope": "December 12 07:00 and 09:00 CT missed morning work only",
+  "mode": "MANUAL_RECOVERY",
+  "supersedes": "evidence/operational/CFB_20261212_MANUAL_RECOVERY_RECONCILIATION.json",
+  "bindings": [
+    {
+      "path": "evidence/run_receipts/CFB_MARKET_MONITOR_20261212T130236Z_6a1c94175970832686f43b97e9cc9fc7_RUN_CLOSURE.json",
+      "blob": "b69588a18ecd0dab9c87b35bb29f9dc988021420"
+    },
+    {
+      "path": "evidence/run_receipts/CFB_MARKET_MONITOR_20261212T130236Z_6a1c94175970832686f43b97e9cc9fc7_PUBLICATION.json",
+      "blob": "777866817f5e0292979ea2c79ff9904762712b25"
+    },
+    {
+      "path": "evidence/run_receipts/CFB_WEEKLY_QA_20261212_0900CT_RUN_CLOSURE.json",
+      "blob": "44ddd1f45d35002108e257728acce7fba385a17a"
+    },
+    {
+      "path": "evidence/operational/CFB_WEEKLY_QA_20261212_0900CT_MANUAL_SCOPE_RECONCILIATION.json",
+      "blob": "a3f6a8f173752589b2e2842bf4d247fffc9e43bb"
+    },
+    {
+      "path": "evidence/CFB_ENGINE_CURRENT_RECOVERY_INDEX_v1_330.md",
+      "blob": "9302258d2bbd33f10a549101e8cbce34713915af"
+    }
+  ],
+  "publication": {
+    "workflow": 49012137680,
+    "at": "2026-12-12T18:48:17.478114+00:00",
+    "outputs": {
+      "sheet": {
+        "path": "evidence/operational/CFB_WEEK15_HOT_SHEET_2026-12-12_1248CT.md",
+        "blob": "4cce2fda644c765cc463bf0f023f83deec6b2086"
+      },
+      "decision": {
+        "path": "evidence/operational/CFB_DECISION_WAIT_LEDGER.md",
+        "blob": "39539ed3d5d3d4029f58cf6abfe6834ee04efec8"
+      },
+      "handoff": {
+        "path": "evidence/operational/CFB_MARKET_MONITOR_20261212T130236Z_6a1c94175970832686f43b97e9cc9fc7_MONITOR_HANDOFF.md",
+        "blob": "3c12ab20f3145cafcc4e12c5434e6159958d77e8"
+      },
+      "index": {
+        "path": "evidence/CFB_ENGINE_CURRENT_RECOVERY_INDEX_v1_330.md",
+        "blob": "9302258d2bbd33f10a549101e8cbce34713915af"
+      },
+      "review": {
+        "path": "evidence/operational/CFB_MARKET_MONITOR_20261212T130236Z_6a1c94175970832686f43b97e9cc9fc7_MANUAL_RECOVERY_REVIEW_2.md",
+        "blob": "e7bce4e109ef6ce4577ef9deedf83970a2dcbbf3"
+      },
+      "companion": {
+        "path": "evidence/operational/CFB_20261212_MANUAL_HOT_SHEET_SUPPLEMENT.md",
+        "blob": "addd00342ffbcf2dd4744ff3e4cfccf8cf9f9755"
+      },
+      "market": {
+        "path": "evidence/operational/CFB_MARKET_MONITOR_STATE.md",
+        "blob": "d372d6690480bd6c06560c6c3003714073864fcc"
+      },
+      "source": {
+        "path": "evidence/operational/CFB_MARKET_MONITOR_20261212T130236Z_6a1c94175970832686f43b97e9cc9fc7_CBS_CAPTURE.md",
+        "blob": "53bd74bcee593ab5aae60d87ce0aafe4a53d7b0c"
+      }
+    },
+    "independent_audit": {
+      "attempt": 1,
+      "basis": "Independent saved publication audit and reader pointer readback",
+      "head": "029a1c6eb42c645d44d0f5c30e1e078232c8c7d9",
+      "run": 49012137680,
+      "status": "success"
+    },
+    "classification": "RUN_INCOMPLETE"
+  },
+  "weekly_qa": {
+    "classification": "RUN_INCOMPLETE",
+    "eligible_morning_finals": 0,
+    "decisions_due": 1,
+    "timely_manual": 1,
+    "timely_natural": 0,
+    "scorecard_change": false,
+    "monitor_dependency": "Manual publication verified; natural delivery remains absent"
+  },
+  "disposition": "RECOVERED_PUBLICATION_AND_MORNING_QA_WITH_OPEN_RESEARCH_GAPS",
+  "gaps": [
+    "Executable venue prices unverified",
+    "Primary bowl participation and qualified collector fixture identity unresolved",
+    "Morning producer exited before publication; later manual recovery only"
+  ],
+  "followup": "Primary bowl participation and fixture qualification plus venue price verification at next applicable review; official Army–Navy final only after eligible postgame evidence. Original scheduled failures remain immutable.",
+  "natural_credit": false,
+  "champion_change": false,
+  "execution_ledger_change": false
+}
