@@ -1,0 +1,84 @@
+{
+  "run": "CFB_MARKET_MONITOR_20261212T030350Z_MANUAL",
+  "startup": {
+    "path": "evidence/run_receipts/CFB_MARKET_MONITOR_20261212T030350Z_MANUAL_RUN_STARTED.json",
+    "blob": "05c67502037be395e64b36456915510b3e658d23"
+  },
+  "index": {
+    "path": "evidence/CFB_ENGINE_CURRENT_RECOVERY_INDEX_v1_328.md",
+    "blob": "3dd7e5c5a972f4bc6eb32904dc539e2f6ae6fcc1"
+  },
+  "market": {
+    "path": "evidence/operational/CFB_MARKET_MONITOR_STATE.md",
+    "blob": "eeeaa4cb6e97ca333f44a7bccac93c39e2caddc1"
+  },
+  "decision": {
+    "path": "evidence/operational/CFB_DECISION_WAIT_LEDGER.md",
+    "blob": "41ae5d4a28bf6ea6f998aa2082a449ab8e7a72bd"
+  },
+  "evening": {
+    "path": "evidence/operational/CFB_EVENING_AVAILABILITY_20261211_1930CT_REVIEWED_AVAILABILITY_HANDOFF.json",
+    "blob": "a74fc235fcb880ae8c7c7edd9cfc5a59ff5c9b34"
+  },
+  "review": {
+    "path": "evidence/operational/CFB_MARKET_MONITOR_20261212T030350Z_MANUAL_REVIEW.md",
+    "blob": "f95879bc47984d4a0a805ec6fec3e6a991b8639d"
+  },
+  "companion": {
+    "path": "evidence/operational/CFB_MARKET_MONITOR_20261212T030350Z_MANUAL_BOWL_CARD.md",
+    "blob": "e23a3ea969212ce00d0d62c6eef9459ba342369b"
+  },
+  "capture_blob": "d0fd7110eb4f0cd6c463becfce3023484076897a",
+  "decision_rows": [
+    {
+      "game_id": "401862844",
+      "state": "PASS",
+      "reason": "No wager at reviewed prices. Nine drives each at two points per drive gives 36; one field goal reverses Army +1.50 projected margin. Revisit only on material pregame personnel, pace or price evidence before Friday 13 CT.",
+      "reconciliation_utc": null,
+      "planning_cutoff_utc": null,
+      "cutoff_authority": "UNVERIFIED",
+      "acceptable_number": null,
+      "execution_window": null
+    }
+  ],
+  "summary": "Retain Army–Navy PASS after elapsed decision deadline; no staged bowl limit renewed.",
+  "research_completion": {
+    "run": "CFB_MARKET_MONITOR_20261212T030350Z_MANUAL",
+    "review": {
+      "path": "evidence/operational/CFB_MARKET_MONITOR_20261212T030350Z_MANUAL_REVIEW.md",
+      "blob": "f95879bc47984d4a0a805ec6fec3e6a991b8639d"
+    },
+    "companion": {
+      "path": "evidence/operational/CFB_MARKET_MONITOR_20261212T030350Z_MANUAL_BOWL_CARD.md",
+      "blob": "e23a3ea969212ce00d0d62c6eef9459ba342369b"
+    },
+    "classification": "RUN_INCOMPLETE",
+    "gaps": [
+      "Primary participation not verified",
+      "Venue executable quote not verified",
+      "Qualified staged bowl offers unavailable: fixture mismatch 50052503; alternate leads lack persisted provenance"
+    ],
+    "stages": {
+      "six_market_review": {
+        "status": "COMPLETE",
+        "basis": "All six CBS offers individually reviewed, capture 03:04:09Z, Actions 48922900092."
+      },
+      "personnel_review": {
+        "status": "INCOMPLETE",
+        "basis": "Primary participation not verified; dated Evening handoff reviewed."
+      },
+      "venue_price_review": {
+        "status": "INCOMPLETE",
+        "basis": "Venue executable quote not verified."
+      },
+      "opportunity_screen": {
+        "status": "COMPLETE",
+        "basis": "All six weekly offers reviewed; retain PASS after elapsed cutoff."
+      },
+      "postseason_review": {
+        "status": "INCOMPLETE",
+        "basis": "Qualified staged bowl offers unavailable: fixture mismatch 50052503; alternate leads lack persisted provenance."
+      }
+    }
+  }
+}
