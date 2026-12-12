@@ -1,0 +1,44 @@
+{
+  "role": "WEEKLY_QA",
+  "original_run": "CFB_WEEKLY_QA_20261212_0900CT",
+  "mode": "MANUAL_RECOVERY",
+  "original_closure": {
+    "path": "evidence/run_receipts/CFB_WEEKLY_QA_20261212_0900CT_RUN_CLOSURE.json",
+    "blob": "44ddd1f45d35002108e257728acce7fba385a17a"
+  },
+  "findings": {
+    "path": "evidence/operational/CFB_WEEKLY_QA_20261212_0900CT_WORKER_WEEKLY_FINDINGS.json",
+    "blob": "26b03d7d99f5eadf7b0dcad82ff8dde04ccdf22a"
+  },
+  "continuation": {
+    "path": "evidence/operational/CFB_WEEKLY_QA_20261212_0900CT_CONTINUATION.json",
+    "blob": "d732cf5fc57be0b2194a040017589b0331fd807b"
+  },
+  "morning_outcome_scope": {
+    "eligible_finals": 0,
+    "fixture": "401862844",
+    "disposition": "Pregame at original review; defer postgame assessment to next eligible review, not missing morning outcome."
+  },
+  "decision_timeliness": {
+    "due": 1,
+    "timely_manual": 1,
+    "timely_natural": 0
+  },
+  "scorecard": {
+    "blob": "88babef9aa20801533c51d644849bb998ccf6254",
+    "disposition": "No eligible morning final; no mutation"
+  },
+  "learning": {
+    "disposition": "Retain accepted Week14 review; no new eligible cohort at original slot"
+  },
+  "monitor_recovery": {
+    "request_commit": "6cdf0c583e28b8aaa0da6b51df46ab7141e0f668",
+    "workflow": 49012024403,
+    "disposition": "Manual publication pending independent verification; cannot earn natural Saturday delivery credit"
+  },
+  "classification": "RUN_INCOMPLETE",
+  "remaining": [
+    "Verify manual Monitor publication and closure; preserve original missed natural delivery."
+  ],
+  "natural_credit": false
+}
