@@ -1,0 +1,65 @@
+{
+  "role": "HEALTH",
+  "startup_blob": "d60fe3966f7431f1cb26c1bc1daee6061614720b",
+  "checks": [
+    {
+      "id": "836a248a-4e50-8326-a630-62ac06a24b7b",
+      "slot": "20261211_1630CT",
+      "path": "evidence/run_receipts/CFB_HEALTH_20261211_1630CT_RUN_CLOSURE.json",
+      "blob": "50e7bfce3d12f2ee6fe0224ed4f60c93e00adbda",
+      "classification": "RUN_INCOMPLETE",
+      "gaps": [
+        "2026-12-11T07:00:00-06:00 scheduler record recovered; natural delivery requires matched owned output and closure",
+        "2026-12-11T13:00:00-06:00 scheduler record recovered; natural delivery requires matched owned output and closure",
+        "Historical coverage watermark retained per 27c9f0bc and Dec 7 manual recovery 69c1509c: Oct 9 Monitor terminal/rejection trace, Oct 10 QA artifact and terminal, Kansas–Oklahoma State printed-clock timezone."
+      ]
+    },
+    {
+      "id": "33fdbf15-15d8-8320-b60d-105c681616c1",
+      "slot": "20261210_1630CT",
+      "path": "evidence/run_receipts/CFB_HEALTH_20261210_1630CT_RUN_CLOSURE.json",
+      "blob": "b6331de4007898dc2f63c33d4771b2040f9a536c",
+      "classification": "RUN_INCOMPLETE",
+      "gaps": [
+        "2026-12-10T07:00:00-06:00 scheduler record recovered; natural delivery requires matched owned output and closure",
+        "2026-12-10T13:00:00-06:00 scheduler record recovered; natural delivery requires matched owned output and closure",
+        "Authority audit: ValueError('current doorway missing')",
+        "selected publication audit failure"
+      ]
+    },
+    {
+      "id": "37f35045-1c38-832d-9252-acbba20fe84d",
+      "slot": "20261209_1630CT",
+      "path": "evidence/run_receipts/CFB_HEALTH_20261209_1630CT_RUN_CLOSURE.json",
+      "blob": "63d160d297b389950ec311da7b54c8664088247d",
+      "classification": "RUN_INCOMPLETE",
+      "gaps": [
+        "2026-12-09T07:00:00-06:00 scheduler record recovered; natural delivery requires matched owned output and closure",
+        "2026-12-09T13:00:00-06:00 scheduler record recovered; natural delivery requires matched owned output and closure",
+        "Historical coverage watermark retained per 27c9f0bc and Dec 7 manual recovery 69c1509c: Oct 9 Monitor terminal/rejection trace, Oct 10 QA artifact and terminal, Kansas–Oklahoma State printed-clock timezone."
+      ]
+    },
+    {
+      "id": "50e7fc61-6674-8327-a32b-46962b3bf00c",
+      "slot": "20261208_1630CT",
+      "path": "evidence/run_receipts/CFB_HEALTH_20261208_1630CT_RUN_CLOSURE.json",
+      "classification": "UNVERIFIED",
+      "reason": "NOT_FOUND: Error code: NOT_FOUND; Error: GitHub API error 404: {\"message\":\"Not Found\",\"documentation_url\":\"https://docs.github.com/rest/repos/contents#get-repository-content\",\"status\":\"404\"}"
+    },
+    {
+      "id": "2a86f42d-2b74-8321-9ecd-d686df9c194a",
+      "slot": "20261207_1630CT",
+      "path": "evidence/run_receipts/CFB_HEALTH_20261207_1630CT_RUN_CLOSURE.json",
+      "classification": "UNVERIFIED",
+      "reason": "NOT_FOUND: Error code: NOT_FOUND; Error: GitHub API error 404: {\"message\":\"Not Found\",\"documentation_url\":\"https://docs.github.com/rest/repos/contents#get-repository-content\",\"status\":\"404\"}"
+    },
+    {
+      "id": "dbb6e238-74b4-832f-99e9-e7bd16675278",
+      "slot": "20261206_1630CT",
+      "path": "evidence/run_receipts/CFB_HEALTH_20261206_1630CT_RUN_CLOSURE.json",
+      "classification": "UNVERIFIED",
+      "reason": "NOT_FOUND: Error code: NOT_FOUND; Error: GitHub API error 404: {\"message\":\"Not Found\",\"documentation_url\":\"https://docs.github.com/rest/repos/contents#get-repository-content\",\"status\":\"404\"}"
+    }
+  ],
+  "scope": "Direct slot closure lookup; alternate names not exhausted; no natural credit or watermark advance"
+}
