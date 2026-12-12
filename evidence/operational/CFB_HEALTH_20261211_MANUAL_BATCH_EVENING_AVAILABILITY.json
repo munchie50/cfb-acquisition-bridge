@@ -1,0 +1,53 @@
+{
+  "role": "EVENING_AVAILABILITY",
+  "startup_blob": "d60fe3966f7431f1cb26c1bc1daee6061614720b",
+  "checks": [
+    {
+      "id": "b345775a-5728-8325-be12-5568e1489453",
+      "slot": "20261210_1930CT",
+      "path": "evidence/run_receipts/CFB_EVENING_AVAILABILITY_20261210_1930CT_RUN_CLOSURE.json",
+      "blob": "90904e912dfea654de907feefae08f2c20f832d9",
+      "classification": "RUN_INCOMPLETE",
+      "gaps": [
+        "Current staged bowl offers unavailable."
+      ]
+    },
+    {
+      "id": "8b3ed266-12c4-8333-9801-adcfcf47ef19",
+      "slot": "20261209_1930CT",
+      "path": "evidence/run_receipts/CFB_EVENING_AVAILABILITY_20261209_1930CT_RUN_CLOSURE.json",
+      "blob": "e545fbf9a96cbb1ce3539d5628a60e153c3184d4",
+      "classification": "RUN_PASS",
+      "gaps": []
+    },
+    {
+      "id": "850ce544-c570-8328-9e3c-807b78e3fdbc",
+      "slot": "20261204_1930CT",
+      "path": "evidence/run_receipts/CFB_EVENING_AVAILABILITY_20261204_1930CT_RUN_CLOSURE.json",
+      "classification": "UNVERIFIED",
+      "reason": "NOT_FOUND: Error code: NOT_FOUND; Error: GitHub API error 404: {\"message\":\"Not Found\",\"documentation_url\":\"https://docs.github.com/rest/repos/contents#get-repository-content\",\"status\":\"404\"}"
+    },
+    {
+      "id": "a8231300-5104-8322-9cd7-1e7b4a0344ed",
+      "slot": "20261203_1930CT",
+      "path": "evidence/run_receipts/CFB_EVENING_AVAILABILITY_20261203_1930CT_RUN_CLOSURE.json",
+      "classification": "UNVERIFIED",
+      "reason": "NOT_FOUND: Error code: NOT_FOUND; Error: GitHub API error 404: {\"message\":\"Not Found\",\"documentation_url\":\"https://docs.github.com/rest/repos/contents#get-repository-content\",\"status\":\"404\"}"
+    },
+    {
+      "id": "76c508f3-6550-8330-ad41-0d1fd0069469",
+      "slot": "20261202_1930CT",
+      "path": "evidence/run_receipts/CFB_EVENING_AVAILABILITY_20261202_1930CT_RUN_CLOSURE.json",
+      "classification": "UNVERIFIED",
+      "reason": "NOT_FOUND: Error code: NOT_FOUND; Error: GitHub API error 404: {\"message\":\"Not Found\",\"documentation_url\":\"https://docs.github.com/rest/repos/contents#get-repository-content\",\"status\":\"404\"}"
+    },
+    {
+      "id": "181f2d0e-3e2c-8327-9b94-086b01548bec",
+      "slot": "20261127_1930CT",
+      "path": "evidence/run_receipts/CFB_EVENING_AVAILABILITY_20261127_1930CT_RUN_CLOSURE.json",
+      "classification": "UNVERIFIED",
+      "reason": "NOT_FOUND: Error code: NOT_FOUND; Error: GitHub API error 404: {\"message\":\"Not Found\",\"documentation_url\":\"https://docs.github.com/rest/repos/contents#get-repository-content\",\"status\":\"404\"}"
+    }
+  ],
+  "scope": "Direct slot closure lookup; alternate names not exhausted; no natural credit or watermark advance"
+}
