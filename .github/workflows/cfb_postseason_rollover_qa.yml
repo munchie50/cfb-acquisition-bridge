@@ -13,5 +13,124 @@ jobs:
         with:
           python-version: '3.12'
       - run: python -m unittest discover -s scripts -p test_cfb_postseason_calendar.py -v
-      - run: python -m pip install lxml
-      - run: python qa/postseason_cbs_probe.py
+  collect:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install HTML parser
+        run: python -m pip install lxml==5.4.0
+      - name: Collect and qualify source package
+        timeout-minutes: 2
+        run: >-
+          python scripts/cfb_monitor_collection.py collect
+          --output "$RUNNER_TEMP/monitor-collection"
+          --run "$GITHUB_RUN_ID" --attempt "$GITHUB_RUN_ATTEMPT" --event "$GITHUB_EVENT_NAME"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: cfb-monitor-collection-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/monitor-collection/
+          if-no-files-found: error
+          retention-days: 7
+      - name: Verify source for compiler preflight
+        id: preflight_source
+        continue-on-error: false
+        timeout-minutes: 1
+        run: |
+          mkdir -p "$RUNNER_TEMP/proof"
+          python -m zipfile -c "$RUNNER_TEMP/collection.zip" "$RUNNER_TEMP"/monitor-collection/*
+          python scripts/cfb_monitor_collection.py verify \
+            --archive "$RUNNER_TEMP/collection.zip" --output "$RUNNER_TEMP/verified" \
+            --run "$GITHUB_RUN_ID" --attempt "$GITHUB_RUN_ATTEMPT" \
+            --head "$GITHUB_SHA" --event "$GITHUB_EVENT_NAME" > "$RUNNER_TEMP/proof/source.json"
+          profile="$(python -c 'import json,sys; print(json.load(open(sys.argv[1]))["profile"])' "$RUNNER_TEMP/proof/source.json")"
+          echo "profile=$profile" >> "$GITHUB_OUTPUT"
+      - name: Compile and audit a read-only preflight draft
+        id: preflight_compile
+        if: steps.preflight_source.outcome == 'success'
+        continue-on-error: false
+        timeout-minutes: 1
+        env:
+          PYTHONPATH: scripts
+        run: |
+          python - <<'PY'
+          import hashlib
+          import json
+          import importlib
+          import os
+          import subprocess
+          from datetime import datetime, timezone
+          from pathlib import Path
+          from tempfile import NamedTemporaryFile
+
+          import cfb_neutral_publication_gate as gate
+          from cfb_monitor_collection import active_profile
+          temp = Path(os.environ['RUNNER_TEMP'])
+          verified = temp / 'verified'
+          proof = temp / 'proof'
+          head = subprocess.check_output(['git', 'rev-parse', 'HEAD'], text=True).strip()
+          if head != os.environ['GITHUB_SHA']:
+              raise ValueError('checkout head differs from workflow event')
+          manifest = json.loads((verified / 'manifest.json').read_text())
+          capture = (verified / 'capture.md').read_text()
+          ops = Path('evidence/operational')
+          market = (ops / 'CFB_MARKET_MONITOR_STATE.md').read_text()
+          decision = (ops / 'CFB_DECISION_WAIT_LEDGER.md').read_text()
+          now = datetime.now(timezone.utc)
+          profile = active_profile(now)
+          if profile.name != manifest['profile']:
+              raise ValueError('verified package and compiler profile differ')
+          lineage = profile.lineage.read_text()
+          if gate.blob(lineage) != profile.lineage_blob:
+              raise ValueError('compiler lineage does not match the accepted profile')
+          week = importlib.import_module(f'cfb_{profile.name.lower()}_publication')
+          as_of = now.isoformat().replace('+00:00', 'Z')
+          cycle = now.strftime('CFB_MARKET_MONITOR_%Y%m%dT%H%M%SZ')
+          tag = gate.profile_config(profile.name)['market_tag']
+          if profile.name in ('WEEK14','WEEK16') and f'```{tag}\n' not in market:
+              rows = week.opening_rows(lineage)
+          else:
+              saved = gate.selected_block(market, gate.profile_config(profile.name)['market_tag'],
+                                          gate.WEEKLY_MARKET_SCHEMA, now)
+              _, _, _, _, accepted = gate.inputs(market, decision, lineage, saved['as_of_utc'], week.PROFILE)
+              rows = [{key: value for key, value in row.items()
+                       if key not in ('state_recorded_at_utc', 'state_evidence')}
+                      for row in accepted.values()]
+          if profile.name == 'WEEK11':
+              market, decision = week.compile(market, decision, capture, lineage, cycle,
+                                              as_of, manifest['recovered_by'], rows)
+          else:
+              with NamedTemporaryFile(dir=ops, suffix='.md', mode='w', encoding='utf-8') as retained:
+                  retained.write(capture)
+                  retained.flush()
+                  source = dict(path=str(Path(retained.name).resolve().relative_to(Path.cwd())),
+                                blob=gate.blob(capture), recovered_by=manifest['recovered_by'])
+                  market, decision = week.compile(market, decision, source, lineage, cycle, as_of, rows)
+          args = (market, decision, (ops / 'CFB_EXECUTION_LEDGER.md').read_text(),
+                  (ops / 'CFB_POSTGAME_FIRST_FROZEN_SCORECARD.md').read_text(),
+                  lineage, as_of, week.PROFILE)
+          draft = gate.render(*args)
+          audit = gate.audit(draft, *args)
+          (proof / 'draft.md').write_text(draft)
+          receipt = {
+              'status': 'READ_ONLY_PREFLIGHT_VERIFIED',
+              'scope': 'Fresh source and deterministic draft with retained decisions',
+              'run_id': manifest['run_id'], 'attempt': manifest['run_attempt'],
+              'event': manifest['event'], 'head': manifest['producer_head'],
+              'source_recovered_by': manifest['recovered_by'], 'compiled_at': as_of,
+              'games': audit['games'], 'draft_blob': gate.blob(draft),
+              'draft_sha256': hashlib.sha256(draft.encode()).hexdigest(),
+          }
+          (proof / 'receipt.json').write_text(json.dumps(receipt, indent=2) + '\n')
+          print(json.dumps(receipt))
+          print("CFB_REVIEW_INPUT="+json.dumps(dict(capture_blob=gate.blob(capture),capture=capture,
+                source=manifest["recovered_by"],run=manifest["run_id"],attempt=manifest["run_attempt"],
+                head=manifest["producer_head"],profile=profile.name,decision_rows=rows)))
+          PY
+          echo 'Read-only preflight draft compiled and audited with retained decisions' >> "$GITHUB_STEP_SUMMARY"

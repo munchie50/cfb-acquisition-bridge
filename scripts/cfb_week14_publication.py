@@ -23,6 +23,8 @@ KICKOFF_SOURCES = {
 def source_rows(source, lineage, as_of, prior, *, profile=PROFILE):
     cfg = gate.profile_config(profile)
     page = WEEK14_URL if profile == PROFILE else WEEK14_URL.replace('week-14', 'week-15')
+    if profile == 'WEEK16':
+        page = json.loads(lineage)['urls'][0]
     gate.keys(source, ['path', 'blob', 'recovered_by'])
     path = (ROOT / source['path']).resolve()
     if path.parent != ROOT / 'evidence/operational' or path.suffix != '.md':
@@ -56,6 +58,9 @@ def source_rows(source, lineage, as_of, prior, *, profile=PROFILE):
         if gate.clock(kickoff) > now:
             offer = board_offer(game, source['recovered_by'])
             offer['source_url'] = page
+            if profile == 'WEEK16':
+                offer['source_url'] = json.loads(lineage)['urls'][original['source_week']-16]
+                offer['event_id'] = original['live_cbs_id']
             if not any(offer[k] is not None for k in ('away_spread','home_spread','away_ml',
                      'home_ml','over_total','under_total')):
                 offer = None
@@ -94,6 +99,8 @@ def publication_boundary(profile):
         return SOURCE_TAG, MARKET_PARENT, DECISION_PARENT
     if profile == 'WEEK15':
         return 'cfb-week15-source-v1', 'fd203f82e15266aa1a87bc23a2a6778a3ba7f783', '0eda3a81e97c7e9c178f4fbf563c62b6dfabe504'
+    if profile == 'WEEK16':
+        return 'cfb-week16-source-v1', 'd372d6690480bd6c06560c6c3003714073864fcc', '39539ed3d5d3d4029f58cf6abfe6834ee04efec8'
     raise ValueError('unsupported prospective publication profile')
 
 
@@ -120,7 +127,7 @@ def compile(market, decision, source, lineage, cycle, as_of, decision_rows, *, p
     existing = f'\x60\x60\x60{source_tag}\n' in market
     prior = bootstrap_check(market,decision,lineage,profile=profile) if existing else None
     rows = source_rows(source,lineage,as_of,prior[3] if prior else {}, profile=profile)
-    conditional = profile == 'WEEK15' and (
+    conditional = profile in ('WEEK15','WEEK16') and (
         any(row['state'] == 'CONDITIONAL' for row in decision_rows)
         or (prior and prior[1]['schema'] == gate.CONDITIONAL_DECISION_SCHEMA)
     )

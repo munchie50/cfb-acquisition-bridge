@@ -102,7 +102,7 @@ jobs:
           as_of = now.isoformat().replace('+00:00', 'Z')
           cycle = now.strftime('CFB_MARKET_MONITOR_%Y%m%dT%H%M%SZ')
           tag = gate.profile_config(profile.name)['market_tag']
-          if profile.name == 'WEEK14' and f'```{tag}\n' not in market:
+          if profile.name in ('WEEK14','WEEK16') and f'```{tag}\n' not in market:
               rows = week.opening_rows(lineage)
           else:
               saved = gate.selected_block(market, gate.profile_config(profile.name)['market_tag'],
