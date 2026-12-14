@@ -41,3 +41,12 @@ print(audit_repository(*args))
 assert args[0].count('PROSPECTIVE S0:')==40
 assert 'North Texas @ Buffalo' in args[0]
 print('QA verified 40 rows, source guards, boundary, publication, saved audit and navigation')
+
+from cfb_receipt_markets import weekly_offers
+from cfb_receipt_research import collect
+from cfb_decision_timeliness import summarize
+offers=weekly_offers(p,p.lineage,(base/'collection/capture.md').read_text(),m)
+assert len(offers)==40 and sum(len(r['markets']) for r in offers.values())==240
+print('All 240 market sides accounted for')
+assert len(summarize(json.loads(p.lineage.read_text()),{},receipt['at'])['games'])==40
+assert pub.research_completion(req)[0]=='RUN_INCOMPLETE'

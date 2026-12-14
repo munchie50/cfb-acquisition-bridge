@@ -93,11 +93,21 @@ def bowl_offers(companion):
 
 
 def weekly_offers(profile,lineage,capture,manifest):
-    board=normalize(capture,lineage.read_text(),manifest["recovered_by"],profile.url,profile=profile.name)
+    context = {}
+    if profile.name == 'WEEK16':
+        from datetime import datetime
+        at = datetime.fromisoformat(manifest['recovered_by'])
+        context = {r['game_id']:r['kickoff_utc'] for r in json.loads(lineage.read_text())['rows']
+                   if datetime.fromisoformat(r['kickoff_utc']) < at}
+    board=normalize(capture,lineage.read_text(),manifest["recovered_by"],profile.url,
+                    profile=profile.name,retained_elapsed_kickoffs=context)
     models={r["game_id"]:r for r in json.loads(lineage.read_text())["rows"]}
     result={}
     for game in board["games"]:
         row=models[game["game_id"]]
+        if profile.name == 'WEEK16' and game['temporal_status'] != 'FUTURE_AT_CAPTURE':
+            result[game['game_id']]={'exclusion':'KICKOFF_ELAPSED'}
+            continue
         if row["status"]!="PREDICTION":
             result[game["game_id"]]={"exclusion":row["status"]}
             continue

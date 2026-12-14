@@ -138,3 +138,7 @@ jobs:
         env:
           PYTHONPATH: scripts
         run: python qa/cfb_postseason_publish.py
+      - name: Prior profile regression
+        run: |
+          python -m unittest discover -s scripts -p test_cfb_saved_publication_audit.py
+          python -m unittest discover -s scripts -p test_cfb_hot_sheet_readiness.py

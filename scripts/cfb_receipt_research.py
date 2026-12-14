@@ -126,9 +126,15 @@ def collect(receipt, capture):
         if len(items) != 1 or binding(Path(items[0]["path"]))["blob"] != items[0]["blob"]:
             raise ValueError("Unverified selector "+kind)
         return Path(items[0]["path"])
-    lineage = pointer("ACTIVE_"+profile.name+"_LINEAGE")
+    opening = profile.name == 'WEEK16' and not any(p['purpose'].startswith('ACTIVE_WEEK16_LINEAGE:') for p in nav)
+    if opening:
+        lineage = profile.lineage
+        if binding(lineage)['blob'] != profile.lineage_blob:
+            raise ValueError('Unverified opening census')
+    else:
+        lineage = pointer("ACTIVE_"+profile.name+"_LINEAGE")
     sheet = pointer("CURRENT_HOT_SHEET")
-    review = pointer("CURRENT_"+profile.name+"_SCREEN")
+    review = pointer("CURRENT_BOWL_COMPANION" if opening else "CURRENT_"+profile.name+"_SCREEN")
     bowl = pointer("CURRENT_BOWL_COMPANION")
     fixtures = json.loads(lineage.read_text())["rows"]
     teams = sorted({r[k] for r in fixtures for k in ("away_team", "home_team")})
@@ -193,7 +199,16 @@ def collect(receipt, capture):
                                     recovered_by=m["recovered_by"],capture=binding(capture/"capture.md")["blob"])
         packet["weekly_markets"] = weekly_offers(profile,lineage,(capture/"capture.md").read_text(),m)
     try:
-        packet["bowl_markets"] = bowl_offers(bowl.read_text())
+        if profile.name == "WEEK16":
+            if not capture:
+                raise ValueError('No verified postseason collection')
+            packet['bowl_markets'] = {
+                r['game_id']: dict(packet['weekly_markets'][r['game_id']], cbs_id=r['live_cbs_id'],
+                    recovered_by=m['recovered_by'], url=json.loads(lineage.read_text())['urls'][r['source_week']-16])
+                for r in fixtures if stages_fixture([r['away_team'],r['home_team']],bowl.read_text())
+                and datetime.fromisoformat(r['operational_kickoff_utc']) > clock}
+        else:
+            packet["bowl_markets"] = bowl_offers(bowl.read_text())
     except (ValueError,KeyError,OSError,IndexError) as exc:
         gaps.append(dict(scope="staged bowl markets", observed_at=now(), error=str(exc)))
     return packet
