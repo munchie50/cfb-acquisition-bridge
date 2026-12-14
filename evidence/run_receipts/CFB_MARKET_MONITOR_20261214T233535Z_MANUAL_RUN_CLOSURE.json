@@ -1,0 +1,59 @@
+{
+  "run": "CFB_MARKET_MONITOR_20261214T233535Z_MANUAL",
+  "role": "MARKET_MONITOR",
+  "startup": {
+    "path": "evidence/run_receipts/CFB_MARKET_MONITOR_20261214T233535Z_MANUAL_RUN_STARTED.json",
+    "blob": "3de91dfe6094be2f93b37774912dafc13cf2cea4"
+  },
+  "classification": "RUN_INCOMPLETE",
+  "outputs": {
+    "source": {
+      "path": "evidence/operational/CFB_MARKET_MONITOR_20261214T233535Z_MANUAL_SOURCE_REVIEW.json",
+      "blob": "c4f4eabd208ea04975d988e5477d87ac1acc7d17"
+    },
+    "companion": {
+      "path": "evidence/operational/CFB_MARKET_MONITOR_20261214T233535Z_MANUAL_BOWL_CARD.md",
+      "blob": "65b9862d3df8e29994825dc16d1fb2415ed733fe"
+    },
+    "review": {
+      "path": "evidence/operational/CFB_MARKET_MONITOR_20261214T233535Z_MANUAL_REVIEW.md",
+      "blob": "61ee4fbc87d246931656605d5ad98c668c51c8cc"
+    }
+  },
+  "gaps": [
+    "NO_ACCEPTED_COLLECTION_PROFILE at scripts/cfb_monitor_collection.py:90. Week 15 ended Dec 14 00 CT. No postseason capture, normalized package, registered compiler request or canonical delivery.",
+    "Monday 15 CT planning cutoff missed. Current local offers and final lineup confirmations unavailable. No original scheduler credit."
+  ],
+  "terminal_candidate": {
+    "path": "evidence/run_receipts/CFB_MARKET_MONITOR_20261214T233535Z_MANUAL_TERMINAL_CANDIDATE.json",
+    "blob": "30995843704bfd86e2f372b462ea72558dbb0211"
+  },
+  "closure_basis": "Manual terminal writer per CFB_SCHEDULED_HANDOFF. cfb_health_handoff.py skips MANUAL ready paths. Verified candidate, startup, ready and all three output blobs at 5dbcefc37ff3e84f2305308122157724b3d133fe",
+  "ready": {
+    "path": "evidence/run_receipts/CFB_MARKET_MONITOR_20261214T233535Z_MANUAL_READY.json",
+    "blob": "10c4398e486818873dd4a7fcacc0a098b4383baf"
+  },
+  "audit": {
+    "head": "bed6b8bd59c46470ae30beece763c002e2f15a1d",
+    "run": 49421814045,
+    "attempt": 1,
+    "status": "success",
+    "basis": "Static integration only. Independent source handoff 49421583811 verified nine game identities and source blob.",
+    "source_handoff": "cd55f79416a1c59bea2942c5ca5f2340ea0f66af"
+  },
+  "natural_credit": false,
+  "scientific_effect": "none",
+  "champion_effect": "none",
+  "canonical_publication": false,
+  "weekly_check": {
+    "id": "401862844",
+    "official_away_home": [
+      24,
+      27
+    ],
+    "forecast_blob": "cafb9359d5661615c23269851807e2744e4093b8",
+    "metrics_verified_against": "5368b925199b795b22a9acacaf538b9e9c19695c",
+    "scorecard_unchanged": "88babef9aa20801533c51d644849bb998ccf6254"
+  },
+  "closed_at": "2026-12-14T23:44:29.351Z"
+}
