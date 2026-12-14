@@ -1,0 +1,60 @@
+{
+  "as_of": "2026-12-14T23:56:59.313Z",
+  "scope": "December 12–14 late recovery, manual Market Monitor",
+  "prior": {
+    "path": "evidence/run_receipts/CFB_MARKET_MONITOR_20261214T233535Z_MANUAL_RUN_CLOSURE.json",
+    "blob": "1cc9ed990aa6b374bba0080bf000283d78f86eb0"
+  },
+  "failure": "NO_ACCEPTED_COLLECTION_PROFILE at 49420882257. Week 15 expired 00 CT December 14. CBS reissued Buffalo as 50055083 with reversed team order. Original 50052503 preserved. Saved readiness needed prospective S0 adapter.",
+  "qa": {
+    "branch": "qa/postseason-rollover-20261214",
+    "commit": "3646fa831f09feaac73fa5a2d34ed29e6bf73e4d",
+    "run": 49423489163,
+    "guard_failures_rejected": [
+      "missing page",
+      "extra page",
+      "unrelated Buffalo ID",
+      "duplicate page"
+    ],
+    "prior_regressions": 29
+  },
+  "activation": "e260da12f796d62f6f5f2b673484083fa6273b37",
+  "static_checks": [
+    49423608679,
+    49423608728,
+    49423623145,
+    49423772205
+  ],
+  "run": "CFB_MARKET_MONITOR_20261214T235218Z_MANUAL",
+  "source": {
+    "path": "evidence/operational/CFB_MARKET_MONITOR_20261214T235218Z_MANUAL_SOURCE_REVIEW.json",
+    "blob": "fcd5920ff1d919f054fbaf430f9ed8ca2dd6b4c8"
+  },
+  "source_handoff": "2f2504d061f2231b96d3c2f078ba3493e34ce138",
+  "collection": 49423623112,
+  "publication_run": 49423983879,
+  "publication_commit": "1c6a57a7c038ceb2095183aee06e1fb8e7519d50",
+  "identical_capture": "455cacfe8e1f76aa53c8d6f290e8f932a9e53210",
+  "sheet": {
+    "path": "evidence/operational/CFB_WEEK16_HOT_SHEET_2026-12-14_1755CT.md",
+    "blob": "333f4eec33ad302639ea22b99aad4bc04ee871dd"
+  },
+  "companion": {
+    "path": "evidence/operational/CFB_MARKET_MONITOR_20261214T235218Z_MANUAL_BOWL_CARD.md",
+    "blob": "1da8aff2b0833b8c5f3b758280894d8b681a68eb"
+  },
+  "index": {
+    "path": "evidence/CFB_ENGINE_CURRENT_RECOVERY_INDEX_v1_331.md",
+    "blob": "8c15efb27fb0e070ffb5f08ecbd262f15c662fa4"
+  },
+  "verified_pointers": 595,
+  "closure": {
+    "path": "evidence/run_receipts/CFB_MARKET_MONITOR_20261214T235218Z_MANUAL_RUN_CLOSURE.json",
+    "blob": "02d2314d22ac9118bd5c00036a80635454275b48"
+  },
+  "manual_result": "RUN_PASS",
+  "benefit": "40 named bowl forecasts preserved and published. 240 market sides screened. Nine current passes, 31 later reviews open. No financial change.",
+  "cost": "Four CBS pages and live identity checks. No forecast recomputation.",
+  "remaining": "Original delivery misses remain. Next natural proof December 15 07 CT requires fresh reviewed output and closure. Seven unfilled bracket positions require new verified teams and venue before admission. Named board window ends Jan 3 at 00 CT.",
+  "rollback": "Preserve immutable published state. Reconcile active selector and ledger parents before reverting profile-specific code from e260da12. No forced ref rollback."
+}
