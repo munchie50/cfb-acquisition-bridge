@@ -18,6 +18,9 @@ WEEK11_URL=URL.replace('week-7','week-11')
 WEEK12_URL=URL.replace('week-7','week-12')
 WEEK12_LINEAGE_SHA='8e019d9b502067c0a669e860a70e177b8e5ecda6'
 WEEK13_URL = URL.replace('week-7', 'week-13')
+WEEK16_URL = 'https://www.cbssports.com/college-football/odds/FBS/2026/postseason/bowls-16/'
+WEEK16_LINEAGE_PATH = 'evidence/audits/CFB_WEEK16_POSTSEASON_BINDINGS_20261214.json'
+WEEK16_LINEAGE_SHA = '1adc81113a37d548e9eb782fc28a073c9021ce7d'
 WEEK15_URL = URL.replace('week-7', 'week-15')
 WEEK15_LINEAGE_PATH = 'evidence/audits/CFB_WEEK15_APPROVED_PROSPECTIVE_BINDINGS_20261207.json'
 WEEK15_LINEAGE_SHA = 'cafb9359d5661615c23269851807e2744e4093b8'
@@ -69,7 +72,7 @@ def market(cell,kind):
 
 def normalize(markdown,lineage,recovered_by,source_url=URL,source_timezone='America/New_York',*,profile='WEEK7',retained_elapsed_kickoffs=None):
     observed=at(recovered_by)
-    profiles={'WEEK7':(URL,LINEAGE_SHA,62),'WEEK8':(WEEK8_URL,WEEK8_LINEAGE_SHA,56),
+    profiles={'WEEK16':(WEEK16_URL,WEEK16_LINEAGE_SHA,40),'WEEK7':(URL,LINEAGE_SHA,62),'WEEK8':(WEEK8_URL,WEEK8_LINEAGE_SHA,56),
               'WEEK9':(WEEK9_URL,WEEK9_LINEAGE_SHA,56),
               'WEEK10':(WEEK10_URL,WEEK10_LINEAGE_SHA,63),
               'WEEK11':(WEEK11_URL,WEEK11_LINEAGE_SHA,67),
@@ -88,12 +91,12 @@ def normalize(markdown,lineage,recovered_by,source_url=URL,source_timezone='Amer
     if len(expected)!=count:raise ValueError('identity baseline mismatch')
     retained_elapsed_kickoffs={} if retained_elapsed_kickoffs is None else retained_elapsed_kickoffs
     if not isinstance(retained_elapsed_kickoffs,dict) or set(retained_elapsed_kickoffs)-set(expected.values()):raise ValueError('unqualified retained elapsed identities')
-    if retained_elapsed_kickoffs and profile not in ('WEEK8','WEEK9','WEEK10','WEEK11','WEEK12','WEEK13','WEEK14','WEEK15'):raise ValueError('unqualified retained elapsed context profile')
+    if retained_elapsed_kickoffs and profile not in ('WEEK8','WEEK9','WEEK10','WEEK11','WEEK12','WEEK13','WEEK14','WEEK15','WEEK16'):raise ValueError('unqualified retained elapsed context profile')
     elapsed={gid:at(stamp) for gid,stamp in retained_elapsed_kickoffs.items()}
     if any(kick>=observed for kick in elapsed.values()):raise ValueError('retained elapsed context must precede observation')
     aliases={**ALIASES,**({'Iowa St.':'Iowa State','Utah St.':'Utah State','Hawaii':'Hawaii'} if profile=='WEEK10' else {}),**({'New Mexico St.':'New Mexico State','Boise St.':'Boise State','Utah St.':'Utah State','Iowa St.':'Iowa State'} if profile in ('WEEK8','WEEK9','WEEK10','WEEK11','WEEK12') else {})}
     if profile=='WEEK12':aliases.update(lineage_data['aliases'])
-    if profile in ('WEEK13', 'WEEK14', 'WEEK15'):aliases = {}
+    if profile in ('WEEK13', 'WEEK14', 'WEEK15','WEEK16'):aliases = {}
     result=[];pending=None;rows=[];all_team_rows=0
     def finish():
         nonlocal pending,rows
@@ -119,13 +122,18 @@ def normalize(markdown,lineage,recovered_by,source_url=URL,source_timezone='Amer
             if len(c)!=6 or list(map(plain,c[1:]))!=['Final','Open','Spread','MLMoneyline','Total']:raise ValueError('unsupported source column order/schema')
             m=re.match(r'^(\w{3}) (\w{3}) (\d{1,2}),\s*(\d{1,2}:\d{2})(am|pm)',plain(c[0]),re.I)
             if not m:
-                date=datetime.strptime('2026 '+plain(c[0]),'%Y %a %b %d').date()
+                year = '2027' if profile=='WEEK16' and ' Jan ' in plain(c[0]) else '2026'
+                date=datetime.strptime(year+' '+plain(c[0]),'%Y %a %b %d').date()
                 today=observed.astimezone(ZoneInfo(source_timezone)).date()
                 if date>today:raise ValueError('unresolved nonpast source kickoff requires separate qualification')
                 if date==today:
                     pending=(None,'SAME_DAY_DATE_ONLY_REQUIRES_RETAINED_CONTEXT',date);continue
                 pending=(None,'PAST_SOURCE_DATE_ONLY_EXACT_KICKOFF_UNAVAILABLE');continue
-            day,month,date,t,half=m.groups();local=datetime.strptime(f'2026 {month} {date} {t}{half}','%Y %b %d %I:%M%p').replace(tzinfo=ZoneInfo(source_timezone))
+            day,month,date,t,half=m.groups()
+            if profile=='WEEK16':
+                from cfb_postseason_calendar import kickoff_clock
+                local=kickoff_clock(day,month,date,t,half)
+            else:local=datetime.strptime(f'2026 {month} {date} {t}{half}','%Y %b %d %I:%M%p').replace(tzinfo=ZoneInfo(source_timezone))
             if local.strftime('%a')!=day:raise ValueError('source weekday/date conflict')
             kick=local.astimezone(timezone.utc)
             pending=(kick,'FUTURE_AT_CAPTURE' if kick>observed else 'STARTED_OR_PAST_AT_CAPTURE');continue
@@ -147,7 +155,7 @@ def normalize(markdown,lineage,recovered_by,source_url=URL,source_timezone='Amer
 if __name__=='__main__':
     p=argparse.ArgumentParser(description=__doc__)
     p.add_argument('--markdown',required=True,type=Path);p.add_argument('--lineage',required=True,type=Path);p.add_argument('--recovered-by',required=True);p.add_argument('--output',type=Path)
-    p.add_argument('--profile',choices=('WEEK7','WEEK8','WEEK9','WEEK10','WEEK11','WEEK12','WEEK13','WEEK14','WEEK15'),default='WEEK7')
-    a=p.parse_args();r=normalize(a.markdown.read_text(),a.lineage.read_text(),a.recovered_by,source_url={'WEEK7':URL,'WEEK8':WEEK8_URL,'WEEK9':WEEK9_URL,'WEEK10':WEEK10_URL,'WEEK11':WEEK11_URL,'WEEK12':WEEK12_URL,'WEEK13':WEEK13_URL,'WEEK14':WEEK14_URL,'WEEK15':WEEK15_URL}[a.profile],profile=a.profile)
+    p.add_argument('--profile',choices=('WEEK7','WEEK8','WEEK9','WEEK10','WEEK11','WEEK12','WEEK13','WEEK14','WEEK15','WEEK16'),default='WEEK7')
+    a=p.parse_args();r=normalize(a.markdown.read_text(),a.lineage.read_text(),a.recovered_by,source_url={'WEEK7':URL,'WEEK8':WEEK8_URL,'WEEK9':WEEK9_URL,'WEEK10':WEEK10_URL,'WEEK11':WEEK11_URL,'WEEK12':WEEK12_URL,'WEEK13':WEEK13_URL,'WEEK14':WEEK14_URL,'WEEK16':WEEK16_URL,'WEEK15':WEEK15_URL}[a.profile],profile=a.profile)
     if a.output:a.output.write_text(json.dumps(r,indent=2)+'\n')
     print(json.dumps({k:v for k,v in r.items() if k!='games'},indent=2))

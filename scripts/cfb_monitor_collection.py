@@ -18,6 +18,7 @@ import cfb_week11_publication as week
 from cfb_cbs_full_board_normalizer import (
     WEEK12_LINEAGE_SHA, WEEK12_URL, WEEK13_LINEAGE_PATH, WEEK13_LINEAGE_SHA,
     WEEK13_URL, WEEK14_URL, WEEK14_LINEAGE_PATH, WEEK14_LINEAGE_SHA,
+    WEEK16_URL, WEEK16_LINEAGE_PATH, WEEK16_LINEAGE_SHA,
     WEEK15_URL, WEEK15_LINEAGE_PATH, WEEK15_LINEAGE_SHA, normalize, week13_census,
 )
 
@@ -79,6 +80,11 @@ PROFILES = (
         'WEEK15', week.gate.clock('2026-12-07T00:00:00-06:00'),
         week.gate.clock('2026-12-14T00:00:00-06:00'), WEEK15_URL,
         ROOT / WEEK15_LINEAGE_PATH, WEEK15_LINEAGE_SHA,
+    ),
+    CollectionProfile(
+        'WEEK16', week.gate.clock('2026-12-14T00:00:00-06:00'),
+        week.gate.clock('2027-01-03T00:00:00-06:00'), WEEK16_URL,
+        ROOT / WEEK16_LINEAGE_PATH, WEEK16_LINEAGE_SHA,
     ),
 )
 
@@ -182,7 +188,11 @@ def inspect(payload, recovered_by):
             (row['cbs_id'], row['cbs_abbrev']): [row['away_team'], row['home_team']]
             for row in json.loads(lineage)['rows']
         }
-    capture = board_projection(payload, expected_events)
+    if profile.name == 'WEEK16':
+        from cfb_bowl_board import project
+        capture = project(payload, json.loads(lineage))
+    else:
+        capture = board_projection(payload, expected_events)
     elapsed = {}
     market = MARKET.read_text()
     tag = week.gate.profile_config(profile.name)["market_tag"]
@@ -209,11 +219,22 @@ def digest(payload):
 
 def collect(out, run, attempt, event):
     profile = active_profile(utc())
-    raw, recovered_by = acquire(profile.url)
+    if profile.name == 'WEEK16':
+        data = json.loads(profile.lineage.read_text())
+        pages = [acquire(url) for url in data['urls']]
+        if (week.gate.clock(pages[-1][1])-week.gate.clock(pages[0][1])).total_seconds() > 90:
+            raise ValueError('slow bowl capture')
+        raw, recovered_by = [p[0] for p in pages], pages[-1][1]
+    else:
+        raw, recovered_by = acquire(profile.url)
     if active_profile(week.gate.clock(recovered_by)) != profile:
         raise ValueError("source acquisition crossed the collection profile boundary")
     capture, coverage, gaps = inspect(raw, recovered_by)
-    files = {"cbs.html": raw, "capture.md": capture.encode()}
+    files = {"capture.md": capture.encode()}
+    if profile.name == 'WEEK16':
+        files.update({f'cbs{i}.html': p for i,p in enumerate(raw,16)})
+    else:
+        files['cbs.html'] = raw
     personnel = {"url": PERSONNEL_URL, "status": "UNAVAILABLE", "recovered_by": None}
     try:
         report, personnel_at = acquire(PERSONNEL_URL)
@@ -239,10 +260,12 @@ def verify(archive, output, run, attempt, head, event):
     with ZipFile(archive) as package:
         members = package.infolist()
         names = [m.filename for m in members]
-        required = {"manifest.json", "cbs.html", "capture.md"}
+        bowl = active_profile(utc()).name == 'WEEK16'
+        names_html = [f'cbs{i}.html' for i in range(16,20)] if bowl else ['cbs.html']
+        required = {"manifest.json", "capture.md", *names_html}
         if (len(names) != len(set(names)) or not required <= set(names)
                 or set(names) - required - {"personnel.html"}
-                or sum(m.file_size for m in members) > 3 * MAX_BYTES):
+                or sum(m.file_size for m in members) > (len(required)+1) * MAX_BYTES):
             raise ValueError("invalid artifact member set or size")
         manifest = json.loads(package.read("manifest.json"), object_pairs_hook=week.gate.unique)
         now = utc()
@@ -263,7 +286,7 @@ def verify(archive, output, run, attempt, head, event):
         files = {name: package.read(name) for name in names if name != "manifest.json"}
     if {name: digest(data) for name, data in files.items()} != manifest["files"]:
         raise ValueError("artifact member digest mismatch")
-    capture, coverage, gaps = inspect(files["cbs.html"], manifest["recovered_by"])
+    capture, coverage, gaps = inspect([files[n] for n in names_html] if bowl else files["cbs.html"], manifest["recovered_by"])
     if (capture.encode() != files["capture.md"] or coverage != manifest["coverage"]
             or gaps != manifest["missing_markets"]):
         raise ValueError("artifact board does not reproduce from source bytes")
