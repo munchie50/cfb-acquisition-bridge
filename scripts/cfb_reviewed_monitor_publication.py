@@ -107,6 +107,11 @@ def publish(request_path):
     profile = active_profile(now)
     lineage = profile.lineage.read_text()
     selected = pointer("CURRENT_HOT_SHEET")
+    opening = profile.name == "WEEK16" and not any(p['purpose'].startswith('ACTIVE_WEEK16_LINEAGE:') for p in pointers)
+    if opening:
+        if selected["blob"] != "4cce2fda644c765cc463bf0f023f83deec6b2086" or gate.blob(lineage) != profile.lineage_blob:
+            raise ValueError("Postseason requires exact Week 15 predecessor and verified bowl census")
+        pointers.append(dict(binding(profile.lineage.relative_to(Path.cwd())),purpose="ACTIVE_WEEK16_LINEAGE: postseason prospective S0"))
     if gate.blob(Path(selected["path"]).read_text()) != selected["blob"] or pointer("ACTIVE_"+profile.name+"_LINEAGE")["blob"] != gate.blob(lineage):
         raise ValueError("Selected sheet or lineage mismatch")
     compiler = importlib.import_module("cfb_"+profile.name.lower()+"_publication")
@@ -128,6 +133,9 @@ def publish(request_path):
     next_handoff = create(OPS/(run+"_MONITOR_HANDOFF.md"),
         f"# {week} Market Monitor handoff\n\n{run} at {at}. Read the [selected sheet]({sheet.name}), [decision review]({review.name}) and [postseason card]({bowl.name}). Latest reviewed Evening evidence [{handoff.name}]({handoff.name}).\n\n"+req["summary"]+"\n")
     for kind, path in [("CURRENT_HOT_SHEET",sheet),("CURRENT_"+week+"_CBS_SOURCE",source),("ACTIVE_"+week+"_MONITOR_HANDOFF",next_handoff),("CURRENT_"+week+"_SCREEN",review)]:
+        if opening and kind != "CURRENT_HOT_SHEET":
+            pointers.append(dict(binding(path),purpose=kind+": "+run))
+            continue
         p = pointer(kind)
         p.update(binding(path),purpose=kind+": "+run)
     for p in pointers:
@@ -140,6 +148,9 @@ def publish(request_path):
     major, minor = index.stem.split("_v")[-1].split("_")
     successor = create(index.with_name(f"CFB_ENGINE_CURRENT_RECOVERY_INDEX_v{major}_{int(minor)+1}.md"), index.read_text().rstrip()+"\n\n```cfb-frontier-json\n"+json.dumps(nav,ensure_ascii=False)+"\n```\n")
     read(successor.read_text(),at)
+    if week == "WEEK16":
+        from cfb_recovery_consumer_preflight import audit as preflight
+        print(preflight(successor.read_text(),lambda p: Path(p).read_bytes().decode('utf-8'),at))
     outputs = {k:binding(p) for k,p in dict(sheet=sheet,decision=DECISION,handoff=next_handoff,index=successor,review=review,companion=bowl,market=MARKET,source=source).items()}
     create(delivery_path,json.dumps(dict(run=run,request=binding(request_path),collection=receipt,outputs=outputs,at=at),indent=2)+"\n")
     git("add","--",source,MARKET,DECISION,sheet,next_handoff,successor,delivery_path)

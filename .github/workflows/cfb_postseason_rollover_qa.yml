@@ -134,3 +134,7 @@ jobs:
                 head=manifest["producer_head"],profile=profile.name,decision_rows=rows)))
           PY
           echo 'Read-only preflight draft compiled and audited with retained decisions' >> "$GITHUB_STEP_SUMMARY"
+      - name: Exercise guarded publication in disposable checkout
+        env:
+          PYTHONPATH: scripts
+        run: python qa/cfb_postseason_publish.py
