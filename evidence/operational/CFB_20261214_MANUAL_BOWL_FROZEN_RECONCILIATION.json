@@ -1,0 +1,63 @@
+{
+  "mode": "manual",
+  "observed_at": "2026-12-14T22:41:01.672Z",
+  "classification": "PARTIAL",
+  "freeze": {
+    "path": "evidence/audits/CFB_BOWL_OPENING_20261207/challenger_b_2026_refresh_fair_predictions_v1_246.csv",
+    "blob": "fb067d964484f8e4fe59df3bb97b27d523c389bc",
+    "cutoff": "2026-12-07T21:55:03+00:00"
+  },
+  "market": {
+    "path": "evidence/operational/CFB_20261214_MANUAL_BOWL_SOURCE_REVIEW.json",
+    "blob": "3e34e670caaed21c63bbb1eb5e8649ca300f9bd1"
+  },
+  "rows": [
+    {
+      "game_id": "401874403",
+      "home": "Tulsa",
+      "pred_margin": "7.4547439779501",
+      "pred_total": "55.011689949575064",
+      "pred_win": "0.6395981433235713",
+      "market_favorite_margin": 6,
+      "market_total": 53.5,
+      "favorite_margin_difference": 1.4547439779501001,
+      "total_difference": 1.5116899495750644,
+      "decision": "PASS_NO_RENEWAL"
+    },
+    {
+      "game_id": "401874404",
+      "home": "Buffalo",
+      "pred_margin": "-1.5309397268569418",
+      "pred_total": "54.91045905574176",
+      "pred_win": "0.4366265888778831",
+      "market_favorite_margin": 11.5,
+      "market_total": 57.5,
+      "favorite_margin_difference": -9.969060273143057,
+      "total_difference": -2.589540944258239,
+      "decision": "PASS_NO_RENEWAL"
+    },
+    {
+      "game_id": "401932016",
+      "home": "Fresno State",
+      "pred_margin": "2.944652780463212",
+      "pred_total": "55.62924692887388",
+      "pred_win": "0.5559269176578484",
+      "market_favorite_margin": 4.5,
+      "market_total": 55.5,
+      "favorite_margin_difference": -1.5553472195367881,
+      "total_difference": 0.1292469288738829,
+      "decision": "PASS_NO_RENEWAL"
+    }
+  ],
+  "missed_slots": [
+    "2026-12-14 07:00 CT",
+    "2026-12-14 13:00 CT"
+  ],
+  "planning_cutoff": "2026-12-14 15:00 CT",
+  "natural_credit": false,
+  "gaps": [
+    "Current six-market prices and primary personnel verification",
+    "Venue conditions",
+    "Canonical publication"
+  ]
+}
