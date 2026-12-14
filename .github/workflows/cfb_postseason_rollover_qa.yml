@@ -13,3 +13,5 @@ jobs:
         with:
           python-version: '3.12'
       - run: python -m unittest discover -s scripts -p test_cfb_postseason_calendar.py -v
+      - run: python -m pip install lxml
+      - run: python qa/postseason_cbs_probe.py
