@@ -1,0 +1,182 @@
+{
+  "mode": "manual",
+  "at": "2026-12-14T22:59:54.738Z",
+  "sources": [
+    {
+      "path": "evidence/operational/CFB_20261214_MANUAL_BOWL_PRICE_REVIEW.json",
+      "blob": "1bead7b49cd90dd6c87a68354af89eed8e726a6a"
+    },
+    {
+      "path": "evidence/operational/CFB_20261214_MANUAL_BOWL_FROZEN_RECONCILIATION.json",
+      "blob": "4e19a2012031262dc24ae7a8d33eadb30b6c9c68"
+    }
+  ],
+  "qualification": "Arithmetic on retained unverified price observations only; not executable; no calibrated spread/total probabilities",
+  "rows": [
+    {
+      "game": "401874403",
+      "side": "Kennesaw State",
+      "market": "ML",
+      "price": 195,
+      "model_probability": 0.36040185667642866,
+      "break_even": 0.3389830508474576,
+      "state": "PASS_UNQUALIFIED"
+    },
+    {
+      "game": "401874403",
+      "side": "Kennesaw State",
+      "market": "spread",
+      "line": 6.5,
+      "price": -110,
+      "raw_margin_cushion": -0.9547439779501001,
+      "state": "PASS_UNQUALIFIED"
+    },
+    {
+      "game": "401874403",
+      "side": "Tulsa",
+      "market": "ML",
+      "price": -235,
+      "model_probability": 0.6395981433235713,
+      "break_even": 0.7014925373134329,
+      "state": "PASS_UNQUALIFIED"
+    },
+    {
+      "game": "401874403",
+      "side": "Tulsa",
+      "market": "spread",
+      "line": -6.5,
+      "price": -110,
+      "raw_margin_cushion": 0.9547439779501001,
+      "state": "PASS_UNQUALIFIED"
+    },
+    {
+      "game": "401874403",
+      "side": "over",
+      "market": "total",
+      "line": 53.5,
+      "price": -110,
+      "raw_total_difference": 1.5116899495750644,
+      "state": "PASS_UNQUALIFIED"
+    },
+    {
+      "game": "401874403",
+      "side": "under",
+      "market": "total",
+      "line": 53.5,
+      "price": -110,
+      "raw_total_difference": -1.5116899495750644,
+      "state": "PASS_UNQUALIFIED"
+    },
+    {
+      "game": "401874404",
+      "side": "Buffalo",
+      "market": "ML",
+      "price": 350,
+      "model_probability": 0.4366265888778831,
+      "break_even": 0.2222222222222222,
+      "state": "PASS_UNQUALIFIED"
+    },
+    {
+      "game": "401874404",
+      "side": "Buffalo",
+      "market": "spread",
+      "line": 11.5,
+      "price": -110,
+      "raw_margin_cushion": 9.969060273143057,
+      "state": "PASS_UNQUALIFIED"
+    },
+    {
+      "game": "401874404",
+      "side": "North Texas",
+      "market": "ML",
+      "price": -450,
+      "model_probability": 0.5633734111221169,
+      "break_even": 0.8181818181818182,
+      "state": "PASS_UNQUALIFIED"
+    },
+    {
+      "game": "401874404",
+      "side": "North Texas",
+      "market": "spread",
+      "line": -11.5,
+      "price": -110,
+      "raw_margin_cushion": -9.969060273143057,
+      "state": "PASS_UNQUALIFIED"
+    },
+    {
+      "game": "401874404",
+      "side": "over",
+      "market": "total",
+      "line": 57.5,
+      "price": -110,
+      "raw_total_difference": -2.589540944258239,
+      "state": "PASS_UNQUALIFIED"
+    },
+    {
+      "game": "401874404",
+      "side": "under",
+      "market": "total",
+      "line": 57.5,
+      "price": -110,
+      "raw_total_difference": 2.589540944258239,
+      "state": "PASS_UNQUALIFIED"
+    },
+    {
+      "game": "401932016",
+      "side": "South Alabama",
+      "market": "ML",
+      "price": 146,
+      "model_probability": 0.4440730823421516,
+      "break_even": 0.4065040650406504,
+      "state": "PASS_UNQUALIFIED"
+    },
+    {
+      "game": "401932016",
+      "side": "South Alabama",
+      "market": "spread",
+      "line": 3.5,
+      "price": -105,
+      "raw_margin_cushion": 0.5553472195367881,
+      "state": "PASS_UNQUALIFIED"
+    },
+    {
+      "game": "401932016",
+      "side": "Fresno State",
+      "market": "ML",
+      "price": -178,
+      "model_probability": 0.5559269176578484,
+      "break_even": 0.6402877697841727,
+      "state": "PASS_UNQUALIFIED"
+    },
+    {
+      "game": "401932016",
+      "side": "Fresno State",
+      "market": "spread",
+      "line": -3.5,
+      "price": -115,
+      "raw_margin_cushion": -0.5553472195367881,
+      "state": "PASS_UNQUALIFIED"
+    },
+    {
+      "game": "401932016",
+      "side": "over",
+      "market": "total",
+      "line": 55.5,
+      "price": -110,
+      "raw_total_difference": 0.1292469288738829,
+      "state": "PASS_UNQUALIFIED"
+    },
+    {
+      "game": "401932016",
+      "side": "under",
+      "market": "total",
+      "line": 55.5,
+      "price": -110,
+      "raw_total_difference": -0.1292469288738829,
+      "state": "PASS_UNQUALIFIED"
+    }
+  ],
+  "ranking": "No qualified opportunities; cross-market ranking unsupported",
+  "classification": "PARTIAL",
+  "natural_credit": false
+}
