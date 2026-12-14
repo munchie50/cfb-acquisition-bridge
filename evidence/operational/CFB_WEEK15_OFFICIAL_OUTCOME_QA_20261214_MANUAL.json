@@ -1,0 +1,41 @@
+{
+  "status": "MANUAL_OUTCOME_EVIDENCE_PENDING_CANONICAL_ADMISSION",
+  "observed_at": "2026-12-14T22:39:47.146Z",
+  "game_id": "401862844",
+  "cbs_id": "50028953",
+  "away": "Navy",
+  "home": "Army",
+  "final": {
+    "away": 24,
+    "home": 27
+  },
+  "sources": [
+    "https://www.cbssports.com/college-football/gametracker/live/NCAAF_20261212_NAVY%40ARMY/",
+    "https://goarmywestpoint.com/sports/football/stats/2026/navy/boxscore/20144",
+    "https://navysports.com/boxscore.aspx?id=27704&path=football",
+    "https://www.ncaa.com/live-updates/football/fbs/army-rallies-beat-navy-27-24-127th-game-series"
+  ],
+  "lineage": {
+    "path": "evidence/audits/CFB_WEEK15_APPROVED_PROSPECTIVE_BINDINGS_20261207.json",
+    "blob": "cafb9359d5661615c23269851807e2744e4093b8",
+    "numeric": {
+      "pred_margin": "1.498735908961792",
+      "pred_total": "51.6047175680066",
+      "pred_win": "0.572808478741656"
+    }
+  },
+  "metrics": {
+    "n": 1,
+    "margin_direction_correct": 1,
+    "margin_mae": 1.501264091038208,
+    "total_mae": 0.604717568006599,
+    "home_win_brier": 0.1824925958350182
+  },
+  "pregame_decision": "PASS retained",
+  "natural_delivery_credit": false,
+  "gaps": [
+    "Canonical scorecard admission and independent governed scoring verification pending",
+    "Ticket reconciliation not performed",
+    "Raw source bytes not archived"
+  ]
+}
