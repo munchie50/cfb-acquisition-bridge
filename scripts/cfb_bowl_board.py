@@ -18,6 +18,10 @@ def project(pages, lineage):
     for wk, page in enumerate(pages,16):
         for table in html.fromstring(page).xpath('//table'):
             key = (table.get('data-game-id'),table.get('data-game-abbrev'))
+            # CBS changed only the Kennesaw event slug on Dec 15 (run 49621258301).
+            # Canonicalize before duplicate detection. Require both team rows below.
+            if key == ('50052514', 'NCAAF_20261215_KENNST@TULSA'):
+                key = ('50052514', 'NCAAF_20261215_KENSAW@TULSA')
             if key in seen:
                 raise ValueError('duplicate CBS fixture')
             seen.add(key)
