@@ -1,0 +1,143 @@
+{
+  "as_of": "2026-12-15T22:48:25.509Z",
+  "scope": "Manual December 15 catch-up only",
+  "monitor": [
+    {
+      "original_receipts": [
+        {
+          "blob": "5226a0ceb4e4b8169eee2997b77023732d3ab93e",
+          "path": "evidence/run_receipts/CFB_MARKET_MONITOR_20261215T130109Z_53ad2673ed788324a1999c0dd9f8805e_RUN_STARTED.json"
+        }
+      ],
+      "scheduler": {
+        "completed_at": "2026-12-15T13:01:37.203006Z",
+        "id": "53ad2673-ed78-8324-a199-9c0dd9f8805e",
+        "receipt_paths": [
+          "evidence/run_receipts/CFB_MARKET_MONITOR_20261215T130109Z_53ad2673ed788324a1999c0dd9f8805e_RUN_STARTED.json"
+        ],
+        "recorded_status": "completed",
+        "scheduled_for": "2026-12-15T13:00:00Z",
+        "started_at": "2026-12-15T13:01:09.798971Z",
+        "task_id": "6ae766e788d881919726d0eeb44450dd"
+      },
+      "slot": "2026-12-15T07:00:00-06:00",
+      "status": "scheduler record recovered; natural delivery requires matched owned output and closure"
+    },
+    {
+      "original_receipts": [
+        {
+          "blob": "436220d0b1b2a15448085ae0d85a335d576a6ed7",
+          "path": "evidence/run_receipts/CFB_MARKET_MONITOR_20261215T185718Z_1031ff391e08832a8b2b39714625cae9_RUN_STARTED.json"
+        }
+      ],
+      "scheduler": {
+        "completed_at": "2026-12-15T18:57:40.754473Z",
+        "id": "1031ff39-1e08-832a-8b2b-39714625cae9",
+        "receipt_paths": [
+          "evidence/run_receipts/CFB_MARKET_MONITOR_20261215T185718Z_1031ff391e08832a8b2b39714625cae9_RUN_STARTED.json"
+        ],
+        "recorded_status": "completed",
+        "scheduled_for": "2026-12-15T19:00:00Z",
+        "started_at": "2026-12-15T18:57:18.576102Z",
+        "task_id": "6ae766e788d881919726d0eeb44450dd"
+      },
+      "slot": "2026-12-15T13:00:00-06:00",
+      "status": "scheduler record recovered; natural delivery requires matched owned output and closure"
+    }
+  ],
+  "ended_recovery": [
+    {
+      "blob": "d24145e6fddc06573f7b247df4391422180f4eb6",
+      "path": "evidence/operational/CFB_MARKET_MONITOR_20261215T130109Z_53ad2673ed788324a1999c0dd9f8805e_ENDED_RECOVERY_FINDINGS.json"
+    },
+    {
+      "blob": "95aac4fea912e961530bfded5d4d4019c5134217",
+      "path": "evidence/operational/CFB_MARKET_MONITOR_20261215T185718Z_1031ff391e08832a8b2b39714625cae9_ENDED_RECOVERY_FINDINGS.json"
+    }
+  ],
+  "health": {
+    "active_scheduler_matched_at_start": false,
+    "classification": "RUN_INCOMPLETE",
+    "closure": {
+      "blob": "ae1d92b3a4fd7871381fc133c6d679054f32a9cd",
+      "path": "evidence/run_receipts/CFB_HEALTH_20261215T224221Z_MANUAL_RUN_CLOSURE.json"
+    },
+    "complete_audit_from_first_write": true,
+    "missing_roles": [],
+    "natural_delivery_verified": false,
+    "run": "CFB_HEALTH_20261215T224221Z_MANUAL",
+    "scheduler": {
+      "id": "ef2328ba-b34c-832a-81dc-30e7d98deb32",
+      "mode": "manual",
+      "scheduled_for": "2026-12-15T22:30:00Z",
+      "task_id": "6ae76df2ece4819197f91fb10076dea7"
+    },
+    "startup": {
+      "blob": "efac189946ab451a71ce618b2dba011de550ce3f",
+      "commit": "aa41820970abf427c8487a8f339ba7ae361332cd",
+      "path": "evidence/run_receipts/CFB_HEALTH_20261215T224221Z_MANUAL_RUN_STARTED.json"
+    },
+    "trigger": "startup push",
+    "workflow": 49666007468
+  },
+  "health_gaps": [
+    "2026-12-15T07:00:00-06:00 scheduler record recovered; natural delivery requires matched owned output and closure",
+    "2026-12-15T13:00:00-06:00 scheduler record recovered; natural delivery requires matched owned output and closure",
+    "Opening bowl batch before projected December 14 trip; prior Buffalo terms expired Dec 8 at 07 CT: pickup unresolved",
+    "Historical coverage watermark retained per 27c9f0bc and Dec 7 manual recovery 69c1509c: Oct 9 Monitor terminal/rejection trace, Oct 10 QA artifact and terminal, Kansas–Oklahoma State printed-clock timezone."
+  ],
+  "manual_monitor": "CFB_MARKET_MONITOR_20261215T224408Z_MANUAL",
+  "publication": {
+    "attempt": 1,
+    "basis": "Independent saved publication audit and reader pointer readback",
+    "head": "357ccc6abb681ae55b560180112bead215e7693c",
+    "run": 49666852545,
+    "status": "success"
+  },
+  "verified": {
+    "companion": {
+      "blob": "ae1a19d0a4381ae497d43529e529f176c402badf",
+      "path": "evidence/operational/CFB_MARKET_MONITOR_20261215T224408Z_MANUAL_BOWL_CARD.md"
+    },
+    "decision": {
+      "blob": "52ca4109febc7f285f304280076d3bbcbc41c0aa",
+      "path": "evidence/operational/CFB_DECISION_WAIT_LEDGER.md"
+    },
+    "handoff": {
+      "blob": "713ce3281d2accf2913b9787f7aa616cf3833930",
+      "path": "evidence/operational/CFB_MARKET_MONITOR_20261215T224408Z_MANUAL_MONITOR_HANDOFF.md"
+    },
+    "index": {
+      "blob": "334e0cbf21a74a7999c2d527e18297a08145d870",
+      "path": "evidence/CFB_ENGINE_CURRENT_RECOVERY_INDEX_v1_332.md"
+    },
+    "market": {
+      "blob": "72822435e56bea93d4413f69d80f42e4e32b0a82",
+      "path": "evidence/operational/CFB_MARKET_MONITOR_STATE.md"
+    },
+    "review": {
+      "blob": "2ad8b9318b7dd265b4362d3d1adabde0536311af",
+      "path": "evidence/operational/CFB_MARKET_MONITOR_20261215T224408Z_MANUAL_REVIEW.md"
+    },
+    "sheet": {
+      "blob": "378d710fab976ca86e90004f94987e59e77ae224",
+      "path": "evidence/operational/CFB_WEEK16_HOT_SHEET_2026-12-15_1647CT.md"
+    },
+    "source": {
+      "blob": "e092e7118230d01ab75180e3336909938b030a9a",
+      "path": "evidence/operational/CFB_MARKET_MONITOR_20261215T224408Z_MANUAL_CBS_CAPTURE.md"
+    }
+  },
+  "request": {
+    "path": "evidence/run_receipts/CFB_MARKET_MONITOR_20261215T224408Z_MANUAL_PUBLICATION_REQUEST_2.json",
+    "blob": "648de8f7845d1b2d61f3f3fde046d9d03df45852",
+    "commit": "1782d421f8e745dd99922ff4784ecbd7310580b2"
+  },
+  "natural_credit": false,
+  "learning": [
+    "49621258301 KENNST and 49666174245 NORTX blocked all 40 fixtures. 2ab95601 and 5e6259c2 bind only those exact identities before duplicate checks. Isolated 40 fixture projections equivalent, wrong ID, slug, team and duplicate rejected. Full CBS preflight and publication recovered.",
+    "49666664769 rejected rewritten PASS evidence. Preserve historic rows for unchanged decisions and place updated reasons on dated card. Same source independently re-collected for 49666852545.",
+    "Cost: extra collection and rejected request. Benefit: restored current eight remaining decisions through Saturday. No recovery of elapsed Tulsa window. Buffalo withdrawal retained.",
+    "Scheduled connector failure remains separate. Verify actual prepare after starter, publication and closure on next Monitor, and embedded histories with closure on next Health. No prompt or cadence change."
+  ]
+}
