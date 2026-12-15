@@ -3,6 +3,14 @@ on:
   push:
     branches: [main, cfb-health-handoff-dec7]
     paths:
+      - 'scripts/cfb_monitor_task.js'
+      - 'scripts/cfb_producer_worker_start.js'
+      - 'scripts/cfb_monitor_review_input.py'
+      - 'scripts/cfb_reviewed_monitor_publication.py'
+      - 'scripts/test_cfb_monitor_recovery.cjs'
+      - 'scripts/test_cfb_scheduled_prompts.cjs'
+      - 'evidence/scheduler_qa/20261215_recovery/prompts.json'
+      - '.github/workflows/cfb_monitor_collection.yml'
       - 'evidence/scheduler_qa/health_handoff_replay.json'
       - 'scripts/cfb_health_handoff.py'
       - 'scripts/cfb_scheduler_handoff.js'
@@ -193,6 +201,14 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
+      - name: Replay affected Monitor and scheduled task paths
+        env:
+          BEFORE: ${{ github.event.before }}
+        run: |
+          if ! git diff --quiet "$BEFORE" "$GITHUB_SHA" -- scripts/cfb_monitor_task.js scripts/cfb_producer_worker_start.js scripts/cfb_monitor_review_input.py scripts/cfb_reviewed_monitor_publication.py scripts/test_cfb_monitor_recovery.cjs scripts/test_cfb_scheduled_prompts.cjs evidence/scheduler_qa/20261215_recovery/prompts.json .github/workflows/cfb_monitor_collection.yml .github/workflows/cfb_qa_hot_sheet_kickoff_section_static_gate.yml; then
+            node scripts/test_cfb_monitor_recovery.cjs
+            node scripts/test_cfb_scheduled_prompts.cjs
+          fi
       - name: Recover and validate current navigation candidate
         run: |
           PYTHONPATH=scripts python - <<'PY'

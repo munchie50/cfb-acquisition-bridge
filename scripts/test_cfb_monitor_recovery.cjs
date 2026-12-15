@@ -67,8 +67,13 @@ async function main(){
   store.set(input,JSON.stringify(pkt));
   delay=3;
   const board=await run(2,"resume");assert.equal(board.games.length,40);
+  await run(2,"progress",undefined,{capture:x.capture_blob,notes:"interrupted research"});
+  assert.equal((await run(1,"resume")).progress.notes,"interrupted research");
   store.set(worker,JSON.stringify({...json(ops+old+"_WORKER_SOURCE.json"),startup:pkt.startup,run:r.run}));
   assert.deepEqual(board.games,(await run(0,"prepare",orig)).games);
+  const valid=store.get(worker),swap=JSON.parse(valid);
+  swap.collection.capture="changed";store.set(worker,JSON.stringify(swap));
+  await assert.rejects(run(1,"resume"),/Worker mismatch/);store.set(worker,valid);
   missing=true;assert.match(JSON.stringify(await run(2,"prepare",r)),/source changed/);missing=false;
   denied=true;await assert.rejects(run(2,"prepare",r),/403/);denied=false;
   store.set(input,JSON.stringify({...pkt,review_input:{...x,head:"wrong"}}));await assert.rejects(run(0,"prepare",r),/Unrelated/);store.set(input,JSON.stringify(pkt));
@@ -91,6 +96,11 @@ async function main(){
   const end=receipts+manual+"_RUN_CLOSURE.json";
   store.set(end,JSON.stringify({...closure,audit:{status:"failed"}}));await assert.rejects(run(0,"resume",manualReceipt),/Unverified/);
   store.set(end,JSON.stringify({...closure,classification:"RUN_INCOMPLETE"}));assert.equal((await run(2,"resume",manualReceipt)).state,"RUN_INCOMPLETE");store.delete(end);
+  const invalid={...req,research_completion:{...req.research_completion,stages:{}}};
+  store.set(delivery.request.path,JSON.stringify(invalid));
+  store.set(receipts+manual+"_PUBLICATION.json",JSON.stringify({...delivery,request:{...delivery.request,blob:sha(JSON.stringify(invalid))}}));
+  await assert.rejects(run(0,"resume",manualReceipt),/Missing verified research/);
+  store.delete(delivery.request.path);store.delete(receipts+manual+"_PUBLICATION.json");
   store.set(req.companion.path,"corrupt");await assert.rejects(run(1,"resume",manualReceipt),/Binding mismatch/);
   console.log("PASS October historical terminals, early exit, 3 connector forms, blob/log fallback, slow and failed collection, identity, due review, capture, prior PASS, five interruptions, duplicate, manual reader replay and verifier negatives");
 }
