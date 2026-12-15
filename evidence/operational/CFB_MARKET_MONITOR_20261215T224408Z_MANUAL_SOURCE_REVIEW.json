@@ -1,0 +1,894 @@
+{
+  "run": "CFB_MARKET_MONITOR_20261215T224408Z_MANUAL",
+  "startup": {
+    "path": "evidence/run_receipts/CFB_MARKET_MONITOR_20261215T224408Z_MANUAL_RUN_STARTED.json",
+    "blob": "241640f42341daccef6f866740e9e39c5c760036"
+  },
+  "index": {
+    "blob": "8c15efb27fb0e070ffb5f08ecbd262f15c662fa4",
+    "path": "evidence/CFB_ENGINE_CURRENT_RECOVERY_INDEX_v1_331.md"
+  },
+  "lineage": {
+    "blob": "1adc81113a37d548e9eb782fc28a073c9021ce7d",
+    "path": "evidence/audits/CFB_WEEK16_POSTSEASON_BINDINGS_20261214.json"
+  },
+  "evening": {
+    "blob": "a74fc235fcb880ae8c7c7edd9cfc5a59ff5c9b34",
+    "path": "evidence/operational/CFB_EVENING_AVAILABILITY_20261211_1930CT_REVIEWED_AVAILABILITY_HANDOFF.json"
+  },
+  "collection": {
+    "run": 49666325983,
+    "head": "6d07257aed36d17de8aad9fda900fb9a32cd24e4",
+    "attempt": 1,
+    "source": "2026-12-15T22:44:24.835300+00:00",
+    "capture": "e092e7118230d01ab75180e3336909938b030a9a"
+  },
+  "sources": [
+    {
+      "url": "https://oddsbay.com/bowl-games-tonight-injuries-line-movement-dec-15",
+      "findings": "Jackson game-time uncertainty and Burch ankle. Earlier -11.5 differs from later CBS.",
+      "checked_by": "2026-12-15T22:45:11.473Z"
+    },
+    {
+      "url": "https://www.koogaprops.com/college-football/bowl-opt-outs",
+      "findings": "Francavilla out, Burch and Jackson unresolved. Interim coaches at FAU and Cincinnati, Indiana OL losses and possible Alabama absences.",
+      "checked_by": "2026-12-15T22:45:11.474Z"
+    },
+    {
+      "url": "https://www.sportsbookreview.com/picks/college-football/south-alabama-vs-fresno-state-prediction-san-juan-bowl-2026/",
+      "findings": "South Alabama opening +6, San Juan wind and rain risk.",
+      "checked_by": "2026-12-15T22:45:11.474Z"
+    },
+    {
+      "url": "https://www.actionnetwork.com/ncaaf/2026-college-football-bowl-news-tracker-opt-outs-transfer-portal-injuries-coaching-changes-updates",
+      "findings": "Siler out and Fresno offensive coordinator dismissed.",
+      "checked_by": "2026-12-15T22:45:11.474Z"
+    },
+    {
+      "url": "https://provo.com/news/byu-injury-report-martin-glasker-schoonover-indiana-december-2026/",
+      "findings": "Martin back in BYU depth chart.",
+      "checked_by": "2026-12-15T22:45:11.474Z"
+    },
+    {
+      "url": "https://collegefootballplayoff.com/sports/2026/12/12/R1-bsu-at-ut",
+      "findings": "Texas home in Austin.",
+      "checked_by": "2026-12-15T22:45:11.474Z"
+    },
+    {
+      "url": "https://nypost.com/2026/12/15/sports/arch-manning-addresses-injury-worries-after-sling-photo/",
+      "findings": "Manning downplays injury concerns.",
+      "checked_by": "2026-12-15T22:45:11.474Z"
+    },
+    {
+      "url": "https://sports.yahoo.com/college-football/articles/tennessee-gets-dylan-lewis-back-161151926.html",
+      "findings": "Lewis return reported for Tennessee.",
+      "checked_by": "2026-12-15T22:45:11.474Z"
+    },
+    {
+      "url": "https://www.houstonchronicle.com/sports/college/article/texas-tech-qb-thomas-castellanos-ruled-ineligible-22582670.php",
+      "findings": "Court ruling puts Castellanos eligibility in doubt.",
+      "checked_by": "2026-12-15T22:45:11.474Z"
+    }
+  ],
+  "order": "First team spread, ML, over then second team spread, ML, under. Differences in points except ML in probability minus book threshold. First game live excluded.",
+  "screen": [
+    {
+      "id": "401874403",
+      "teams": "Kennesaw State / Tulsa",
+      "offers": [
+        "+3.5 -114",
+        "+150",
+        "o55.5 -118",
+        "-3.5 +100",
+        "-164",
+        "u56.5 -112"
+      ],
+      "delta": [
+        -3.9547,
+        -0.0396,
+        -0.4883,
+        3.9547,
+        0.0184,
+        1.4883
+      ]
+    },
+    {
+      "id": "401874404",
+      "teams": "North Texas / Buffalo",
+      "offers": [
+        "-13.5 -110",
+        "-441",
+        "o55.5 -115",
+        "+13.5 -108",
+        "+375",
+        "u56.5 -111"
+      ],
+      "delta": [
+        -11.9691,
+        -0.2518,
+        -0.5895,
+        11.9691,
+        0.2261,
+        1.5895
+      ]
+    },
+    {
+      "id": "401932016",
+      "teams": "South Alabama / Fresno State",
+      "offers": [
+        "+4 -108",
+        "+152",
+        "o55.5 +100",
+        "-3.5 -115",
+        "-180",
+        "u55.5 -108"
+      ],
+      "delta": [
+        1.0553,
+        0.0472,
+        0.1292,
+        -0.5553,
+        -0.0869,
+        -0.1292
+      ]
+    },
+    {
+      "id": "401874405",
+      "teams": "UConn / Florida Atlantic",
+      "offers": [
+        "-2.5 -108",
+        "-125",
+        "o67.5 -105",
+        "+2.5 -110",
+        "+114",
+        "u67.5 -110"
+      ],
+      "delta": [
+        -2.3927,
+        -0.0816,
+        -5.519,
+        2.3927,
+        0.0587,
+        5.519
+      ]
+    },
+    {
+      "id": "401874406",
+      "teams": "Cincinnati / Alabama",
+      "offers": [
+        "+14 -108",
+        "+450",
+        "o54.5 -110",
+        "-13.5 -128",
+        "-549",
+        "u54.5 -110"
+      ],
+      "delta": [
+        3.9998,
+        0.0942,
+        2.8612,
+        -3.4998,
+        -0.1219,
+        -2.8612
+      ]
+    },
+    {
+      "id": "401874295",
+      "teams": "Indiana / BYU",
+      "offers": [
+        "+1.5 -122",
+        "-108",
+        "o44.5 -102",
+        "+1.5 -116",
+        "-110",
+        "u44.5 -115"
+      ],
+      "delta": [
+        0.4302,
+        -0.0745,
+        4.8466,
+        2.5698,
+        0.0315,
+        -4.8466
+      ]
+    },
+    {
+      "id": "401874296",
+      "teams": "Iowa / Tennessee",
+      "offers": [
+        "+5 -111",
+        "+185",
+        "o36.5 -115",
+        "-4.5 -110",
+        "-217",
+        "u36.5 +100"
+      ],
+      "delta": [
+        1.5773,
+        0.0698,
+        7.9555,
+        -1.0773,
+        -0.1053,
+        -7.9555
+      ]
+    },
+    {
+      "id": "401874297",
+      "teams": "Boise State / Texas",
+      "offers": [
+        "+19 -111",
+        "+825",
+        "o51.5 -105",
+        "-18.5 -112",
+        "-1205",
+        "u51.5 -111"
+      ],
+      "delta": [
+        14.3011,
+        0.2493,
+        1.3207,
+        -13.8011,
+        -0.2808,
+        -1.3207
+      ]
+    },
+    {
+      "id": "401874298",
+      "teams": "Texas Tech / Miami",
+      "offers": [
+        "+7.5 -108",
+        "+275",
+        "o61.5 -115",
+        "-7.5 -110",
+        "-330",
+        "u62.5 -114"
+      ],
+      "delta": [
+        -2.5786,
+        -0.0176,
+        -1.6458,
+        2.5786,
+        -0.0165,
+        2.6458
+      ]
+    },
+    {
+      "id": "401874407",
+      "teams": "App State / Middle Tennessee",
+      "offers": [
+        "-5.5 -120",
+        "-225",
+        "o52.5 -108",
+        "+6.5 -111",
+        "+190",
+        "u52.5 -110"
+      ],
+      "delta": [
+        -2.855,
+        -0.077,
+        1.9334,
+        3.855,
+        0.0399,
+        -1.9334
+      ]
+    },
+    {
+      "id": "401874408",
+      "teams": "Western Michigan / Texas State",
+      "offers": [
+        "+13.5 -108",
+        "+360",
+        "o55.5 -110",
+        "-12.5 -110",
+        "-441",
+        "u56.5 -114"
+      ],
+      "delta": [
+        8.625,
+        0.178,
+        1.5152,
+        -7.625,
+        -0.2105,
+        -0.5152
+      ]
+    },
+    {
+      "id": "401874409",
+      "teams": "Delaware / Miami (OH)",
+      "offers": [
+        "-2.5 -122",
+        "-142",
+        "o55.5 -108",
+        "+3 -115",
+        "+125",
+        "u55.5 -108"
+      ],
+      "delta": [
+        -4.1499,
+        -0.0612,
+        -1.2803,
+        4.6499,
+        0.03,
+        1.2803
+      ]
+    },
+    {
+      "id": "401874410",
+      "teams": "Toledo / Georgia Southern",
+      "offers": [
+        "+7.5 -114",
+        "+235",
+        "o52.5 -120",
+        "-7.5 -105",
+        "-275",
+        "u53.5 -105"
+      ],
+      "delta": [
+        2.9447,
+        0.1256,
+        -1.965,
+        -2.9447,
+        -0.1574,
+        2.965
+      ]
+    },
+    {
+      "id": "401874411",
+      "teams": "Arizona State / Washington",
+      "offers": [
+        "+6.5 -111",
+        "+190",
+        "o50.5 -105",
+        "-6 -110",
+        "-230",
+        "u50.5 -114"
+      ],
+      "delta": [
+        1.4655,
+        0.0816,
+        2.0427,
+        -0.9655,
+        -0.1234,
+        -2.0427
+      ]
+    },
+    {
+      "id": "401874412",
+      "teams": "Louisiana / Jacksonville State",
+      "offers": [
+        "-2.5 -114",
+        "-135",
+        "o50.5 -108",
+        "+2.5 -104",
+        "+115",
+        "u50.5 -110"
+      ],
+      "delta": [
+        -7.8806,
+        -0.1929,
+        2.1404,
+        7.8806,
+        0.1533,
+        -2.1404
+      ]
+    },
+    {
+      "id": "401874413",
+      "teams": "UTSA / Air Force",
+      "offers": [
+        "+8.5 -112",
+        "+255",
+        "o53.5 -108",
+        "-8 -111",
+        "-305",
+        "u53.5 -110"
+      ],
+      "delta": [
+        3.924,
+        0.1333,
+        -4.3093,
+        -3.424,
+        -0.1681,
+        4.3093
+      ]
+    },
+    {
+      "id": "401915245",
+      "teams": "Stanford / Oregon State",
+      "offers": [
+        "+2.5 -110",
+        "+110",
+        "o65.5 -114",
+        "-2.5 -108",
+        "-130",
+        "u65.5 -102"
+      ],
+      "delta": [
+        -11.2717,
+        -0.2485,
+        -3.705,
+        11.2717,
+        0.2071,
+        3.705
+      ]
+    },
+    {
+      "id": "401874414",
+      "teams": "Liberty / New Mexico",
+      "offers": [
+        "-3 -114",
+        "-152",
+        "o43.5 -112",
+        "+3.5 -120",
+        "+130",
+        "u44.5 -108"
+      ],
+      "delta": [
+        -2.3034,
+        -0.065,
+        4.2327,
+        2.8034,
+        0.0271,
+        -3.2327
+      ]
+    },
+    {
+      "id": "401874415",
+      "teams": "Wyoming / Tulane",
+      "offers": [
+        "-2.5 -105",
+        "-130",
+        "o45.5 -104",
+        "+2.5 -111",
+        "+110",
+        "u45.5 -111"
+      ],
+      "delta": [
+        -0.1183,
+        0.0422,
+        5.2033,
+        0.1183,
+        -0.0836,
+        -5.2033
+      ]
+    },
+    {
+      "id": "401874416",
+      "teams": "San Diego State / UNLV",
+      "offers": [
+        "+2.5 -110",
+        "+112",
+        "o51.5 -105",
+        "-2.5 -108",
+        "-130",
+        "u51.5 -112"
+      ],
+      "delta": [
+        -3.2363,
+        -0.0656,
+        0.9381,
+        3.2363,
+        0.0287,
+        -0.9381
+      ]
+    },
+    {
+      "id": "401874417",
+      "teams": "Virginia / Northwestern",
+      "offers": [
+        "+1.5 -110",
+        "+100",
+        "o42.5 -110",
+        "-1.5 -105",
+        "-118",
+        "u42.5 -108"
+      ],
+      "delta": [
+        -1.9202,
+        -0.0615,
+        7.8176,
+        1.9202,
+        0.0202,
+        -7.8176
+      ]
+    },
+    {
+      "id": "401874418",
+      "teams": "James Madison / Pittsburgh",
+      "offers": [
+        "-3.5 -110",
+        "-176",
+        "o51.5 -108",
+        "+3.5 -108",
+        "+154",
+        "u51.5 -108"
+      ],
+      "delta": [
+        0.3652,
+        0.0054,
+        2.8204,
+        -0.3652,
+        -0.0368,
+        -2.8204
+      ]
+    },
+    {
+      "id": "401874419",
+      "teams": "Illinois / North Carolina",
+      "offers": [
+        "+6.5 -108",
+        "+205",
+        "o47.5 -110",
+        "-6.5 -110",
+        "-235",
+        "u47.5 -105"
+      ],
+      "delta": [
+        2.4388,
+        0.1151,
+        6.7469,
+        -2.4388,
+        -0.1444,
+        -6.7469
+      ]
+    },
+    {
+      "id": "401874420",
+      "teams": "Marshall / Central Michigan",
+      "offers": [
+        "-3 -111",
+        "-150",
+        "o48.5 -110",
+        "+3.5 -120",
+        "+130",
+        "u48.5 -105"
+      ],
+      "delta": [
+        -5.3925,
+        -0.1262,
+        -0.9569,
+        5.8925,
+        0.0914,
+        0.9569
+      ]
+    },
+    {
+      "id": "401874422",
+      "teams": "Minnesota / UCF",
+      "offers": [
+        "+3.5 -118",
+        "+136",
+        "o41.5 -110",
+        "-3 -115",
+        "-160",
+        "u41.5 -108"
+      ],
+      "delta": [
+        -2.5541,
+        -0.0058,
+        7.224,
+        3.0541,
+        -0.0333,
+        -7.224
+      ]
+    },
+    {
+      "id": "401874423",
+      "teams": "Army / Virginia Tech",
+      "offers": [
+        "+3.5 -110",
+        "+140",
+        "o49.5 -108",
+        "-3.5 -105",
+        "-161",
+        "u49.5 -110"
+      ],
+      "delta": [
+        2.4644,
+        0.066,
+        2.8586,
+        -2.4644,
+        -0.0995,
+        -2.8586
+      ]
+    },
+    {
+      "id": "401915453",
+      "teams": "Duke / Arizona",
+      "offers": [
+        "+4.5 -110",
+        "+170",
+        "o51.5 -108",
+        "-4.5 -108",
+        "-192",
+        "u51.5 -110"
+      ],
+      "delta": [
+        -0.7711,
+        0.0343,
+        0.9054,
+        0.7711,
+        -0.0622,
+        -0.9054
+      ]
+    },
+    {
+      "id": "401874424",
+      "teams": "East Carolina / South Carolina",
+      "offers": [
+        "+14.5 -110",
+        "+500",
+        "o45.5 -115",
+        "-14.5 -108",
+        "-575",
+        "u46.5 -110"
+      ],
+      "delta": [
+        9.5423,
+        0.2559,
+        4.3753,
+        -9.5423,
+        -0.2744,
+        -3.3753
+      ]
+    },
+    {
+      "id": "401874425",
+      "teams": "Oklahoma State / Clemson",
+      "offers": [
+        "+2.5 -110",
+        "+110",
+        "o51.5 -105",
+        "-2.5 -108",
+        "-130",
+        "u51.5 -110"
+      ],
+      "delta": [
+        5.5019,
+        0.1531,
+        4.0046,
+        -5.5019,
+        -0.1945,
+        -4.0046
+      ]
+    },
+    {
+      "id": "401874426",
+      "teams": "Houston / Oregon",
+      "offers": [
+        "+3.5 -115",
+        "+145",
+        "o55.5 -110",
+        "-3.5 -105",
+        "-162",
+        "u55.5 -105"
+      ],
+      "delta": [
+        1.9236,
+        0.089,
+        0.0785,
+        -1.9236,
+        -0.1155,
+        -0.0785
+      ]
+    },
+    {
+      "id": "401874427",
+      "teams": "Louisville / Auburn",
+      "offers": [
+        "+7.5 -114",
+        "+230",
+        "o49.5 -110",
+        "-7 -115",
+        "-270",
+        "u49.5 -108"
+      ],
+      "delta": [
+        9.9309,
+        0.283,
+        6.9292,
+        -9.4309,
+        -0.3158,
+        -6.9292
+      ]
+    },
+    {
+      "id": "401874428",
+      "teams": "Penn State / Kentucky",
+      "offers": [
+        "+3 -115",
+        "+128",
+        "o46.5 -110",
+        "-2.5 -115",
+        "-147",
+        "u46.5 -110"
+      ],
+      "delta": [
+        2.601,
+        0.079,
+        3.3609,
+        -2.101,
+        -0.1128,
+        -3.3609
+      ]
+    },
+    {
+      "id": "401874429",
+      "teams": "Florida / Nebraska",
+      "offers": [
+        "-2.5 -114",
+        "-141",
+        "o46.5 -118",
+        "+3 -120",
+        "+122",
+        "u47.5 -114"
+      ],
+      "delta": [
+        -8.1427,
+        -0.1678,
+        4.3089,
+        8.6427,
+        0.1323,
+        -3.3089
+      ]
+    },
+    {
+      "id": "401874396",
+      "teams": "SMU / UCLA",
+      "offers": [
+        "+4.5 -105",
+        "+170",
+        "o48.5 -110",
+        "-4.5 -110",
+        "-198",
+        "u49.5 -114"
+      ],
+      "delta": [
+        -0.7787,
+        0.0496,
+        4.8684,
+        0.7787,
+        -0.0844,
+        -3.8684
+      ]
+    },
+    {
+      "id": "401874430",
+      "teams": "USC / Ole Miss",
+      "offers": [
+        "-1 -108",
+        "-114",
+        "o60.5 -115",
+        "+1.5 -110",
+        "-102",
+        "u61.5 -111"
+      ],
+      "delta": [
+        -3.1041,
+        -0.0366,
+        -4.636,
+        3.6041,
+        -0.0011,
+        5.636
+      ]
+    },
+    {
+      "id": "401874431",
+      "teams": "Baylor / Missouri",
+      "offers": [
+        "+3 -108",
+        "+130",
+        "o41.5 -110",
+        "-2.5 -120",
+        "-150",
+        "u41.5 -108"
+      ],
+      "delta": [
+        2.6802,
+        0.104,
+        10.1602,
+        -2.1802,
+        -0.1388,
+        -10.1602
+      ]
+    },
+    {
+      "id": "401874432",
+      "teams": "Oklahoma / Wisconsin",
+      "offers": [
+        "-3.5 -115",
+        "-188",
+        "o37.5 -110",
+        "+4 -108",
+        "+164",
+        "u37.5 -108"
+      ],
+      "delta": [
+        -9.2937,
+        -0.2343,
+        4.9947,
+        9.7937,
+        0.2027,
+        -4.9947
+      ]
+    },
+    {
+      "id": "401874433",
+      "teams": "Memphis / Louisiana Tech",
+      "offers": [
+        "-7 -105",
+        "-258",
+        "o54.5 -114",
+        "+7.5 -120",
+        "+220",
+        "u56.5 -112"
+      ],
+      "delta": [
+        -7.1271,
+        -0.1949,
+        4.3538,
+        7.6271,
+        0.1617,
+        -2.3538
+      ]
+    },
+    {
+      "id": "401923399",
+      "teams": "Ohio / North Dakota State",
+      "offers": [
+        "+10.5 -120",
+        "+310",
+        "o44.5 -110",
+        "-10 -108",
+        "-385",
+        "u44.5 -108"
+      ],
+      "delta": [
+        4.1589,
+        0.1392,
+        4.3991,
+        -3.6589,
+        -0.1769,
+        -4.3991
+      ]
+    },
+    {
+      "id": "401874395",
+      "teams": "Iowa State / LSU",
+      "offers": [
+        "+6.5 -104",
+        "+200",
+        "o51.5 -115",
+        "-6.5 -112",
+        "-244",
+        "u52.5 -116"
+      ],
+      "delta": [
+        -6.2042,
+        -0.0903,
+        2.85,
+        6.2042,
+        0.0477,
+        -1.85
+      ]
+    }
+  ],
+  "prior": "56a66f40ea6ef949607c2163133cad3ea818064b",
+  "missed": [
+    {
+      "id": "1031ff39-1e08-832a-8b2b-39714625cae9",
+      "recorded_status": "completed",
+      "scheduled_for": "2026-12-15T19:00:00Z",
+      "started_at": "2026-12-15T18:57:18.576102Z",
+      "completed_at": "2026-12-15T18:57:40.754473Z"
+    },
+    {
+      "id": "53ad2673-ed78-8324-a199-9c0dd9f8805e",
+      "recorded_status": "completed",
+      "scheduled_for": "2026-12-15T13:00:00Z",
+      "started_at": "2026-12-15T13:01:09.798971Z",
+      "completed_at": "2026-12-15T13:01:37.203006Z"
+    }
+  ],
+  "natural_credit": false
+}
