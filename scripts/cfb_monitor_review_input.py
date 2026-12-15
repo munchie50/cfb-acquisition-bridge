@@ -42,7 +42,9 @@ def retain(start, verified, proof):
                 raise ValueError('Evening binding mismatch')
             evening=item
             break
-    packet=dict(run=run,role='MARKET_MONITOR',startup=binding(start),index=binding(index),
+    from cfb_receipt_markets import weekly_offers
+    markets = weekly_offers(profile,profile.lineage,verified/'capture.md',m)
+    packet=dict(weekly_markets=markets,run=run,role='MARKET_MONITOR',startup=binding(start),index=binding(index),
                 market=binding(MARKET),decision=binding(DECISION),evening=evening,
                 sheet=pointer('CURRENT_HOT_SHEET'),prior=pointer('CURRENT_BOWL_COMPANION'),
                 screen=pointer('CURRENT_'+profile.name+'_SCREEN'),lineage=pointer('ACTIVE_'+profile.name+'_LINEAGE'),
