@@ -158,14 +158,18 @@ def collect(receipt, capture):
             if urlparse(url).hostname in HOSTS:
                 work.append((url, pair))
     calendar = OPS/"CFB_2026_27_BOWL_CALENDAR.md"
+    imminent = set()
     if calendar.exists():
+        # A short companion can omit team names. Recover imminent scheduled pairs by ID.
+        imminent = {r['game_id'] for r in fixtures if profile.name == 'WEEK16'
+                    and 0 < (datetime.fromisoformat(r['operational_kickoff_utc']) - clock).total_seconds() <= 72*3600}
         entries = []
         for line in calendar.read_text().splitlines():
             fields = [f.strip() for f in line.strip("|").split("|")]
             if len(fields) == 7 and len(fields[0]) == 1 and " vs. " in fields[3]:
                 pair = fields[3].split(" vs. ")
                 # Only games named by the live selected bowl companion.
-                if stages_fixture(pair, bowl.read_text()):
+                if fields[-1].split(" / ")[-1] in imminent or stages_fixture(pair, bowl.read_text()):
                     entries.append(pair)
         for pair in entries:
             bowl_urls = urls_of(bowl)
@@ -205,7 +209,7 @@ def collect(receipt, capture):
             packet['bowl_markets'] = {
                 r['game_id']: dict(packet['weekly_markets'][r['game_id']], cbs_id=r['live_cbs_id'],
                     recovered_by=m['recovered_by'], url=json.loads(lineage.read_text())['urls'][r['source_week']-16])
-                for r in fixtures if stages_fixture([r['away_team'],r['home_team']],bowl.read_text())
+                for r in fixtures if (r['game_id'] in imminent or stages_fixture([r['away_team'],r['home_team']],bowl.read_text()))
                 and datetime.fromisoformat(r['operational_kickoff_utc']) > clock}
         else:
             packet["bowl_markets"] = bowl_offers(bowl.read_text())
