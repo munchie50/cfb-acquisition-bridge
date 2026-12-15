@@ -1,0 +1,161 @@
+{
+  "as_of": "2026-12-15T23:17:35.101Z",
+  "status": "ACTIVE_AWAITING_NATURAL_EVIDENCE",
+  "base": "d64ea47df3ac1e4a388bb282a9d9987dbb3e31c4",
+  "implementation": "bf2992f51a2c071325ac330afc59c0c4e44d2006",
+  "controller": "6399edf1726e6af6145ae72c521faf9e4687d9b9",
+  "rollback": "evidence/scheduler_qa/20261215_recovery/rollback.json",
+  "task_readback": [
+    {
+      "id": "6ae766e788d881919726d0eeb44450dd",
+      "title": "CFB Market Monitor Rebuilt",
+      "schedule": "BEGIN:VEVENT\nDTSTART;TZID=America/Chicago:20260930T070000\nRRULE:FREQ=WEEKLY;BYDAY=SU,MO,TU,WE,TH,FR,SA;BYHOUR=7,13;BYMINUTE=0;BYSECOND=0\nEND:VEVENT",
+      "next": "2026-12-16T07:00:00-06:00",
+      "enabled": true,
+      "exact_prompt": true,
+      "unchanged": true
+    },
+    {
+      "id": "6ae76df2ece4819197f91fb10076dea7",
+      "title": "CFB Engine Health Rebuilt",
+      "schedule": "BEGIN:VEVENT\nDTSTART;TZID=America/Chicago:20260927T163000\nRRULE:FREQ=DAILY;BYHOUR=16;BYMINUTE=30;BYSECOND=0\nEND:VEVENT",
+      "next": "2026-12-16T16:30:00-06:00",
+      "enabled": true,
+      "exact_prompt": true,
+      "unchanged": true
+    },
+    {
+      "id": "6ae76c7a6d38819190b5cae3bdd6cc53",
+      "title": "CFB Weekly Engine QA Rebuilt",
+      "schedule": "BEGIN:VEVENT\nDTSTART;TZID=America/Chicago:20260927T090000\nRRULE:FREQ=WEEKLY;BYDAY=SA,SU;BYHOUR=9;BYMINUTE=0;BYSECOND=0\nEND:VEVENT",
+      "next": "2026-12-19T09:00:00-06:00",
+      "enabled": true,
+      "exact_prompt": true,
+      "unchanged": true
+    },
+    {
+      "id": "6ae76df60e0c819182e2cfab1b83846a",
+      "title": "CFB Evening Availability Rebuilt",
+      "schedule": "BEGIN:VEVENT\nDTSTART;TZID=America/Chicago:20260923T193000\nRRULE:FREQ=WEEKLY;BYDAY=WE,TH,FR;BYHOUR=19;BYMINUTE=30;BYSECOND=0\nEND:VEVENT",
+      "next": "2026-12-16T19:30:00-06:00",
+      "enabled": true,
+      "exact_prompt": true,
+      "unchanged": true
+    }
+  ],
+  "task_count": 4,
+  "trigger": "Existing Monitor Run Now returned inline_run. Executed manually in this conversation. No active scheduler UUID.",
+  "execution_attempt_ledger": [
+    {
+      "stage": "startup",
+      "run": "CFB_MARKET_MONITOR_20261215T230902Z_MANUAL",
+      "role": "MARKET_MONITOR",
+      "commit": "cd157fc5df25335399be509a7176a6db46acbe5a",
+      "path": "evidence/run_receipts/CFB_MARKET_MONITOR_20261215T230902Z_MANUAL_RUN_STARTED.json",
+      "blob": "26c1bd754973ffa5bbca753a7d9e9ae8d4b56abb",
+      "authority": "bf2992f51a2c071325ac330afc59c0c4e44d2006",
+      "attribution": ""
+    },
+    {
+      "stage": "collection",
+      "workflow": 49670747113,
+      "job": 152993893226,
+      "result": "Qualified. Manual trigger excluded from scheduled research-role eligibility. CHECK_ACTIONS after missing input. Green skipped job did not prove review."
+    },
+    {
+      "stage": "review_input",
+      "commit": "7502501efd6159d223e61e4faeb1c1d29046b5c4",
+      "method": "Recovered CFB_REVIEW_INPUT from authenticated job log. Checked head, run, attempt, capture hash, prior decision equality. Applied Week 16 normalization and weekly_offers using frozen bindings. Saved exact packet under original manual identity.",
+      "capture": "7d89cd4ce0c1a494656896cbe437c30fdf5d1e80"
+    },
+    {
+      "stage": "assessment",
+      "owner": "ChatGPT interactive Monitor",
+      "result": "Current external research, 40 games, 1 elapsed excluded, 8 upcoming PASS, 31 pending. Existing decision rows preserved. No executions or financial changes."
+    },
+    {
+      "stage": "publication",
+      "request": "ef4f56b319a2fb70dc50060e93eb1202281cf678",
+      "workflow": 49671340221,
+      "published": "2679fdaa679ffd194450ab671511360eb80e0a08",
+      "independent_job": 152996462460,
+      "closure": "0a3a20b1da76727da6873314307d4d9908f9c1b8",
+      "result": "RUN_PASS",
+      "outputs": {
+        "sheet": {
+          "path": "evidence/operational/CFB_WEEK16_HOT_SHEET_2026-12-15_1713CT.md",
+          "blob": "5b9198c2e62bab345f837323925424d1179dcdd5"
+        },
+        "decision": {
+          "path": "evidence/operational/CFB_DECISION_WAIT_LEDGER.md",
+          "blob": "c23f4f12edb64d8cdac0842480e3497eae538c78"
+        },
+        "handoff": {
+          "path": "evidence/operational/CFB_MARKET_MONITOR_20261215T230902Z_MANUAL_MONITOR_HANDOFF.md",
+          "blob": "a882a9c8e71f2f5a77638138a994f2858845fe03"
+        },
+        "index": {
+          "path": "evidence/CFB_ENGINE_CURRENT_RECOVERY_INDEX_v1_334.md",
+          "blob": "2da77a3b864594cae7384b4d79239070441bfa37"
+        },
+        "review": {
+          "path": "evidence/operational/CFB_MARKET_MONITOR_20261215T230902Z_MANUAL_REVIEW.md",
+          "blob": "991ed3a7d2d8df7ef8abacb9c2b543be58dc3e18"
+        },
+        "companion": {
+          "path": "evidence/operational/CFB_MARKET_MONITOR_20261215T230902Z_MANUAL_BOWL_CARD.md",
+          "blob": "66399f51c254adc5e84d5eb8d6d16b779d5d3cf6"
+        },
+        "market": {
+          "path": "evidence/operational/CFB_MARKET_MONITOR_STATE.md",
+          "blob": "45e291e8a38f501eb9205a0029408a763b95a31b"
+        },
+        "source": {
+          "path": "evidence/operational/CFB_MARKET_MONITOR_20261215T230902Z_MANUAL_CBS_CAPTURE.md",
+          "blob": "7d89cd4ce0c1a494656896cbe437c30fdf5d1e80"
+        }
+      }
+    },
+    {
+      "stage": "independent readback",
+      "head": "b792e2e338a5238c925362c459b8a4fc1894546f",
+      "result": "All 8 bindings and 40 original decision rows match. Both unique reader pointers and all 596 v1.334 navigation references match. No notification claim."
+    },
+    {
+      "stage": "Cold recovery against authenticated main",
+      "result": [
+        1,
+        "RUN_PASS",
+        49671340221,
+        true
+      ],
+      "meaning": "Single startup creation, verified state, workflow and exact reader card equality. Fresh controller, simulated uppercase aliases pointing at real read-only GitHub tools. No cached assessment, board or publication object supplied."
+    },
+    {
+      "stage": "Late auxiliary evidence",
+      "commit": "4d5b7103",
+      "result": "PARTIAL market research sidecar, delivery_credit false. No supersession of reviewed publication."
+    }
+  ],
+  "regression_control": {
+    "commit": "b792e2e338a5238c925362c459b8a4fc1894546f",
+    "workflow": 49671634680,
+    "job": 152997032209,
+    "step": "Replay affected Monitor and scheduled task paths",
+    "result": "success",
+    "notes": "Existing CI on affected pushes. Live task settings require separate prompt comparison. No new schedule.",
+    "static_gate": "success"
+  },
+  "known_fixes": [
+    "Normalize all controller calls including errors, logs and blob retrieval.",
+    "Slot-bound startup and active identity, durable notes and assessment, request commit and independent delivery recovery.",
+    "Use the existing manual preflight recovery when a manual trigger skips the scheduled input job.",
+    "Preserve PASS history separately from changed review text."
+  ],
+  "natural_streak": 0,
+  "required": 2,
+  "open": [
+    "No observed current scheduled connector inventory or proven guaranteed runtime. No way to resume an already terminated invocation automatically.",
+    "No post-change natural slot yet. Verify scheduler result and both reader links separately. Other three tasks also await natural observation."
+  ]
+}
