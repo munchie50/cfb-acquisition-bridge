@@ -138,9 +138,11 @@ jobs:
           }
           (proof / 'receipt.json').write_text(json.dumps(receipt, indent=2) + '\n')
           print(json.dumps(receipt))
-          print("CFB_REVIEW_INPUT="+json.dumps(dict(capture_blob=gate.blob(capture),capture=capture,
+          review_input = dict(capture_blob=gate.blob(capture),capture=capture,
                 source=manifest["recovered_by"],run=manifest["run_id"],attempt=manifest["run_attempt"],
-                head=manifest["producer_head"],profile=profile.name,decision_rows=rows)))
+                head=manifest["producer_head"],profile=profile.name,decision_rows=rows)
+          (proof/'review_input.json').write_text(json.dumps(review_input))
+          print("CFB_REVIEW_INPUT="+json.dumps(review_input))
           PY
           echo 'Read-only preflight draft compiled and audited with retained decisions' >> "$GITHUB_STEP_SUMMARY"
       - uses: actions/upload-artifact@v4
@@ -211,6 +213,13 @@ jobs:
         with:
           name: cfb-monitor-collection-${{ github.run_id }}-${{ github.run_attempt }}
           path: ${{ runner.temp }}/role-collection
+      - name: Bind Monitor to its exact compiler input
+        if: startsWith(steps.role.outputs.path, 'evidence/run_receipts/CFB_MARKET_MONITOR_') && needs.collect.result == 'success'
+        uses: actions/download-artifact@v4
+        continue-on-error: true
+        with:
+          name: cfb-monitor-preflight-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/role-preflight
       - name: Research, retain and independently verify owned delivery
         if: steps.role.outputs.path != ''
         env:
@@ -239,7 +248,11 @@ jobs:
               except (OSError,ValueError) as e:
                   errors.append({'scope':'CBS verification','error':str(e)})
                   verified=None
-          packet=collect(Path(os.environ['START']),verified)
+          start=Path(os.environ['START'])
+          if start.name.startswith('CFB_MARKET_MONITOR_') and verified:
+              from cfb_monitor_review_input import retain
+              retain(start,verified,tmp/'role-preflight')
+          packet=collect(start,verified)
           packet['gaps'].extend(errors)
           if packet['role']=='MARKET_MONITOR':
               from cfb_receipt_delivery import save
