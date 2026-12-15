@@ -22,6 +22,9 @@ def project(pages, lineage):
             # Canonicalize before duplicate detection. Require both team rows below.
             if key == ('50052514', 'NCAAF_20261215_KENNST@TULSA'):
                 key = ('50052514', 'NCAAF_20261215_KENSAW@TULSA')
+            # Same day's North Texas slug change (49666174245). Retain reversal gate.
+            if key == ('50055083', 'NCAAF_20261215_BUFF@NORTX'):
+                key = ('50055083', 'NCAAF_20261215_BUFF@NTEXAS')
             if key in seen:
                 raise ValueError('duplicate CBS fixture')
             seen.add(key)
