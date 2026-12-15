@@ -43,7 +43,7 @@ def retain(start, verified, proof):
             evening=item
             break
     from cfb_receipt_markets import weekly_offers
-    markets = weekly_offers(profile,profile.lineage,verified/'capture.md',m)
+    markets = weekly_offers(profile,profile.lineage,(verified/'capture.md').read_text(),m)
     packet=dict(weekly_markets=markets,run=run,role='MARKET_MONITOR',startup=binding(start),index=binding(index),
                 market=binding(MARKET),decision=binding(DECISION),evening=evening,
                 sheet=pointer('CURRENT_HOT_SHEET'),prior=pointer('CURRENT_BOWL_COMPANION'),
