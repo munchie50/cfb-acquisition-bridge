@@ -11,7 +11,7 @@ async function monitor(tools,step,receipt,review,branch="main") {
     data=data?.structuredContent??data??raw;
     if(raw.isError||data.error||data.error_code) {
       const reason=JSON.stringify(data.error??raw.content??data).slice(0,500);
-      if(op==="fetch_file" && (data.error_code==="NOT_FOUND"||/\b404\b/.test(reason)))return null;
+      if(op==="fetch_file" && (data.error_code==="NOT_FOUND"||/\b404\b|not found/i.test(reason)))return null;
       throw Error(op+" "+reason);
     }
     return data;
@@ -20,7 +20,9 @@ async function monitor(tools,step,receipt,review,branch="main") {
   const head=async()=> (await api("fetch_commit",{repo_full_name:repo,commit_sha:branch})).commit.sha;
   const read=async b=>{
     const v=await get(b.path);
-    if(!v||v.sha!==b.blob||!v.content)throw Error("Binding mismatch "+b.path);
+    if(!v||v.sha!==b.blob)throw Error("Binding mismatch "+b.path);
+    if(!v.content)v.content=(await api("fetch_blob",{repository_full_name:repo,blob_sha:b.blob})).content;
+    if(!v.content)throw Error("Empty binding "+b.path);
     return v.content;
   };
   const json=value=>JSON.stringify(value,null,2)+"\n";
