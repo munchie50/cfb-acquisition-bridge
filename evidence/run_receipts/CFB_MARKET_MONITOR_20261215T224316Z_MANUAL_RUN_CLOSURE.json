@@ -1,0 +1,37 @@
+{
+  "run": "CFB_MARKET_MONITOR_20261215T224316Z_MANUAL",
+  "role": "MARKET_MONITOR",
+  "startup": {
+    "path": "evidence/run_receipts/CFB_MARKET_MONITOR_20261215T224316Z_MANUAL_RUN_STARTED.json",
+    "blob": "72b38aa37b0e5c22f112a6f9d923a16f0e3583f0"
+  },
+  "classification": "RUN_INCOMPLETE",
+  "outputs": {
+    "review": {
+      "path": "evidence/operational/CFB_MARKET_MONITOR_20261215T224316Z_MANUAL_REVIEW.md",
+      "blob": "3a6fae41fcb74828ab0261fd745c89b418e7b12f"
+    }
+  },
+  "gaps": [
+    "CBS 50055083 changed North Texas abbreviation to NORTX. Collection 49666174245 job 152977721879 rejected it. No reviewed publication possible from this capture."
+  ],
+  "terminal_candidate": {
+    "path": "evidence/run_receipts/CFB_MARKET_MONITOR_20261215T224316Z_MANUAL_TERMINAL_CANDIDATE.json",
+    "blob": "1d9cf931d5f679aab5653dea45f6c5e1a9470b66"
+  },
+  "ready": {
+    "path": "evidence/run_receipts/CFB_MARKET_MONITOR_20261215T224316Z_MANUAL_READY.json",
+    "blob": "709657e9a9e8ae1e05d9bf22c48d4fa6f0e81ae7"
+  },
+  "audit": {
+    "head": "64973102f4faebad738c319c4987d1a773e2baee",
+    "run": 49666174089,
+    "attempt": 1,
+    "status": "success",
+    "basis": "Static gate only. Collection failed."
+  },
+  "closure_basis": "Manual incomplete after exact startup, review, candidate and READY readback at 8b4b368d63b2afe8070cd677ed32845c587bc22c",
+  "canonical_publication": false,
+  "natural_credit": false,
+  "closed_at": "2026-12-15T22:46:34.555Z"
+}
