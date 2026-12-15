@@ -1,0 +1,5 @@
+# WEEK16 Market Monitor handoff
+
+CFB_MARKET_MONITOR_20261215T002729Z_ISOLATED at 2026-12-15T00:30:12.348941+00:00. Read the [selected sheet](CFB_WEEK16_HOT_SHEET_2026-12-14_1830CT.md), [decision review](CFB_MARKET_MONITOR_20261215T002729Z_ISOLATED_REVIEW.md) and [postseason card](CFB_MARKET_MONITOR_20261215T002729Z_ISOLATED_BOWL_CARD.md). Latest reviewed Evening evidence [CFB_EVENING_AVAILABILITY_20261211_1930CT_REVIEWED_AVAILABILITY_HANDOFF.json](CFB_EVENING_AVAILABILITY_20261211_1930CT_REVIEWED_AVAILABILITY_HANDOFF.json).
+
+Isolated regression only. Test reviewed carry-forward decisions with live mixed-book offers and no natural credit.
