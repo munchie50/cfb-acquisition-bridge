@@ -552,3 +552,31 @@ Recorded 2026-11-30T04:48:44.217Z UTC. All 16 tickets CFB_NOV28-01 through CFB_N
 ## Week 13 Saturday Caesars tickets — user-confirmed payout
 
 Recorded 2026-11-30T04:51:57.288Z. All 16 tickets CFB_NOV28-01 through CFB_NOV28-16 are USER_CONFIRMED_PAID at the amounts itemized in [the payout reconciliation](CFB_WEEK13_NOV28_CAESARS_PAYOUT_RECONCILIATION.md), using original ticket intake transcriptions and verified grades. Gross paid $130.90 on $91.15 staked, for +$39.75 net. No separate cash or funds posting. Original printed-clock timezone remains unverified.
+
+
+## December 12, 2026 • Caesars Sportsbook, Harrah’s Columbus
+
+CFB_DEC12_TICKETS_20261216T1610Z • User-confirmed real-money executions. Budget UNASSIGNED. Original photo SHA-256 and ticket suffix only. Printed clocks precede listed starts, timezone unspecified. Printed terms control rounding. Score grades as of December 16 morning, Caesars settlement and redemption unverified.
+
+| Execution ID | Suffix | Issued | Selection or legs | Odds | Stake | Max win | Max payout | Grade | Score gross | Photo SHA-256 |
+|---|---|---|---|---:|---:|---:|---:|---|---:|---|
+| CFB_DEC12-01 | 8154 | 12:57 | Army +3 | -109 | $10.00 | $9.15 | WIN | $19.15 | f04bb3553d975ce5cf155620c51272d156a29ab0a2eb2c80ea50654340ff168a |
+| CFB_DEC12-02 | 2413 | 12:57 | Buffalo +11.5 | -109 | $15.00 | $13.75 | WIN | $28.75 | 90c9ad4d13ce7a84121e76113d8d512dd618475775c91140db96d0a235292958 |
+| CFB_DEC12-03 | 6732 | 12:58 | Army ML +136 (W) / Buffalo ML +360 (L) | +985 | $2.00 | $19.70 | LOSS | $0.00 | d2363eab3dd9109748350c7ea287a7874565c19384b6b40a3f0ac5ba3684f42e |
+| CFB_DEC12-04 | 9537 | 12:59 | Kennesaw State +6.5 | -102 | $5.00 | $4.90 | WIN | $9.90 | 4ea9a42c99c3ee9792e5eb977126e46cfe12e9db04ab6114211dacbc3065e76d |
+| CFB_DEC12-05 | 1828 | 12:59 | Tulsa ML -260 (W) / Fresno State ML -190 (open) | +111 | $5.00 | $5.55 | OPEN | — | e93a2a07c7169f14220de76e4e9fcc22d1f3a27a2f7dcb92c7670529eb4cf576 |
+| CFB_DEC12-06 | 2429 | 13:00 | Army +3 -109 (W) / Buffalo +11.5 -109 (W) / Fresno State ML -190 (open) | +461 | $5.00 | $23.05 | OPEN | — | dbcb1b35ef6daf0d4b4fd7f227227a4ceb020cb6d580daaf3268402c847b17d3 |
+| CFB_DEC12-07 | 5677 | ~13:02 (blurred) | Navy–Army over 40.5 | -110 | $5.00 | $4.55 | WIN | $9.55 | fc0b32f551981d9e9e057aae048b5b27ced7fce1d55dd6e77b4f4cf04fa52b05 |
+
+Printed fixtures and grade evidence (match by teams and date, preserve neutral-site listing differences)
+
+- Dec 12 14:00 [Navy 24, Army 27](https://d14ordba5neen9.cloudfront.net/news/2026/12/12/football-defeats-navy-in-127th-army-navy-game-27-24). Army covered by 6, total 51 cleared by 10.5.
+- Dec 15 16:30 [Kennesaw State 23, Tulsa 29](https://www.cbssports.com/college-football/gametracker/recap/NCAAF_20261215_KENNST%40TULSA/). Kennesaw covered by 0.5 and Tulsa won outright.
+- Dec 15 20:00 [North Texas 44, Buffalo 35](https://ubbulls.com/sports/football/stats/2026/north-texas/boxscore/8599). Buffalo covered by 2.5 but lost outright.
+- Dec 16 18:30 [Fresno State vs South Alabama](https://gobulldogs.com/news/2026/12/14/football-fresno-state-lands-in-puerto-rico-for-transperfect-san-juan-bowl). On final, grade 05 and 06 together using one ML outcome. Append only the incremental result. Hold voids or adjusted payouts for book evidence.
+
+Seven tickets / $47.00. Four straights 4–0 on $35.00 (+$32.35). Three parlays on $12.00, one loss and two open. Five graded tickets yield $67.35 on $37.00 (+$30.35). $10.00 open, $38.60 combined possible return. Cumulative 77 / $365.50 plus 16 / $91.15 plus 7 / $47.00 = 100 tickets / $503.65 turnover.
+
+### Execution QA
+
+[12:48 CT Hot Sheet](CFB_WEEK15_HOT_SHEET_2026-12-12_1248CT.md) at 029a1c6e retained PASS. S0 Army +1.50 projected winning margin and 51.60 total vs actual +3 and 51. Army +3 -109 improved on displayed -112, ML matched +136. Over 40.5 -110 required three more points than 37.5 +100 at a worse price. [Bowl recheck](CFB_20261212_MANUAL_BOWL_MARKET_PERSONNEL_RECHECK.md) at 6405d453 had no renewed clearance. At identical spreads, Buffalo -109 and Kennesaw -102 improved on -110. Buffalo ML +360 exceeded +350. Tulsa -260 and Fresno -190 cost more than -235 and -178. Comparisons are historical snapshots, no closing-line or executable-price claim. No official recommendation credit. Review missed opportunities separately from recommendation performance. Count repeated legs once per distinct selection for analysis, never as independent bets or additional stakes. Shared Fresno risk is concentrated. No training, calibration, frozen decision or Champion changes.
