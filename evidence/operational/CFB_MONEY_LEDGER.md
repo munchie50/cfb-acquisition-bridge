@@ -165,3 +165,25 @@ Reference: canonical `evidence/operational/CFB_EXECUTION_LEDGER.md` November 21 
 **CFB_NOV21_VOUCHER_01**: Separate user-photographed Caesars Harrah's Columbus **$2.90** payout voucher issued November 21 2026 at 11:05, printed expiration November 21 2027 at 11:05. Observed holding only; cashable identifier omitted. Source wager/transaction, possession and redemption status UNVERIFIED. Do not treat as new funding, profit, settlement of one of the 13 wagers, or withdrawal. Do not combine with older voucher snapshots to assert current holdings without a complete fresh user-confirmed snapshot.
 
 Idempotency: CFB_NOV21_TICKET_EXPOSURE and CFB_NOV21_VOUCHER_01 each documented once. No new funding transaction posted. Existing two explicit +$20 funding records ($40 total) unchanged; no sandbox ceiling change. No engine science or task/schedule changes.
+
+
+## December 16, 2026 • CFB_DEC12_MONEY_RECON_20261216
+
+Reconciliation only. [Execution ledger](CFB_EXECUTION_LEDGER.md) blob 9b4f6a8d7b286b9efa94668b19a3ec6bbea5ec15. No duplicate cash postings. Use the latest complete October 31 snapshot, which already includes the first $20 contribution and open Week 9 stakes at cost.
+
+| Evidence | Change | Estimated pot |
+|---|---:|---:|
+| Oct 31 complete holdings | Opening | $69.05 |
+| Oct 31 tickets, hypothetical return $40.40 on $30.00 (odds rounding unverified) | +$10.40 | $79.45 |
+| Nov 7 confirmed additional funding already posted | +$20.00 | $99.45 |
+| Nov 6 tickets, reported outcomes at printed payouts $102.90 on $55 | +$47.90 | $147.35 |
+| [Nov 13 grades](CFB_WEEK11_OFFICIAL_OUTCOME_QA_20261115_R1.json), 6–7, score return $76.65 on $82 | -$5.35 | $142.00 |
+| Nov 21 user-attested aggregate settlement $57.15 on $75 | -$17.85 | $124.15 |
+| Nov 28 user-confirmed paid $130.90 on $91.15 | +$39.75 | $163.90 |
+| Dec 12 five graded, score return $67.35 on $37 | +$30.35 | $194.25 |
+
+CFB_DEC12-01 through 07 transfer $47 once from estimated prior $163.90, leaving $116.90 before returns. Add $67.35 score-based gross and $10 open at cost for $194.25. Excluding open stakes gives $184.25 including expected returns. Fresno win adds $38.60 gross to $184.25 for $222.85, loss leaves $184.25. December batch net +$58.95 or +$20.35 respectively under normal settlement. Current estimated performance since Oct 31 is +$105.20 excluding funding, open at cost.
+
+User reported a possible $20 on Dec 16. Direction, date and whether distinct from the two confirmed contributions are unresolved. UNPOSTED. If additional funding, estimated pot $214.25 at cost, $242.85 on Fresno win or $204.25 on loss. No change to betting P&L. Explicit posted contributions remain $40 total. Do not add prior voucher observations or rebook returns on collection. No withdrawals inferred, allocation UNASSIGNED, sandbox unchanged.
+
+Actual holdings NOT_RECONCILED. Estimates assume normal payouts and no omitted flows. To reconcile compare one complete snapshot of cash, current vouchers, open stakes and uncollected settled tickets counted once against this bridge. Verify any extra funding separately and retain unexplained differences. No settlement inferred from issuance.
