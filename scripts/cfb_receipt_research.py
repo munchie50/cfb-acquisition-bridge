@@ -149,6 +149,8 @@ def collect(receipt, capture):
             return False, dict(url=url, teams=pair, observed_at=now(), error=str(exc))
     work = []
     for fixture in fixtures:
+        if profile.name == "WEEK16" and datetime.fromisoformat(fixture["operational_kickoff_utc"]) <= clock:
+            continue
         pair = [fixture["away_team"], fixture["home_team"]]
         urls=urls_of(review)
         if fixture["game_id"]=="401862844":
@@ -187,6 +189,8 @@ def collect(receipt, capture):
             for url in dict.fromkeys(bowl_urls):
                 if urlparse(url).hostname in HOSTS:
                     work.append((url,pair))
+    # One lookup per URL/pair. The existing fetch cache shares pages across pairs.
+    work = list(dict.fromkeys((url,tuple(pair)) for url,pair in work))
     with ThreadPoolExecutor(max_workers=6) as pool:
         for good, result in pool.map(inspect, work):
             (groups if good else gaps).append(result)
