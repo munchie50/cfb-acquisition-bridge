@@ -6,10 +6,17 @@ from cfb_receipt_research import fetch
 
 
 def nteam(value):
-    return {"kennesaw st":"kennesaw state","n texas":"north texas","s alabama":"south alabama",
-            "n dakota st":"north dakota state","army west point":"army","jacksonville state":"jacksonville st",
-            "georgia southern":"ga southern"}.get(value.lower().replace(".","").strip(),
-                                                    value.lower().replace(".","").strip())
+    name = value.lower().replace(".", "").strip()
+    # Exact scoreboard spellings. Keep Miami (Ohio) separate from Miami (Florida).
+    aliases = {"n texas":"north texas", "s alabama":"south alabama",
+               "n dakota st":"north dakota state", "army west point":"army",
+               "ga southern":"georgia southern", "fla atlantic":"florida atlantic",
+               "fau":"florida atlantic", "miami (fl)":"miami", "miami (fla)":"miami",
+               "miami-oh":"miami (oh)", "middle tenn":"middle tennessee",
+               "western mich":"western michigan", "w michigan":"western michigan",
+               "central mich":"central michigan", "c michigan":"central michigan",
+               "southern california":"usc"}
+    return aliases.get(name, name[:-3]+" state" if name.endswith(" st") else name)
 
 
 def pair_score(raw, teams):
