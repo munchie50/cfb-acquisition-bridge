@@ -1,0 +1,40 @@
+{
+  "run": "CFB_MARKET_MONITOR_20261216T162637Z_MANUAL",
+  "role": "MARKET_MONITOR",
+  "startup": {
+    "path": "evidence/run_receipts/CFB_MARKET_MONITOR_20261216T162637Z_MANUAL_RUN_STARTED.json",
+    "blob": "be4baee831de68afac96dee0ba908adf7deb3540"
+  },
+  "classification": "RUN_INCOMPLETE",
+  "outputs": {
+    "review": {
+      "path": "evidence/operational/CFB_MARKET_MONITOR_20261216T162637Z_MANUAL_GAP_REVIEW.md",
+      "blob": "1d78601a04ea331883ded6520b340724fdcb1e57"
+    }
+  },
+  "gaps": [
+    "Collection 49846033714 rejected 50052530 NCAAF_20261216_USA@FRES before assessment. Preserve failure. Retry separately on repaired main."
+  ],
+  "terminal_candidate": {
+    "path": "evidence/run_receipts/CFB_MARKET_MONITOR_20261216T162637Z_MANUAL_TERMINAL_CANDIDATE.json",
+    "blob": "b21840a98f3a1e789140eec6cbb202197ff5fe2c"
+  },
+  "trigger": "manual",
+  "ready": {
+    "path": "evidence/run_receipts/CFB_MARKET_MONITOR_20261216T162637Z_MANUAL_READY.json",
+    "blob": "48c6ad1b491ed9ae2db56582d926274cbc1da4dc"
+  },
+  "closed_at": "2026-12-16T16:35:44.215Z",
+  "audit": {
+    "status": "failure",
+    "run": 49846033714,
+    "head": "afbaa7bc16c466273aa4a0bd2d4b63e8a3d1ce30",
+    "basis": "Collection failed before publication. Original failure retained."
+  },
+  "recovery": {
+    "run": "CFB_MARKET_MONITOR_20261216T162829Z_MANUAL",
+    "workflow": 49847630114,
+    "classification": "RUN_PASS",
+    "credit": "manual only"
+  }
+}
