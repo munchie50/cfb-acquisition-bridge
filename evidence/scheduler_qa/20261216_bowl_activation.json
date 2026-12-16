@@ -1,0 +1,246 @@
+{
+  "as_of": "2026-12-16T16:49:42.185Z",
+  "status": "ACTIVATED_AWAITING_NATURAL_PROOF",
+  "rollback": {
+    "path": "evidence/scheduler_qa/20261216_bowl_rollback.json",
+    "blob": "84d6a82c2308264338dda33b0a122cbc6adb605c",
+    "commit": "d10cb75d3c7eb9d7acfdcb974137ed9f852785e7"
+  },
+  "active_tasks": [
+    {
+      "title": "CFB Bowl Trip Review • temporary through Jan 25",
+      "id": "Automation_d5947a1f871c8191a9df0db3988c5b8f",
+      "schedule": "BEGIN:VEVENT\nDTSTART;TZID=America/Chicago:20261216T140000\nRRULE:FREQ=DAILY;BYHOUR=9,14;BYMINUTE=0;BYSECOND=0;UNTIL=20270125T210000Z\nEND:VEVENT",
+      "prompt": "Execute the CFB bowl trip review now in Central time. Temporary task 5, independent fallback through January 25 2027. First read authenticated munchie50/cfb-acquisition-bridge main evidence/operational/bowls_2026/TRIP_PLAN.md and apply it. Start work even if a connector fails. Retrieve selected Recovery Index, saved sheet, model and companion, check actual Monitor 6ae766e788d881919726d0eeb44450dd and Health 6ae76df2ece4819197f91fb10076dea7 results against deliverables. Never wait for them. If missing or stale, independently recover the analysis now using current public quotes, personnel and weather, plus retained S0 (evidence/audits/CFB_WEEK16_POSTSEASON_BINDINGS_20261214.json for original games). Fallback reference evidence/operational/bowls_2026/OPENING_SCREEN.md. Deliver the actual ranked card in this run even when official publication fails. No changes to official decisions, task definitions, execution or accounts. No sign-in requests. No wager placement.\n09 CT recover morning omissions, finalize usable picks before 13 CT. 14 CT recheck prices, report changes and finalize trip by 15 CT respecting earlier expiries. At earlier checkpoints stage 48h cards and 24h recovery. Trips B Dec17 covers Dec18–19, C Dec20 covers 21–24, D Dec23 covers 26, E Dec27 covers 28–30, F Dec30 covers Dec31–Jan2. Separate assigned playoffs only Q Dec27, SF Jan13, Final Jan24. Earlier deadline controls all linked tickets. Include ML model and break-even, sides and totals, block, cross-block and season parlays before earliest lock, limits, expiry, fresh vs stale, no duplicate exposure, distinguish official from statistical and entertainment. No invented probabilities or quotes. Save independent dated material updates and verify if available. During idle playoff gaps check only material news, pending finals and scheduled blocks. Give no update if nothing changed. No work after Jan25.\nUse the cheapest sufficient check. Reuse the latest complete review, update only changed prices/news and recover only missing games. No duplicate full runs. At 09 CT on mornings after games and for unresolved results, check existing Weekly findings first. Collect missing official finals for all prior games including assigned playoffs from CBS and NCAA by exact date and teams. If one source is unavailable keep provisional. Compare confirmed scores with frozen projected margin, total and win probability, report absolute errors and Brier when available. Flag drift descriptively, no retraining or official admissions. Keep wagers separate. Persist new or corrected rows only in existing dated trip snapshots under evidence/operational/bowls_2026/ with IDs, sources and timestamps. Retry only open items at 14 CT. Flag failures for Weekly QA. No repeated alerts for unchanged gaps. On Jan 25 include the handoff to regular QA for the title result."
+    },
+    {
+      "title": "CFB Evening Availability Rebuilt",
+      "id": "6ae76df60e0c819182e2cfab1b83846a",
+      "schedule": "BEGIN:VEVENT\nDTSTART;TZID=America/Chicago:20261216T193000\nRRULE:FREQ=DAILY;BYHOUR=19;BYMINUTE=30;BYSECOND=0;UNTIL=20270126T020000Z\nEND:VEVENT",
+      "prompt": "Run EVENING_AVAILABILITY now. The existing receipt worker owns findings and closure. Execute this block immediately via functions.exec. Resume yielded cells with functions.wait. Verify delivery before finishing.\n\n// @exec: {\"yield_time_ms\": 120000}\nconst repo=\"munchie50/cfb-acquisition-bridge\",cat=typeof ALL_TOOLS===\"undefined\"?[]:ALL_TOOLS;\nconst api=async(label,args)=>{\n const key=\"mcp__codex_apps__\"+label,alt=\"mcp__\"+label.replace(\"_\",\"__\");\n const name=[key,alt,...cat.map(x=>x.name)].find(n=>[key,alt].includes(n.toLowerCase())&&typeof tools[n]===\"function\");\n if(!name)throw Error(label);\n const r=await tools[name](args);\n if(r.isError)throw Error(JSON.stringify(r.content).slice(0,350));\n const d=r.structuredContent??r.result??JSON.parse(r.content.find(x=>x.type===\"text\").text);\n return d.structuredContent??d;\n};\nconst head=(await api(\"github_fetch_commit\",{repo_full_name:repo,commit_sha:\"main\"})).commit.sha;\nconst pin=\"50f8c5d31d0cd76becd9c78ac42674ebac636439\";\nlet src;\ntry{src=(await api(\"github_fetch_blob\",{repository_full_name:repo,blob_sha:pin})).content;if(!src?.startsWith(\"async function startWorker(\"))throw Error(\"encoding\")}\ncatch{const a=await api(\"github_fetch_file\",{repository_full_name:repo,path:\"scripts/cfb_producer_worker_start.js\",ref:head});if(a.sha!==pin)throw Error(\"starter changed\");src=a.content}\nconst bridge={};\nfor(const k of [\"automations_peek\",\"github_create_file\",\"github_fetch\",\"github_fetch_file\"])bridge[\"mcp__codex_apps__\"+k]=async args=>({structuredContent:await api(k,args)});\ntext(await eval(\"(\"+src+\"\\n)\")(\"EVENING_AVAILABILITY\",bridge,head));\n\nWhen only native actions are exposed, use their native argument form consecutively. Check the current scheduler record when available and create the same unique CFB_ROLE_HANDOFF_V1 startup on authenticated main with continuation_owner \"CFB_RECEIPT_WORKER_V1\", role \"EVENING_AVAILABILITY\", task_id \"6ae76df60e0c819182e2cfab1b83846a\", actual started_at and pinned_main. Use run CFB_EVENING_AVAILABILITY_YYYYMMDD_HHMMCT for this Chicago slot. Record actual scheduler id and scheduled_for if matched, otherwise null. Use evidence/run_receipts/<run>_RUN_STARTED.json. Reuse a matching receipt on retry and independently fetch at the original creation commit. This native write launches real research even if the producer exits immediately.\n\nUse the matched research-role job and evidence/run_receipts/<run>_RUN_CLOSURE.json. During processing check remaining due evidence. Verify owned outputs and gaps even when the scheduler says completed. Recover only missing work per evidence/scheduler_qa/CFB_SCHEDULED_HANDOFF.md. No overlapping writer or repeated full pass. Cover imminent bowls including next trip games, QB, lines, portal, opt-outs, coaches, weather and material changes. Include evidence gaps, never issue wagers. After the Jan 25 2027 evening run restore just this schedule to the Wed–Fri 19:30 CT recurrence from evidence/scheduler_qa/20261216_bowl_rollback.json if still at the exact temporary cadence. Verify the change."
+    },
+    {
+      "title": "CFB Weekly Engine QA Rebuilt",
+      "id": "6ae76c7a6d38819190b5cae3bdd6cc53",
+      "schedule": "BEGIN:VEVENT\nDTSTART;TZID=America/Chicago:20260927T090000\nRRULE:FREQ=WEEKLY;BYDAY=SA,SU;BYHOUR=9;BYMINUTE=0;BYSECOND=0\nEND:VEVENT",
+      "prompt": "Run WEEKLY_QA now. The existing receipt worker owns findings and closure. Execute this block immediately via functions.exec. Resume yielded cells with functions.wait. Verify delivery before finishing.\n\n// @exec: {\"yield_time_ms\": 120000}\nconst repo=\"munchie50/cfb-acquisition-bridge\",cat=typeof ALL_TOOLS===\"undefined\"?[]:ALL_TOOLS;\nconst api=async(label,args)=>{\n const key=\"mcp__codex_apps__\"+label,alt=\"mcp__\"+label.replace(\"_\",\"__\");\n const name=[key,alt,...cat.map(x=>x.name)].find(n=>[key,alt].includes(n.toLowerCase())&&typeof tools[n]===\"function\");\n if(!name)throw Error(label);\n const r=await tools[name](args);\n if(r.isError)throw Error(JSON.stringify(r.content).slice(0,350));\n const d=r.structuredContent??r.result??JSON.parse(r.content.find(x=>x.type===\"text\").text);\n return d.structuredContent??d;\n};\nconst head=(await api(\"github_fetch_commit\",{repo_full_name:repo,commit_sha:\"main\"})).commit.sha;\nconst pin=\"50f8c5d31d0cd76becd9c78ac42674ebac636439\";\nlet src;\ntry{src=(await api(\"github_fetch_blob\",{repository_full_name:repo,blob_sha:pin})).content;if(!src?.startsWith(\"async function startWorker(\"))throw Error(\"encoding\")}\ncatch{const a=await api(\"github_fetch_file\",{repository_full_name:repo,path:\"scripts/cfb_producer_worker_start.js\",ref:head});if(a.sha!==pin)throw Error(\"starter changed\");src=a.content}\nconst bridge={};\nfor(const k of [\"automations_peek\",\"github_create_file\",\"github_fetch\",\"github_fetch_file\"])bridge[\"mcp__codex_apps__\"+k]=async args=>({structuredContent:await api(k,args)});\ntext(await eval(\"(\"+src+\"\\n)\")(\"WEEKLY_QA\",bridge,head));\n\nWhen only native actions are exposed, use their native argument form consecutively. Check the current scheduler record when available and create the same unique CFB_ROLE_HANDOFF_V1 startup on authenticated main with continuation_owner \"CFB_RECEIPT_WORKER_V1\", role \"WEEKLY_QA\", task_id \"6ae76c7a6d38819190b5cae3bdd6cc53\", actual started_at and pinned_main. Use run CFB_WEEKLY_QA_YYYYMMDD_HHMMCT for this Chicago slot. Record actual scheduler id and scheduled_for if matched, otherwise null. Use evidence/run_receipts/<run>_RUN_STARTED.json. Reuse a matching receipt on retry and independently fetch at the original creation commit. This native write launches real research even if the producer exits immediately.\n\nUse the matched research-role job and evidence/run_receipts/<run>_RUN_CLOSURE.json. During processing check remaining due evidence. Verify owned outputs and gaps even when the scheduler says completed. Recover only missing work per evidence/scheduler_qa/CFB_SCHEDULED_HANDOFF.md. No overlapping writer or repeated full pass. Use overnight bowl results already collected by Bowl Trip Review if available. Independently reconcile elapsed games against CBS and official finals. Keep frozen forecasts and execution records separate. Preserve unadmitted outcomes until the existing canonical checks pass."
+    },
+    {
+      "title": "CFB Engine Health Rebuilt",
+      "id": "6ae76df2ece4819197f91fb10076dea7",
+      "schedule": "BEGIN:VEVENT\nDTSTART;TZID=America/Chicago:20260927T163000\nRRULE:FREQ=DAILY;BYHOUR=16;BYMINUTE=30;BYSECOND=0\nEND:VEVENT",
+      "prompt": "Audit the daily 16:30 CT Engine Health slot. Read the four production histories immediately, even if one is unavailable. Execute this block immediately via functions.exec. Resume yielded cells with functions.wait. Verify delivery before finishing.\n\n// @exec: {\"yield_time_ms\": 120000}\nconst repo=\"munchie50/cfb-acquisition-bridge\",cat=typeof ALL_TOOLS===\"undefined\"?[]:ALL_TOOLS;\nconst api=async(label,args)=>{\n const key=\"mcp__codex_apps__\"+label,alt=\"mcp__\"+label.replace(\"_\",\"__\");\n const name=[key,alt,...cat.map(x=>x.name)].find(n=>[key,alt].includes(n.toLowerCase())&&typeof tools[n]===\"function\");\n if(!name)throw Error(label);\n const r=await tools[name](args);\n if(r.isError)throw Error(JSON.stringify(r.content).slice(0,350));\n const d=r.structuredContent??r.result??JSON.parse(r.content.find(x=>x.type===\"text\").text);\n return d.structuredContent??d;\n};\nconst ids={\"HEALTH\":\"6ae76df2ece4819197f91fb10076dea7\",\"MARKET_MONITOR\":\"6ae766e788d881919726d0eeb44450dd\",\"EVENING_AVAILABILITY\":\"6ae76df60e0c819182e2cfab1b83846a\",\"WEEKLY_QA\":\"6ae76c7a6d38819190b5cae3bdd6cc53\"},histories={},started_at=new Date().toISOString();\nawait Promise.all(Object.entries(ids).map(async([role,id])=>{\n try{\n const d=(await api(\"automations_peek\",{jawbone_id:id,include_recent_runs:true})).automations.find(a=>a.id===id).run_details;\n const rows=[d.last_run,...(d.run_history?.runs||[])].filter(Boolean);\n const runs=[...new Map(rows.map(r=>[r.id,r])).values()].slice(0,6).map(({id,scheduled_for,started_at,completed_at,recorded_status})=>({id,scheduled_for,started_at,completed_at,recorded_status}));\n histories[role]={task_id:id,runs}\n }catch(e){histories[role]={task_id:id,runs:[],error:String(e).slice(0,150)}}\n}));\nconst audit_day=new Intl.DateTimeFormat(\"en-CA\",{timeZone:\"America/Chicago\",year:\"numeric\",month:\"2-digit\",day:\"2-digit\"}).format(new Date(started_at));\nconst run=\"CFB_HEALTH_\"+audit_day.replaceAll(\"-\",\"\")+\"_1630CT\",path=\"evidence/run_receipts/\"+run+\"_RUN_STARTED.json\";\nconst body={schema:\"CFB_HEALTH_START_V2\",task_id:ids.HEALTH,run,mode:\"scheduled\",audit_day,started_at,histories};\nlet ref=\"main\";\ntry{ref=(await api(\"github_create_file\",{repository_full_name:repo,path,branch:\"main\",content:JSON.stringify(body,null,2)+\"\\n\",message:\"Start \"+run})).commit_sha}\ncatch(e){if(!/409|422|already exists|conflict/i.test(String(e)))throw e}\nconst read=await api(\"github_fetch_file\",{repository_full_name:repo,path,ref});\nconst prior=JSON.parse(read.content);\nif([\"run\",\"task_id\",\"audit_day\",\"schema\",\"mode\"].some(k=>prior[k]!==body[k])||(ref!==\"main\"&&read.content!==JSON.stringify(body,null,2)+\"\\n\"))throw Error(\"Health conflict\");\ntext({run,path,ref,blob:read.sha});\n\nWhen native actions alone are exposed, read the four actual histories with the task-history action, include last_run and up to six unique recent rows per role, and create the same receipt using native GitHub create-file. If a role's history is unavailable, record that gap and save the other roles. Preserve the original timestamp and receipt on retry. For a legacy bare receipt or partial-history closure, complete the missing histories and use the existing bound observation handoff. Read the canonical findings, candidate and closure, verify their blob identities and scheduler run, and report both Monitor slots, publication, ledgers, timing and operational gaps. Account for static-gate and health-handoff execution time before classifying an absent worker. Check Actions by head via the runs API and read produced findings for the actual workflow ID. Attribute late manual inputs explicitly. Use evidence/scheduler_qa/CFB_SCHEDULED_HANDOFF.md and evidence/scheduler_qa/20261207_task_repair/engine_health.md. Preserve Health ownership, existing coverage and seasonal controls.\nWhile the worker runs, reconcile new slots against saved receipts. Check evidence/run_receipts/<run>_RUN_CLOSURE.json and bound findings. Resume pending work by exact commit. No repeated audit of previously verified slots or invented PASS. On Jan 26 2027 check Evening has returned to Wed–Fri. If it still has the exact temporary Dec 16 schedule from evidence/scheduler_qa/20261216_bowl_activation.json, restore only its original schedule from 20261216_bowl_rollback.json in the same directory, enable and verify. Preserve any newer edits."
+    },
+    {
+      "title": "CFB Market Monitor Rebuilt",
+      "id": "6ae766e788d881919726d0eeb44450dd",
+      "schedule": "BEGIN:VEVENT\nDTSTART;TZID=America/Chicago:20260930T070000\nRRULE:FREQ=WEEKLY;BYDAY=SU,MO,TU,WE,TH,FR,SA;BYHOUR=7,13;BYMINUTE=0;BYSECOND=0\nEND:VEVENT",
+      "prompt": "Run the scheduled Market Monitor. Execute this block immediately via functions.exec. Resume yielded cells with functions.wait. Verify delivery before finishing.\n\n// @exec: {\"yield_time_ms\": 120000}\nasync function run(step=\"start\",review){\nconst repo=\"munchie50/cfb-acquisition-bridge\",cat=typeof ALL_TOOLS===\"undefined\"?[]:ALL_TOOLS;\nconst api=async(label,args)=>{\n const key=\"mcp__codex_apps__\"+label,alt=\"mcp__\"+label.replace(\"_\",\"__\");\n const name=[key,alt,...cat.map(x=>x.name)].find(n=>[key,alt].includes(n.toLowerCase())&&typeof tools[n]===\"function\");\n if(!name)throw Error(label);\n const r=await tools[name](args);\n if(r.isError)throw Error(JSON.stringify(r.content).slice(0,350));\n const d=r.structuredContent??r.result??JSON.parse(r.content.find(x=>x.type===\"text\").text);\n return d.structuredContent??d;\n};\nconst pin=\"6399edf1726e6af6145ae72c521faf9e4687d9b9\";\nlet src;\ntry{src=(await api(\"github_fetch_blob\",{repository_full_name:repo,blob_sha:pin})).content;if(!src?.startsWith(\"async function monitor(\"))throw Error(\"encoding\")}\ncatch{const head=(await api(\"github_fetch_commit\",{repo_full_name:repo,commit_sha:\"main\"})).commit.sha;\nconst file=await api(\"github_fetch_file\",{repository_full_name:repo,path:\"scripts/cfb_monitor_task.js\",ref:head});\nif(file.sha!==pin)throw Error(\"controller changed\");src=file.content}\nreturn eval(\"(\"+src+\"\\n)\")(tools,step,undefined,review,\"main\",cat)\n}\nstore(\"monitor\",run.toString());\nconst r=await run();text(r);\nNext, research current teams while collection runs. In each subsequent functions.exec use const run=eval(\"(\"+load(\"monitor\")+\")\"); text(await run(\"resume\")); Repeat startup only on cache loss for the same active slot. With native actions only, use current scheduler history for 6ae766e788d881919726d0eeb44450dd and the same pinned script operations directly. A missing path requires the alternative authenticated read. Never invent IDs.\n\nUse v5.3 and evidence/scheduler_qa/CFB_SCHEDULED_HANDOFF.md. At REVIEW compare current sources, prior card, Evening, QB/line/opt-outs, weather, pace, both sides/ML/totals, derivatives and combined prices. Review all due games including prior PASS. Use evidence/operational/bowls_2026/TRIP_PLAN.md during bowls. Preserve earlier deadlines, frozen inputs, prior PASS rows, exclusions and history. Keep later games pending. No forced plays, fabricated quotes, automatic renewal or executions. Missing venue alone does not veto recommendations. Give dated ranked card up to ten with limits, expiry, next review.\n\nBuild a where a is {capture:the returned capture,checked:[game ID strings actually reviewed],summary:one sentence,reasoning:full substantive review,card:complete dated reader Markdown,sources:[{url,at:actual ISO observation time,findings}],changes:[],gaps:[],stages:{six_market_review,personnel_review,venue_price_review,opportunity_screen,postseason_review}}. Each stage is specific evidence text, not a status. Supply all due games. Only use empty gaps after completing required research. Omit unchanged rows from changes. For earned pending-to-PASS changes give {game_id,state:\"PASS\",reason}. For other changes submit full authorized compiler rows with pre-existing proof. No retrospective decisions.\n\nSubmit using the same run function with text(await run(\"submit\",a)); then resume to verify. On CHECK_ACTIONS inspect matching jobs. Recover pending work without restarting. Changed capture requires fresh assessment and numbered request. No overlapping writes. After exhausted research before submission use run(\"gap\",{gaps:[specific errors]}). Verify independent RUN_PASS, pointers and reader links before reporting delivery."
+    }
+  ],
+  "code": [
+    {
+      "path": "scripts/cfb_health_handoff.py",
+      "old": "ba3edde3a75ebaa854bc1109d2b946bdc8f6c8a1",
+      "blob": "53e43dd2bd543124cfe9a0daca95f3324ad24d86",
+      "commit": "15f68db534a38e8ab051c2db1d6a8a84bc521845"
+    },
+    {
+      "path": "scripts/cfb_receipt_delivery.py",
+      "old": "6186486168586a04e61d5972de24d24f1c2cb38b",
+      "blob": "871627121444f6f168109aab64aa4777bc263743",
+      "commit": "fd6cc29feb9e7406ee5d81e400d7bafed665cd15"
+    },
+    {
+      "path": "scripts/cfb_receipt_outcomes.py",
+      "old": "9bf3ae99b32a572837e53c4d694c2755b98c7728",
+      "blob": "dc8e87bba196c0a5e6198b66a5c4869e67194c1d",
+      "commit": "d8dc2fc674185904d98a95d03368f9c526592718"
+    },
+    {
+      "path": "scripts/cfb_receipt_research.py",
+      "old": "77b9948bb1b3cbbe4da5aecb12c726ae56f94c15",
+      "blob": "95c8b450cdf8f75ff75bafc33abe94bd27e584e6",
+      "commit": "0636fb5be4bd12c4f2937ea2e6647abc033948b6"
+    },
+    {
+      "path": "scripts/cfb_receipt_outcomes.py",
+      "old": "dc8e87bba196c0a5e6198b66a5c4869e67194c1d",
+      "blob": "c001f76711dac55b61c2d736403eaa63631ab639",
+      "commit": "a2276d354bcb1755567bb7960c4467cf91080020"
+    }
+  ],
+  "rolling": {
+    "path": "evidence/operational/bowls_2026/20261216_rolling_outcomes.json",
+    "blob": "486b8aeb9a3e1e7042d0d52d489c6983b6645247",
+    "commit": "a6c0b0cb493c170f88fb8a93ad148a0b9eab8062"
+  },
+  "evidence": {
+    "history": "25 available Monitor invocations, median runtime 25 seconds. Trace fields scheduled UTC, duration seconds, UUID filename match, exact original JSON closure present (not proof). Older naming may differ.",
+    "trace": [
+      [
+        "2026-12-16T13:00:00Z",
+        21,
+        null,
+        null
+      ],
+      [
+        "2026-12-15T19:00:00Z",
+        22,
+        "CFB_MARKET_MONITOR_20261215T185718Z_1031ff391e08832a8b2b39714625cae9_RUN_STARTED.json",
+        false
+      ],
+      [
+        "2026-12-15T13:00:00Z",
+        27,
+        "CFB_MARKET_MONITOR_20261215T130109Z_53ad2673ed788324a1999c0dd9f8805e_RUN_STARTED.json",
+        false
+      ],
+      [
+        "2026-12-14T19:00:00Z",
+        25,
+        "CFB_MARKET_MONITOR_20261214T185823Z_620b7e59ae188324be8ced110312abb3_RUN_STARTED.json",
+        false
+      ],
+      [
+        "2026-12-14T13:00:00Z",
+        47,
+        "CFB_MARKET_MONITOR_20261214T130343Z_e49d7fc2659c8332bf1fcba688d01420_RUN_STARTED.json",
+        false
+      ],
+      [
+        "2026-12-13T19:00:00Z",
+        24,
+        "CFB_MARKET_MONITOR_20261213T190042Z_8ccdb25b6ddc8332911d0f51855f4f44_RUN_STARTED.json",
+        false
+      ],
+      [
+        "2026-12-13T13:00:00Z",
+        30,
+        "CFB_MARKET_MONITOR_20261213T130108Z_3e8b165f27dc832c91a10692c7060d27_RUN_STARTED.json",
+        false
+      ],
+      [
+        "2026-12-12T19:00:00Z",
+        20,
+        "CFB_MARKET_MONITOR_20261212T185800Z_678ae70cdaa4832c98da9079f6574694_RUN_STARTED.json",
+        false
+      ],
+      [
+        "2026-12-12T13:00:00Z",
+        42,
+        "CFB_MARKET_MONITOR_20261212T130236Z_6a1c94175970832686f43b97e9cc9fc7_RUN_STARTED.json",
+        true
+      ],
+      [
+        "2026-12-11T19:00:00Z",
+        47,
+        "CFB_MARKET_MONITOR_20261211T190026Z_bab2e33fff108326a561220e555a397c_RUN_STARTED.json",
+        false
+      ],
+      [
+        "2026-12-11T13:00:00Z",
+        34,
+        "CFB_MARKET_MONITOR_20261211T130054Z_89a8c8dd085c8320b7c75333094d31f8_RUN_STARTED.json",
+        false
+      ],
+      [
+        "2026-12-10T19:00:00Z",
+        6,
+        null,
+        null
+      ],
+      [
+        "2026-12-10T13:00:00Z",
+        12,
+        null,
+        null
+      ],
+      [
+        "2026-12-09T19:00:00Z",
+        25,
+        "CFB_MARKET_MONITOR_20261209T185853Z_2ce11d008ec8832d8d6582ce85a6d170_RUN_STARTED.json",
+        true
+      ],
+      [
+        "2026-12-09T13:00:00Z",
+        20,
+        null,
+        null
+      ],
+      [
+        "2026-12-08T19:00:00Z",
+        56,
+        null,
+        null
+      ],
+      [
+        "2026-12-08T13:00:00Z",
+        77,
+        null,
+        null
+      ],
+      [
+        "2026-12-07T19:00:00Z",
+        19,
+        null,
+        null
+      ],
+      [
+        "2026-12-07T13:00:00Z",
+        18,
+        null,
+        null
+      ],
+      [
+        "2026-12-06T19:00:00Z",
+        14,
+        null,
+        null
+      ],
+      [
+        "2026-12-06T13:00:00Z",
+        32,
+        null,
+        null
+      ],
+      [
+        "2026-12-05T19:00:00Z",
+        23,
+        null,
+        null
+      ],
+      [
+        "2026-12-05T13:00:00Z",
+        29,
+        null,
+        null
+      ],
+      [
+        "2026-12-04T19:00:00Z",
+        51,
+        null,
+        null
+      ],
+      [
+        "2026-12-04T13:00:00Z",
+        15,
+        null,
+        null
+      ]
+    ],
+    "diagnosis": [
+      "Dec 11–15 ten Monitor starts, no proved natural delivery. Ended runs cannot resume. Dec 16 scheduled controller 404 despite verified manual path and immutable blob. Underlying scheduler access failures remain unexplained. Use tested immutable blob with pinned commit-file fallback.",
+      "Dec 14–15 Health absent scheduled startup. Old observer only searched start timestamp + UUID, missing current slot names. Repaired exact matching, fail closed on ambiguity.",
+      "Dec 11 Evening and Dec 13 QA workers completed incomplete closures after producer returned. Week16 market rows omit fixture. Elapsed rows omit team fields. Corrected access and kept gaps. QA regular-season CBS URL and kickoff year invalid for bowls. Use retained season, live ID and confirmed team spellings."
+    ]
+  },
+  "tests": [
+    "12 isolated production startup simulations with duplicate replay, normal and alias tools, commit fallback or partial history, one write each. Both helper blobs independently matched authenticated files.",
+    "Health legacy and slot IDs, ambiguous and wrong ID rejection, Chicago rollover. 38 prospective market shapes and two elapsed, missing evidence and exclusion handling. Python syntax checks.",
+    "Synthetic 40 bowl outcomes and four rejection cases. Actual 40 team pairs matched once on CBS and NCAA. Replayed first two real finals using current HTML. No scheduled credit.",
+    "Five live active prompts and schedules reread exactly. Dec16-Jan25 evening 41 dates, 23 incremental slots. No forced runs."
+  ],
+  "capacity": "Daily results via existing 09 trip review, 14 unresolved only. Retain weekend QA. No new task. Evening expires Jan25 after 19:30 CT. Evening then Health on Jan26 instructed to restore original schedule only. Verify restoration separately.",
+  "acceptance": "Two consecutive real Monitor publications with exact slot evidence, independent RUN_PASS and both readers. Health must deliver true history, Evening confirmed handoff and QA actual final evidence. No success claim from elapsed time, simulation or scheduler status. Changed prices require reassessment. Revert only affected field if regression, compare against latest installed values. For outcomes use original file at rollback base, not intermediate patch."
+}
