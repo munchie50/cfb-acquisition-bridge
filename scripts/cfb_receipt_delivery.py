@@ -101,6 +101,29 @@ def weekly_result(packet):
              "prior_timeliness":baseline,"scorecard":scorecard},gaps)
 
 
+def availability_gaps(packet):
+    """Use active-slate team fields. Elapsed results have no availability rows."""
+    gaps = []
+    teams = {frozenset(g["teams"]) for g in packet.get("groups", [])}
+    if not teams:
+        gaps.append("No source supplied a dated team-matched finding.")
+    if not packet.get("bowl_markets"):
+        gaps.append("Current staged bowl offers unavailable.")
+    if not packet.get("weekly_markets") or not packet.get("collection"):
+        gaps.append("Qualified active-slate offer comparison unavailable")
+    for key in ("bowl_markets", "weekly_markets"):
+        for gid, game in (packet.get(key) or {}).items():
+            if game.get("exclusion") == "KICKOFF_ELAPSED":
+                continue
+            if game.get("exclusion") or not game.get("away") or not game.get("home"):
+                gaps.append("Unverified market identity or exclusion for "+str(gid))
+                continue
+            pair = (game["away"], game["home"])
+            if frozenset(pair) not in teams:
+                gaps.append("No dated availability findings for "+" vs. ".join(pair))
+    return list(dict.fromkeys(gaps))
+
+
 def close(packet, branch):
     run,role=packet["run"],packet["role"]
     startup=packet["startup"]
@@ -117,24 +140,13 @@ def close(packet, branch):
     outputs={"review":packet_ref}
     gaps=[]
     if role=="EVENING_AVAILABILITY":
-        if not packet.get("groups"):
-            gaps.append("No source supplied a dated team-matched finding.")
-        if not packet.get("bowl_markets"):
-            gaps.append("Current staged bowl offers unavailable.")
-        teams={tuple(g["teams"]) for g in packet["groups"]}
-        for g in packet.get("bowl_markets",{}).values():
-            if not any(set(pair)==set(g["fixture"].split(" vs. ")) for pair in teams):
-                gaps.append("No dated availability findings for "+g["fixture"])
-        for game in packet.get("weekly_markets",{}).values():
-            if not any(set(pair)=={game["away"],game["home"]} for pair in teams):
-                gaps.append("No dated availability findings for "+game["fixture"])
-        if not packet.get("weekly_markets") or not packet.get("collection"):
-            gaps.append("Qualified active-slate offer comparison unavailable")
+        gaps = availability_gaps(packet)
         profile=active_profile(datetime.fromisoformat(packet["as_of"]))
         next_slot=next_monitor(datetime.fromisoformat(packet["as_of"]))
         collisions=[{"game":r["game_id"],"deadline":r["latest_decision_deadline_utc"]}
                     for r in json.loads(profile.lineage.read_text())["rows"]
-                    if datetime.fromisoformat(r["latest_decision_deadline_utc"].replace("Z","+00:00"))<=next_slot]
+                    if datetime.fromisoformat(r["operational_kickoff_utc"].replace("Z","+00:00")) > datetime.fromisoformat(packet["as_of"])
+                    and datetime.fromisoformat(r["latest_decision_deadline_utc"].replace("Z","+00:00"))<=next_slot]
         report={**base,"as_of":packet["as_of"],"owner":"Market Monitor","review":packet_ref,
                 "next_monitor_ct":next_slot.isoformat(),"deadline_collisions":collisions,
                 "selector":packet["index"],"predecessor_sheet":packet["sheet"],"qualified_collection":packet.get("collection"),
