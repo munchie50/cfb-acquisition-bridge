@@ -12,6 +12,14 @@ RESERVED = {
 def project(pages, lineage):
     from cfb_monitor_collection import board_projection
     expected = {(r['live_cbs_id'], r['cbs_abbrev']): r for r in lineage['rows']}
+    # CBS may switch to the exact team-row codes on game day (49846033714).
+    # Preserve ID, date, orientation, week and both independent row checks.
+    aliases = {}
+    for canonical, row in expected.items():
+        alias = (canonical[0], canonical[1].rsplit('_', 1)[0] + '_' + '@'.join(row['team_codes']))
+        if alias in aliases and aliases[alias] != canonical:
+            raise ValueError('ambiguous bowl identity')
+        aliases[alias] = canonical
     seen, output = set(), []
     if len(pages) != 4 or len(expected) != 40:
         raise ValueError('incomplete postseason inputs')
@@ -25,6 +33,7 @@ def project(pages, lineage):
             # Same day's North Texas slug change (49666174245). Retain reversal gate.
             if key == ('50055083', 'NCAAF_20261215_BUFF@NORTX'):
                 key = ('50055083', 'NCAAF_20261215_BUFF@NTEXAS')
+            key = aliases.get(key, key)
             if key in seen:
                 raise ValueError('duplicate CBS fixture')
             seen.add(key)
