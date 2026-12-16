@@ -1,0 +1,49 @@
+{
+  "scope": "Rolling outcome review only. Not canonical scorecard admission, execution, or settlement.",
+  "evidence": "Current CBS and NCAA scoreboard HTML, retained S0. Errors signed forecast minus actual. No training changes.",
+  "results": [
+    {
+      "game_id": "401874403",
+      "cbs_id": "50052514",
+      "cbs_url": "https://www.cbssports.com/college-football/scoreboard/FBS/2026/postseason/bowls/",
+      "ncaa_scoreboard": "https://www.ncaa.com/scoreboard/football/fbs/2026/16/all-conf",
+      "ncaa_game": "https://www.ncaa.com/game/6679716",
+      "teams": [
+        "Kennesaw State",
+        "Tulsa"
+      ],
+      "final_away_home": [
+        23,
+        29
+      ],
+      "retrieved_utc": "2026-12-16T16:49:12.132945+00:00",
+      "prospective_s0": {
+        "margin_error": 1.45474,
+        "total_error": 3.01169,
+        "brier": 0.129889
+      }
+    },
+    {
+      "game_id": "401874404",
+      "cbs_id": "50052503",
+      "cbs_url": "https://www.cbssports.com/college-football/scoreboard/FBS/2026/postseason/bowls/",
+      "ncaa_scoreboard": "https://www.ncaa.com/scoreboard/football/fbs/2026/16/all-conf",
+      "ncaa_game": "https://www.ncaa.com/game/6679701",
+      "teams": [
+        "North Texas",
+        "Buffalo"
+      ],
+      "final_away_home": [
+        44,
+        35
+      ],
+      "retrieved_utc": "2026-12-16T16:49:12.133791+00:00",
+      "observed_cbs_id": "50055083",
+      "prospective_s0": {
+        "margin_error": 7.46906,
+        "total_error": -24.08954,
+        "brier": 0.190643
+      }
+    }
+  ]
+}
