@@ -410,6 +410,25 @@ def accept_ready(path, ref, branch, audit, prefix=""):
     return publish(target,result,branch)
 
 
+def matched_start(role, task, row, began, when):
+    """Resolve both retained UUID names and current scheduled slot names."""
+    prefix = "CFB_"+role+"_"
+    legacy = prefix+began.strftime("%Y%m%dT%H%M%SZ")+"_"+row["id"].replace("-","")
+    slot = (when.astimezone(ZoneInfo("UTC")).strftime("%Y%m%dT%H%M%SZ_SLOT")
+            if role == "MARKET_MONITOR" else when.astimezone(CT).strftime("%Y%m%d_%H%MCT"))
+    hits = []
+    for rid in (legacy, prefix+slot):
+        path = Path(RECEIPTS+rid+"_RUN_STARTED.json")
+        if not path.is_file():
+            continue
+        src = json.loads(path.read_bytes())
+        if (src.get("run")==rid and src.get("role")==role and src.get("task_id")==task
+                and src.get("id")==row["id"] and src.get("scheduled_for")==row["scheduled_for"]
+                and src.get("schema")=="CFB_ROLE_HANDOFF_V1" and src.get("trigger")=="scheduled"):
+            hits.append(rid)
+    return hits[0] if len(hits)==1 else None
+
+
 def recover_ended(row, ref, branch, audit, prefix=""):
     """The scheduler observer certifies the producer has returned before recovering its terminal."""
     role_ids = {"MARKET_MONITOR":"6ae766e788d881919726d0eeb44450dd",
@@ -520,10 +539,10 @@ def receipt_first(path, head, branch, audit):
                             raise ValueError("Ambiguous Health invocation")
                         packet["health_scheduler"] = dict(task_id=task,id=sid,scheduled_for=row["scheduled_for"],mode=start["mode"])
                 continue
-            rid = "CFB_"+role+"_"+began.strftime("%Y%m%dT%H%M%SZ")+"_"+sid.replace("-","")
-            st = Path(RECEIPTS+rid+"_RUN_STARTED.json")
+            rid = matched_start(role, task, row, began, when)
             entry = dict(row,task_id=task,receipt_paths=[])
-            if st.is_file():
+            if rid:
+                st = Path(RECEIPTS+rid+"_RUN_STARTED.json")
                 src = json.loads(st.read_bytes())
                 if src.get("id")==sid and src.get("task_id")==task and src.get("scheduled_for")==row["scheduled_for"]:
                     entry["receipt_paths"].append(str(st))
