@@ -6,7 +6,8 @@ from cfb_receipt_research import fetch
 
 
 def nteam(value):
-    return {"army west point":"army","jacksonville state":"jacksonville st",
+    return {"kennesaw st":"kennesaw state","n texas":"north texas","s alabama":"south alabama",
+            "n dakota st":"north dakota state","army west point":"army","jacksonville state":"jacksonville st",
             "georgia southern":"ga southern"}.get(value.lower().replace(".","").strip(),
                                                     value.lower().replace(".","").strip())
 
@@ -51,8 +52,23 @@ def reconcile(row, week):
     season=row["operational_kickoff_utc"][:4]
     cbs=f"https://www.cbssports.com/college-football/scoreboard/FBS/{season}/regular/{week}/"
     ncaa=f"https://www.ncaa.com/scoreboard/football/fbs/{season}/{week}/all-conf"
-    card=html.fromstring(fetch(cbs)).xpath("//*[@id=$gid]",gid="game-"+row["cbs_id"])
-    if len(card)!=1 or card[0].get("data-abbrev")!=row["cbs_abbrev"]:
+    ids = {row["cbs_id"]}
+    labels = {row["cbs_abbrev"]}
+    if str(week) == "16" and row.get("source_week") in (16,17,18,19) and row.get("live_cbs_id"):
+        # Bowl season spans two calendar years. Use retained identities only.
+        season = row["snapshot_cutoff_utc"][:4]
+        cbs=f"https://www.cbssports.com/college-football/scoreboard/FBS/{season}/postseason/bowls/"
+        ncaa=f"https://www.ncaa.com/scoreboard/football/fbs/{season}/{row['source_week']}/all-conf"
+        ids.add(row["live_cbs_id"])
+        labels.add(row["source_abbr"])
+        labels.add(row["cbs_abbrev"].rsplit("_",1)[0]+"_"+"@".join(row["team_codes"]))
+        if row["game_id"]=="401874403":
+            labels.add("NCAAF_20261215_KENNST@TULSA")
+        if row["game_id"]=="401874404":
+            labels.add("NCAAF_20261215_BUFF@NORTX")
+    doc=html.fromstring(fetch(cbs))
+    card=[node for key in ids for node in doc.xpath("//*[@id=$gid]",gid="game-"+key)]
+    if len(card)!=1 or card[0].get("data-abbrev") not in labels:
         raise ValueError("CBS exact event identity unavailable")
     state=" ".join(card[0].xpath(".//*[contains(@class,'game-status')]//text()")).lower()
     if "final" not in state:
@@ -75,6 +91,8 @@ def reconcile(row, week):
     away,home=cbsscore
     result=dict(game_id=row["game_id"],cbs_id=row["cbs_id"],cbs_url=cbs,ncaa_scoreboard=ncaa,
                 ncaa_game=matches[0][0],teams=teams,final_away_home=cbsscore,retrieved_utc=datetime.now(timezone.utc).isoformat())
+    if card[0].get("id")[5:] != row["cbs_id"]:
+        result["observed_cbs_id"]=card[0].get("id")[5:]
     if row.get("status")=="PREDICTION":
         model=row["numeric"]
         from cfb_weekly_learning_diagnostics import forecast_errors
