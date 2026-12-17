@@ -1,0 +1,507 @@
+{
+  "as_of": "2026-12-17T20:01:33Z",
+  "quoted": "2026-12-17T20:00:44Z",
+  "source": [
+    "https://www.cbssports.com/college-football/odds/FBS/2026/postseason/bowls-16/",
+    "https://www.cbssports.com/college-football/odds/FBS/2026/postseason/bowls-17/",
+    "https://www.cbssports.com/college-football/odds/FBS/2026/postseason/bowls-18/"
+  ],
+  "scope": "Trip B closeout only. Mixed-book CBS, individual age unknown. All B singles and linked combinations expired 13 CT. Planning closes 15 CT. No verified local offer or new B exposure in ledger. No open finals. No changes to execution, official decisions or accounts.",
+  "prior": "evidence/operational/bowls_2026/TRIP_B_20261217_0905CT_WINDOWS.json",
+  "rank": [
+    "CIN",
+    "BYU",
+    "IOWA/TENN",
+    "FAU"
+  ],
+  "selected": [
+    {
+      "blob": "ea44e1f9f84c87d0b2e6aec438b00f82a2d42d17",
+      "path": "evidence/CFB_ENGINE_CURRENT_RECOVERY_INDEX_v1_340.md"
+    },
+    {
+      "blob": "f9a49006f0a624950d76c914800f1cf7eef6f527",
+      "path": "evidence/operational/CFB_WEEK16_HOT_SHEET_2026-12-17_0920CT.md"
+    },
+    {
+      "blob": "4afee33b000e171076270f47e693b38984e29397",
+      "path": "evidence/operational/CFB_MARKET_MONITOR_20261217T151425Z_MANUAL_BOWL_CARD_2.md"
+    },
+    {
+      "path": "evidence/audits/CFB_WEEK16_POSTSEASON_BINDINGS_20261214.json",
+      "blob": "1adc81113a37d548e9eb782fc28a073c9021ce7d"
+    }
+  ],
+  "audit": "v1.340 selected by pointer and blob despite v1.339 heading. Dec 17 manual Monitor RUN_PASS at selected 09:20 publication, all six PASS. 13 CT startup and source verified, continuation partial, closure missing. Dec 16 Health scheduled startup missing, manual RUN_INCOMPLETE. Flag for Weekly QA.",
+  "startup": {
+    "blob": "b243552e40e0b22075d968c5868451e28331a5e4",
+    "commit": "8213012e48e42e0577b824aca3028ee51c3478ac",
+    "path": "evidence/run_receipts/CFB_MARKET_MONITOR_20261217T190000Z_SLOT_RUN_STARTED.json"
+  },
+  "collection": {
+    "attempt": 1,
+    "capture": "02d8a364e081ef40833cee95128c07ea264fc8b7",
+    "head": "8213012e48e42e0577b824aca3028ee51c3478ac",
+    "recovered_by": "2026-12-17T19:00:40.567708+00:00",
+    "run": 50132796716
+  },
+  "format": "CBS team, opening field, spread, ML, total. S0 and earlier evidence in prior. All 6 IDs, kickoffs and projections matched.",
+  "games": [
+    {
+      "game_id": "401874405",
+      "cbs_id": "50052525",
+      "teams": [
+        "UConn",
+        "Florida Atlantic"
+      ],
+      "kickoff": "2026-12-18T16:00:00+00:00",
+      "six_sides": [
+        [
+          "UCONN",
+          "o65.5 -105",
+          "-1.5 -115",
+          "-125",
+          "o68.5 -110"
+        ],
+        [
+          "FAU",
+          "+6.5 -110",
+          "+2.5 -114",
+          "+105",
+          "u68.5 -108"
+        ]
+      ],
+      "ml_be": [
+        0.555556,
+        0.487805
+      ],
+      "weather_local": "Boca showers 75 F",
+      "review": "Interim staff risk persists. Both FAU and under fail price.",
+      "sources": [
+        "https://www.cbssports.com/college-football/gametracker/preview/NCAAF_20261218_UCONN%40FAU/",
+        "https://www.thezeepknows.com/college-football/bowl-tracker"
+      ]
+    },
+    {
+      "game_id": "401874406",
+      "cbs_id": "50052504",
+      "teams": [
+        "Cincinnati",
+        "Alabama"
+      ],
+      "kickoff": "2026-12-18T19:30:00+00:00",
+      "six_sides": [
+        [
+          "CINCY",
+          "o55.5 -105",
+          "+16.5 -110",
+          "+540",
+          "o54.5 -110"
+        ],
+        [
+          "BAMA",
+          "-15.5 -110",
+          "-16 -111",
+          "-667",
+          "u54.5 -105"
+        ]
+      ],
+      "ml_be": [
+        0.15625,
+        0.869622
+      ],
+      "weather_local": "Tampa intermittent clouds 68-69 F",
+      "review": "Alabama absences remain relevant. No change to expired status.",
+      "sources": [
+        "https://www.cbssports.com/college-football/gametracker/preview/NCAAF_20261218_CINCY%40BAMA/",
+        "https://sports.yahoo.com/college-football/articles/alabama-missing-starters-against-cincinnati-221830888.html"
+      ]
+    },
+    {
+      "game_id": "401874295",
+      "cbs_id": "50052491",
+      "teams": [
+        "Indiana",
+        "BYU"
+      ],
+      "kickoff": "2026-12-19T01:00:00+00:00",
+      "six_sides": [
+        [
+          "IND",
+          "o43.5 -110",
+          "-1.5 -105",
+          "-118",
+          "o43.5 -110"
+        ],
+        [
+          "BYU",
+          "+1.5 -105",
+          "+1.5 -111",
+          "-102",
+          "u43.5 -108"
+        ]
+      ],
+      "ml_be": [
+        0.541284,
+        0.50495
+      ],
+      "weather_local": "Provo mostly cloudy 38 F",
+      "review": "Martin health still a workload risk.",
+      "sources": [
+        "https://www.cbssports.com/college-football/gametracker/preview/NCAAF_20261218_IND%40BYU/",
+        "https://www.deseret.com/sports/2026/12/16/byu-cougars-coordinators-indiana-cfp-season-success-offense-defense-keys-game/"
+      ]
+    },
+    {
+      "game_id": "401874296",
+      "cbs_id": "50052492",
+      "teams": [
+        "Iowa",
+        "Tennessee"
+      ],
+      "kickoff": "2026-12-19T17:00:00+00:00",
+      "six_sides": [
+        [
+          "IOWA",
+          "o37.5 -110",
+          "+4.5 -115",
+          "+164",
+          "o36.5 -110"
+        ],
+        [
+          "TENN",
+          "-5.5 -110",
+          "-3.5 -116",
+          "-192",
+          "u36.5 -108"
+        ]
+      ],
+      "ml_be": [
+        0.378788,
+        0.657534
+      ],
+      "weather_local": "Knoxville mostly sunny 41 F",
+      "review": "Offensive absences still unresolved.",
+      "sources": [
+        "https://www.cbssports.com/college-football/gametracker/preview/NCAAF_20261219_IOWA%40TENN/",
+        "https://sports.yahoo.com/college-football/articles/iowa-football-releases-initial-cfp-111534956.html"
+      ]
+    },
+    {
+      "game_id": "401874297",
+      "cbs_id": "50052493",
+      "teams": [
+        "Boise State",
+        "Texas"
+      ],
+      "kickoff": "2026-12-19T20:30:00+00:00",
+      "six_sides": [
+        [
+          "BOISE",
+          "o51.5 -110",
+          "+18.5 -110",
+          "+800",
+          "o51.5 -105"
+        ],
+        [
+          "TEXAS",
+          "-20.5 -122",
+          "-18.5 -108",
+          "-1000",
+          "u51.5 -112"
+        ]
+      ],
+      "ml_be": [
+        0.111111,
+        0.909091
+      ],
+      "weather_local": "Austin sunny 62-64 F",
+      "review": "Smothers out for Texas. Spread misses minimum.",
+      "sources": [
+        "https://www.cbssports.com/college-football/gametracker/preview/NCAAF_20261219_BOISE%40TEXAS/",
+        "https://sports.yahoo.com/college-football/articles/texas-football-injury-hollywood-smothers-125553920.html"
+      ]
+    },
+    {
+      "game_id": "401874298",
+      "cbs_id": "50052494",
+      "teams": [
+        "Texas Tech",
+        "Miami"
+      ],
+      "kickoff": "2026-12-20T00:30:00+00:00",
+      "six_sides": [
+        [
+          "TXTECH",
+          "o64.5 -115",
+          "+8.5 -110",
+          "+275",
+          "o62.5 -104"
+        ],
+        [
+          "MIAMI",
+          "-6.5 -119",
+          "-8.5 -108",
+          "-334",
+          "u62.5 -114"
+        ]
+      ],
+      "ml_be": [
+        0.266667,
+        0.769585
+      ],
+      "weather_local": "Miami Gardens mostly clear 64 F",
+      "review": "Eligibility unresolved, veto retained.",
+      "sources": [
+        "https://frontofficesports.com/article/texas-tech-eligibility-waiver-ncaa-thomas-castellanos/"
+      ]
+    }
+  ],
+  "rows": [
+    {
+      "game_id": "401874405",
+      "pick": "CONN/FAU",
+      "market": "under",
+      "limit": 67.5,
+      "reference": -105,
+      "line": 68.5,
+      "price": -108,
+      "kickoff": "2026-12-18T16:00:00+00:00",
+      "deadline": "2026-12-17T13:00:00-06:00",
+      "quoted": "2026-12-17T20:00:44Z",
+      "cleared": false,
+      "blocked": false,
+      "reason": "Expired 13 CT. Interim staff risk persists. Both FAU and under fail price.",
+      "hard_floor": -105,
+      "comparison": {
+        "in_range": true,
+        "extra_break_even_pp": 0.704,
+        "old": "PASS",
+        "pilot": "PASS",
+        "flags": [
+          "expired",
+          "review",
+          "hard price"
+        ],
+        "price_only": false
+      }
+    },
+    {
+      "game_id": "401874405",
+      "pick": "FAU",
+      "market": "ml",
+      "limit": null,
+      "reference": 112,
+      "line": null,
+      "price": 105,
+      "kickoff": "2026-12-18T16:00:00+00:00",
+      "deadline": "2026-12-17T13:00:00-06:00",
+      "quoted": "2026-12-17T20:00:44Z",
+      "cleared": false,
+      "blocked": false,
+      "reason": "Expired 13 CT. Interim staff risk persists. Both FAU and under fail price.",
+      "hard_floor": 112,
+      "comparison": {
+        "in_range": null,
+        "extra_break_even_pp": 1.611,
+        "old": "PASS",
+        "pilot": "PASS",
+        "flags": [
+          "expired",
+          "review",
+          "hard price"
+        ],
+        "price_only": false
+      }
+    },
+    {
+      "game_id": "401874406",
+      "pick": "CIN",
+      "market": "spread",
+      "limit": 14.5,
+      "reference": -110,
+      "line": 16.5,
+      "price": -110,
+      "kickoff": "2026-12-18T19:30:00+00:00",
+      "deadline": "2026-12-17T13:00:00-06:00",
+      "quoted": "2026-12-17T20:00:44Z",
+      "cleared": false,
+      "blocked": false,
+      "reason": "Expired 13 CT. Alabama absences remain relevant. No change to expired status.",
+      "hard_floor": -110,
+      "comparison": {
+        "in_range": true,
+        "extra_break_even_pp": 0,
+        "old": "PASS",
+        "pilot": "PASS",
+        "flags": [
+          "expired",
+          "review"
+        ],
+        "price_only": false
+      }
+    },
+    {
+      "game_id": "401874295",
+      "pick": "BYU",
+      "market": "ml",
+      "limit": null,
+      "reference": -105,
+      "line": null,
+      "price": -102,
+      "kickoff": "2026-12-19T01:00:00+00:00",
+      "deadline": "2026-12-17T13:00:00-06:00",
+      "quoted": "2026-12-17T20:00:44Z",
+      "cleared": false,
+      "blocked": false,
+      "reason": "Expired 13 CT. Martin health still a workload risk.",
+      "hard_floor": -105,
+      "comparison": {
+        "in_range": null,
+        "extra_break_even_pp": -0.724,
+        "old": "PASS",
+        "pilot": "PASS",
+        "flags": [
+          "expired",
+          "review"
+        ],
+        "price_only": false
+      }
+    },
+    {
+      "game_id": "401874296",
+      "pick": "IOWA/TENN",
+      "market": "over",
+      "limit": 36.5,
+      "reference": -114,
+      "line": 36.5,
+      "price": -110,
+      "kickoff": "2026-12-19T17:00:00+00:00",
+      "deadline": "2026-12-17T13:00:00-06:00",
+      "quoted": "2026-12-17T20:00:44Z",
+      "cleared": false,
+      "blocked": false,
+      "reason": "Expired 13 CT. Offensive absences still unresolved.",
+      "hard_floor": -114,
+      "comparison": {
+        "in_range": true,
+        "extra_break_even_pp": -0.89,
+        "old": "PASS",
+        "pilot": "PASS",
+        "flags": [
+          "expired",
+          "review"
+        ],
+        "price_only": false
+      }
+    },
+    {
+      "game_id": "401874297",
+      "pick": "BSU",
+      "market": "spread",
+      "limit": 20,
+      "reference": -110,
+      "line": 18.5,
+      "price": -110,
+      "kickoff": "2026-12-19T20:30:00+00:00",
+      "deadline": "2026-12-17T13:00:00-06:00",
+      "quoted": "2026-12-17T20:00:44Z",
+      "cleared": false,
+      "blocked": false,
+      "reason": "Expired 13 CT. Smothers out for Texas. Spread misses minimum.",
+      "hard_floor": -110,
+      "comparison": {
+        "in_range": false,
+        "extra_break_even_pp": 0,
+        "old": "PASS",
+        "pilot": "PASS",
+        "flags": [
+          "expired",
+          "review",
+          "points"
+        ],
+        "price_only": false
+      }
+    },
+    {
+      "game_id": "401874298",
+      "pick": "TTU",
+      "market": "spread",
+      "limit": null,
+      "reference": null,
+      "line": 8.5,
+      "price": -110,
+      "kickoff": "2026-12-20T00:30:00+00:00",
+      "deadline": "2026-12-17T13:00:00-06:00",
+      "quoted": "2026-12-17T20:00:44Z",
+      "cleared": false,
+      "blocked": true,
+      "reason": "Expired 13 CT. Eligibility unresolved, veto retained.",
+      "hard_floor": null,
+      "comparison": {
+        "in_range": null,
+        "extra_break_even_pp": null,
+        "old": "PASS",
+        "pilot": "PASS",
+        "flags": [
+          "expired",
+          "review",
+          "missing line",
+          "missing price",
+          "blocked"
+        ],
+        "price_only": false
+      }
+    }
+  ],
+  "entertainment": {
+    "status": "All B combinations expired. Original four BYU/Oregon State/Nebraska/LSU theoretical +997 vs +982 floor. Eight invalid FAU +105 vs +112 and Wisconsin +3 vs +4. No verified joint offer or alternate. No changes to later block authority.",
+    "later": [
+      [
+        1,
+        "Wed Dec 23, 7:30pm",
+        "OREGST",
+        "-1.5 -106",
+        "-2.5 -108",
+        "-130",
+        "u66.5 -108"
+      ],
+      [
+        1,
+        "Thu Dec 24, 2:30pm",
+        "WYO",
+        "o44.5 -110",
+        "-2.5 -105",
+        "-130",
+        "o45.5 -104"
+      ],
+      [
+        2,
+        "Thu Dec 31, 12:00pm",
+        "NEB",
+        "+2.5 +100",
+        "+3 -115",
+        "+122",
+        "u47.5 -114"
+      ],
+      [
+        2,
+        "Sat Jan 2, 12:00pm",
+        "WISC",
+        "+5.5 -110",
+        "+3 -105",
+        "+145",
+        "u37.5 -108"
+      ],
+      [
+        2,
+        "Sat Jan 2, 7:30pm",
+        "LSU",
+        "-6.5 -110",
+        "-6.5 -112",
+        "-244",
+        "u52.5 -116"
+      ]
+    ]
+  }
+}
