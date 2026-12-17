@@ -59,6 +59,21 @@ async function main(){
   }
   global.setTimeout=f=>f(); Date.now=()=>Date.parse(x.source)+30000;
   const orig={...packet.startup,run:old,commit:x.head};
+  const prompt=json("evidence/scheduler_qa/20261215_recovery/dec17_monitor_repair.json").candidate_prompt;
+  const block=prompt.split(/^\/\/ @exec:.*\r?\n/m)[1].split("// END_EXEC")[0];
+  const live=mock(0),AsyncFunction=Object.getPrototypeOf(async function(){}).constructor;
+  live.mcp__codex_apps__github_fetch_blob=async({blob_sha})=>{
+    assert.equal(blob_sha,sha(code));return {structuredContent:{content:code}};
+  };
+  const session=new Map();
+  const replay=async(prog=block,a)=>{
+
+    let event;
+    await new AsyncFunction("tools","ALL_TOOLS","store","text","load","a",prog)(live,[],(k,v)=>session.set(k,v),out=>event=out,k=>session.get(k),a);
+    return event;
+  };
+  const fresh=await replay();
+  assert.equal(fresh.state,"CHECK_ACTIONS");
   const r=await run(2,"start");assert.deepEqual(await run(1,"start"),r);
   active.id="different";await assert.rejects(run(2,"start"),/owned/);active.id=startup.id;
   active.recorded_status="completed";await assert.rejects(run(0,"start"),/unique/);active.recorded_status="in_progress";
@@ -66,7 +81,10 @@ async function main(){
   const pkt={...packet,startup:{path:r.path,blob:r.blob},run:r.run};
   store.set(input,JSON.stringify(pkt));
   delay=3;
-  const board=await run(2,"resume");assert.equal(board.games.length,40);
+  const board=await replay();assert.equal(board.state,"REVIEW");assert.equal(board.games.length,40);
+  assert.match(board.next,/submit/);assert.equal(board.capture,x.capture_blob);
+  assert.equal(session.get("monitorEvidence").run,r.run);
+  assert.deepEqual(session.get("monitorEvidence").games,board.games);
   await run(2,"progress",undefined,{capture:x.capture_blob,notes:"interrupted research"});
   assert.equal((await run(1,"resume")).progress.notes,"interrupted research");
   store.set(worker,JSON.stringify({...json(ops+old+"_WORKER_SOURCE.json"),startup:pkt.startup,run:r.run}));
@@ -83,6 +101,18 @@ async function main(){
   await assert.rejects(run(2,"submit",r,{...a,checked:[]}),/Missing due/);
   const prior=x.decision_rows.find(g=>g.state==="PASS");
   await assert.rejects(run(0,"submit",r,{...a,changes:[{...prior,reason:"replace"}]}),/Preserve/);
+  // Exercise the exact second call shown to the reviewer, including stored state recovery.
+  const initial=new Map(store);
+  await assert.rejects(replay(board.submit,{...a,checked:[]}),/Missing due/);
+  assert.equal(store.size,initial.size);
+  const submitted=await replay(board.submit,a);
+  assert.equal(submitted.state,"CHECK_ACTIONS");
+  assert(store.has(ops+r.run+"_ASSESSMENT.json"));
+  assert(store.has(receipts+r.run+"_PUBLICATION_REQUEST.json"));
+  const written=store.size;
+  await replay();assert.equal(store.size,written);
+  store.clear();for(const [path,content] of initial)store.set(path,content);
+  console.log("PASS saved Monitor block, REVIEW, exact submit call, required coverage, request and idempotent resume");
   for(const suffix of ["_ASSESSMENT.json","_SOURCE_REVIEW.json","_BOWL_CARD.md","_REVIEW.md","_PUBLICATION_REQUEST.json"]){
     crash=suffix;await assert.rejects(run(2,suffix.startsWith("_ASSESS")?"submit":"resume",undefined,a),/session lost/);
   }
@@ -148,17 +178,6 @@ async function main(){
   put(receipts+r.run+"_PUBLICATION.json",JSON.stringify(publication));
   put(receipts+r.run+"_RUN_CLOSURE.json",JSON.stringify({run:r.run,role:r.role,classification:"RUN_PASS",gaps:[],outputs,audit:{run:42,status:"success",head:"mock"}}));
   // Run the actual saved startup block. The slot is already delivered, so no new writes.
-  const prompt=json("evidence/scheduler_qa/20261215_recovery/dec17_monitor_repair.json").candidate_prompt;
-  const block=prompt.split(/^\/\/ @exec:.*\r?\n/m)[1].split("// END_EXEC")[0];
-  const live=mock(0),AsyncFunction=Object.getPrototypeOf(async function(){}).constructor;
-  live.mcp__codex_apps__github_fetch_blob=async({blob_sha})=>{
-    assert.equal(blob_sha,sha(code));return {structuredContent:{content:code}};
-  };
-  const replay=async()=>{
-    let event;
-    await new AsyncFunction("tools","ALL_TOOLS","store","text",block)(live,[],()=>{},out=>event=out);
-    return event;
-  };
   const before=store.size,restored=await replay();assert.equal(store.size,before);
   assert.equal(restored.state,"RUN_PASS");assert.equal(restored.links.length,2);
   assert(restored.card.includes("Revised limit"));
