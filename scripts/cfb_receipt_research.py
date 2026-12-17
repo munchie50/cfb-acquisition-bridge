@@ -38,13 +38,14 @@ class SportRedirect(HTTPRedirectHandler):
 
 
 @lru_cache(maxsize=64)
-def fetch(url):
+def fetch(url, evening=False):
     parsed = urlparse(url)
-    if parsed.scheme != "https" or parsed.hostname not in HOSTS:
+    allowed = HOSTS | EVENING_HOSTS if evening else HOSTS
+    if parsed.scheme != "https" or parsed.hostname not in allowed:
         raise ValueError("Source outside registered public sports hosts")
     req = Request(url, headers={"User-Agent": "Mozilla/5.0 (compatible; CFB Engine research)"})
     with build_opener(SportRedirect()).open(req, timeout=12) as response:
-        if urlparse(response.url).hostname not in HOSTS:
+        if urlparse(response.url).hostname not in allowed:
             raise ValueError("Unregistered final source host")
         data = response.read(4_000_001)
         if len(data) > 4_000_000:
@@ -52,38 +53,50 @@ def fetch(url):
         return data
 
 
-def inspect_source(url, teams):
-    data = fetch(url)
+def inspect_source(url, teams, evening=False):
+    data = fetch(url, evening)
     root = html.fromstring(data)
     for node in root.xpath("//script|//style|//nav|//header|//footer"):
         node.drop_tree()
     body = " ".join(root.text_content().split())
     body = re.sub(r"\bKennesaw St\.?(?![a-z])","Kennesaw State",body)
     matches = [team for team in teams if re.search(r"\b"+re.escape(team)+r"\b", body, re.I)]
+    if evening:
+        matches = [team for team in teams if team_mentioned(team, body)]
     if len(matches) < 2:
         raise ValueError("Fixture opponents not both identifiable on source page")
     evidence = []
     # Some school notes are a single div with br-delimited paragraphs.
     title = " ".join(root.xpath("//title/text()")).lower()
     fixture_page = all(t.lower() in title for t in teams)
+    if evening:
+        fixture_page = all(team_mentioned(t, title) for t in teams)
     for node in root.xpath("//br"):
         node.tail = "\n" + (node.tail or "")
     for node in root.xpath("//article|//main|//*[@itemprop='articleBody']") or [root]:
         for part in re.split(r"[\r\n•]+|(?<=[.!?])\s+", node.text_content()):
             line = " ".join(part.split())
-            if not 30 <= len(line) <= 950 or not TERMS.search(line):
+            if not 30 <= len(line) <= 950 or not (TERMS.search(line) or (evening and PERSONNEL.search(line))):
                 continue
             if not fixture_page and not any(re.search(r"\b"+re.escape(t)+r"\b",line,re.I) for t in matches):
+                continue
+            if evening and not fixture_page and not any(team_mentioned(t, line) for t in teams):
                 continue
             if line[:230] not in evidence:
                 evidence.append(line[:230])
     priority = re.compile(r"yards per (rush|carry|game)|quarterback|yards rushing|seconds per|possessions|out for|will (miss|start)|inactive|uncertain|wind", re.I)
     evidence.sort(key=lambda line: bool(priority.search(line)), reverse=True)
+    if evening:
+        evidence = [line for line in evidence if PERSONNEL.search(line)]
     evidence = evidence[:8]
     if urlparse(url).hostname=="www.actionnetwork.com":
+        if evening:
+            evidence = []  # multi-game tracker needs a matchup-specific section
         for heading in root.xpath("//h2|//h3"):
             title=" ".join(heading.text_content().split())
             if not all(team in title or team.replace(" State"," St") in title for team in teams):
+                continue
+            if evening and not all(team_mentioned(t, title) for t in teams):
                 continue
             subsection=""
             scoped=[]
@@ -98,15 +111,85 @@ def inspect_source(url, teams):
             if scoped:
                 evidence=scoped[:8]
                 break
-    for team in teams:
+    for team in (() if evening else teams):
         alias=team.replace(" State"," St")
         statement=re.search(re.escape(alias)+r"(?:ate)? has no reported injuries at this time",body,re.I)
         if statement:
             evidence.insert(0,statement[0]+". Reported status only; projected bowl participation remains unverified.")
+    if evening:
+        evidence = [line for line in evidence if PERSONNEL.search(line)]
     if not evidence:
         raise ValueError("No team-attributed football evidence in readable source")
     return dict(url=url, retrieved_utc=now(), page_sha256=hashlib.sha256(data).hexdigest(),
                 teams=matches, observations=evidence)
+
+
+# Recheck reviewed links only. An old finding is never a current observation.
+EVENING_HOSTS = frozenset(("sports.yahoo.com", "www.deseret.com", "www.thedailyhoosier.com",
+                           "kickoffstatus.com", "www.reuters.com"))
+PERSONNEL = re.compile(r"\binjur|quarterback|\bQB\b|opt[ -]?out|portal|availab|ruled out|"
+                       r"will (?:miss|start)|inactive|suspension|eligib|starter|offensive line|"
+                       r"coaching change|interim coach|questionable|doubtful|did not travel", re.I)
+
+
+def evening_links(bowl, clock):
+    match = re.fullmatch(r"(CFB_MARKET_MONITOR_[A-Za-z0-9_]+)_BOWL_CARD.md", bowl.name)
+    if not match:
+        return []
+    run = match[1]
+    source = OPS / (run + "_SOURCE_REVIEW.json")
+    closure = Path("evidence/run_receipts") / (run + "_RUN_CLOSURE.json")
+    if not source.exists() or not closure.exists():
+        return []
+    data, end = json.loads(source.read_text()), json.loads(closure.read_text())
+    if (end.get("classification") != "RUN_PASS" or data.get("run") != run or
+            end.get("run") != run or data.get("role") != "MARKET_MONITOR" or
+            end["outputs"]["companion"] != binding(bowl) or
+            not data.get("collection", {}).get("capture") or
+            data["collection"]["capture"] != end["outputs"]["source"]["blob"]):
+        raise ValueError("Monitor companion or capture mismatch")
+    links = []
+    for item in data.get("groups", []):
+        url = item.get("url", "")
+        parsed = urlparse(url)
+        if parsed.scheme != "https" or parsed.netloc not in HOSTS | EVENING_HOSTS:
+            continue
+        try:
+            age = (clock - datetime.fromisoformat(item.get("at") or item["retrieved_utc"])).total_seconds()
+        except (KeyError, ValueError, TypeError):
+            continue
+        if 0 <= age <= 86400:
+            links.append((url, str(item.get("findings", "")), binding(source)))
+    return links
+
+
+def team_mentioned(team, text):
+    # A shorter school name must not inherit another program's news.
+    suffix = {"Texas": r"(?!\s+(?:Tech|State|A&M))", "Iowa": r"(?!\s+State)",
+              "Ohio": r"(?!\s+State)", "Oregon": r"(?!\s+State)",
+              "Indiana": r"(?!\s+State)"}.get(team, "")
+    return re.search(r"\b"+re.escape(team)+r"\b"+suffix, text, re.I)
+
+
+def evening_work(fixtures, bowl, clock, gaps):
+    try:
+        links = evening_links(bowl, clock)
+    except (OSError, ValueError, KeyError, TypeError, AttributeError) as exc:
+        links = []
+        gaps.append(dict(scope="Monitor research links", observed_at=now(), error=str(exc)))
+    for row in fixtures:
+        kickoff = datetime.fromisoformat(row["operational_kickoff_utc"])
+        if kickoff <= clock:
+            continue
+        pair = (row["away_team"], row["home_team"])
+        code = row.get("cbs_abbrev") or row.get("source_abbr") or ""
+        if re.fullmatch(r"NCAAF_\d{8}_[A-Z0-9]+@[A-Z0-9]+", code):
+            yield ("https://www.cbssports.com/college-football/gametracker/preview/"
+                   + code.replace("@", "%40") + "/", pair, None)
+        for url, note, ref in links:
+            hint = (url + " " + note).replace("-", " ")
+            if any(team_mentioned(team, hint) for team in pair):
+                yield url, pair, ref
 
 
 def collect(receipt, capture):
@@ -141,10 +224,15 @@ def collect(receipt, capture):
     groups, gaps = [], []
     def urls_of(path):
         return list(dict.fromkeys(re.findall(r"https://[^\s)>]+", path.read_text())))
+    evening = role == "EVENING_AVAILABILITY" and profile.name == "WEEK16"
+    origins = {}
     def inspect(args):
         url, pair = args
         try:
-            return True, inspect_source(url, pair)
+            finding = inspect_source(url, pair, evening)
+            if args in origins:
+                finding["research_source"] = origins[args]
+            return True, finding
         except (ValueError, OSError, etree.ParserError, etree.XMLSyntaxError) as exc:
             return False, dict(url=url, teams=pair, observed_at=now(), error=str(exc))
     work = []
@@ -189,6 +277,14 @@ def collect(receipt, capture):
             for url in dict.fromkeys(bowl_urls):
                 if urlparse(url).hostname in HOSTS:
                     work.append((url,pair))
+    if evening:
+        active = {frozenset((r["away_team"], r["home_team"])) for r in fixtures
+                  if datetime.fromisoformat(r["operational_kickoff_utc"]) > clock}
+        work = [(url, pair) for url, pair in work if frozenset(pair) in active]
+        for url, pair, origin in evening_work(fixtures, bowl, clock, gaps):
+            work.append((url, pair))
+            if origin:
+                origins[url, pair] = origin
     # One lookup per URL/pair. The existing fetch cache shares pages across pairs.
     work = list(dict.fromkeys((url,tuple(pair)) for url,pair in work))
     with ThreadPoolExecutor(max_workers=6) as pool:
