@@ -189,3 +189,10 @@ User reported a possible $20 on Dec 16. Direction, date and whether distinct fro
 Actual holdings NOT_RECONCILED. Estimates assume normal payouts and no omitted flows. To reconcile compare one complete snapshot of cash, current vouchers, open stakes and uncollected settled tickets counted once against this bridge. Verify any extra funding separately and retain unexplained differences. No settlement inferred from issuance.
 
 Execution source update for CFB_DEC12_MONEY_RECON_20261216. Use [corrected ticket table](CFB_EXECUTION_LEDGER.md) blob 98f89724fec45495d8539628db9a17c4260f5ee7 in place of the initial batch blob above. Printed maximum payout column restored and all seven rows rechecked in cents. No change to the totals or funds.
+
+
+## DEC12_FRESNO_FINAL_20261217 • 2026-12-17T20:18:19.009Z
+
+[Execution grades](CFB_EXECUTION_LEDGER.md) 85ca98128366db9eba53cc99aec1b363a938baa2. Replaces the December 16 open-at-cost estimate for the two parlays. The earlier $194.25 estimate included $10.00 of open stakes. Replace that $10.00 with $38.60 printed gross, a net change of +$28.60. Independent check from the pre-batch estimate gives $163.90 − $47.00 + $105.95 = $222.85. December 12 batch net +$58.95, estimated betting performance since Oct 31 +$133.80 excluding funding.
+
+Estimated pot $222.85 under normal settlement. Actual holdings NOT_RECONCILED. No cash receipt assumed. Do not add the same returns again on redemption. The possible additional $20 remains UNPOSTED pending confirmation, which would make the estimate $242.85 only if separate incoming funds. No new deposit, withdrawal, wager or sandbox allocation.

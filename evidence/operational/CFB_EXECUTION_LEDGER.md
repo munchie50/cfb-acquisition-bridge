@@ -580,3 +580,15 @@ Seven tickets / $47.00. Four straights 4–0 on $35.00 (+$32.35). Three parlays 
 ### Execution QA
 
 [12:48 CT Hot Sheet](CFB_WEEK15_HOT_SHEET_2026-12-12_1248CT.md) at 029a1c6e retained PASS. S0 Army +1.50 projected winning margin and 51.60 total vs actual +3 and 51. Army +3 -109 improved on displayed -112, ML matched +136. Over 40.5 -110 required three more points than 37.5 +100 at a worse price. [Bowl recheck](CFB_20261212_MANUAL_BOWL_MARKET_PERSONNEL_RECHECK.md) at 6405d453 had no renewed clearance. At identical spreads, Buffalo -109 and Kennesaw -102 improved on -110. Buffalo ML +360 exceeded +350. Tulsa -260 and Fresno -190 cost more than -235 and -178. Comparisons are historical snapshots, no closing-line or executable-price claim. No official recommendation credit. Review missed opportunities separately from recommendation performance. Count repeated legs once per distinct selection for analysis, never as independent bets or additional stakes. Shared Fresno risk is concentrated. No training, calibration, frozen decision or Champion changes.
+
+
+## DEC12_FRESNO_FINAL_20261217 • 2026-12-17T20:18:19.009Z
+
+Score update only. Supersedes the two OPEN score grades in CFB_DEC12_TICKETS_20261216T1610Z. The original tickets and first five grades stand. [San Juan final and source records](bowls_2026/20261217_trip_A_outcomes.json) dbec64155a82de61f01893dff65946794ed6d94c. South Alabama 7, Fresno State 38, game 401932016, CBS 50052530, NCAA 6679717. Both share the same Fresno moneyline result.
+
+| Ticket | Suffix | Earlier winning legs | Final leg | Score grade | Stake | Score gross | Net |
+|---|---|---|---|---|---:|---:|---:|
+| CFB_DEC12-05 | 1828 | Tulsa ML | Fresno State ML | WIN | $5.00 | $10.55 | +$5.55 |
+| CFB_DEC12-06 | 2429 | Army +3, Buffalo +11.5 | Fresno State ML | WIN | $5.00 | $28.05 | +$23.05 |
+
+Dec 12 batch 6–1, zero ungraded, $47.00 staked, $105.95 gross and +$58.95 by printed payouts. Four singles 4–0 and three parlays 2–1. No new wagers or turnover. Caesars settlement and redemption unconfirmed. No model credit or training.

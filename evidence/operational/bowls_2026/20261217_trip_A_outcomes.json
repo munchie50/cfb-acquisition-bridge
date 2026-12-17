@@ -1,0 +1,137 @@
+{
+  "as_of_utc": "2026-12-17T20:16:14.629Z",
+  "scope": "Trip A descriptive rolling QA. Recomputed from retained S0 and previously verified CBS/NCAA finals. Scores and teams in frozen away, home order. Home margin is home minus away. Signed errors are forecast minus actual.",
+  "bindings": [
+    {
+      "path": "evidence/audits/CFB_WEEK16_POSTSEASON_BINDINGS_20261214.json",
+      "blob": "1adc81113a37d548e9eb782fc28a073c9021ce7d"
+    },
+    {
+      "path": "evidence/operational/bowls_2026/20261216_rolling_outcomes.json",
+      "blob": "486b8aeb9a3e1e7042d0d52d489c6983b6645247"
+    },
+    {
+      "path": "evidence/operational/bowls_2026/TRIP_B_20261217_0905CT_WINDOWS.json",
+      "blob": "64a327ab533d4e7a58bf5ac780fa60699dfb8ea9"
+    }
+  ],
+  "rows": [
+    {
+      "game_id": "401874403",
+      "teams": [
+        "Kennesaw State",
+        "Tulsa"
+      ],
+      "final": [
+        23,
+        29
+      ],
+      "forecast_scores": [
+        23.778473,
+        31.233217
+      ],
+      "frozen_cutoff_utc": "2026-12-07T21:55:03+00:00",
+      "kickoff_utc": "2026-12-15T22:30:00+00:00",
+      "frozen_cbs_id": "50052514",
+      "live_cbs_id": "50052514",
+      "source_urls": [
+        "https://www.cbssports.com/college-football/scoreboard/FBS/2026/postseason/bowls/",
+        "https://www.ncaa.com/scoreboard/football/fbs/2026/16/all-conf",
+        "https://www.ncaa.com/game/6679716"
+      ],
+      "verified_at": "2026-12-16T16:49:12.132945+00:00",
+      "home_win_probability": 0.6395981433235713,
+      "forecast_margin": 7.4547439779501,
+      "actual_margin": 6,
+      "forecast_total": 55.011689949575064,
+      "actual_total": 52,
+      "margin_error": 1.4547439779501001,
+      "total_error": 3.0116899495750644,
+      "brier": 0.12988949829581703,
+      "winner_correct": true
+    },
+    {
+      "game_id": "401874404",
+      "teams": [
+        "North Texas",
+        "Buffalo"
+      ],
+      "final": [
+        44,
+        35
+      ],
+      "forecast_scores": [
+        28.220699,
+        26.68976
+      ],
+      "frozen_cutoff_utc": "2026-12-07T21:55:03+00:00",
+      "kickoff_utc": "2026-12-16T02:00:00+00:00",
+      "frozen_cbs_id": "50052503",
+      "live_cbs_id": "50055083",
+      "source_urls": [
+        "https://www.cbssports.com/college-football/scoreboard/FBS/2026/postseason/bowls/",
+        "https://www.ncaa.com/scoreboard/football/fbs/2026/16/all-conf",
+        "https://www.ncaa.com/game/6679701"
+      ],
+      "verified_at": "2026-12-16T16:49:12.133791+00:00",
+      "home_win_probability": 0.4366265888778831,
+      "forecast_margin": -1.5309397268569418,
+      "actual_margin": -9,
+      "forecast_total": 54.91045905574176,
+      "actual_total": 79,
+      "margin_error": 7.469060273143058,
+      "total_error": -24.08954094425824,
+      "brier": 0.19064277811513594,
+      "winner_correct": true
+    },
+    {
+      "game_id": "401932016",
+      "teams": [
+        "South Alabama",
+        "Fresno State"
+      ],
+      "final": [
+        7,
+        38
+      ],
+      "forecast_scores": [
+        26.342297,
+        29.28695
+      ],
+      "frozen_cutoff_utc": "2026-12-07T21:55:03+00:00",
+      "kickoff_utc": "2026-12-17T00:30:00+00:00",
+      "frozen_cbs_id": "50052530",
+      "live_cbs_id": "50052530",
+      "source_urls": [
+        "https://www.cbssports.com/college-football/news/fresno-state-rolls-past-south-alabama-in-inaugural-san-juan-bowl/",
+        "https://www.ncaa.com/scoreboard/football/fbs/2026/16/all-conf",
+        "https://www.ncaa.com/game/6679717"
+      ],
+      "verified_at": "2026-12-17T15:03:48Z",
+      "home_win_probability": 0.5559269176578484,
+      "forecast_margin": 2.944652780463212,
+      "actual_margin": 31,
+      "forecast_total": 55.62924692887388,
+      "actual_total": 45,
+      "margin_error": -28.055347219536788,
+      "total_error": 10.629246928873883,
+      "brier": 0.19720090246085936,
+      "winner_correct": true
+    }
+  ],
+  "aggregate": {
+    "games": 3,
+    "winner_correct": 3,
+    "margin_mae": 12.326384,
+    "total_mae": 12.576826,
+    "mean_brier": 0.172578,
+    "mean_forecast_total": 55.183799,
+    "mean_final_total": 58.666667,
+    "mean_signed_total_error": -3.482868
+  },
+  "findings": [
+    "Predicted winners matched all three finals. Largest margin miss was Fresno State, +2.94 forecast vs +31 actual. Largest total miss was North Texas vs Buffalo, 54.91 forecast vs 79 actual.",
+    "North Texas vs Buffalo had a live CBS ID change and reversed listing order. Matched on frozen game ID, team names and the explicit live CBS mapping. Retained Buffalo as home axis."
+  ],
+  "limitations": "Three games cannot establish calibration, betting edge or general drift. No comparable verified closing-line series or timely pilot baseline. No ATS grading, calibration, canonical scorecard admission, retraining, stake, settlement or ledger changes."
+}
