@@ -1,0 +1,5 @@
+# WEEK16 Market Monitor handoff
+
+CFB_MARKET_MONITOR_20261217T151425Z_MANUAL at 2026-12-17T15:20:51.662157+00:00. Read the [selected sheet](CFB_WEEK16_HOT_SHEET_2026-12-17_0920CT.md), [decision review](CFB_MARKET_MONITOR_20261217T151425Z_MANUAL_REVIEW_2.md) and [postseason card](CFB_MARKET_MONITOR_20261217T151425Z_MANUAL_BOWL_CARD_2.md). Latest reviewed Evening evidence [CFB_EVENING_AVAILABILITY_20261216_1930CT_REVIEWED_AVAILABILITY_HANDOFF.json](CFB_EVENING_AVAILABILITY_20261216_1930CT_REVIEWED_AVAILABILITY_HANDOFF.json).
+
+All six Trip B decisions remain PASS, with Cincinnati +16½ and BYU moneyline inside the separate analyst limits pending local confirmation.
