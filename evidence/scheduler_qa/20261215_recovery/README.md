@@ -89,3 +89,11 @@ Reuse current task, slot identity, receipts, verified collection, reviewer, numb
 Natural streak remains 0/2. Check Dec 18 07 and 13 CT in order for explicit assessment, request, publication, independent closure and both reader links. If the reviewer exits again before the assessment, a shorter display is not sufficient. Preserve the result for investigation of reviewer continuity, avoid another speculative wording edit. Keep independent Trip C review.
 
 [GitHub checks 50146083620](https://github.com/munchie50/cfb-acquisition-bridge/actions/runs/50146083620) at handoff • static-gate in_progress. No wait for future invocations.
+
+### Dec 17 • Health delivery and repair readback
+
+Monitor static-gate 50146083620 passed. The live afternoon Monitor candidate matches dec17_monitor_repair.json. No later natural attempt yet. Dec 16 Evening, Weekly and Health prompts matched their saved candidates before the Health change. Keep the existing Evening source repair and Weekly verification pending natural evidence.
+
+Health da21ffe1-73bc-8322-a679-5cd2dac76a91 reported a wrapper issue, recovered 24 history rows and exited after startup. Worker 50173053509 independently finished. [Delivery proof](../../run_receipts/CFB_HEALTH_20261217_1630CT_DELIVERY_VERIFICATION.json) and matching startup, findings, candidate and closure confirm natural audit delivery, RUN_INCOMPLETE. Both Monitor slots lacked delivery. Ledger binding, expired pickup and historical gaps are as of audit time. Later manual Monitor 230408Z cannot earn slot credit.
+
+Installed [Health prompt and rollback](dec17_health_repair.json) from 163eaf65e9c2dfed27d0690ba65334ea546ee0ba. Verified live text, all five enabled schedules and unchanged peer prompts. Replayed installed verifier against original records and nine isolated cases. The extra nested response is a tested possibility, not an established cause. The executable check now reads delivery proof and matches scheduler identity before credit. Cost is one additional read when closure exists plus bounded retries within the old wait budget. No measured runtime benefit yet. Check Dec 18 16:30 CT for actual producer reporting through delivery and accurate audit gaps. A producer exit remains possible even when the independent worker finishes.
