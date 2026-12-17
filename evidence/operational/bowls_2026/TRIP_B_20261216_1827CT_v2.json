@@ -1,0 +1,1509 @@
+{
+  "as_of_ct": "2026-12-16T18:27:55-06:00",
+  "recorded": "2026-12-17T00:33:40.905Z",
+  "scope": "Independent trip card v2, no official changes. First 37-game paper entries locked by game_id. No placed wagers. For game day roster changes use dated review.",
+  "base": "a45472a8325f1475d35567fc9c61235b5419c60e",
+  "model": "1adc81113a37d548e9eb782fc28a073c9021ce7d",
+  "companion": "f33186dead67453ef3a5e2d3644847f959ca5069",
+  "market_sources": [
+    "https://www.cbssports.com/college-football/odds/FBS/2026/postseason/bowls-16/",
+    "https://www.cbssports.com/college-football/odds/FBS/2026/postseason/bowls-17/",
+    "https://www.cbssports.com/college-football/odds/FBS/2026/postseason/bowls-18/"
+  ],
+  "site_source": "https://www.cbssports.com/college-football/scoreboard/FBS/2026/postseason/bowls/",
+  "checks": "37 ordered team code pairs with matching Eastern kickoff from CBS mapped to S0 UTC and America/Chicago. 222 sides. Seven incomplete playoff slots excluded. A already closed. ML prices all unchanged from 17:16 CT. Mixed books, offer age unknown.",
+  "news": [
+    "https://sports.yahoo.com/college-football/articles/2026-college-football-bowl-news-170047705.html",
+    "https://sports.yahoo.com/college-football/articles/alabama-football-show-offensive-line-181757849.html",
+    "https://www.deseret.com/sports/2026/12/16/byu-cougars-coordinators-indiana-cfp-season-success-offense-defense-keys-game/",
+    "https://www.thedailyhoosier.com/no-surprises-on-first-availability-report-for-iu-vs-byu/",
+    "https://kickoffstatus.com/games/2026-12-19-iowa-at-tennessee/",
+    "https://kickoffstatus.com/games/2026-12-19-boise-state-at-texas/",
+    "https://www.reuters.com/sports/eligible-or-not-texas-tech-plans-play-qb-thomas-castellanos-cfp--flm-2026-12-16/",
+    "https://www.actionnetwork.com/content/2026-college-football-bowl-news-tracker-opt-outs-transfer-portal-injuries-coaching-changes-updates/embed",
+    "https://collegefootballplayoff.com/news/2026/12/16/student-athlete-eligibility",
+    "https://www.actionnetwork.com/ncaaf/2026-college-football-bowl-news-tracker-opt-outs-transfer-portal-injuries-coaching-changes-updates/embed",
+    "https://kickoffstatus.com/games/2026-12-31-florida-at-nebraska/",
+    "https://sports.yahoo.com/college-football/articles/oklahoma-state-pop-tarts-bowl-140006810.html",
+    "https://www.actionnetwork.com/ncaaf/2026-college-football-bowl-news-tracker-opt-outs-transfer-portal-injuries-coaching-changes-updates",
+    "https://www.actionnetwork.com/content/2026-college-football-bowl-news-tracker-opt-outs-transfer-portal-injuries-coaching-changes-updates/embed",
+    "https://www.louisianasports.net/2026/12/15/leavitt-practicing-expected-to-play-vs-iowa-state/lsu-sports/"
+  ],
+  "superseded": "Keep Texas Tech–Miami paper only. CFP statement, not book settlement. Withhold Jacksonville State for QB portal risk and Oklahoma State for reported QB opt-out and missed price. Northwestern play caller changed. Prior pools are historical.",
+  "analyst": {
+    "game_numbers": [
+      3,
+      14,
+      30,
+      37
+    ],
+    "limits": [
+      -105,
+      -130,
+      122,
+      -244
+    ],
+    "expiration_ct": "2026-12-17T13:00:00-06:00",
+    "combined_reference_decimal": 11.07480454,
+    "shorter": [
+      3,
+      14,
+      37
+    ],
+    "status": "Entertainment pricing only, no verified joint price, permission, or probability. No stacking. Verify BYU protection, Oregon State passer and line, Nebraska travel and starters, LSU opt-outs."
+  },
+  "ranked_watch": [
+    "3 BYU ML -105 or better",
+    "4 Over 36.5 -114 or cheaper",
+    "1 FAU ML +112 or better",
+    "2 Cincinnati +14.5 or better at -110 or cheaper",
+    "5 Boise +20 or better at -110 or cheaper"
+  ],
+  "open_replay": "Dec 15 vs CBS opens only, retrospective held apart. Kennesaw +7.5 and Buffalo +11.5 both covered. Unders 57.5 split. S0 straight-up 2-0, double checked in 20261216_rolling_outcomes.json. No CLV claim.",
+  "row_format": "teams each [CBS code, opener, spread, ML, total]. First row opener over and second row opener spread. Score = expected points in team order. p and be = model and implied rates for paper pick only. Times CT except source time ET.",
+  "games": [
+    {
+      "game": 1,
+      "game_id": "401874405",
+      "batch": "B",
+      "ct": "Dec 18  10:00 AM",
+      "operational_kickoff_utc": "2026-12-18T16:00:00+00:00",
+      "names": [
+        "UConn",
+        "Florida Atlantic"
+      ],
+      "site": "Boca Raton Bowl, Flagler Credit Union Stadium, Boca Raton, FL",
+      "teams": [
+        [
+          "CONN",
+          "o65.5 -105",
+          "-2 -111",
+          "-130",
+          "o67.5 -115"
+        ],
+        [
+          "FAU",
+          "+6.5 -110",
+          "+2.5 -110",
+          "+112",
+          "u68.5 -111"
+        ]
+      ],
+      "pick": "Florida Atlantic",
+      "price": 112,
+      "p": 0.5260300862320423,
+      "be": 0.4716981132075471,
+      "score": [
+        31.04416444760664,
+        30.936821824327815
+      ],
+      "page": 16,
+      "official": "PASS",
+      "paper_only": true
+    },
+    {
+      "game": 2,
+      "game_id": "401874406",
+      "batch": "B",
+      "ct": "Dec 18  1:30 PM",
+      "operational_kickoff_utc": "2026-12-18T19:30:00+00:00",
+      "names": [
+        "Cincinnati",
+        "Alabama"
+      ],
+      "site": "Gasparilla Bowl, Raymond James Stadium, Tampa, FL",
+      "teams": [
+        [
+          "CIN",
+          "o55.5 -105",
+          "+16.5 -112",
+          "+500",
+          "o54.5 -110"
+        ],
+        [
+          "BAMA",
+          "-15.5 -110",
+          "-14.5 -116",
+          "-649",
+          "u54.5 -108"
+        ]
+      ],
+      "pick": "Alabama",
+      "price": -649,
+      "p": 0.7240153329271762,
+      "be": 0.8664886515353805,
+      "score": [
+        23.680487029126414,
+        33.68070391302409
+      ],
+      "page": 16,
+      "official": "PASS",
+      "paper_only": true
+    },
+    {
+      "game": 3,
+      "game_id": "401874295",
+      "batch": "B",
+      "ct": "Dec 18  7:00 PM",
+      "operational_kickoff_utc": "2026-12-19T01:00:00+00:00",
+      "names": [
+        "Indiana",
+        "BYU"
+      ],
+      "site": "College Football Playoff, LaVell Edwards Stadium, Provo, UT",
+      "teams": [
+        [
+          "IND",
+          "o43.5 -110",
+          "-1.5 -102",
+          "-118",
+          "o43.5 -111"
+        ],
+        [
+          "BYU",
+          "+1.5 -105",
+          "+1.5 -108",
+          "+100",
+          "u44.5 -120"
+        ]
+      ],
+      "pick": "BYU",
+      "price": 100,
+      "p": 0.5553021673239322,
+      "be": 0.5,
+      "score": [
+        24.138449845223736,
+        25.208200079787932
+      ],
+      "page": 16,
+      "official": "PASS",
+      "paper_only": true
+    },
+    {
+      "game": 4,
+      "game_id": "401874296",
+      "batch": "B",
+      "ct": "Dec 19  11:00 AM",
+      "operational_kickoff_utc": "2026-12-19T17:00:00+00:00",
+      "names": [
+        "Iowa",
+        "Tennessee"
+      ],
+      "site": "College Football Playoff, Neyland Stadium, Knoxville, TN",
+      "teams": [
+        [
+          "IOWA",
+          "o37.5 -110",
+          "+4.5 -108",
+          "+170",
+          "o36.5 -110"
+        ],
+        [
+          "TENN",
+          "-5.5 -110",
+          "-4.5 -110",
+          "-204",
+          "u36.5 -105"
+        ]
+      ],
+      "pick": "Tennessee",
+      "price": -204,
+      "p": 0.5792847751056601,
+      "be": 0.6710526315789473,
+      "score": [
+        20.51640736375907,
+        23.939076347565138
+      ],
+      "page": 16,
+      "official": "PASS",
+      "paper_only": true
+    },
+    {
+      "game": 5,
+      "game_id": "401874297",
+      "batch": "B",
+      "ct": "Dec 19  2:30 PM",
+      "operational_kickoff_utc": "2026-12-19T20:30:00+00:00",
+      "names": [
+        "Boise State",
+        "Texas"
+      ],
+      "site": "College Football Playoff, Darrell K Royal-Texas Memorial Stadium, Austin, TX",
+      "teams": [
+        [
+          "BSU",
+          "o51.5 -110",
+          "+19 -108",
+          "+810",
+          "o51.5 -105"
+        ],
+        [
+          "TEX",
+          "-20.5 -122",
+          "-18.5 -115",
+          "-1099",
+          "u51.5 -112"
+        ]
+      ],
+      "pick": "Texas",
+      "price": -1099,
+      "p": 0.6425924423345987,
+      "be": 0.9165971643035863,
+      "score": [
+        24.060892882672725,
+        28.759771158555317
+      ],
+      "page": 16,
+      "official": "PASS",
+      "paper_only": true
+    },
+    {
+      "game": 6,
+      "game_id": "401874298",
+      "batch": "B",
+      "ct": "Dec 19  6:30 PM",
+      "operational_kickoff_utc": "2026-12-20T00:30:00+00:00",
+      "names": [
+        "Texas Tech",
+        "Miami"
+      ],
+      "site": "College Football Playoff, Hard Rock Stadium, Miami, FL",
+      "teams": [
+        [
+          "TTU",
+          "o64.5 -115",
+          "+8.5 -110",
+          "+275",
+          "o62.5 -110"
+        ],
+        [
+          "MIA",
+          "-6.5 -119",
+          "-8.5 -108",
+          "-333",
+          "u62.5 -110"
+        ]
+      ],
+      "pick": "Miami",
+      "price": -333,
+      "p": 0.7509036080954571,
+      "be": 0.76905311778291,
+      "score": [
+        24.88779096034348,
+        34.9664088973967
+      ],
+      "page": 16,
+      "official": "PASS",
+      "paper_only": true
+    },
+    {
+      "game": 7,
+      "game_id": "401874407",
+      "batch": "C",
+      "ct": "Dec 21  10:00 AM",
+      "operational_kickoff_utc": "2026-12-21T16:00:00+00:00",
+      "names": [
+        "App State",
+        "Middle Tennessee"
+      ],
+      "site": "Myrtle Beach Bowl, Brooks Stadium, Conway, SC",
+      "teams": [
+        [
+          "APP",
+          "o52.5 -105",
+          "-6 -115",
+          "-225",
+          "o52.5 -108"
+        ],
+        [
+          "MTSU",
+          "+3.5 -110",
+          "+6.5 -111",
+          "+190",
+          "u52.5 -110"
+        ]
+      ],
+      "pick": "App State",
+      "price": -225,
+      "p": 0.615276789657318,
+      "be": 0.6923076923076923,
+      "score": [
+        28.539215186632237,
+        25.8942062980507
+      ],
+      "page": 16,
+      "official": "PENDING",
+      "paper_only": true
+    },
+    {
+      "game": 8,
+      "game_id": "401874408",
+      "batch": "C",
+      "ct": "Dec 21  1:30 PM",
+      "operational_kickoff_utc": "2026-12-21T19:30:00+00:00",
+      "names": [
+        "Western Michigan",
+        "Texas State"
+      ],
+      "site": "Potato Bowl, Albertsons Stadium, Boise, ID",
+      "teams": [
+        [
+          "WMU",
+          "o55.5 -110",
+          "+13.5 -108",
+          "+375",
+          "o55.5 -110"
+        ],
+        [
+          "TXST",
+          "-6.5 -141",
+          "-13.5 -110",
+          "-441",
+          "u56.5 -114"
+        ]
+      ],
+      "pick": "Texas State",
+      "price": -441,
+      "p": 0.6046380391697348,
+      "be": 0.8151571164510166,
+      "score": [
+        26.070109849642193,
+        30.945071869286828
+      ],
+      "page": 16,
+      "official": "PENDING",
+      "paper_only": true
+    },
+    {
+      "game": 9,
+      "game_id": "401874409",
+      "batch": "C",
+      "ct": "Dec 22  12:30 PM",
+      "operational_kickoff_utc": "2026-12-22T18:30:00+00:00",
+      "names": [
+        "Delaware",
+        "Miami (OH)"
+      ],
+      "site": "Puerto Rico Bowl, Estadio Juan Ramon Loubriel, Bayamon",
+      "teams": [
+        [
+          "DEL",
+          "o52.5 -110",
+          "-2.5 -122",
+          "-142",
+          "o55.5 -110"
+        ],
+        [
+          "M-OH",
+          "-2.5 -110",
+          "+3 -115",
+          "+125",
+          "u55.5 -108"
+        ]
+      ],
+      "pick": "Delaware",
+      "price": -142,
+      "p": 0.5255734001630852,
+      "be": 0.5867768595041323,
+      "score": [
+        26.28492916463801,
+        27.93479717730533
+      ],
+      "page": 17,
+      "official": "PENDING",
+      "paper_only": true
+    },
+    {
+      "game": 10,
+      "game_id": "401874410",
+      "batch": "C",
+      "ct": "Dec 22  4:00 PM",
+      "operational_kickoff_utc": "2026-12-22T22:00:00+00:00",
+      "names": [
+        "Toledo",
+        "Georgia Southern"
+      ],
+      "site": "Cure Bowl, Acrisure Bounce House, Orlando, FL",
+      "teams": [
+        [
+          "TOL",
+          "o51.5 -110",
+          "+10.5 -115",
+          "+320",
+          "o52.5 -108"
+        ],
+        [
+          "GASO",
+          "-7.5 -114",
+          "-10 -111",
+          "-395",
+          "u52.5 -108"
+        ]
+      ],
+      "pick": "Georgia Southern",
+      "price": -395,
+      "p": 0.5758853949029655,
+      "be": 0.797979797979798,
+      "score": [
+        22.989845298790364,
+        27.54513928248435
+      ],
+      "page": 17,
+      "official": "PENDING",
+      "paper_only": true
+    },
+    {
+      "game": 11,
+      "game_id": "401874411",
+      "batch": "C",
+      "ct": "Dec 22  7:30 PM",
+      "operational_kickoff_utc": "2026-12-23T01:30:00+00:00",
+      "names": [
+        "Arizona State",
+        "Washington"
+      ],
+      "site": "Independence Bowl, Independence Stadium, Shreveport, LA",
+      "teams": [
+        [
+          "ASU",
+          "o46.5 -114",
+          "+6.5 -111",
+          "+190",
+          "o50.5 -105"
+        ],
+        [
+          "WASH",
+          "-3.5 -112",
+          "-6 -112",
+          "-230",
+          "u50.5 -114"
+        ]
+      ],
+      "pick": "Washington",
+      "price": -230,
+      "p": 0.5735621063562466,
+      "be": 0.696969696969697,
+      "score": [
+        23.754117221730155,
+        28.788622795614508
+      ],
+      "page": 17,
+      "official": "PENDING",
+      "paper_only": true
+    },
+    {
+      "game": 12,
+      "game_id": "401874412",
+      "batch": "C",
+      "ct": "Dec 23  1:00 PM",
+      "operational_kickoff_utc": "2026-12-23T19:00:00+00:00",
+      "names": [
+        "Louisiana",
+        "Jacksonville State"
+      ],
+      "site": "New Orleans Bowl, Caesars Superdome, New Orleans, LA",
+      "teams": [
+        [
+          "UL",
+          "o54.5 -110",
+          "-2.5 -116",
+          "-137",
+          "o50.5 -108"
+        ],
+        [
+          "JXST",
+          "+1.5 -110",
+          "+3 -115",
+          "+120",
+          "u50.5 -110"
+        ]
+      ],
+      "pick": "Jacksonville State",
+      "price": 120,
+      "p": 0.6184031440068256,
+      "be": 0.45454545454545453,
+      "score": [
+        23.62990553945873,
+        29.010543334328926
+      ],
+      "page": 17,
+      "official": "PENDING",
+      "paper_only": true
+    },
+    {
+      "game": 13,
+      "game_id": "401874413",
+      "batch": "C",
+      "ct": "Dec 23  4:30 PM",
+      "operational_kickoff_utc": "2026-12-23T22:30:00+00:00",
+      "names": [
+        "UTSA",
+        "Air Force"
+      ],
+      "site": "Armed Forces Bowl, Amon G. Carter Stadium, Fort Worth, TX",
+      "teams": [
+        [
+          "UTSA",
+          "o51.5 -110",
+          "+8.5 -110",
+          "+260",
+          "o53.5 -108"
+        ],
+        [
+          "AF",
+          "-7.5 -110",
+          "-8.5 -105",
+          "-312",
+          "u53.5 -110"
+        ]
+      ],
+      "pick": "Air Force",
+      "price": -312,
+      "p": 0.5850007267592187,
+      "be": 0.7572815533980582,
+      "score": [
+        22.307383641537022,
+        26.8833528112732
+      ],
+      "page": 17,
+      "official": "PENDING",
+      "paper_only": true
+    },
+    {
+      "game": 14,
+      "game_id": "401915245",
+      "batch": "C",
+      "ct": "Dec 23  6:30 PM",
+      "operational_kickoff_utc": "2026-12-24T00:30:00+00:00",
+      "names": [
+        "Stanford",
+        "Oregon State"
+      ],
+      "site": "Poinsettia Bowl, Snapdragon Stadium, San Diego, California",
+      "teams": [
+        [
+          "STAN",
+          "o60.5 -110",
+          "+2.5 -110",
+          "+114",
+          "o65.5 -114"
+        ],
+        [
+          "ORST",
+          "-1.5 -106",
+          "-2.5 -108",
+          "-130",
+          "u65.5 -102"
+        ]
+      ],
+      "pick": "Oregon State",
+      "price": -130,
+      "p": 0.7723456396519146,
+      "be": 0.5652173913043479,
+      "score": [
+        24.01161066010078,
+        37.78334683873142
+      ],
+      "page": 17,
+      "official": "PENDING",
+      "paper_only": true
+    },
+    {
+      "game": 15,
+      "game_id": "401874414",
+      "batch": "C",
+      "ct": "Dec 23  8:00 PM",
+      "operational_kickoff_utc": "2026-12-24T02:00:00+00:00",
+      "names": [
+        "Liberty",
+        "New Mexico"
+      ],
+      "site": "Frisco Bowl, Ford Center at The Star, Frisco, TX",
+      "teams": [
+        [
+          "LIB",
+          "o40.5 -110",
+          "-3 -114",
+          "-154",
+          "o44.5 -102"
+        ],
+        [
+          "NMEX",
+          "+3.5 -106",
+          "+3.5 -120",
+          "+130",
+          "u44.5 -115"
+        ]
+      ],
+      "pick": "Liberty",
+      "price": -154,
+      "p": 0.5381444207607244,
+      "be": 0.6062992125984252,
+      "score": [
+        24.2146112704568,
+        23.51804214661155
+      ],
+      "page": 17,
+      "official": "PENDING",
+      "paper_only": true
+    },
+    {
+      "game": 16,
+      "game_id": "401874415",
+      "batch": "C",
+      "ct": "Dec 24  1:30 PM",
+      "operational_kickoff_utc": "2026-12-24T19:30:00+00:00",
+      "names": [
+        "Wyoming",
+        "Tulane"
+      ],
+      "site": "New Mexico Bowl, University Stadium, Albuquerque, NM",
+      "teams": [
+        [
+          "WYO",
+          "o44.5 -110",
+          "-2.5 -105",
+          "-130",
+          "o45.5 -104"
+        ],
+        [
+          "TUL",
+          "+3.5 +100",
+          "+2.5 -111",
+          "+110",
+          "u45.5 -111"
+        ]
+      ],
+      "pick": "Wyoming",
+      "price": -130,
+      "p": 0.6074375095510998,
+      "be": 0.5652173913043479,
+      "score": [
+        26.54252787179495,
+        24.160782649653502
+      ],
+      "page": 17,
+      "official": "PENDING",
+      "paper_only": true
+    },
+    {
+      "game": 17,
+      "game_id": "401874416",
+      "batch": "C",
+      "ct": "Dec 24  6:00 PM",
+      "operational_kickoff_utc": "2026-12-25T00:00:00+00:00",
+      "names": [
+        "San Diego State",
+        "UNLV"
+      ],
+      "site": "Hawaii Bowl, Clarence T.C. Ching Athletics Complex, Honolulu, Hawaii",
+      "teams": [
+        [
+          "SDSU",
+          "o52.5 -104",
+          "+2.5 -110",
+          "+112",
+          "o51.5 -105"
+        ],
+        [
+          "UNLV",
+          "-2.5 -110",
+          "-2.5 -108",
+          "-130",
+          "u51.5 -112"
+        ]
+      ],
+      "pick": "UNLV",
+      "price": -130,
+      "p": 0.5939096970078216,
+      "be": 0.5652173913043479,
+      "score": [
+        23.35089330653039,
+        29.087208914240247
+      ],
+      "page": 17,
+      "official": "PENDING",
+      "paper_only": true
+    },
+    {
+      "game": 18,
+      "game_id": "401874417",
+      "batch": "D",
+      "ct": "Dec 26  11:00 AM",
+      "operational_kickoff_utc": "2026-12-26T17:00:00+00:00",
+      "names": [
+        "Virginia",
+        "Northwestern"
+      ],
+      "site": "Pinstripe Bowl, Yankee Stadium, Bronx, NY",
+      "teams": [
+        [
+          "UVA",
+          "o41.5 -110",
+          "+1.5 -110",
+          "+100",
+          "o42.5 -110"
+        ],
+        [
+          "NW",
+          "+1.5 -115",
+          "-1.5 -105",
+          "-118",
+          "u42.5 -108"
+        ]
+      ],
+      "pick": "Northwestern",
+      "price": -118,
+      "p": 0.5614521600256656,
+      "be": 0.5412844036697247,
+      "score": [
+        23.448713369602608,
+        26.868935933493738
+      ],
+      "page": 17,
+      "official": "PENDING",
+      "paper_only": true
+    },
+    {
+      "game": 19,
+      "game_id": "401874418",
+      "batch": "D",
+      "ct": "Dec 26  1:00 PM",
+      "operational_kickoff_utc": "2026-12-26T19:00:00+00:00",
+      "names": [
+        "James Madison",
+        "Pittsburgh"
+      ],
+      "site": "Fenway Bowl, Fenway Park, Boston, MA",
+      "teams": [
+        [
+          "JMAD",
+          "o53.5 -110",
+          "-3.5 -110",
+          "-182",
+          "o51.5 -108"
+        ],
+        [
+          "PITT",
+          "+3.5 -116",
+          "+4 -114",
+          "+155",
+          "u51.5 -110"
+        ]
+      ],
+      "pick": "James Madison",
+      "price": -182,
+      "p": 0.6430529743475883,
+      "be": 0.6453900709219857,
+      "score": [
+        29.092815203175356,
+        25.227580093045454
+      ],
+      "page": 17,
+      "official": "PENDING",
+      "paper_only": true
+    },
+    {
+      "game": 20,
+      "game_id": "401874419",
+      "batch": "D",
+      "ct": "Dec 26  2:30 PM",
+      "operational_kickoff_utc": "2026-12-26T20:30:00+00:00",
+      "names": [
+        "Illinois",
+        "North Carolina"
+      ],
+      "site": "Duke's Mayo Bowl, Bank of America Stadium, Charlotte, NC",
+      "teams": [
+        [
+          "ILL",
+          "o49.5 -110",
+          "+6.5 -110",
+          "+205",
+          "o47.5 -110"
+        ],
+        [
+          "UNC",
+          "-2.5 -105",
+          "-6.5 -108",
+          "-235",
+          "u47.5 -105"
+        ]
+      ],
+      "pick": "North Carolina",
+      "price": -235,
+      "p": 0.5570546886393186,
+      "be": 0.7014925373134329,
+      "score": [
+        25.092869007432395,
+        29.154037745624425
+      ],
+      "page": 17,
+      "official": "PENDING",
+      "paper_only": true
+    },
+    {
+      "game": 21,
+      "game_id": "401874420",
+      "batch": "D",
+      "ct": "Dec 26  4:30 PM",
+      "operational_kickoff_utc": "2026-12-26T22:30:00+00:00",
+      "names": [
+        "Marshall",
+        "Central Michigan"
+      ],
+      "site": "68 Ventures Bowl, Hancock Whitney Stadium, Mobile, AL",
+      "teams": [
+        [
+          "MRSH",
+          "o50.5 -110",
+          "-3.5 -110",
+          "-166",
+          "o48.5 -110"
+        ],
+        [
+          "CMU",
+          "+2.5 -105",
+          "+3.5 -105",
+          "+146",
+          "u48.5 -105"
+        ]
+      ],
+      "pick": "Central Michigan",
+      "price": 146,
+      "p": 0.5261787739932103,
+      "be": 0.4065040650406504,
+      "score": [
+        22.575269450108962,
+        24.96779907050432
+      ],
+      "page": 17,
+      "official": "PENDING",
+      "paper_only": true
+    },
+    {
+      "game": 22,
+      "game_id": "401874422",
+      "batch": "D",
+      "ct": "Dec 26  6:30 PM",
+      "operational_kickoff_utc": "2026-12-27T00:30:00+00:00",
+      "names": [
+        "Minnesota",
+        "UCF"
+      ],
+      "site": "Cactus Bowl, Mountain America Stadium, Tempe, AZ",
+      "teams": [
+        [
+          "MINN",
+          "o42.5 -114",
+          "+3.5 -118",
+          "+136",
+          "o41.5 -110"
+        ],
+        [
+          "UCF",
+          "-1.5 +100",
+          "-3.5 +100",
+          "-160",
+          "u41.5 -108"
+        ]
+      ],
+      "pick": "UCF",
+      "price": -160,
+      "p": 0.5820728077484691,
+      "be": 0.6153846153846154,
+      "score": [
+        21.334949900464036,
+        27.389084595554447
+      ],
+      "page": 17,
+      "official": "PENDING",
+      "paper_only": true
+    },
+    {
+      "game": 23,
+      "game_id": "401874423",
+      "batch": "E",
+      "ct": "Dec 28  1:00 PM",
+      "operational_kickoff_utc": "2026-12-28T19:00:00+00:00",
+      "names": [
+        "Army",
+        "Virginia Tech"
+      ],
+      "site": "Military Bowl, Navy-Marine Corps Memorial Stadium, Annapolis, MD",
+      "teams": [
+        [
+          "ARMY",
+          "o50.5 -110",
+          "+3.5 -110",
+          "+140",
+          "o49.5 -108"
+        ],
+        [
+          "VT",
+          "-2.5 -120",
+          "-3.5 -104",
+          "-166",
+          "u49.5 -110"
+        ]
+      ],
+      "pick": "Virginia Tech",
+      "price": -166,
+      "p": 0.5173646244565726,
+      "be": 0.6240601503759399,
+      "score": [
+        25.66145560492693,
+        26.69710504536475
+      ],
+      "page": 17,
+      "official": "PENDING",
+      "paper_only": true
+    },
+    {
+      "game": 24,
+      "game_id": "401915453",
+      "batch": "E",
+      "ct": "Dec 28  4:00 PM",
+      "operational_kickoff_utc": "2026-12-28T22:00:00+00:00",
+      "names": [
+        "Duke",
+        "Arizona"
+      ],
+      "site": "Holiday Bowl, Snapdragon Stadium, San Diego, California",
+      "teams": [
+        [
+          "DUKE",
+          "o50.5 -110",
+          "+4.5 -106",
+          "+170",
+          "o51.5 -108"
+        ],
+        [
+          "ARIZ",
+          "-6.5 +100",
+          "-4.5 -110",
+          "-188",
+          "u51.5 -110"
+        ]
+      ],
+      "pick": "Arizona",
+      "price": -188,
+      "p": 0.5953327687644446,
+      "be": 0.6527777777777778,
+      "score": [
+        23.567149276807697,
+        28.838246508498415
+      ],
+      "page": 17,
+      "official": "PENDING",
+      "paper_only": true
+    },
+    {
+      "game": 25,
+      "game_id": "401874424",
+      "batch": "E",
+      "ct": "Dec 29  1:00 PM",
+      "operational_kickoff_utc": "2026-12-29T19:00:00+00:00",
+      "names": [
+        "East Carolina",
+        "South Carolina"
+      ],
+      "site": "Birmingham Bowl, Protective Stadium, Birmingham, Alabama",
+      "teams": [
+        [
+          "ECU",
+          "o44.5 -105",
+          "+14.5 -110",
+          "+500",
+          "o45.5 -115"
+        ],
+        [
+          "SC",
+          "-12.5 -110",
+          "-14.5 -108",
+          "-575",
+          "u46.5 -110"
+        ]
+      ],
+      "pick": "South Carolina",
+      "price": -575,
+      "p": 0.5774704455540337,
+      "be": 0.851851851851852,
+      "score": [
+        22.458775786900603,
+        27.416500753036317
+      ],
+      "page": 18,
+      "official": "PENDING",
+      "paper_only": true
+    },
+    {
+      "game": 26,
+      "game_id": "401874425",
+      "batch": "E",
+      "ct": "Dec 29  4:30 PM",
+      "operational_kickoff_utc": "2026-12-29T22:30:00+00:00",
+      "names": [
+        "Oklahoma State",
+        "Clemson"
+      ],
+      "site": "Pop-Tarts Bowl, Camping World Stadium, Orlando, FL",
+      "teams": [
+        [
+          "OKST",
+          "o49.5 -110",
+          "+2.5 -110",
+          "+112",
+          "o51.5 -105"
+        ],
+        [
+          "CLEM",
+          "+1.5 -116",
+          "-2.5 -108",
+          "-130",
+          "u51.5 -110"
+        ]
+      ],
+      "pick": "Oklahoma State",
+      "price": 112,
+      "p": 0.6293251096286429,
+      "be": 0.4716981132075471,
+      "score": [
+        29.253275978457804,
+        26.251348380903817
+      ],
+      "page": 18,
+      "official": "PENDING",
+      "paper_only": true
+    },
+    {
+      "game": 27,
+      "game_id": "401874426",
+      "batch": "E",
+      "ct": "Dec 29  8:00 PM",
+      "operational_kickoff_utc": "2026-12-30T02:00:00+00:00",
+      "names": [
+        "Houston",
+        "Oregon"
+      ],
+      "site": "Alamo Bowl, Alamodome, San Antonio, TX",
+      "teams": [
+        [
+          "HOU",
+          "o55.5 -108",
+          "+3.5 -114",
+          "+145",
+          "o56.5 -108"
+        ],
+        [
+          "ORE",
+          "-3.5 -106",
+          "-3.5 -105",
+          "-162",
+          "u56.5 -110"
+        ]
+      ],
+      "pick": "Oregon",
+      "price": -162,
+      "p": 0.5028548087280172,
+      "be": 0.6183206106870228,
+      "score": [
+        27.001059331601194,
+        28.577432087012003
+      ],
+      "page": 18,
+      "official": "PENDING",
+      "paper_only": true
+    },
+    {
+      "game": 28,
+      "game_id": "401874427",
+      "batch": "E",
+      "ct": "Dec 30  10:30 AM",
+      "operational_kickoff_utc": "2026-12-30T16:30:00+00:00",
+      "names": [
+        "Louisville",
+        "Auburn"
+      ],
+      "site": "Gator Bowl, EverBank Stadium, Jacksonville, FL",
+      "teams": [
+        [
+          "LOU",
+          "o53.5 -110",
+          "+7.5 -114",
+          "+230",
+          "o49.5 -110"
+        ],
+        [
+          "AUB",
+          "-1.5 -115",
+          "-7 -115",
+          "-270",
+          "u49.5 -108"
+        ]
+      ],
+      "pick": "Louisville",
+      "price": 230,
+      "p": 0.5860532847423872,
+      "be": 0.30303030303030304,
+      "score": [
+        29.430082120666892,
+        26.999137021008426
+      ],
+      "page": 18,
+      "official": "PENDING",
+      "paper_only": true
+    },
+    {
+      "game": 29,
+      "game_id": "401874428",
+      "batch": "E",
+      "ct": "Dec 30  2:00 PM",
+      "operational_kickoff_utc": "2026-12-30T20:00:00+00:00",
+      "names": [
+        "Penn State",
+        "Kentucky"
+      ],
+      "site": "Music City Bowl, Nissan Stadium, Nashville, TN",
+      "teams": [
+        [
+          "PSU",
+          "o46.5 -112",
+          "+3 -118",
+          "+128",
+          "o46.5 -108"
+        ],
+        [
+          "UK",
+          "-2.5 -122",
+          "-2.5 -120",
+          "-147",
+          "u46.5 -110"
+        ]
+      ],
+      "pick": "Penn State",
+      "price": 128,
+      "p": 0.5176158377163083,
+      "be": 0.43859649122807015,
+      "score": [
+        24.73097987720527,
+        25.12995089859688
+      ],
+      "page": 18,
+      "official": "PENDING",
+      "paper_only": true
+    },
+    {
+      "game": 30,
+      "game_id": "401874429",
+      "batch": "F",
+      "ct": "Dec 31  11:00 AM",
+      "operational_kickoff_utc": "2026-12-31T17:00:00+00:00",
+      "names": [
+        "Florida",
+        "Nebraska"
+      ],
+      "site": "ReliaQuest Bowl, Raymond James Stadium, Tampa, FL",
+      "teams": [
+        [
+          "FLA",
+          "o46.5 -110",
+          "-2.5 -118",
+          "-142",
+          "o46.5 -118"
+        ],
+        [
+          "NEB",
+          "+2.5 +100",
+          "+3 -115",
+          "+122",
+          "u47.5 -114"
+        ]
+      ],
+      "pick": "Nebraska",
+      "price": 122,
+      "p": 0.5827508733754415,
+      "be": 0.4504504504504505,
+      "score": [
+        22.583073448891426,
+        28.225808359151834
+      ],
+      "page": 18,
+      "official": "PENDING",
+      "paper_only": true
+    },
+    {
+      "game": 31,
+      "game_id": "401874396",
+      "batch": "F",
+      "ct": "Dec 31  1:00 PM",
+      "operational_kickoff_utc": "2026-12-31T19:00:00+00:00",
+      "names": [
+        "SMU",
+        "UCLA"
+      ],
+      "site": "Sun Bowl, Sun Bowl, El Paso, TX",
+      "teams": [
+        [
+          "SMU",
+          "o50.5 -105",
+          "+4.5 -105",
+          "+168",
+          "o48.5 -110"
+        ],
+        [
+          "UCLA",
+          "-4.5 -110",
+          "-4.5 -110",
+          "-198",
+          "u49.5 -114"
+        ]
+      ],
+      "pick": "UCLA",
+      "price": -198,
+      "p": 0.5799947283804592,
+      "be": 0.6644295302013422,
+      "score": [
+        24.04486778711743,
+        29.323544364048754
+      ],
+      "page": 18,
+      "official": "PENDING",
+      "paper_only": true
+    },
+    {
+      "game": 32,
+      "game_id": "401874430",
+      "batch": "F",
+      "ct": "Dec 31  2:45 PM",
+      "operational_kickoff_utc": "2026-12-31T20:45:00+00:00",
+      "names": [
+        "USC",
+        "Ole Miss"
+      ],
+      "site": "Las Vegas Bowl, Allegiant Stadium, Paradise, NV",
+      "teams": [
+        [
+          "USC",
+          "o57.5 -110",
+          "-1.5 -108",
+          "-118",
+          "o60.5 -111"
+        ],
+        [
+          "MISS",
+          "+2.5 -110",
+          "+1.5 -110",
+          "-102",
+          "u60.5 -105"
+        ]
+      ],
+      "pick": "Ole Miss",
+      "price": -102,
+      "p": 0.5038694957026904,
+      "be": 0.504950495049505,
+      "score": [
+        26.879929325760205,
+        28.98404362280554
+      ],
+      "page": 18,
+      "official": "PENDING",
+      "paper_only": true
+    },
+    {
+      "game": 33,
+      "game_id": "401874431",
+      "batch": "F",
+      "ct": "Dec 31  6:30 PM",
+      "operational_kickoff_utc": "2027-01-01T00:30:00+00:00",
+      "names": [
+        "Baylor",
+        "Missouri"
+      ],
+      "site": "Texas Bowl, Reliant Stadium, Houston, TX",
+      "teams": [
+        [
+          "BAY",
+          "o45.5 -110",
+          "+3 -108",
+          "+130",
+          "o41.5 -110"
+        ],
+        [
+          "MIZZ",
+          "-7.5 -115",
+          "-2.5 -120",
+          "-150",
+          "u41.5 -108"
+        ]
+      ],
+      "pick": "Baylor",
+      "price": 130,
+      "p": 0.5388039731927791,
+      "be": 0.4347826086956522,
+      "score": [
+        25.67016627662275,
+        25.99000398922427
+      ],
+      "page": 18,
+      "official": "PENDING",
+      "paper_only": true
+    },
+    {
+      "game": 34,
+      "game_id": "401874432",
+      "batch": "F",
+      "ct": "Jan 2  11:00 AM",
+      "operational_kickoff_utc": "2027-01-02T17:00:00+00:00",
+      "names": [
+        "Oklahoma",
+        "Wisconsin"
+      ],
+      "site": "Citrus Bowl, Camping World Stadium, Orlando, FL",
+      "teams": [
+        [
+          "OKLA",
+          "o36.5 -110",
+          "-3.5 -115",
+          "-188",
+          "o37.5 -110"
+        ],
+        [
+          "WISC",
+          "+5.5 -110",
+          "+4 -108",
+          "+164",
+          "u37.5 -108"
+        ]
+      ],
+      "pick": "Wisconsin",
+      "price": 164,
+      "p": 0.5815270571235162,
+      "be": 0.37878787878787884,
+      "score": [
+        18.350491611738743,
+        24.144185085953534
+      ],
+      "page": 18,
+      "official": "PENDING",
+      "paper_only": true
+    },
+    {
+      "game": 35,
+      "game_id": "401874433",
+      "batch": "F",
+      "ct": "Jan 2  2:30 PM",
+      "operational_kickoff_utc": "2027-01-02T20:30:00+00:00",
+      "names": [
+        "Memphis",
+        "Louisiana Tech"
+      ],
+      "site": "First Responder Bowl, Gerald J. Ford Stadium, Dallas, TX",
+      "teams": [
+        [
+          "MEM",
+          "o58.5 -110",
+          "-7 -105",
+          "-270",
+          "o55.5 -108"
+        ],
+        [
+          "LT",
+          "-3.5 -110",
+          "+7.5 -115",
+          "+230",
+          "u55.5 -108"
+        ]
+      ],
+      "pick": "Memphis",
+      "price": -270,
+      "p": 0.5258171880519107,
+      "be": 0.7297297297297298,
+      "score": [
+        29.363343809934047,
+        29.490476609658874
+      ],
+      "page": 18,
+      "official": "PENDING",
+      "paper_only": true
+    },
+    {
+      "game": 36,
+      "game_id": "401923399",
+      "batch": "F",
+      "ct": "Jan 2  3:30 PM",
+      "operational_kickoff_utc": "2027-01-02T21:30:00+00:00",
+      "names": [
+        "Ohio",
+        "North Dakota State"
+      ],
+      "site": "Arizona Bowl, Casino Del Sol Stadium, Tucson, AZ",
+      "teams": [
+        [
+          "OHIO",
+          "o43.5 -110",
+          "+10.5 -115",
+          "+310",
+          "o44.5 -110"
+        ],
+        [
+          "NDST",
+          "-10.5 -110",
+          "-10 -108",
+          "-385",
+          "u44.5 -108"
+        ]
+      ],
+      "pick": "North Dakota State",
+      "price": -385,
+      "p": 0.6169045959551184,
+      "be": 0.7938144329896907,
+      "score": [
+        21.279018396963238,
+        27.62009245340527
+      ],
+      "page": 18,
+      "official": "PENDING",
+      "paper_only": true
+    },
+    {
+      "game": 37,
+      "game_id": "401874395",
+      "batch": "F",
+      "ct": "Jan 2  6:30 PM",
+      "operational_kickoff_utc": "2027-01-03T00:30:00+00:00",
+      "names": [
+        "Iowa State",
+        "LSU"
+      ],
+      "site": "Liberty Bowl, Simmons Bank Liberty Stadium, Memphis, TN",
+      "teams": [
+        [
+          "ISU",
+          "o51.5 -104",
+          "+6.5 -104",
+          "+200",
+          "o51.5 -115"
+        ],
+        [
+          "LSU",
+          "-6.5 -110",
+          "-6.5 -112",
+          "-244",
+          "u52.5 -116"
+        ]
+      ],
+      "pick": "LSU",
+      "price": -244,
+      "p": 0.7570084975991409,
+      "be": 0.7093023255813954,
+      "score": [
+        20.822886350177292,
+        33.527092378749174
+      ],
+      "page": 18,
+      "official": "PENDING",
+      "paper_only": true
+    }
+  ]
+}
