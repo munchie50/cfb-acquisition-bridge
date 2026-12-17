@@ -45,3 +45,51 @@ class EveningReplay(unittest.TestCase):
             group = research.inspect_source("https://www.cbssports.com/", pair, True)
         self.packet["groups"].append(group)
         self.assertEqual(36, len(availability_gaps(self.packet)))
+
+    def test_monitor_keeps_context_and_rejects_other_schools(self):
+        url = "https://www.cbssports.com/"
+        cases = [(("Cincinnati","Alabama"), b"Cincinnati kickoff is Friday. South Alabama quarterback will miss the next game."),
+                 (("Boise State","Texas"), b"Boise State kickoff is Friday. North Texas quarterback will miss the next game."),
+                 (("Iowa","Tennessee"), b"Tennessee plays Iowa. Iowa tickets available online starting Tuesday.")]
+        for pair, body in cases:
+            with patch.object(research, "fetch", return_value=body):
+                for evening in (True,False):
+                    with self.assertRaises(ValueError):
+                        research.inspect_source(url, pair, evening, not evening)
+        body = b"Iowa will face Tennessee with wind reaching twenty miles per hour."
+        with patch.object(research, "fetch", return_value=body):
+            self.assertTrue(research.inspect_source(url, ("Iowa","Tennessee"), monitor=True)["observations"])
+            with self.assertRaises(ValueError):
+                research.inspect_source(url, ("Iowa","Tennessee"), evening=True)
+
+    def test_monitor_replay(self):
+        from http.client import IncompleteRead
+        import os
+        # Use the historical index and snapshot, never a later week's pointers.
+        run = "CFB_MARKET_MONITOR_OFFLINE_REPLAY"
+        receipt = Path("evidence/run_receipts") / (run+"_RUN_STARTED.json")
+        original = Path.read_text
+        def read(path, *args, **kwargs):
+            if path == receipt:
+                return json.dumps(dict(role="MARKET_MONITOR", run=run))
+            return original(path,*args,**kwargs)
+        clock = self.clock
+        class Frozen(datetime):
+            @classmethod
+            def now(cls,tz=None):
+                return clock
+        def offline(url,*args):
+            if "actionnetwork" in url:
+                raise IncompleteRead(b"")
+            return b""
+        with patch.dict(os.environ, GITHUB_SHA=self.packet["startup"]["commit"]), \
+             patch.object(Path,"read_text",read), patch.object(research,"datetime",Frozen), \
+             patch.object(research,"latest_index",return_value=Path(self.packet["index"]["path"])), \
+             patch.object(research,"fetch",side_effect=offline):
+            packet = research.collect(receipt,None)
+        self.assertFalse(packet["groups"])
+        requests = [(row["url"], frozenset(row["teams"])) for row in packet["gaps"] if "url" in row]
+        self.assertEqual(len(requests),len(set(requests)))
+        self.assertEqual(37,len({pair for url,pair in requests if "/gametracker/preview/" in url}))
+        self.assertTrue(any("IncompleteRead" in g["error"] for g in packet["gaps"]))
+        self.assertEqual(6,len({pair for url,pair in requests if research.urlparse(url).hostname in research.EVENING_HOSTS}))

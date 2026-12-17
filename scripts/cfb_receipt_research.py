@@ -1,4 +1,5 @@
 """Read live fixture evidence on the receipt event, independently of the scheduled chat."""
+from http.client import HTTPException
 import hashlib
 import json
 import os
@@ -53,15 +54,16 @@ def fetch(url, evening=False):
         return data
 
 
-def inspect_source(url, teams, evening=False):
-    data = fetch(url, evening)
+def inspect_source(url, teams, evening=False, monitor=False):
+    scoped_source = evening or monitor
+    data = fetch(url, scoped_source)
     root = html.fromstring(data)
     for node in root.xpath("//script|//style|//nav|//header|//footer"):
         node.drop_tree()
     body = " ".join(root.text_content().split())
     body = re.sub(r"\bKennesaw St\.?(?![a-z])","Kennesaw State",body)
     matches = [team for team in teams if re.search(r"\b"+re.escape(team)+r"\b", body, re.I)]
-    if evening:
+    if scoped_source:
         matches = [team for team in teams if team_mentioned(team, body)]
     if len(matches) < 2:
         raise ValueError("Fixture opponents not both identifiable on source page")
@@ -69,18 +71,18 @@ def inspect_source(url, teams, evening=False):
     # Some school notes are a single div with br-delimited paragraphs.
     title = " ".join(root.xpath("//title/text()")).lower()
     fixture_page = all(t.lower() in title for t in teams)
-    if evening:
+    if scoped_source:
         fixture_page = all(team_mentioned(t, title) for t in teams)
     for node in root.xpath("//br"):
         node.tail = "\n" + (node.tail or "")
     for node in root.xpath("//article|//main|//*[@itemprop='articleBody']") or [root]:
         for part in re.split(r"[\r\n•]+|(?<=[.!?])\s+", node.text_content()):
             line = " ".join(part.split())
-            if not 30 <= len(line) <= 950 or not (TERMS.search(line) or (evening and PERSONNEL.search(line))):
+            if not 30 <= len(line) <= 950 or not (TERMS.search(line) or (scoped_source and PERSONNEL.search(line))):
                 continue
             if not fixture_page and not any(re.search(r"\b"+re.escape(t)+r"\b",line,re.I) for t in matches):
                 continue
-            if evening and not fixture_page and not any(team_mentioned(t, line) for t in teams):
+            if scoped_source and not fixture_page and not any(team_mentioned(t, line) for t in teams):
                 continue
             if line[:230] not in evidence:
                 evidence.append(line[:230])
@@ -90,13 +92,13 @@ def inspect_source(url, teams, evening=False):
         evidence = [line for line in evidence if PERSONNEL.search(line)]
     evidence = evidence[:8]
     if urlparse(url).hostname=="www.actionnetwork.com":
-        if evening:
+        if scoped_source:
             evidence = []  # multi-game tracker needs a matchup-specific section
         for heading in root.xpath("//h2|//h3"):
             title=" ".join(heading.text_content().split())
             if not all(team in title or team.replace(" State"," St") in title for team in teams):
                 continue
-            if evening and not all(team_mentioned(t, title) for t in teams):
+            if scoped_source and not all(team_mentioned(t, title) for t in teams):
                 continue
             subsection=""
             scoped=[]
@@ -111,7 +113,7 @@ def inspect_source(url, teams, evening=False):
             if scoped:
                 evidence=scoped[:8]
                 break
-    for team in (() if evening else teams):
+    for team in (() if scoped_source else teams):
         alias=team.replace(" State"," St")
         statement=re.search(re.escape(alias)+r"(?:ate)? has no reported injuries at this time",body,re.I)
         if statement:
@@ -127,7 +129,7 @@ def inspect_source(url, teams, evening=False):
 # Recheck reviewed links only. An old finding is never a current observation.
 EVENING_HOSTS = frozenset(("sports.yahoo.com", "www.deseret.com", "www.thedailyhoosier.com",
                            "kickoffstatus.com", "www.reuters.com"))
-PERSONNEL = re.compile(r"\binjur|quarterback|\bQB\b|opt[ -]?out|portal|availab|ruled out|"
+PERSONNEL = re.compile(r"\binjur|quarterback|\bQB\b|opt[ -]?out|portal|unavailable|availability report|ruled out|"
                        r"will (?:miss|start)|inactive|suspension|eligib|starter|offensive line|"
                        r"coaching change|interim coach|questionable|doubtful|did not travel", re.I)
 
@@ -149,8 +151,11 @@ def evening_links(bowl, clock):
             data["collection"]["capture"] != end["outputs"]["source"]["blob"]):
         raise ValueError("Monitor companion or capture mismatch")
     links = []
+    source_ref = binding(source)
     for item in data.get("groups", []):
         url = item.get("url", "")
+        if not isinstance(url, str) or "/gametracker/preview/" in url:
+            continue
         parsed = urlparse(url)
         if parsed.scheme != "https" or parsed.netloc not in HOSTS | EVENING_HOSTS:
             continue
@@ -159,7 +164,7 @@ def evening_links(bowl, clock):
         except (KeyError, ValueError, TypeError):
             continue
         if 0 <= age <= 86400:
-            links.append((url, str(item.get("findings", "")), binding(source)))
+            links.append((url, str(item.get("findings", "")), source_ref))
     return links
 
 
@@ -168,7 +173,12 @@ def team_mentioned(team, text):
     suffix = {"Texas": r"(?!\s+(?:Tech|State|A&M))", "Iowa": r"(?!\s+State)",
               "Ohio": r"(?!\s+State)", "Oregon": r"(?!\s+State)",
               "Indiana": r"(?!\s+State)"}.get(team, "")
-    return re.search(r"\b"+re.escape(team)+r"\b"+suffix, text, re.I)
+    prefix = {"Texas": r"(?<!North )", "Alabama": r"(?<!South )",
+              "Tennessee": r"(?<!Middle )", "Virginia": r"(?<!West )"}.get(team, "")
+    suffix += {"Florida": r"(?!\s+Atlantic)", "Oklahoma": r"(?!\s+State)",
+               "Arizona": r"(?!\s+State)", "Virginia": r"(?!\s+Tech)",
+               "Miami": r"(?!\s*\(?OH\b|\s+Ohio\b)", "Louisiana": r"(?!\s+Tech)"}.get(team, "")
+    return re.search(prefix+r"\b"+re.escape(team)+suffix+r"(?!\w)", " ".join(text.split()), re.I)
 
 
 def evening_work(fixtures, bowl, clock, gaps):
@@ -186,9 +196,13 @@ def evening_work(fixtures, bowl, clock, gaps):
         if re.fullmatch(r"NCAAF_\d{8}_[A-Z0-9]+@[A-Z0-9]+", code):
             yield ("https://www.cbssports.com/college-football/gametracker/preview/"
                    + code.replace("@", "%40") + "/", pair, None)
-        for url, note, ref in links:
+        seen = set()
+        for url, note, ref in reversed(links):
+            if url in seen or len(seen) >= 4:
+                continue
             hint = (url + " " + note).replace("-", " ")
             if any(team_mentioned(team, hint) for team in pair):
+                seen.add(url)
                 yield url, pair, ref
 
 
@@ -225,15 +239,16 @@ def collect(receipt, capture):
     def urls_of(path):
         return list(dict.fromkeys(re.findall(r"https://[^\s)>]+", path.read_text())))
     evening = role == "EVENING_AVAILABILITY" and profile.name == "WEEK16"
+    monitor = role == "MARKET_MONITOR" and profile.name == "WEEK16"
     origins = {}
     def inspect(args):
         url, pair = args
         try:
-            finding = inspect_source(url, pair, evening)
+            finding = inspect_source(url, pair, evening, monitor)
             if args in origins:
                 finding["research_source"] = origins[args]
             return True, finding
-        except (ValueError, OSError, etree.ParserError, etree.XMLSyntaxError) as exc:
+        except (ValueError, OSError, HTTPException, etree.ParserError, etree.XMLSyntaxError) as exc:
             return False, dict(url=url, teams=pair, observed_at=now(), error=str(exc))
     work = []
     for fixture in fixtures:
@@ -277,7 +292,7 @@ def collect(receipt, capture):
             for url in dict.fromkeys(bowl_urls):
                 if urlparse(url).hostname in HOSTS:
                     work.append((url,pair))
-    if evening:
+    if evening or monitor:
         active = {frozenset((r["away_team"], r["home_team"])) for r in fixtures
                   if datetime.fromisoformat(r["operational_kickoff_utc"]) > clock}
         work = [(url, pair) for url, pair in work if frozenset(pair) in active]
