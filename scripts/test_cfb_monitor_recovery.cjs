@@ -89,6 +89,82 @@ async function main(){
   const target=receipts+r.run+"_PUBLICATION_REQUEST.json";
   assert.deepEqual(JSON.parse(store.get(target)).decision_rows,x.decision_rows);
   const count=store.size;assert.equal((await run(1,"resume")).state,"CHECK_ACTIONS");assert.equal(store.size,count);
+  // An actual changed-price rejection is different from a failed collection or a pending job.
+  const first=store.get(target), rejected=createId(target), priorReceipt=JSON.parse(first);
+  const draft={...x,head:rejected,attempt:1,run:41,capture:"updated test prices",capture_blob:sha("updated test prices")};
+  let pending=false, changed=false, other=false;
+  const mockRetry=async(step,judgment)=>{
+    const t=mock(0), key="mcp__codex_apps__github_", fetch=t[key+"fetch"], file=t[key+"fetch_file"];
+    t[key+"fetch"]=async args=>{
+      const url=new URL(args.url);
+      if(url.searchParams.has("path"))return fetch(args);
+      if(url.searchParams.get("head_sha")&&url.searchParams.get("head_sha")!==rejected)return fetch(args);
+      const jobs=["collect","publish-reviewed"].map((name,id)=>({name,id,head_sha:rejected,run_attempt:1,conclusion:id?"failure":"success"}));
+      const flow={id:41,path:".github/workflows/cfb_monitor_collection.yml",head_sha:rejected,event:"push",status:pending?"in_progress":"completed",run_attempt:1,conclusion:"failure"};
+      return {structuredContent:{content:JSON.stringify(url.pathname.endsWith("/jobs")?{jobs}:{workflow_runs:[flow]})}};
+    };
+    t[key+"fetch_workflow_job_logs"]=async({job_id})=>({structuredContent:{content:job_id?
+      (other?"ValueError: Authority advanced":"ValueError: CBS offers changed after review; inspect the new artifact before resubmitting"):
+      x.source+" CFB_REVIEW_INPUT="+JSON.stringify(draft)}});
+    t[key+"fetch_file"]=async args=>{
+      const b=[packet.index,packet.market,packet.decision,packet.evening].find(v=>v.path===args.path);
+      return b?{structuredContent:{sha:changed?"moved":b.blob}}:file(args);
+    };
+    return loadController()(t,step,r,judgment);
+  };
+  pending=true;assert.equal((await mockRetry("resume")).state,"CHECK_ACTIONS");pending=false;
+  other=true;assert.equal((await mockRetry("resume")).state,"CHECK_ACTIONS");other=false;
+  draft.attempt=2;await assert.rejects(mockRetry("resume"),/Unrelated price/);draft.attempt=1;
+  changed=true;await assert.rejects(mockRetry("resume"),/Changed authority/);changed=false;
+  const source=draft.source;draft.source=new Date(Date.now()-901000).toISOString();
+  await assert.rejects(mockRetry("resume"),/expired/);draft.source=source;
+  const update=await mockRetry("resume");
+  assert.equal(update.state,"REPRICE");assert.equal(update.quotes,draft.capture);
+  assert.equal(update.previousRequest,sha(first));
+  await assert.rejects(mockRetry("submit",a),/Fresh price/);
+  const revised={...a,capture:update.capture,previousRequest:update.previousRequest,reconciliation:"Reviewed changed spread"};
+  await assert.rejects(mockRetry("submit",revised),/Reassess/);
+  assert.equal(store.size,count);
+  revised.card+=" Revised limit";revised.reasoning+=" Revised spread";
+  crash="_REVIEW_2.md";await assert.rejects(mockRetry("submit",revised),/session lost/);
+  const sent=await mockRetry("resume");
+  assert.equal(sent.state,"VERIFY");
+  assert.equal(sent.request.path,receipts+r.run+"_PUBLICATION_REQUEST_2.json");
+  assert.equal(sent.request_commit,createId(sent.request.path));assert.equal(store.get(target),first);
+  const next=JSON.parse(store.get(sent.request.path));
+  assert.deepEqual(next.decision_rows,priorReceipt.decision_rows);assert.equal(next.capture_blob,draft.capture_blob);
+  assert(store.get(next.review.path).includes(revised.reconciliation));
+  assert(store.get(next.companion.path).includes(revised.card));
+  const n=store.size;assert.equal((await mockRetry("resume")).state,"CHECK_ACTIONS");assert.equal(store.size,n);
+  console.log("PASS explicit reprice, authority, expiry, immutable numbered retry, partial recovery and duplicate prevention");
+  // Follow the new request through independently read mock outputs. Never give this scheduled credit.
+  const put=(path,value)=>{store.set(path,value);return {path,blob:sha(value)}};
+  const outputs={review:next.review,companion:next.companion,market:packet.market,decision:packet.decision,
+    source:put("test/capture",draft.capture),handoff:put("test/handoff",r.run)};
+  outputs.sheet=put("test/sheet",outputs.market.blob+" "+outputs.decision.blob);
+  const pointers=[{...outputs.sheet,purpose:"CURRENT_HOT_SHEET"},{...outputs.companion,purpose:"CURRENT_BOWL_COMPANION"}];
+  outputs.index=put("test/index","\x60\x60\x60cfb-frontier-json\n"+JSON.stringify({pointers})+"\n\x60\x60\x60");
+  const publication={run:r.run,outputs,request:{path:sent.request.path,blob:sent.request.blob},collection:{run_id:42,head:sent.request_commit}};
+  put(receipts+r.run+"_PUBLICATION.json",JSON.stringify(publication));
+  put(receipts+r.run+"_RUN_CLOSURE.json",JSON.stringify({run:r.run,role:r.role,classification:"RUN_PASS",gaps:[],outputs,audit:{run:42,status:"success",head:"mock"}}));
+  // Run the actual saved startup block. The slot is already delivered, so no new writes.
+  const prompt=json("evidence/scheduler_qa/20261215_recovery/dec17_monitor_repair.json").candidate_prompt;
+  const block=prompt.split(/^\/\/ @exec:.*\r?\n/m)[1].split("// END_EXEC")[0];
+  const live=mock(0),AsyncFunction=Object.getPrototypeOf(async function(){}).constructor;
+  live.mcp__codex_apps__github_fetch_blob=async({blob_sha})=>{
+    assert.equal(blob_sha,sha(code));return {structuredContent:{content:code}};
+  };
+  const replay=async()=>{
+    let event;
+    await new AsyncFunction("tools","ALL_TOOLS","store","text",block)(live,[],()=>{},out=>event=out);
+    return event;
+  };
+  const before=store.size,restored=await replay();assert.equal(store.size,before);
+  assert.equal(restored.state,"RUN_PASS");assert.equal(restored.links.length,2);
+  assert(restored.card.includes("Revised limit"));
+  store.set(next.companion.path,"tampered");
+  await assert.rejects(replay(),/Binding mismatch/);
+  console.log("PASS installed-format Monitor block, numbered delivery, both readers, altered card rejection");
   const manualReceipt={...req.startup,run:manual,commit:"retained"};
   for(const style of [0,1,2]){
     const v=await run(style,"resume",manualReceipt);assert.equal(v.state,"RUN_PASS");assert.equal(v.workflow,49666852545);assert.equal(v.card,read(req.companion.path));assert.equal(v.links.length,2);

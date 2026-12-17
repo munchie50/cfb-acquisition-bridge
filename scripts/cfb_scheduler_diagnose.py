@@ -7,6 +7,8 @@ Input: {"runs":[{"id":"...","task":"...","status":"no_update",
 "startup_marker":false,"connector_attempt":null,"publication":false,
 "closure":false}]}.
 Unknown evidence must be null or omitted, NEVER guessed false.
+Use closure=true only for an independently verified successful terminal.
+When reading a receipt, also pass its classification as closure_classification.
 """
 import json
 import sys
@@ -18,7 +20,7 @@ LAYERS = [
     ("startup_marker", "Producer startup marker independently verified"),
     ("connector_attempt", "First connector call attempted"),
     ("publication", "Governed publication independently verified"),
-    ("closure", "Terminal receipt independently verified"),
+    ("closure", "Successful terminal independently verified"),
 ]
 
 def elapsed(run):
@@ -35,10 +37,19 @@ def assess(run):
     observed["conversation"] = True if run.get("chat_ref") else (False if "chat_ref" in run else None)
     for key, _ in LAYERS[2:]:
         observed[key] = run.get(key)
+    if "closure_classification" in run and run["closure_classification"] != "RUN_PASS":
+        observed["closure"] = None if run["closure_classification"] is None else False
     verified = [key for key, _ in LAYERS if observed[key] is True]
     first_unknown = next((key for key, _ in LAYERS if observed[key] is not True), None)
-    contradiction = any(observed[key] is True and any(observed[earlier] is False for earlier, _ in LAYERS[:i])
-                        for i, (key, _) in enumerate(LAYERS))
+    # The Monitor fetches its controller before writing startup. Other producers
+    # can record startup first. Preserve both observations without inferring order.
+    contradiction = any(
+        observed[key] is True and observed[earlier] is False
+        for i, (key, _) in enumerate(LAYERS)
+        for earlier, _ in LAYERS[:i]
+        if (earlier, key) != ("startup_marker", "connector_attempt")
+    )
+    delivered = observed["publication"] is True and observed["closure"] is True
     return {
         "id": run.get("id"), "task": run.get("task"), "status": status,
         "duration_seconds": elapsed(run),
@@ -47,12 +58,13 @@ def assess(run):
         "classification": ("EVIDENCE_CONFLICT" if contradiction else
             "NO_INVOCATION_EVIDENCE" if not observed["invocation"] else
             "PRE_PRODUCER_STARTUP_UNPROVEN" if observed["startup_marker"] is not True else
-            "PRODUCER_STARTED_CLOSURE_UNPROVEN" if observed["closure"] is not True else
+            "PRODUCER_STARTED_CLOSURE_UNPROVEN" if not delivered else
             "CLOSURE_VERIFIED"),
         "next_test": ("Reconcile contradictory source records before mutation" if contradiction else
             "Obtain scheduler invocation/worker creation logs" if observed["conversation"] is not True else
+            "Check active invocation lookup, startup write and readback" if observed["startup_marker"] is not True and observed["connector_attempt"] is True else
             "Check first producer write/readback and connector access logs" if observed["startup_marker"] is not True else
-            "Inspect first missing governed stage and its error/receipt" if observed["closure"] is not True else
+            "Inspect first missing governed stage and its error/receipt" if not delivered else
             "Compare accepted publication and scheduler terminal status"),
     }
 
