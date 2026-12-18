@@ -1,0 +1,1085 @@
+{
+  "run": "CFB_EVENING_AVAILABILITY_20261217_1930CT_MANUAL_CONTINUATION",
+  "role": "EVENING_AVAILABILITY",
+  "owner": "MARKET_MONITOR",
+  "as_of": "2026-12-18T01:44:33.409Z",
+  "next_monitor_ct": "2026-12-18T07:00:00-06:00",
+  "summary": "37 assigned games screened. 31 dated gaps supplemented. Trip B remains closed. For Dec 18 check Oregon State QB rotation and LT, UNLV edge and QB, Toledo replacement and Jacksonville State QB changes. All 11 Trip C market sets unchanged. Refresh before use.",
+  "startup": {
+    "path": "evidence/run_receipts/CFB_EVENING_AVAILABILITY_20261217_1930CT_MANUAL_CONTINUATION_RUN_STARTED.json",
+    "blob": "1b9b9ebad3b092431435cc22f7b2087b524af702",
+    "commit": {
+      "commit_sha": "bcbcdc55aa11afa19364d1f90e8919952c20f9b4"
+    }
+  },
+  "inputs": [
+    {
+      "path": "evidence/CFB_ENGINE_CURRENT_RECOVERY_INDEX_v1_342.md",
+      "blob": "d6d65df94440900b69a8a7766f59402f08f1e955"
+    },
+    {
+      "path": "evidence/operational/bowls_2026/TRIP_C_20261217_AVAILABILITY.json",
+      "blob": "43c03ad837314022ea2fd87a91a9ed1f8cff3719"
+    },
+    {
+      "path": "evidence/operational/CFB_MARKET_MONITOR_20261217T230408Z_MANUAL_SCREEN.json",
+      "blob": "f7deb50cf2a73a2e749dc13a4cebe8b0c540222a"
+    },
+    {
+      "path": "evidence/operational/CFB_EVENING_AVAILABILITY_20261217_1930CT_REVIEWED_AVAILABILITY_HANDOFF.json",
+      "blob": "9ef6fc30d9f2c428ce9b0391bb47ae524b3a9768"
+    },
+    {
+      "path": "evidence/operational/CFB_EVENING_AVAILABILITY_20261217_1930CT_WORKER_SOURCE.json",
+      "blob": "280a5c1bc94229b8a25106520fcf51bcab4c9bd6"
+    },
+    {
+      "path": "evidence/run_receipts/CFB_EVENING_AVAILABILITY_20261217_1930CT_RUN_CLOSURE.json",
+      "blob": "61a331dbf74113fe5e07a60356c753cd094589af"
+    }
+  ],
+  "qualified_collection": {
+    "attempt": 1,
+    "capture": "c4f43300286fdf41c3115517c0e0ce918b4793bc",
+    "head": "edde7402cd6ac6857b46dc8b9e849980845d4309",
+    "recovered_by": "2026-12-18T01:34:24.533221+00:00",
+    "run": 50202169213
+  },
+  "deadline_collisions": [
+    {
+      "deadline": "2026-12-17T19:00:00Z",
+      "game": "401874405"
+    },
+    {
+      "deadline": "2026-12-17T19:00:00Z",
+      "game": "401874406"
+    },
+    {
+      "deadline": "2026-12-17T19:00:00Z",
+      "game": "401874295"
+    },
+    {
+      "deadline": "2026-12-17T19:00:00Z",
+      "game": "401874296"
+    },
+    {
+      "deadline": "2026-12-17T19:00:00Z",
+      "game": "401874297"
+    },
+    {
+      "deadline": "2026-12-17T19:00:00Z",
+      "game": "401874298"
+    }
+  ],
+  "policy": "Manual follow-up only. Preserve original incomplete run, six expired PASS decisions and Monitor publication authority. No execution. Recheck unconfirmed reports. Portal flags alone do not establish absence.",
+  "independent_trip_B": {
+    "card": "Trip_B_Windows.pdf Dec 17 17:14 CT",
+    "snapshot": "CBS mixed books Dec 17 19:34 CT. Refresh within 15 min or immediately on changes. No kiosk verification.",
+    "singles": [
+      "Cincinnati +16.5 preferred, minimum +16",
+      "BYU +1.5 minimum preferred over ML. Choose one",
+      "Boca Under 69.5 secondary, minimum 68.5"
+    ],
+    "hold": [
+      "Iowa +4 needs +4.5",
+      "Boise +18.5 needs +20",
+      "Cincinnati over 54.5 exceeds 52.5",
+      "BYU over 43.5 and Iowa over 36.5 at limits, deprioritize on personnel",
+      "Texas Tech all markets"
+    ],
+    "parlays": "A passes number check at CIN +16.5 and BYU +1.5. B C D H fail Iowa. E F G require future roster checks. No combined quote."
+  },
+  "market_comparison": "From 17:04 CT publication input to 19:34 CT capture. Six markets per game. Arrays contain line and price or ML price. Changes only. No venue assumption.",
+  "personnel_source": {
+    "url": "https://www.theozarkedge.com/cfb/opt-outs/",
+    "updated": "2026-12-17",
+    "scope": "Each game matched to both team sections on dated tracker. Secondary leads only unless supported by explicit team records. Additional sources per row. Later games need game-week checks."
+  },
+  "weather_scope": "City forecast at local kickoff hour for B and C, requested by date. Preliminary only. Wind and stadium conditions unverified. Later rounds deferred.",
+  "rows": [
+    {
+      "game_id": "401874405",
+      "teams": [
+        "UConn",
+        "Florida Atlantic"
+      ],
+      "batch": "B",
+      "kickoff": "2026-12-18T16:00:00+00:00",
+      "checked": 6,
+      "changes": [
+        {
+          "side": "away_ml",
+          "old": [
+            -122
+          ],
+          "now": [
+            -125
+          ]
+        }
+      ],
+      "weather": {
+        "location": "Boca Raton FL",
+        "requested_date": "2026-12-18",
+        "local_hour": "11:00 AM: Showers, 75°F (24°C)",
+        "source": "【turn544986132forecast0】 Weather for Boca Raton, Palm Beach County, United States:"
+      },
+      "status": "manual_gap_review",
+      "personnel": "UConn LG Johnson missed finale. FAU shifts play calling to Vasey. Protection, turnover and pace risk cut both ways. Showers possible.",
+      "sources": [
+        "https://sports.yahoo.com/college-football/articles/2026-college-football-bowl-news-170047705.html"
+      ],
+      "tracker_sections": [
+        "L25",
+        "L37"
+      ]
+    },
+    {
+      "game_id": "401874406",
+      "teams": [
+        "Cincinnati",
+        "Alabama"
+      ],
+      "batch": "B",
+      "kickoff": "2026-12-18T19:30:00+00:00",
+      "checked": 6,
+      "changes": [
+        {
+          "side": "over",
+          "old": [
+            54.5,
+            -115
+          ],
+          "now": [
+            54.5,
+            -114
+          ]
+        }
+      ],
+      "weather": {
+        "location": "Tampa FL",
+        "requested_date": "2026-12-18",
+        "local_hour": "02:00 PM: Intermittent clouds, 69°F (20°C)",
+        "source": "【turn427923643forecast0】 Weather for Tampa, Hillsborough County, United States:"
+      },
+      "status": "recheck",
+      "personnel": "Alabama missing James and Sanders on OL. Cincinnati secondary still vulnerable. Prefer spread to upset.",
+      "sources": [
+        "https://sports.yahoo.com/college-football/articles/alabama-missing-starters-against-cincinnati-221830888.html",
+        "https://www.on3.com/teams/alabama-crimson-tide/news/alabama-will-be-without-10-12-starter-type-guys-in-gasparilla-bowl/"
+      ],
+      "tracker_sections": [
+        "L55",
+        "L62"
+      ]
+    },
+    {
+      "game_id": "401874295",
+      "teams": [
+        "Indiana",
+        "BYU"
+      ],
+      "batch": "B",
+      "kickoff": "2026-12-19T01:00:00+00:00",
+      "checked": 6,
+      "changes": [
+        {
+          "side": "away_spread",
+          "old": [
+            -1.5,
+            -105
+          ],
+          "now": [
+            -1,
+            -111
+          ]
+        },
+        {
+          "side": "home_ml",
+          "old": [
+            100
+          ],
+          "now": [
+            -102
+          ]
+        }
+      ],
+      "weather": {
+        "location": "Provo UT",
+        "requested_date": "2026-12-18",
+        "local_hour": "06:00 PM: Mostly cloudy, 39°F (4°C)",
+        "source": "【turn362420992forecast0】 Weather for Provo, Utah County, United States:"
+      },
+      "status": "recheck",
+      "personnel": "Martin reportedly healthy. Indiana QB recovery reduces the case for an outright BYU win. Prefer points.",
+      "sources": [
+        "https://indianasrnsportspage.com/the-indiana-srn-sportspage-thursday-december-17-2026/"
+      ],
+      "tracker_sections": [
+        "L86",
+        "L96"
+      ]
+    },
+    {
+      "game_id": "401874296",
+      "teams": [
+        "Iowa",
+        "Tennessee"
+      ],
+      "batch": "B",
+      "kickoff": "2026-12-19T17:00:00+00:00",
+      "checked": 6,
+      "changes": [],
+      "weather": {
+        "location": "Knoxville TN",
+        "requested_date": "2026-12-19",
+        "local_hour": "12:00 PM: Mostly sunny, 40°F (5°C)",
+        "source": "【turn556557542forecast0】 Weather for Knoxville, Knox County, United States:"
+      },
+      "status": "recheck",
+      "personnel": "Moulton and Brandon listed out, Tennessee short on OL and receiving options. Lower confidence in over.",
+      "sources": [
+        "https://staging-aws.sports.yahoo.com/college-football/articles/iowa-football-releases-initial-cfp-111534956.html"
+      ],
+      "tracker_sections": [
+        "L115",
+        "L127"
+      ]
+    },
+    {
+      "game_id": "401874297",
+      "teams": [
+        "Boise State",
+        "Texas"
+      ],
+      "batch": "B",
+      "kickoff": "2026-12-19T20:30:00+00:00",
+      "checked": 6,
+      "changes": [],
+      "weather": {
+        "location": "Austin TX",
+        "requested_date": "2026-12-19",
+        "local_hour": "02:00 PM: Sunny, 63°F (17°C)",
+        "source": "【turn472720827forecast0】 Weather for Austin, Travis County, United States:"
+      },
+      "status": "recheck",
+      "personnel": "Boise lists Rasmussen out. Protection risk against Texas remains.",
+      "sources": [
+        "https://broncosports.com/news/2026/12/16/college-football-playoff-round-one-availability-report"
+      ],
+      "tracker_sections": [
+        "L155",
+        "L169"
+      ]
+    },
+    {
+      "game_id": "401874298",
+      "teams": [
+        "Texas Tech",
+        "Miami"
+      ],
+      "batch": "B",
+      "kickoff": "2026-12-20T00:30:00+00:00",
+      "checked": 6,
+      "changes": [
+        {
+          "side": "over",
+          "old": [
+            62.5,
+            -105
+          ],
+          "now": [
+            61.5,
+            -115
+          ]
+        },
+        {
+          "side": "under",
+          "old": [
+            62.5,
+            -111
+          ],
+          "now": [
+            62.5,
+            -114
+          ]
+        }
+      ],
+      "weather": {
+        "location": "Miami Gardens FL",
+        "requested_date": "2026-12-19",
+        "local_hour": "07:00 PM: Mostly clear, 63°F (17°C)",
+        "source": "【turn584967057forecast0】 Weather for Miami Gardens, Miami-Dade County, United States:"
+      },
+      "status": "recheck",
+      "personnel": "Castellanos eligibility disputed. No clearance established. Avoid every market.",
+      "sources": [
+        "https://sports.yahoo.com/college-football/articles/texas-tech-football-thomas-castellanos-214802994.html"
+      ],
+      "tracker_sections": [
+        "L193",
+        "L213"
+      ]
+    },
+    {
+      "game_id": "401874407",
+      "teams": [
+        "App State",
+        "Middle Tennessee"
+      ],
+      "batch": "C",
+      "kickoff": "2026-12-21T16:00:00+00:00",
+      "checked": 6,
+      "changes": [],
+      "weather": {
+        "location": "Conway SC",
+        "requested_date": "2026-12-21",
+        "local_hour": "11:00 AM: Sunny, 52°F (11°C)",
+        "source": "【turn651187321forecast0】 Weather for Conway, Horry County, United States:"
+      },
+      "status": "manual_gap_review",
+      "personnel": "Middle Tennessee confirmed QB Roman Gagliano will sit out. Replacement unconfirmed. App State has long-running LT, RT and center changes plus WR Sam Pickett portal risk. Do not count pre-existing injuries twice. Recheck App QB, MTSU protection and staff at game week.",
+      "sources": [
+        "https://goblueraiders.com/news/2026/12/11/football-gagliano-to-enter-transfer-portal-will-not-play-in-myrtle-beach-bowl",
+        "https://sports.yahoo.com/college-football/articles/derek-mason-mtsu-football-turn-190224978.html",
+        "https://appstatesports.com/news/2026/12/6/football-app-state-to-face-middle-tennessee-in-myrtle-beach-bowl.aspx",
+        "https://www.actionnetwork.com/content/2026-college-football-bowl-news-tracker-opt-outs-transfer-portal-injuries-coaching-changes-updates/embed"
+      ],
+      "tracker_sections": [
+        "L232",
+        "L242"
+      ]
+    },
+    {
+      "game_id": "401874408",
+      "teams": [
+        "Western Michigan",
+        "Texas State"
+      ],
+      "batch": "C",
+      "kickoff": "2026-12-21T19:30:00+00:00",
+      "checked": 6,
+      "changes": [],
+      "weather": {
+        "location": "Boise ID",
+        "requested_date": "2026-12-21",
+        "local_hour": "12:00 PM: Mostly cloudy, 37°F (3°C)",
+        "source": "【turn104801537forecast0】 Weather for Boise, Ada County, United States:"
+      },
+      "status": "manual_gap_review",
+      "personnel": "WMU interim Walt Bell replaces Lance Taylor. Defensive portal exposure includes Franklin, Pope and Alexander. Texas State expects Brad Jackson but LT Burns, RG DeLeon and WR Dawn have portal indications. DC change to interim Matthew Gregg. Verify both lines, Jackson and WMU QB Lowry before using a total.",
+      "sources": [
+        "https://txstatepac12.com/football/potato-bowl-preview-texas-state-western-michigan/",
+        "https://wmubroncos.com/news/2026/12/6/football-broncos-to-meet-texas-state-in-30th-edition-of-the-famous-idaho-potato-bowl-on-dec-21.aspx",
+        "https://txst.com/news/2026/12/6/football-bowl-bound-bobcats-to-face-western-michigan-in-famous-idaho-potato-bowl.aspx",
+        "https://www.actionnetwork.com/content/2026-college-football-bowl-news-tracker-opt-outs-transfer-portal-injuries-coaching-changes-updates/embed"
+      ],
+      "tracker_sections": [
+        "L251",
+        "L268"
+      ]
+    },
+    {
+      "game_id": "401874409",
+      "teams": [
+        "Delaware",
+        "Miami (OH)"
+      ],
+      "batch": "C",
+      "kickoff": "2026-12-22T18:30:00+00:00",
+      "checked": 6,
+      "changes": [],
+      "weather": {
+        "location": "San Juan Puerto Rico",
+        "requested_date": "2026-12-22",
+        "local_hour": "02:00 PM: Partly sunny w/ showers, 85°F (29°C)",
+        "source": "【turn493837588forecast0】 Weather for San Juan, Puerto Rico, Puerto Rico:"
+      },
+      "status": "manual_gap_review",
+      "personnel": "Miami lost three QBs to injury and has used Drew Bellisari. Center Kris Manu, WR Isom, LB McCain and DT Andrews have portal indications. Delaware lists QB Minicucci and OL Demboski among conference honorees, but used five QBs. Recheck actual protection and starters. Miami attrition makes old forecasts fragile.",
+      "sources": [
+        "https://bluehens.com/news/2026/12/16/football-matches-up-with-miami-ohio-in-sanders-grossman-law-puerto-rico-bowl",
+        "https://miamiredhawks.com/news/2026/12/16/football-bowl-preview-miami-vs-delaware",
+        "https://www.covers.com/ncaaf/bowl-game-opt-out-tracker",
+        "https://www.actionnetwork.com/content/2026-college-football-bowl-news-tracker-opt-outs-transfer-portal-injuries-coaching-changes-updates/embed"
+      ],
+      "tracker_sections": [
+        "L288",
+        "L291"
+      ]
+    },
+    {
+      "game_id": "401874410",
+      "teams": [
+        "Toledo",
+        "Georgia Southern"
+      ],
+      "batch": "C",
+      "kickoff": "2026-12-22T22:00:00+00:00",
+      "checked": 6,
+      "changes": [],
+      "weather": {
+        "location": "Orlando FL",
+        "requested_date": "2026-12-22",
+        "local_hour": "05:00 PM: Intermittent clouds, 73°F (23°C)",
+        "source": "【turn105949466forecast0】 Weather for Orlando, Orange County, United States:"
+      },
+      "status": "manual_gap_review",
+      "personnel": "Toledo confirmed starting QB John Alan Richter will miss the bowl. Khamoni Robinson is a candidate. LT Ibrahim Traore missed the league title game and RB CJ Miller was hurt. Georgia Southern has been without RT Colin Alexander for weeks. Verify replacement QB and both offensive lines. Avoid extrapolating Toledo regular-season efficiency.",
+      "sources": [
+        "https://www.toledoblade.com/sports/ut/2026/12/16/quarterback-richter-miss-bowl-game-enter-transfer-portal/stories/20261216094",
+        "https://www.toledoblade.com/sports/ut/2026/12/16/quarterback-richter-miss-bowl-game-enter-transfer-portal/stories/20261216094",
+        "https://www.rotowire.com/cfootball/headlines/khamoni-robinson-news-could-start-bowl-game-243053",
+        "https://gseagles.com/news/2026/12/6/football-georgia-southern-selected-for-staffdna-cure-bowl",
+        "https://www.actionnetwork.com/content/2026-college-football-bowl-news-tracker-opt-outs-transfer-portal-injuries-coaching-changes-updates/embed"
+      ],
+      "tracker_sections": [
+        "L311",
+        "L318"
+      ]
+    },
+    {
+      "game_id": "401874411",
+      "teams": [
+        "Arizona State",
+        "Washington"
+      ],
+      "batch": "C",
+      "kickoff": "2026-12-23T01:30:00+00:00",
+      "checked": 6,
+      "changes": [],
+      "weather": {
+        "location": "Shreveport LA",
+        "requested_date": "2026-12-22",
+        "local_hour": "07:00 PM: Intermittent clouds, 66°F (19°C)",
+        "source": "【turn599587878forecast0】 Weather for Shreveport, Caddo Parish, United States:"
+      },
+      "status": "manual_gap_review",
+      "personnel": "Coaches expect Arizona State QB Jake Fette and Washington QB Demond Williams Jr. Arizona State WR Omarion Miller out. Check Reed Harris and Washington RT Drew Azzopardi before relying on full-strength units. These latter names are watch items, not confirmed opt-outs. Confirm ASU line and play calling.",
+      "sources": [
+        "https://arizonasports.com/ncaa/arizona-state/asu-football/independence-bowl-jake-fette-demond-williams-washington",
+        "https://sports.yahoo.com/college-football/articles/dillingham-waiting-offense-fette-without-003432026.html",
+        "https://www.actionnetwork.com/content/2026-college-football-bowl-news-tracker-opt-outs-transfer-portal-injuries-coaching-changes-updates/embed"
+      ],
+      "tracker_sections": [
+        "L325",
+        "L362"
+      ]
+    },
+    {
+      "game_id": "401874412",
+      "teams": [
+        "Louisiana",
+        "Jacksonville State"
+      ],
+      "batch": "C",
+      "kickoff": "2026-12-23T19:00:00+00:00",
+      "checked": 6,
+      "changes": [],
+      "weather": {
+        "location": "New Orleans LA",
+        "requested_date": "2026-12-23",
+        "local_hour": "01:00 PM: Mostly cloudy, 74°F (23°C)",
+        "source": "【turn907409104forecast0】 Weather for New Orleans, Orleans Parish, United States:"
+      },
+      "status": "manual_gap_review",
+      "personnel": "Jacksonville State QB Caden Creel will not play. Coach Kelly named Jack Moran with Kadyn Palmer expected to rotate. Louisiana portal exposure includes RB JJ Garner, TE Jensen and CB Gordon. Check Louisiana QB, both lines, departures and rotation before trusting Jacksonville State rushing or parlay projections.",
+      "sources": [
+        "https://sports.yahoo.com/college-football/articles/jack-moran-named-jacksonville-state-182636107.html",
+        "https://sports.yahoo.com/college-football/articles/jacksonville-state-football-qb-caden-182004524.html",
+        "https://ragincajuns.com/news/2026/12/6/football-louisiana-to-face-jax-state-in-awm-new-orleans-bowl",
+        "https://www.actionnetwork.com/content/2026-college-football-bowl-news-tracker-opt-outs-transfer-portal-injuries-coaching-changes-updates/embed"
+      ],
+      "tracker_sections": [
+        "L376",
+        "L388"
+      ]
+    },
+    {
+      "game_id": "401874413",
+      "teams": [
+        "UTSA",
+        "Air Force"
+      ],
+      "batch": "C",
+      "kickoff": "2026-12-23T22:30:00+00:00",
+      "checked": 6,
+      "changes": [],
+      "weather": {
+        "location": "Fort Worth TX",
+        "requested_date": "2026-12-23",
+        "local_hour": "04:00 PM: Mostly cloudy, 50°F (10°C)",
+        "source": "【turn135956645forecast0】 Weather for Fort Worth, Tarrant County, United States:"
+      },
+      "status": "manual_gap_review",
+      "personnel": "Dec 11–17. UTSA interim Jess Loepp follows Traylor’s exit. LT Breland flagged for portal, WR Amador missed league final. McCown is projected QB only. Air Force turned to Medders after Szarka's injury. LB Fletcher, FB/QB Hodges and RG Ashford absent from preliminary chart. Check protection and option personnel before pricing.",
+      "sources": [
+        "https://gazette.com/2026/12/11/linebacker-quarterback-absent-from-depth-chart-for-air-force-bowl/",
+        "https://www.koogaprops.com/college-football/air-force-bowl-opt-outs",
+        "https://www.playbooksports.com/capper_article2026.php?ID=14293",
+        "https://atozsports.com/cfb-roster-builder/teams/utsa/"
+      ],
+      "tracker_sections": [
+        "L406",
+        "L420"
+      ]
+    },
+    {
+      "game_id": "401915245",
+      "teams": [
+        "Stanford",
+        "Oregon State"
+      ],
+      "batch": "C",
+      "kickoff": "2026-12-24T00:30:00+00:00",
+      "checked": 6,
+      "changes": [],
+      "weather": {
+        "location": "San Diego CA",
+        "requested_date": "2026-12-23",
+        "local_hour": "04:00 PM: Sunny, 60°F (16°C)",
+        "source": "【turn434183015forecast0】 Weather for San Diego, San Diego County, United States:"
+      },
+      "status": "manual_gap_review",
+      "personnel": "Dec 15. Oregon State OC plans both returning QB Atkinson (hand) and Murphy. Snap split and LT Anderson unresolved. Stanford changes defensive play callers to Thompson/Whitfield. Recheck Warren, OT Prongos and RB Ford. Potential opt-outs are unconfirmed. Do not model a full Atkinson game. Dec 17 injury tracker lists Anderson out. Verify against final team report.",
+      "sources": [
+        "https://sports.yahoo.com/college-football/articles/oregon-state-plans-play-braden-234825271.html",
+        "https://sports.yahoo.com/college-football/articles/oregon-state-plans-play-braden-234825271.html",
+        "https://sports.yahoo.com/college-football/articles/2026-college-football-bowl-news-170047705.html",
+        "https://gostanford.com/news/2026/11/21/stanford-secures-bowl-berth-with-big-game-win",
+        "https://www.toptierstate.net/articles/jamarcus-shephard-says-100-of-beavers-are-bowl-bound-anticipates-no-opt-outs"
+      ],
+      "tracker_sections": [
+        "L436",
+        "L444"
+      ]
+    },
+    {
+      "game_id": "401874414",
+      "teams": [
+        "Liberty",
+        "New Mexico"
+      ],
+      "batch": "C",
+      "kickoff": "2026-12-24T02:00:00+00:00",
+      "checked": 6,
+      "changes": [],
+      "weather": {
+        "location": "Frisco TX",
+        "requested_date": "2026-12-23",
+        "local_hour": "08:00 PM: Intermittent clouds, 40°F (4°C)",
+        "source": "【turn849214864forecast0】 Weather for Frisco, Collin County, United States:"
+      },
+      "status": "manual_gap_review",
+      "personnel": "Dec 16–17. Liberty QB Purdie leads the offense. RB Davis missed practice, WR Person wore a boot. Chadwell expects healthy players back. Confirm OL and Davis. New Mexico lost Eck and offensive staff, with Nowinsky listed as interim. Check Moga vs Fa’avae, C Robnett out, OL Millward and EDGE Agu missed the conference final. Play calling and protection are major unknowns.",
+      "sources": [
+        "https://www.aseaofred.com/liberty-releases-depth-chart-for-frisco-bowl/",
+        "https://thefriscobowl.com/news/liberty-and-new-mexico-selected-to-play-in-2026-frisco-bowl/",
+        "https://www.covers.com/ncaaf/bowl-game-opt-out-tracker",
+        "https://www.playbooksports.com/capper_article2026.php?ID=14293",
+        "https://golobos.com/news/2026/11/30/luke-moga-named-to-weekly-davey-obrien-great-8-list"
+      ],
+      "tracker_sections": [
+        "L459",
+        "L466"
+      ]
+    },
+    {
+      "game_id": "401874415",
+      "teams": [
+        "Wyoming",
+        "Tulane"
+      ],
+      "batch": "C",
+      "kickoff": "2026-12-24T19:30:00+00:00",
+      "checked": 6,
+      "changes": [],
+      "weather": {
+        "location": "Albuquerque NM",
+        "requested_date": "2026-12-24",
+        "local_hour": "12:00 PM: Mostly sunny, 28°F (-2°C)",
+        "source": "【turn956572833forecast0】 Weather for Albuquerque, Bernalillo County, United States:"
+      },
+      "status": "manual_gap_review",
+      "personnel": "Dec 16. Wyoming QB Hughes practiced after a forearm fracture and plans to play. Confirm clearance, RT Jenkins and RB Harris portal plans, LG Janssen status. Tulane’s LT Mickow lost for season, Bock’s status unclear. Verify Johnson at QB and both safeties. Do not assume full protection on either side.",
+      "sources": [
+        "https://gowyo.com/news/2026/12/16/football-pokes-insider-resilient-tyler-hughes-ready-for-one-more-ride",
+        "https://www.playbooksports.com/capper_article2026.php?ID=14293",
+        "https://tulanegreenwave.com/news/2026/11/23/footballs-trace-johnson-honored-by-the-american-conference"
+      ],
+      "tracker_sections": [
+        "L484",
+        "L510"
+      ]
+    },
+    {
+      "game_id": "401874416",
+      "teams": [
+        "San Diego State",
+        "UNLV"
+      ],
+      "batch": "C",
+      "kickoff": "2026-12-25T00:00:00+00:00",
+      "checked": 6,
+      "changes": [],
+      "weather": {
+        "location": "Honolulu HI",
+        "requested_date": "2026-12-24",
+        "local_hour": "02:00 PM: Mostly cloudy w/ showers, 82°F (28°C)",
+        "source": "【turn557576167forecast0】 Weather for Honolulu, Honolulu County, United States:"
+      },
+      "status": "recheck",
+      "personnel": "Dec 16. SDSU expects to miss WR Hawkins and Napier, TE Ford and LG Ellis. Five line combinations and Saunders taking over for Denegal add risk. UNLV EDGE Rudolph reported out. Arnold and Thomas still need participation checks, as does center Boyd. Do not count portal speculation as a confirmed exit. Dec 17 update: Boyd previously returned. Arnold and Thomas expected by analyst only. Rudolph reported unavailable. Treat Hawkins as uncertain.",
+      "sources": [
+        "https://www.actionnetwork.com/ncaaf/2026-college-football-bowl-news-tracker-opt-outs-transfer-portal-injuries-coaching-changes-updates/embed",
+        "https://goaztecs.com/news/2026/12/16/san-diego-state-returns-to-sheraton-hawaii-bowl-to-face-unlv-on-christmas-eve",
+        "https://www.playbooksports.com/capper_article2026.php?ID=14293",
+        "https://unlvrebels.com/news/2026/9/28/football-hey-arnold-unlv-qb-honored-by-earl-campbell-award"
+      ],
+      "tracker_sections": [
+        "L529",
+        "L549"
+      ]
+    },
+    {
+      "game_id": "401874417",
+      "teams": [
+        "Virginia",
+        "Northwestern"
+      ],
+      "batch": "D",
+      "kickoff": "2026-12-26T17:00:00+00:00",
+      "checked": 6,
+      "changes": [
+        {
+          "side": "away_spread",
+          "old": [
+            1.5,
+            -104
+          ],
+          "now": [
+            2,
+            -111
+          ]
+        },
+        {
+          "side": "home_spread",
+          "old": [
+            -1.5,
+            -105
+          ],
+          "now": [
+            -1.5,
+            -112
+          ]
+        },
+        {
+          "side": "home_ml",
+          "old": [
+            -122
+          ],
+          "now": [
+            -125
+          ]
+        },
+        {
+          "side": "under",
+          "old": [
+            43.5,
+            -114
+          ],
+          "now": [
+            43.5,
+            -111
+          ]
+        }
+      ],
+      "weather": null,
+      "status": "manual_gap_review",
+      "personnel": "Northwestern QB Chiles uncertain. Recheck mobility before using Virginia's improved number.",
+      "sources": [],
+      "tracker_sections": [
+        "L567",
+        "L581"
+      ]
+    },
+    {
+      "game_id": "401874418",
+      "teams": [
+        "James Madison",
+        "Pittsburgh"
+      ],
+      "batch": "D",
+      "kickoff": "2026-12-26T19:00:00+00:00",
+      "checked": 6,
+      "changes": [],
+      "weather": null,
+      "status": "manual_gap_review",
+      "personnel": "Coleman participation unresolved. Pitt lost Heintschel. Verify both starters before pairing JMU.",
+      "sources": [
+        "https://www.rotowire.com/cfootball/headlines/camden-coleman-news-plans-to-enter-portal-after-bowl-243040",
+        "https://www.yardbarker.com/college_football/articles/pitts_mason_heintschel_suffers_season_ending_injury/s1_17405_44383630"
+      ],
+      "tracker_sections": [
+        "L588",
+        "L605"
+      ]
+    },
+    {
+      "game_id": "401874419",
+      "teams": [
+        "Illinois",
+        "North Carolina"
+      ],
+      "batch": "D",
+      "kickoff": "2026-12-26T20:30:00+00:00",
+      "checked": 6,
+      "changes": [],
+      "weather": null,
+      "status": "manual_gap_review",
+      "personnel": "Houser hand injury changes Illinois passing baseline. Confirm replacement.",
+      "sources": [],
+      "tracker_sections": [
+        "L626",
+        "L652"
+      ]
+    },
+    {
+      "game_id": "401874420",
+      "teams": [
+        "Marshall",
+        "Central Michigan"
+      ],
+      "batch": "D",
+      "kickoff": "2026-12-26T22:30:00+00:00",
+      "checked": 6,
+      "changes": [],
+      "weather": null,
+      "status": "manual_gap_review",
+      "personnel": "Quarterback portal exposure on both sides. Verify Fagan and CMU rotation before using totals.",
+      "sources": [],
+      "tracker_sections": [
+        "L673",
+        "L688"
+      ]
+    },
+    {
+      "game_id": "401874422",
+      "teams": [
+        "Minnesota",
+        "UCF"
+      ],
+      "batch": "D",
+      "kickoff": "2026-12-27T00:30:00+00:00",
+      "checked": 6,
+      "changes": [],
+      "weather": null,
+      "status": "manual_gap_review",
+      "personnel": "Lindsey reportedly unavailable. Reprice Minnesota offense only after replacement confirmation.",
+      "sources": [
+        "https://bringmethenews.com/minnesota-sports/minnesota-gophers-selected-for-cactus-bowl-against-ucf-knights"
+      ],
+      "tracker_sections": [
+        "L712",
+        "L734"
+      ]
+    },
+    {
+      "game_id": "401874423",
+      "teams": [
+        "Army",
+        "Virginia Tech"
+      ],
+      "batch": "E",
+      "kickoff": "2026-12-28T19:00:00+00:00",
+      "checked": 6,
+      "changes": [],
+      "weather": null,
+      "status": "manual_gap_review",
+      "personnel": "Army interior line flags vs Virginia Tech losing Copeland. Recheck run blocking.",
+      "sources": [],
+      "tracker_sections": [
+        "L750",
+        "L757"
+      ]
+    },
+    {
+      "game_id": "401915453",
+      "teams": [
+        "Duke",
+        "Arizona"
+      ],
+      "batch": "E",
+      "kickoff": "2026-12-28T22:00:00+00:00",
+      "checked": 6,
+      "changes": [],
+      "weather": null,
+      "status": "manual_gap_review",
+      "personnel": "Duke edge depth and Arizona receiver departures could offset. Check rotations.",
+      "sources": [],
+      "tracker_sections": [
+        "L778",
+        "L790"
+      ]
+    },
+    {
+      "game_id": "401874424",
+      "teams": [
+        "East Carolina",
+        "South Carolina"
+      ],
+      "batch": "E",
+      "kickoff": "2026-12-29T19:00:00+00:00",
+      "checked": 6,
+      "changes": [
+        {
+          "side": "home_ml",
+          "old": [
+            -575
+          ],
+          "now": [
+            -588
+          ]
+        }
+      ],
+      "weather": null,
+      "status": "manual_gap_review",
+      "personnel": "South Carolina reportedly loses Peak and two defenders. Review protection against ECU.",
+      "sources": [],
+      "tracker_sections": [
+        "L814",
+        "L817"
+      ]
+    },
+    {
+      "game_id": "401874425",
+      "teams": [
+        "Oklahoma State",
+        "Clemson"
+      ],
+      "batch": "E",
+      "kickoff": "2026-12-29T22:30:00+00:00",
+      "checked": 6,
+      "changes": [],
+      "weather": null,
+      "status": "manual_gap_review",
+      "personnel": "Mestemaker absence reported. Clemson portal uncertainty also affects QB depth. Hold pending lineups.",
+      "sources": [],
+      "tracker_sections": [
+        "L834",
+        "L848"
+      ]
+    },
+    {
+      "game_id": "401874426",
+      "teams": [
+        "Houston",
+        "Oregon"
+      ],
+      "batch": "E",
+      "kickoff": "2026-12-30T02:00:00+00:00",
+      "checked": 6,
+      "changes": [],
+      "weather": null,
+      "status": "manual_gap_review",
+      "personnel": "Weigman shoulder uncertain. Oregon already played without Moore. Avoid counting that loss twice.",
+      "sources": [],
+      "tracker_sections": [
+        "L883",
+        "L890"
+      ]
+    },
+    {
+      "game_id": "401874427",
+      "teams": [
+        "Louisville",
+        "Auburn"
+      ],
+      "batch": "E",
+      "kickoff": "2026-12-30T16:30:00+00:00",
+      "checked": 6,
+      "changes": [],
+      "weather": null,
+      "status": "manual_gap_review",
+      "personnel": "Kienholz absence reported. Check Wydner and Auburn personnel before assessing pace.",
+      "sources": [],
+      "tracker_sections": [
+        "L911",
+        "L935"
+      ]
+    },
+    {
+      "game_id": "401874428",
+      "teams": [
+        "Penn State",
+        "Kentucky"
+      ],
+      "batch": "E",
+      "kickoff": "2026-12-30T20:00:00+00:00",
+      "checked": 6,
+      "changes": [],
+      "weather": null,
+      "status": "manual_gap_review",
+      "personnel": "Penn State draft departures include Donkoh and Rappleyea. Recheck blocking and targets.",
+      "sources": [],
+      "tracker_sections": [
+        "L957",
+        "L987"
+      ]
+    },
+    {
+      "game_id": "401874429",
+      "teams": [
+        "Florida",
+        "Nebraska"
+      ],
+      "batch": "F",
+      "kickoff": "2026-12-31T17:00:00+00:00",
+      "checked": 6,
+      "changes": [],
+      "weather": null,
+      "status": "manual_gap_review",
+      "personnel": "Check Nebraska corner depth and Florida defensive back portal moves before using Nebraska spread.",
+      "sources": [],
+      "tracker_sections": [
+        "L1001",
+        "L1028"
+      ]
+    },
+    {
+      "game_id": "401874396",
+      "teams": [
+        "SMU",
+        "UCLA"
+      ],
+      "batch": "F",
+      "kickoff": "2026-12-31T19:00:00+00:00",
+      "checked": 6,
+      "changes": [],
+      "weather": null,
+      "status": "manual_gap_review",
+      "personnel": "Jennings ankle uncertain. UCLA replacement experience already partly reflected after Iamaleava injury.",
+      "sources": [],
+      "tracker_sections": [
+        "L1046",
+        "L1065"
+      ]
+    },
+    {
+      "game_id": "401874430",
+      "teams": [
+        "USC",
+        "Ole Miss"
+      ],
+      "batch": "F",
+      "kickoff": "2026-12-31T20:45:00+00:00",
+      "checked": 6,
+      "changes": [],
+      "weather": null,
+      "status": "manual_gap_review",
+      "personnel": "USC tackle Paige departure puts focus on pass protection. Check Ole Miss front.",
+      "sources": [],
+      "tracker_sections": [
+        "L1088",
+        "L1115"
+      ]
+    },
+    {
+      "game_id": "401874431",
+      "teams": [
+        "Baylor",
+        "Missouri"
+      ],
+      "batch": "F",
+      "kickoff": "2027-01-01T00:30:00+00:00",
+      "checked": 6,
+      "changes": [],
+      "weather": null,
+      "status": "manual_gap_review",
+      "personnel": "Missouri expects Zollers after Simmons draft decision. Confirm Baylor QB after Lagway portal report.",
+      "sources": [
+        "https://www.newstribune.com/news/2026/dec/08/missouri-qb-zollers-to-start-against-baylor-in-texas-bowl/",
+        "https://www.newstribune.com/news/2026/dec/09/missouri-qb-zollers-to-start-against-baylor-in-texas-bowl/"
+      ],
+      "tracker_sections": [
+        "L1141",
+        "L1146"
+      ]
+    },
+    {
+      "game_id": "401874432",
+      "teams": [
+        "Oklahoma",
+        "Wisconsin"
+      ],
+      "batch": "F",
+      "kickoff": "2027-01-02T17:00:00+00:00",
+      "checked": 6,
+      "changes": [],
+      "weather": null,
+      "status": "manual_gap_review",
+      "personnel": "Verify Wisconsin QB room and Oklahoma interior line before considering either side.",
+      "sources": [],
+      "tracker_sections": [
+        "L1159",
+        "L1178"
+      ]
+    },
+    {
+      "game_id": "401874433",
+      "teams": [
+        "Memphis",
+        "Louisiana Tech"
+      ],
+      "batch": "F",
+      "kickoff": "2027-01-02T20:30:00+00:00",
+      "checked": 6,
+      "changes": [],
+      "weather": null,
+      "status": "manual_gap_review",
+      "personnel": "Stokes absence reported. Louisiana Tech QB transfers raise depth concerns.",
+      "sources": [],
+      "tracker_sections": [
+        "L1194",
+        "L1211"
+      ]
+    },
+    {
+      "game_id": "401923399",
+      "teams": [
+        "Ohio",
+        "North Dakota State"
+      ],
+      "batch": "F",
+      "kickoff": "2027-01-02T21:30:00+00:00",
+      "checked": 6,
+      "changes": [],
+      "weather": null,
+      "status": "manual_gap_review",
+      "personnel": "Poulos mobility uncertain. Check starter and NDSU backfield availability.",
+      "sources": [],
+      "tracker_sections": [
+        "L1243",
+        "L1255"
+      ]
+    },
+    {
+      "game_id": "401874395",
+      "teams": [
+        "Iowa State",
+        "LSU"
+      ],
+      "batch": "F",
+      "kickoff": "2027-01-03T00:30:00+00:00",
+      "checked": 6,
+      "changes": [],
+      "weather": null,
+      "status": "manual_gap_review",
+      "personnel": "LSU without Green and Weeks per draft reports. Recheck targets and front before using moneyline.",
+      "sources": [],
+      "tracker_sections": [
+        "L1266",
+        "L1276"
+      ]
+    }
+  ]
+}
