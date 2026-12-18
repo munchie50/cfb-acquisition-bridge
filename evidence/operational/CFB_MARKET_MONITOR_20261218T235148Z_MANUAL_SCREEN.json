@@ -1,0 +1,1562 @@
+{
+  "run": "CFB_MARKET_MONITOR_20261218T235148Z_MANUAL",
+  "as_of": "2026-12-18T23:52:27.482162+00:00",
+  "source": [
+    "https://www.cbssports.com/college-football/odds/FBS/2026/postseason/bowls-16/",
+    "https://www.cbssports.com/college-football/odds/FBS/2026/postseason/bowls-17/",
+    "https://www.cbssports.com/college-football/odds/FBS/2026/postseason/bowls-18/"
+  ],
+  "capture": "70ca3842b57470bb65f884ecfbbd86e5bdd25967",
+  "lineage": {
+    "blob": "1adc81113a37d548e9eb782fc28a073c9021ce7d",
+    "path": "evidence/audits/CFB_WEEK16_POSTSEASON_BINDINGS_20261214.json"
+  },
+  "prior": {
+    "blob": "05e0e7956a0a9cd3507d6b8c33213a72927e628c",
+    "path": "evidence/operational/CFB_WEEK16_HOT_SHEET_2026-12-17_1708CT.md"
+  },
+  "evening": {
+    "blob": "9ef6fc30d9f2c428ce9b0391bb47ae524b3a9768",
+    "path": "evidence/operational/CFB_EVENING_AVAILABILITY_20261217_1930CT_REVIEWED_AVAILABILITY_HANDOFF.json"
+  },
+  "supplement": {
+    "path": "evidence/operational/CFB_EVENING_AVAILABILITY_20261217_1930CT_MANUAL_CONTINUATION_REVIEWED_AVAILABILITY_HANDOFF.json",
+    "blob": "d4c841b9874473e6f4d4e8368a3a76ab09892b3a"
+  },
+  "execution": {
+    "path": "evidence/operational/CFB_EXECUTION_LEDGER.md",
+    "blob": "85ca98128366db9eba53cc99aec1b363a938baa2"
+  },
+  "slots": [
+    [
+      "CFB_MARKET_MONITOR_20261218T130000Z_SLOT",
+      "2026-12-18T13:00:33.960406+00:00",
+      "5110bc4bf7eb82604596a69e75e8e40fabd2d9bb"
+    ],
+    [
+      "CFB_MARKET_MONITOR_20261218T190000Z_SLOT",
+      "2026-12-18T18:56:32.030166+00:00",
+      "4f941699976bb056519818e7aa5b639fa187d4e9"
+    ]
+  ],
+  "format": "Away spread, ML, over then home spread, ML, under. Room in points or S0 minus raw break-even percentage points for ML. Closed rows archival only. Weather near kickoff local hour. Mixed books.",
+  "games": [
+    {
+      "id": "401874403",
+      "game": "Kennesaw State vs Tulsa",
+      "kickoff": "2026-12-15T22:30:00+00:00",
+      "batch": "A",
+      "closed": true,
+      "quotes": [
+        "+3.5 -114",
+        "+150",
+        "o55.5 -118",
+        "-3.5 +100",
+        "-164",
+        "u56.5 -112"
+      ],
+      "room": [
+        -3.95,
+        -3.96,
+        -0.49,
+        3.95,
+        1.84,
+        1.49
+      ],
+      "changed_from_7": 0,
+      "changed_from_13": 0,
+      "note": "Closed"
+    },
+    {
+      "id": "401874404",
+      "game": "North Texas vs Buffalo",
+      "kickoff": "2026-12-16T02:00:00+00:00",
+      "batch": "A",
+      "closed": true,
+      "quotes": [
+        "-13.5 -112",
+        "-441",
+        "o56.5 -108",
+        "+14 -114",
+        "+420",
+        "u56.5 -110"
+      ],
+      "room": [
+        -11.97,
+        -25.18,
+        -1.59,
+        12.47,
+        24.43,
+        1.59
+      ],
+      "changed_from_7": 0,
+      "changed_from_13": 0,
+      "note": "Closed"
+    },
+    {
+      "id": "401932016",
+      "game": "South Alabama vs Fresno State",
+      "kickoff": "2026-12-17T00:30:00+00:00",
+      "batch": "A",
+      "closed": true,
+      "quotes": [
+        "+2.5 -105",
+        "+115",
+        "o56.5 -105",
+        "-2.5 -112",
+        "-134",
+        "u56.5 -105"
+      ],
+      "room": [
+        -0.44,
+        -2.1,
+        -0.87,
+        0.44,
+        -1.67,
+        0.87
+      ],
+      "changed_from_7": 0,
+      "changed_from_13": 0,
+      "note": "Closed"
+    },
+    {
+      "id": "401874405",
+      "game": "UConn vs Florida Atlantic",
+      "kickoff": "2026-12-18T16:00:00+00:00",
+      "batch": "B",
+      "closed": true,
+      "quotes": [
+        "+1.5 -116",
+        "-110",
+        "o69.5 -108",
+        "+1.5 -115",
+        "-102",
+        "u69.5 -110"
+      ],
+      "room": [
+        1.61,
+        -4.98,
+        -7.52,
+        1.39,
+        2.11,
+        7.52
+      ],
+      "changed_from_7": 6,
+      "changed_from_13": 0,
+      "note": "UConn won. Retain original PASS. Prior QB and protection issues cannot be repriced after kickoff."
+    },
+    {
+      "id": "401874406",
+      "game": "Cincinnati vs Alabama",
+      "kickoff": "2026-12-18T19:30:00+00:00",
+      "batch": "B",
+      "closed": true,
+      "quotes": [
+        "+14.5 -122",
+        "+425",
+        "o56.5 -104",
+        "-14 -110",
+        "-529",
+        "u56.5 -112"
+      ],
+      "room": [
+        4.5,
+        8.55,
+        0.86,
+        -4,
+        -11.7,
+        -0.86
+      ],
+      "changed_from_7": 6,
+      "changed_from_13": 6,
+      "note": "Alabama 37–27 Cincinnati. Home margin matched S0 despite availability losses. No retrospective spread or total credit."
+    },
+    {
+      "id": "401874295",
+      "game": "Indiana vs BYU",
+      "kickoff": "2026-12-19T01:00:00+00:00",
+      "batch": "B",
+      "closed": false,
+      "quotes": [
+        "+1.5 -111",
+        "+100",
+        "o43.5 -105",
+        "-1.5 -108",
+        "-115",
+        "u43.5 -110"
+      ],
+      "room": [
+        0.43,
+        -5.53,
+        5.85,
+        -0.43,
+        2.04,
+        -5.85
+      ],
+      "changed_from_7": 6,
+      "changed_from_13": 6,
+      "note": "BYU now favored vs yesterday’s underdog role. Indiana line absences and one-score projection make the reversal material."
+    },
+    {
+      "id": "401874296",
+      "game": "Iowa vs Tennessee",
+      "kickoff": "2026-12-19T17:00:00+00:00",
+      "batch": "B",
+      "closed": false,
+      "quotes": [
+        "+4 -110",
+        "+164",
+        "o36.5 -108",
+        "-3.5 -116",
+        "-192",
+        "u36.5 -108"
+      ],
+      "room": [
+        0.58,
+        4.19,
+        7.96,
+        -0.08,
+        -7.82,
+        -7.96
+      ],
+      "changed_from_7": 1,
+      "changed_from_13": 0,
+      "note": "Iowa RB and Tennessee receiver concerns keep low total fragile. No extension."
+    },
+    {
+      "id": "401874297",
+      "game": "Boise State vs Texas",
+      "kickoff": "2026-12-19T20:30:00+00:00",
+      "batch": "B",
+      "closed": false,
+      "quotes": [
+        "+17.5 -108",
+        "+680",
+        "o51.5 -105",
+        "-17.5 -110",
+        "-909",
+        "u51.5 -112"
+      ],
+      "room": [
+        12.8,
+        22.92,
+        1.32,
+        -12.8,
+        -25.83,
+        -1.32
+      ],
+      "changed_from_7": 2,
+      "changed_from_13": 4,
+      "note": "Boise protection risk against Texas remains. Fewer points than yesterday further weaken dog case."
+    },
+    {
+      "id": "401874298",
+      "game": "Texas Tech vs Miami",
+      "kickoff": "2026-12-20T00:30:00+00:00",
+      "batch": "B",
+      "closed": false,
+      "quotes": [
+        "+8 -111",
+        "+250",
+        "o63.5 -108",
+        "-7.5 -114",
+        "-303",
+        "u63.5 -108"
+      ],
+      "room": [
+        -2.08,
+        -3.66,
+        -3.65,
+        2.58,
+        -0.1,
+        3.65
+      ],
+      "changed_from_7": 6,
+      "changed_from_13": 6,
+      "note": "Temporary Castellanos order changes eligibility context but does not reopen any term."
+    },
+    {
+      "id": "401874407",
+      "game": "App State vs Middle Tennessee",
+      "kickoff": "2026-12-21T16:00:00+00:00",
+      "batch": "C",
+      "closed": false,
+      "quotes": [
+        "-6.5 -120",
+        "-256",
+        "o51.5 -110",
+        "+7 -111",
+        "+210",
+        "u51.5 -105"
+      ],
+      "room": [
+        -3.85,
+        -10.38,
+        2.93,
+        4.35,
+        6.21,
+        -2.93
+      ],
+      "changed_from_7": 3,
+      "changed_from_13": 0,
+      "note": "Lost Gagliano and reported Lacy absence make MTSU +7 and over fragile. App line turnover limits laying points."
+    },
+    {
+      "id": "401874408",
+      "game": "Western Michigan vs Texas State",
+      "kickoff": "2026-12-21T19:30:00+00:00",
+      "batch": "C",
+      "closed": false,
+      "quotes": [
+        "+13.5 -105",
+        "+400",
+        "o55.5 -116",
+        "-13.5 -110",
+        "-500",
+        "u57.5 -111"
+      ],
+      "room": [
+        8.63,
+        19.54,
+        1.52,
+        -8.63,
+        -22.87,
+        0.48
+      ],
+      "changed_from_7": 5,
+      "changed_from_13": 3,
+      "note": "WMU interim staff and DB losses vs expected Jackson start. Need both TDs for WMU, avoid upset and uncertain pace."
+    },
+    {
+      "id": "401874409",
+      "game": "Delaware vs Miami (OH)",
+      "kickoff": "2026-12-22T18:30:00+00:00",
+      "batch": "C",
+      "closed": false,
+      "quotes": [
+        "-3 -102",
+        "-140",
+        "o55.5 -110",
+        "+3.5 -134",
+        "+125",
+        "u55.5 -108"
+      ],
+      "room": [
+        -4.65,
+        -5.78,
+        -1.28,
+        5.15,
+        3,
+        1.28
+      ],
+      "changed_from_7": 3,
+      "changed_from_13": 0,
+      "note": "Miami QB attrition and center risk in heat. S0 margin and win favorite disagree. Avoid both sides and tempo bets."
+    },
+    {
+      "id": "401874410",
+      "game": "Toledo vs Georgia Southern",
+      "kickoff": "2026-12-22T22:00:00+00:00",
+      "batch": "C",
+      "closed": false,
+      "quotes": [
+        "+10.5 -105",
+        "+333",
+        "o53.5 -110",
+        "-10.5 -111",
+        "-417",
+        "u53.5 -104"
+      ],
+      "room": [
+        5.94,
+        19.32,
+        -2.97,
+        -5.94,
+        -23.07,
+        2.97
+      ],
+      "changed_from_7": 1,
+      "changed_from_13": 0,
+      "note": "Richter out and Traore uncertainty risk short fields. Decline Toledo cushion and totals."
+    },
+    {
+      "id": "401874411",
+      "game": "Arizona State vs Washington",
+      "kickoff": "2026-12-23T01:30:00+00:00",
+      "batch": "C",
+      "closed": false,
+      "quotes": [
+        "+9.5 -112",
+        "+260",
+        "o49.5 -115",
+        "-7.5 -120",
+        "-315",
+        "u50.5 -110"
+      ],
+      "room": [
+        4.47,
+        14.87,
+        3.04,
+        -2.47,
+        -18.55,
+        -2.04
+      ],
+      "changed_from_7": 3,
+      "changed_from_13": 3,
+      "note": "Fette vs Williams expected. Discard uncorroborated Mack label. Missing Miller threatens late cover. Thunder risk around 8 pm local. Require clean weather and protection."
+    },
+    {
+      "id": "401874412",
+      "game": "Louisiana vs Jacksonville State",
+      "kickoff": "2026-12-23T19:00:00+00:00",
+      "batch": "C",
+      "closed": false,
+      "quotes": [
+        "-2.5 -122",
+        "-144",
+        "o48.5 -111",
+        "+3 -111",
+        "+130",
+        "u49.5 -115"
+      ],
+      "room": [
+        -7.88,
+        -20.86,
+        4.14,
+        8.38,
+        18.36,
+        -3.14
+      ],
+      "changed_from_7": 2,
+      "changed_from_13": 0,
+      "note": "Moran replacing Creel, rotation possible. No Jax State ML even with apparent advantage. Do not rely on old tempo."
+    },
+    {
+      "id": "401874413",
+      "game": "UTSA vs Air Force",
+      "kickoff": "2026-12-23T22:30:00+00:00",
+      "batch": "C",
+      "closed": false,
+      "quotes": [
+        "+9.5 -110",
+        "+275",
+        "o54.5 -108",
+        "-9.5 -108",
+        "-334",
+        "u54.5 -108"
+      ],
+      "room": [
+        4.92,
+        14.83,
+        -5.31,
+        -4.92,
+        -18.46,
+        5.31
+      ],
+      "changed_from_7": 4,
+      "changed_from_13": 2,
+      "note": "Option clock and projected 49 favor under. Verify McCown, Air Force rotation and UTSA tackles. Short fields or interim pace can break it."
+    },
+    {
+      "id": "401915245",
+      "game": "Stanford vs Oregon State",
+      "kickoff": "2026-12-24T00:30:00+00:00",
+      "batch": "C",
+      "closed": false,
+      "quotes": [
+        "+2.5 -110",
+        "+114",
+        "o66.5 -110",
+        "-2.5 -108",
+        "-130",
+        "u66.5 -108"
+      ],
+      "room": [
+        -11.27,
+        -23.96,
+        -4.71,
+        11.27,
+        20.71,
+        4.71
+      ],
+      "changed_from_7": 1,
+      "changed_from_13": 1,
+      "note": "Two QB plan and Stanford defensive staff turnover favor ML over laying points. Check Atkinson hand, Anderson absence, Layne and Vadrawale clearance. Short drives hurt over."
+    },
+    {
+      "id": "401874414",
+      "game": "Liberty vs New Mexico",
+      "kickoff": "2026-12-24T02:00:00+00:00",
+      "batch": "C",
+      "closed": false,
+      "quotes": [
+        "-3 -114",
+        "-154",
+        "o43.5 -110",
+        "+3.5 -120",
+        "+130",
+        "u43.5 -102"
+      ],
+      "room": [
+        -2.3,
+        -6.82,
+        4.23,
+        2.8,
+        2.71,
+        -4.23
+      ],
+      "changed_from_7": 0,
+      "changed_from_13": 0,
+      "note": "Person boot and Davis practice absence add uncertainty to Liberty possession length. Coaching turnover makes small margin unreliable."
+    },
+    {
+      "id": "401874415",
+      "game": "Wyoming vs Tulane",
+      "kickoff": "2026-12-24T19:30:00+00:00",
+      "batch": "C",
+      "closed": false,
+      "quotes": [
+        "-2 -111",
+        "-130",
+        "o45.5 -104",
+        "+2.5 -114",
+        "+110",
+        "u45.5 -111"
+      ],
+      "room": [
+        0.38,
+        4.22,
+        5.2,
+        0.12,
+        -8.36,
+        -5.2
+      ],
+      "changed_from_7": 0,
+      "changed_from_13": 0,
+      "note": "Hughes plans return but needs clearance and line support. Cold increases ball security risk. Thin spread cushion favors ML."
+    },
+    {
+      "id": "401874416",
+      "game": "San Diego State vs UNLV",
+      "kickoff": "2026-12-25T00:00:00+00:00",
+      "batch": "C",
+      "closed": false,
+      "quotes": [
+        "+2.5 -110",
+        "+110",
+        "o50.5 -110",
+        "-2.5 -108",
+        "-130",
+        "u51.5 -120"
+      ],
+      "room": [
+        -3.24,
+        -7.01,
+        1.94,
+        3.24,
+        2.87,
+        -0.94
+      ],
+      "changed_from_7": 0,
+      "changed_from_13": 0,
+      "note": "SDSU missing targets and guard depth favor UNLV ML. Rudolph absence offsets pressure. Confirm Arnold and Thomas before trusting pace or margin."
+    },
+    {
+      "id": "401874417",
+      "game": "Virginia vs Northwestern",
+      "kickoff": "2026-12-26T17:00:00+00:00",
+      "batch": "D",
+      "closed": false,
+      "quotes": [
+        "+2.5 -108",
+        "+115",
+        "o43.5 -102",
+        "-2.5 -110",
+        "-135",
+        "u43.5 -114"
+      ],
+      "room": [
+        -0.92,
+        -2.66,
+        6.82,
+        0.92,
+        -1.3,
+        -6.82
+      ],
+      "changed_from_7": 6,
+      "changed_from_13": 6,
+      "note": "Check tempo for over"
+    },
+    {
+      "id": "401874418",
+      "game": "James Madison vs Pittsburgh",
+      "kickoff": "2026-12-26T19:00:00+00:00",
+      "batch": "D",
+      "closed": false,
+      "quotes": [
+        "-4.5 -112",
+        "-200",
+        "o51.5 -108",
+        "+5.5 -112",
+        "+170",
+        "u51.5 -110"
+      ],
+      "room": [
+        -0.63,
+        -2.36,
+        2.82,
+        1.63,
+        -1.34,
+        -2.82
+      ],
+      "changed_from_7": 0,
+      "changed_from_13": 0,
+      "note": "Pitt QB loss offsets spread cushion"
+    },
+    {
+      "id": "401874419",
+      "game": "Illinois vs North Carolina",
+      "kickoff": "2026-12-26T20:30:00+00:00",
+      "batch": "D",
+      "closed": false,
+      "quotes": [
+        "+6.5 -108",
+        "+205",
+        "o47.5 -110",
+        "-6.5 -110",
+        "-235",
+        "u47.5 -105"
+      ],
+      "room": [
+        2.44,
+        11.51,
+        6.75,
+        -2.44,
+        -14.44,
+        -6.75
+      ],
+      "changed_from_7": 0,
+      "changed_from_13": 0,
+      "note": "Verify Illinois offense before over"
+    },
+    {
+      "id": "401874420",
+      "game": "Marshall vs Central Michigan",
+      "kickoff": "2026-12-26T22:30:00+00:00",
+      "batch": "D",
+      "closed": false,
+      "quotes": [
+        "-3.5 -110",
+        "-166",
+        "o47.5 -108",
+        "+4 -114",
+        "+145",
+        "u47.5 -110"
+      ],
+      "room": [
+        -5.89,
+        -15.02,
+        0.04,
+        6.39,
+        11.8,
+        -0.04
+      ],
+      "changed_from_7": 0,
+      "changed_from_13": 0,
+      "note": "Check CMU starters before dog"
+    },
+    {
+      "id": "401874422",
+      "game": "Minnesota vs UCF",
+      "kickoff": "2026-12-27T00:30:00+00:00",
+      "batch": "D",
+      "closed": false,
+      "quotes": [
+        "+3 -110",
+        "+136",
+        "o41.5 -110",
+        "-2.5 -120",
+        "-152",
+        "u41.5 -105"
+      ],
+      "room": [
+        -3.05,
+        -0.58,
+        7.22,
+        3.55,
+        -2.11,
+        -7.22
+      ],
+      "changed_from_7": 0,
+      "changed_from_13": 0,
+      "note": "UCF pace and availability"
+    },
+    {
+      "id": "401874423",
+      "game": "Army vs Virginia Tech",
+      "kickoff": "2026-12-28T19:00:00+00:00",
+      "batch": "E",
+      "closed": false,
+      "quotes": [
+        "+2.5 -102",
+        "+125",
+        "o49.5 -110",
+        "-2.5 -115",
+        "-147",
+        "u49.5 -108"
+      ],
+      "room": [
+        1.46,
+        3.82,
+        2.86,
+        -1.46,
+        -7.78,
+        -2.86
+      ],
+      "changed_from_7": 1,
+      "changed_from_13": 1,
+      "note": "Army QB and possessions"
+    },
+    {
+      "id": "401915453",
+      "game": "Duke vs Arizona",
+      "kickoff": "2026-12-28T22:00:00+00:00",
+      "batch": "E",
+      "closed": false,
+      "quotes": [
+        "+5.5 -110",
+        "+180",
+        "o51.5 -105",
+        "-5 -111",
+        "-200",
+        "u51.5 -111"
+      ],
+      "room": [
+        0.23,
+        4.75,
+        0.91,
+        0.27,
+        -7.13,
+        -0.91
+      ],
+      "changed_from_7": 0,
+      "changed_from_13": 0,
+      "note": "No clear spread separation"
+    },
+    {
+      "id": "401874424",
+      "game": "East Carolina vs South Carolina",
+      "kickoff": "2026-12-29T19:00:00+00:00",
+      "batch": "E",
+      "closed": false,
+      "quotes": [
+        "+14.5 -112",
+        "+470",
+        "o45.5 -115",
+        "-14 -114",
+        "-588",
+        "u46.5 -110"
+      ],
+      "room": [
+        9.54,
+        24.71,
+        4.38,
+        -9.04,
+        -27.72,
+        -3.38
+      ],
+      "changed_from_7": 0,
+      "changed_from_13": 0,
+      "note": "Verify ECU personnel before trusting large difference"
+    },
+    {
+      "id": "401874425",
+      "game": "Oklahoma State vs Clemson",
+      "kickoff": "2026-12-29T22:30:00+00:00",
+      "batch": "E",
+      "closed": false,
+      "quotes": [
+        "+2.5 -110",
+        "+112",
+        "o51.5 -105",
+        "-2.5 -108",
+        "-130",
+        "u51.5 -114"
+      ],
+      "room": [
+        5.5,
+        15.76,
+        4,
+        -5.5,
+        -19.45,
+        -4
+      ],
+      "changed_from_7": 1,
+      "changed_from_13": 0,
+      "note": "Mestemaker out, avoid pre-change forecast"
+    },
+    {
+      "id": "401874426",
+      "game": "Houston vs Oregon",
+      "kickoff": "2026-12-30T02:00:00+00:00",
+      "batch": "E",
+      "closed": false,
+      "quotes": [
+        "+3.5 -115",
+        "+140",
+        "o56.5 -110",
+        "-3 -115",
+        "-154",
+        "u56.5 -105"
+      ],
+      "room": [
+        1.92,
+        8.05,
+        -0.92,
+        -1.42,
+        -10.34,
+        0.92
+      ],
+      "changed_from_7": 3,
+      "changed_from_13": 0,
+      "note": "Confirm Houston protection"
+    },
+    {
+      "id": "401874427",
+      "game": "Louisville vs Auburn",
+      "kickoff": "2026-12-30T16:30:00+00:00",
+      "batch": "E",
+      "closed": false,
+      "quotes": [
+        "+7.5 -114",
+        "+230",
+        "o49.5 -110",
+        "-7.5 -105",
+        "-270",
+        "u49.5 -108"
+      ],
+      "room": [
+        9.93,
+        28.3,
+        6.93,
+        -9.93,
+        -31.58,
+        -6.93
+      ],
+      "changed_from_7": 0,
+      "changed_from_13": 0,
+      "note": "Kienholz injury undermines Louisville"
+    },
+    {
+      "id": "401874428",
+      "game": "Penn State vs Kentucky",
+      "kickoff": "2026-12-30T20:00:00+00:00",
+      "batch": "E",
+      "closed": false,
+      "quotes": [
+        "+3 -115",
+        "+128",
+        "o44.5 -115",
+        "-2.5 -115",
+        "-147",
+        "u45.5 -118"
+      ],
+      "room": [
+        2.6,
+        7.9,
+        5.36,
+        -2.1,
+        -11.28,
+        -4.36
+      ],
+      "changed_from_7": 0,
+      "changed_from_13": 0,
+      "note": "PSU QB and tempo"
+    },
+    {
+      "id": "401874429",
+      "game": "Florida vs Nebraska",
+      "kickoff": "2026-12-31T17:00:00+00:00",
+      "batch": "F",
+      "closed": false,
+      "quotes": [
+        "-2.5 -118",
+        "-142",
+        "o47.5 -102",
+        "+3 -115",
+        "+122",
+        "u47.5 -114"
+      ],
+      "room": [
+        -8.14,
+        -16.95,
+        3.31,
+        8.64,
+        13.23,
+        -3.31
+      ],
+      "changed_from_7": 0,
+      "changed_from_13": 0,
+      "note": "Verify Nebraska play calling and Florida exits before +3"
+    },
+    {
+      "id": "401874396",
+      "game": "SMU vs UCLA",
+      "kickoff": "2026-12-31T19:00:00+00:00",
+      "batch": "F",
+      "closed": false,
+      "quotes": [
+        "+4.5 -105",
+        "+168",
+        "o48.5 -110",
+        "-4.5 -110",
+        "-198",
+        "u49.5 -114"
+      ],
+      "room": [
+        -0.78,
+        4.69,
+        4.87,
+        0.78,
+        -8.44,
+        -3.87
+      ],
+      "changed_from_7": 0,
+      "changed_from_13": 0,
+      "note": "Recheck tempo"
+    },
+    {
+      "id": "401874430",
+      "game": "USC vs Ole Miss",
+      "kickoff": "2026-12-31T20:45:00+00:00",
+      "batch": "F",
+      "closed": false,
+      "quotes": [
+        "-1.5 -108",
+        "-118",
+        "o61.5 -110",
+        "+1.5 -110",
+        "-102",
+        "u61.5 -105"
+      ],
+      "room": [
+        -3.6,
+        -4.52,
+        -5.64,
+        3.6,
+        -0.11,
+        5.64
+      ],
+      "changed_from_7": 0,
+      "changed_from_13": 0,
+      "note": "Review Ole Miss defense before under"
+    },
+    {
+      "id": "401874431",
+      "game": "Baylor vs Missouri",
+      "kickoff": "2027-01-01T00:30:00+00:00",
+      "batch": "F",
+      "closed": false,
+      "quotes": [
+        "+3 -114",
+        "+130",
+        "o41.5 -110",
+        "-2.5 -120",
+        "-147",
+        "u41.5 -108"
+      ],
+      "room": [
+        2.68,
+        10.4,
+        10.16,
+        -2.18,
+        -13.39,
+        -10.16
+      ],
+      "changed_from_7": 0,
+      "changed_from_13": 0,
+      "note": "Large total gap requires QB review"
+    },
+    {
+      "id": "401874432",
+      "game": "Oklahoma vs Wisconsin",
+      "kickoff": "2027-01-02T17:00:00+00:00",
+      "batch": "F",
+      "closed": false,
+      "quotes": [
+        "-3 -111",
+        "-156",
+        "o37.5 -110",
+        "+3.5 -130",
+        "+140",
+        "u37.5 -108"
+      ],
+      "room": [
+        -8.79,
+        -19.09,
+        4.99,
+        9.29,
+        16.49,
+        -4.99
+      ],
+      "changed_from_7": 6,
+      "changed_from_13": 2,
+      "note": "Wisconsin, require new lineup review"
+    },
+    {
+      "id": "401874433",
+      "game": "Memphis vs Louisiana Tech",
+      "kickoff": "2027-01-02T20:30:00+00:00",
+      "batch": "F",
+      "closed": false,
+      "quotes": [
+        "-7.5 -110",
+        "-298",
+        "o55.5 -105",
+        "+7.5 +100",
+        "+260",
+        "u55.5 -108"
+      ],
+      "room": [
+        -7.63,
+        -22.29,
+        3.35,
+        7.63,
+        19.64,
+        -3.35
+      ],
+      "changed_from_7": 0,
+      "changed_from_13": 0,
+      "note": "Verify Tech starters and defensive depth"
+    },
+    {
+      "id": "401923399",
+      "game": "Ohio vs North Dakota State",
+      "kickoff": "2027-01-02T21:30:00+00:00",
+      "batch": "F",
+      "closed": false,
+      "quotes": [
+        "+10.5 -114",
+        "+320",
+        "o44.5 -110",
+        "-10.5 +100",
+        "-385",
+        "u44.5 -110"
+      ],
+      "room": [
+        4.16,
+        14.5,
+        4.4,
+        -4.16,
+        -17.69,
+        -4.4
+      ],
+      "changed_from_7": 0,
+      "changed_from_13": 0,
+      "note": "Check Ohio line and pace"
+    },
+    {
+      "id": "401874395",
+      "game": "Iowa State vs LSU",
+      "kickoff": "2027-01-03T00:30:00+00:00",
+      "batch": "F",
+      "closed": false,
+      "quotes": [
+        "+7 -105",
+        "+220",
+        "o52.5 -102",
+        "-6.5 -124",
+        "-265",
+        "u52.5 -112"
+      ],
+      "room": [
+        -5.7,
+        -6.95,
+        1.85,
+        6.2,
+        3.1,
+        -1.85
+      ],
+      "changed_from_7": 5,
+      "changed_from_13": 0,
+      "note": "Confirm Leavitt and staff before relying on LSU"
+    }
+  ],
+  "rows": [
+    {
+      "game_id": "401915245",
+      "pick": "OREGST",
+      "market": "ml",
+      "limit": null,
+      "reference": -130,
+      "hard_floor": -130,
+      "line": null,
+      "price": -130,
+      "quoted": "2026-12-18T23:52:27.482162+00:00",
+      "kickoff": "2026-12-24T00:30:00+00:00",
+      "deadline": "2026-12-20T15:00:00-06:00",
+      "cleared": false,
+      "blocked": false,
+      "reason": "Two QB plan and Stanford defensive staff turnover favor ML over laying points. Check Atkinson hand, Anderson absence, Layne and Vadrawale clearance. Short drives hurt over.",
+      "comparison": {
+        "in_range": null,
+        "extra_break_even_pp": 0,
+        "flags": [
+          "review"
+        ],
+        "old": "RECHECK",
+        "pilot": "RECHECK",
+        "price_only": false
+      }
+    },
+    {
+      "game_id": "401874416",
+      "pick": "UNLV",
+      "market": "ml",
+      "limit": null,
+      "reference": -130,
+      "hard_floor": -130,
+      "line": null,
+      "price": -130,
+      "quoted": "2026-12-18T23:52:27.482162+00:00",
+      "kickoff": "2026-12-25T00:00:00+00:00",
+      "deadline": "2026-12-20T15:00:00-06:00",
+      "cleared": false,
+      "blocked": false,
+      "reason": "SDSU missing targets and guard depth favor UNLV ML. Rudolph absence offsets pressure. Confirm Arnold and Thomas before trusting pace or margin.",
+      "comparison": {
+        "in_range": null,
+        "extra_break_even_pp": 0,
+        "flags": [
+          "review"
+        ],
+        "old": "RECHECK",
+        "pilot": "RECHECK",
+        "price_only": false
+      }
+    },
+    {
+      "game_id": "401874413",
+      "pick": "UTSA/AF",
+      "market": "under",
+      "limit": 54.5,
+      "reference": -110,
+      "hard_floor": -110,
+      "line": 54.5,
+      "price": -108,
+      "quoted": "2026-12-18T23:52:27.482162+00:00",
+      "kickoff": "2026-12-23T22:30:00+00:00",
+      "deadline": "2026-12-20T15:00:00-06:00",
+      "cleared": false,
+      "blocked": false,
+      "reason": "Option clock and projected 49 favor under. Verify McCown, Air Force rotation and UTSA tackles. Short fields or interim pace can break it.",
+      "comparison": {
+        "in_range": true,
+        "extra_break_even_pp": -0.458,
+        "flags": [
+          "review"
+        ],
+        "old": "RECHECK",
+        "pilot": "RECHECK",
+        "price_only": false
+      }
+    },
+    {
+      "game_id": "401874415",
+      "pick": "WYO",
+      "market": "ml",
+      "limit": null,
+      "reference": -130,
+      "hard_floor": -130,
+      "line": null,
+      "price": -130,
+      "quoted": "2026-12-18T23:52:27.482162+00:00",
+      "kickoff": "2026-12-24T19:30:00+00:00",
+      "deadline": "2026-12-20T15:00:00-06:00",
+      "cleared": false,
+      "blocked": false,
+      "reason": "Hughes plans return but needs clearance and line support. Cold increases ball security risk. Thin spread cushion favors ML.",
+      "comparison": {
+        "in_range": null,
+        "extra_break_even_pp": 0,
+        "flags": [
+          "review"
+        ],
+        "old": "RECHECK",
+        "pilot": "RECHECK",
+        "price_only": false
+      }
+    },
+    {
+      "game_id": "401874411",
+      "pick": "ARIZST",
+      "market": "spread",
+      "limit": 8.5,
+      "reference": -110,
+      "hard_floor": -110,
+      "line": 9.5,
+      "price": -112,
+      "quoted": "2026-12-18T23:52:27.482162+00:00",
+      "kickoff": "2026-12-23T01:30:00+00:00",
+      "deadline": "2026-12-20T15:00:00-06:00",
+      "cleared": false,
+      "blocked": false,
+      "reason": "Fette vs Williams expected. Discard uncorroborated Mack label. Missing Miller threatens late cover. Thunder risk around 8 pm local. Require clean weather and protection.",
+      "comparison": {
+        "in_range": true,
+        "extra_break_even_pp": 0.449,
+        "flags": [
+          "review",
+          "floor"
+        ],
+        "old": "RECHECK",
+        "pilot": "RECHECK",
+        "price_only": false
+      }
+    },
+    {
+      "game_id": "401874408",
+      "pick": "WMICH",
+      "market": "spread",
+      "limit": 14,
+      "reference": -110,
+      "hard_floor": -110,
+      "line": 13.5,
+      "price": -105,
+      "quoted": "2026-12-18T23:52:27.482162+00:00",
+      "kickoff": "2026-12-21T19:30:00+00:00",
+      "deadline": "2026-12-20T15:00:00-06:00",
+      "cleared": false,
+      "blocked": false,
+      "reason": "WMU interim staff and DB losses vs expected Jackson start. Need both TDs for WMU, avoid upset and uncertain pace.",
+      "comparison": {
+        "in_range": false,
+        "extra_break_even_pp": -1.161,
+        "flags": [
+          "review",
+          "points"
+        ],
+        "old": "PASS",
+        "pilot": "PASS",
+        "price_only": false
+      }
+    },
+    {
+      "game_id": "401915245",
+      "pick": "OREGST",
+      "market": "spread",
+      "limit": -2.5,
+      "reference": -115,
+      "hard_floor": -115,
+      "line": -2.5,
+      "price": -108,
+      "quoted": "2026-12-18T23:52:27.482162+00:00",
+      "kickoff": "2026-12-24T00:30:00+00:00",
+      "deadline": "2026-12-20T15:00:00-06:00",
+      "cleared": false,
+      "blocked": false,
+      "reason": "Two QB plan and Stanford defensive staff turnover favor ML over laying points. Check Atkinson hand, Anderson absence, Layne and Vadrawale clearance. Short drives hurt over.",
+      "comparison": {
+        "in_range": true,
+        "extra_break_even_pp": -1.565,
+        "flags": [
+          "review"
+        ],
+        "old": "RECHECK",
+        "pilot": "RECHECK",
+        "price_only": false
+      }
+    },
+    {
+      "game_id": "401874416",
+      "pick": "UNLV",
+      "market": "spread",
+      "limit": -2.5,
+      "reference": -110,
+      "hard_floor": -110,
+      "line": -2.5,
+      "price": -108,
+      "quoted": "2026-12-18T23:52:27.482162+00:00",
+      "kickoff": "2026-12-25T00:00:00+00:00",
+      "deadline": "2026-12-20T15:00:00-06:00",
+      "cleared": false,
+      "blocked": false,
+      "reason": "SDSU missing targets and guard depth favor UNLV ML. Rudolph absence offsets pressure. Confirm Arnold and Thomas before trusting pace or margin.",
+      "comparison": {
+        "in_range": true,
+        "extra_break_even_pp": -0.458,
+        "flags": [
+          "review"
+        ],
+        "old": "RECHECK",
+        "pilot": "RECHECK",
+        "price_only": false
+      }
+    },
+    {
+      "game_id": "401874413",
+      "pick": "TXSA",
+      "market": "spread",
+      "limit": 10,
+      "reference": -110,
+      "hard_floor": -110,
+      "line": 9.5,
+      "price": -110,
+      "quoted": "2026-12-18T23:52:27.482162+00:00",
+      "kickoff": "2026-12-23T22:30:00+00:00",
+      "deadline": "2026-12-20T15:00:00-06:00",
+      "cleared": false,
+      "blocked": false,
+      "reason": "Option clock and projected 49 favor under. Verify McCown, Air Force rotation and UTSA tackles. Short fields or interim pace can break it.",
+      "comparison": {
+        "in_range": false,
+        "extra_break_even_pp": 0,
+        "flags": [
+          "review",
+          "points"
+        ],
+        "old": "PASS",
+        "pilot": "PASS",
+        "price_only": false
+      }
+    }
+  ],
+  "news": [
+    {
+      "game": "App State vs Middle Tennessee",
+      "at": "2026-12-18T23:52:16.104Z",
+      "urls": [
+        "https://www.collegefootballprops.com/news/myrtle-beach-bowl-betting-app-state-vs-middle-tennessee-betting-12-17-2026/",
+        "https://staging-aws.sports.yahoo.com/general/videos/back-app-state-vs-middle-182909564.html",
+        "https://theoddsbreakers.com/college-football-playoffs-bowls-december-18th-december-23th-plays-sports-betting/",
+        "https://sports.yahoo.com/college-football/articles/2026-college-football-bowl-news-170047705.html",
+        "https://www.covers.com/ncaaf/bowl-game-opt-out-tracker"
+      ],
+      "weather": [
+        "Conway SC",
+        "2026-12-18T23:52:46.939Z",
+        "11:00 AM: Sunny, 50°F (10°C)"
+      ]
+    },
+    {
+      "game": "Western Michigan vs Texas State",
+      "at": "2026-12-18T23:52:16.121Z",
+      "urls": [
+        "https://www.collegefootballprops.com/news/famous-idaho-potato-bowl-odds-western-michigan-vs-texas-state-betting-12-17-2026/",
+        "https://bluechipanalytics.com/college-football/games/2026/postseason/2026-12-21-western-michigan-texas-state/",
+        "https://uk.sports.yahoo.com/news/2026-27-college-football-bowl-schedule-odds-picks-best-bets-for-every-bowl-game-151106582.html",
+        "https://www.actionnetwork.com/ncaaf/college-football-bowl-confidence-pool-picks-rankings-every-bowl-game-2026",
+        "https://omny.fm/shows/big-bets-on-campus/2026-bowl-season-betting-preview-part-2"
+      ],
+      "weather": [
+        "Boise ID",
+        "2026-12-18T23:52:46.750Z",
+        "12:00 PM: Intermittent clouds, 38°F (3°C)"
+      ]
+    },
+    {
+      "game": "Delaware vs Miami (OH)",
+      "at": "2026-12-18T23:52:16.086Z",
+      "urls": [
+        "https://miamiredhawks.com/news/2026/12/16/football-bowl-preview-miami-vs-delaware",
+        "https://bluehens.com/news/2026/12/16/football-matches-up-with-miami-ohio-in-sanders-grossman-law-puerto-rico-bowl",
+        "https://theoddsbreakers.com/college-football-playoffs-bowls-december-18th-december-23th-plays-sports-betting/",
+        "https://www.sportsbookreview.com/picks/college-football/opt-out-tracker-injuries-transfers-coaching-changes-bowl-games-2026-27/",
+        "https://www.koogaprops.com/college-football/puerto-rico-bowl"
+      ],
+      "weather": [
+        "Bayamón PR",
+        "2026-12-18T23:52:46.606Z",
+        "02:00 PM: Sunny, 90°F (32°C)"
+      ]
+    },
+    {
+      "game": "Toledo vs Georgia Southern",
+      "at": "2026-12-18T23:52:16.104Z",
+      "urls": [
+        "https://www.rotowire.com/cfootball/team/toledo-3460",
+        "https://nitter.cf/PeteThamel/status/2133230668733624642",
+        "https://www.covers.com/ncaaf/ai-picks-score-predictions-for-every-bowl-game-2026-27",
+        "https://kickoffstatus.com/games/2026-12-22-toledo-at-georgia-southern/",
+        "https://www.actionnetwork.com/content/2026-college-football-bowl-news-tracker-opt-outs-transfer-portal-injuries-coaching-changes-updates/embed"
+      ],
+      "weather": [
+        "Orlando FL",
+        "2026-12-18T23:53:11.816Z",
+        "05:00 PM: Intermittent clouds, 73°F (23°C)"
+      ]
+    },
+    {
+      "game": "Arizona State vs Washington",
+      "at": "2026-12-18T23:52:16.059Z",
+      "urls": [
+        "https://lastwordonsports.com/collegefootball/2026/12/18/independence-bowl/",
+        "https://sports.yahoo.com/college-football/articles/2026-college-football-bowl-news-170047705.html",
+        "https://sports.yahoo.com/college-football/articles/uw-football-washington-huskies-2nd-160030409.html",
+        "https://cfb.thesportswire.net/games/2026/bowls/arizona-state-vs-washington/",
+        "https://arizonasports.com/ncaa/arizona-state/asu-football/independence-bowl-jake-fette-demond-williams-washington"
+      ],
+      "weather": [
+        "Shreveport LA",
+        "2026-12-18T23:53:11.744Z",
+        "07:00 PM: Cloudy, 64°F (18°C)"
+      ]
+    },
+    {
+      "game": "Louisiana vs Jacksonville State",
+      "at": "2026-12-18T23:52:16.017Z",
+      "urls": [
+        "https://sports.yahoo.com/college-football/articles/jack-moran-named-jacksonville-state-182636107.html",
+        "https://shreveportbossierjournal.com/post-page/",
+        "https://www.actionnetwork.com/ncaaf/2026-college-football-bowl-news-tracker-opt-outs-transfer-portal-injuries-coaching-changes-updates",
+        "https://theramblinroundup.com/2026/12/18/2026-new-orleans-bowl-preview-jacksonville-state-looks-to-finish-strong-against-louisiana/",
+        "https://www.sportsplayintel.com/sec-injury-report"
+      ],
+      "weather": [
+        "New Orleans LA",
+        "2026-12-18T23:52:46.976Z",
+        "01:00 PM: Intermittent clouds, 70°F (21°C)"
+      ]
+    },
+    {
+      "game": "UTSA vs Air Force",
+      "at": "2026-12-18T23:52:16.073Z",
+      "urls": [
+        "https://www.expressnews.com/sports/colleges/utsa/article/utsa-aims-stay-focused-bowl-finish-roster-22580595.php",
+        "https://www.sportsbookreview.com/picks/college-football/opt-out-tracker-injuries-transfers-coaching-changes-bowl-games-2026-27/",
+        "https://www.covers.com/ncaaf/bowl-game-opt-out-tracker",
+        "https://www.koogaprops.com/college-football/air-force-bowl-opt-outs",
+        "https://theozarkedge.com/cfb/opt-outs/"
+      ],
+      "weather": [
+        "Fort Worth TX",
+        "2026-12-18T23:53:11.790Z",
+        "04:00 PM: Intermittent clouds, 53°F (12°C)"
+      ]
+    },
+    {
+      "game": "Stanford vs Oregon State",
+      "at": "2026-12-18T23:52:16.047Z",
+      "urls": [
+        "https://www.playbooksports.com/capper_article2026.php?ID=14293",
+        "https://sports.yahoo.com/college-football/articles/2026-college-football-bowl-news-170047705.html",
+        "https://sports.yahoo.com/college-football/articles/oregon-state-plans-play-braden-234825271.html",
+        "https://sports.yahoo.com/college-football/articles/2-injured-oregon-state-players-215749541.html",
+        "https://cfb.thesportswire.net/games/2026/bowls/stanford-vs-oregon-state/"
+      ],
+      "weather": [
+        "San Diego CA",
+        "2026-12-18T23:52:46.419Z",
+        "04:00 PM: Mostly sunny, 59°F (15°C)"
+      ]
+    },
+    {
+      "game": "Liberty vs New Mexico",
+      "at": "2026-12-18T23:52:16.062Z",
+      "urls": [
+        "https://www.aseaofred.com/liberty-releases-depth-chart-for-frisco-bowl/",
+        "https://theoddsbreakers.com/college-football-playoffs-bowls-december-18th-december-23th-plays-sports-betting/",
+        "https://www.actionnetwork.com/ncaaf/2026-college-football-bowl-news-tracker-opt-outs-transfer-portal-injuries-coaching-changes-updates",
+        "https://www.sportsbookreview.com/picks/college-football/opt-out-tracker-injuries-transfers-coaching-changes-bowl-games-2026-27/",
+        "https://saif.bet/"
+      ],
+      "weather": [
+        "Frisco TX",
+        "2026-12-18T23:53:11.697Z",
+        "08:00 PM: Intermittent clouds, 42°F (6°C)"
+      ]
+    },
+    {
+      "game": "Wyoming vs Tulane",
+      "at": "2026-12-18T23:52:16.104Z",
+      "urls": [
+        "https://gowyo.com/news/2026/12/16/football-pokes-insider-resilient-tyler-hughes-ready-for-one-more-ride",
+        "https://d2outwijdswpio.cloudfront.net/news/2026/12/16/football-cowboys-set-to-face-tulane-in-2026-isleta-new-mexico-bowl",
+        "https://gowyo.com/news/2026/12/16/football-cowboys-set-to-face-tulane-in-2026-isleta-new-mexico-bowl",
+        "https://www.actionnetwork.com/ncaaf/2026-college-football-bowl-news-tracker-opt-outs-transfer-portal-injuries-coaching-changes-updates/embed",
+        "https://theramblinroundup.com/2026/12/17/2026-new-mexico-bowl-preview-wyoming-and-tulane-set-for-christmas-eve-showdown/"
+      ],
+      "weather": [
+        "Albuquerque NM",
+        "2026-12-18T23:52:46.310Z",
+        "12:00 PM: Sunny, 28°F (-2°C)"
+      ]
+    },
+    {
+      "game": "San Diego State vs UNLV",
+      "at": "2026-12-18T23:52:16.091Z",
+      "urls": [
+        "https://goaztecs.com/news/2026/12/16/san-diego-state-returns-to-sheraton-hawaii-bowl-to-face-unlv-on-christmas-eve",
+        "https://www.playbooksports.com/capper_article2026.php?ID=14293",
+        "https://sports.yahoo.com/college-football/articles/2026-college-football-bowl-news-170047705.html",
+        "https://goaztecs.com/news/2026/12/06/aztec-football-to-play-unlv-in-sheraton-hawaii-bowl",
+        "https://www.koogaprops.com/college-football/san-diego-state-bowl-opt-outs"
+      ],
+      "weather": [
+        "Honolulu HI",
+        "2026-12-18T23:52:46.421Z",
+        "02:00 PM: Partly sunny, 81°F (27°C)"
+      ]
+    },
+    {
+      "game": "Indiana vs BYU",
+      "at": "2026-12-18T23:52:46.122Z",
+      "urls": [
+        "https://www.teamrankings.com/college-football/matchup/2026-cfp-first-round-game-indiana-byu/injuries",
+        "https://www.deseret.com/sports/2026/12/14/byu-football-indiana-hoosiers-cougars-cfp-first-round-stadium-grass-surface-favorite/",
+        "https://www.thedailyhoosier.com/no-surprises-on-first-availability-report-for-iu-vs-byu/",
+        "https://provo.com/news/byu-injury-report-martin-glasker-schoonover-indiana-december-2026/",
+        "https://athlonsports.com/college-football/final-injury-report-for-indiana-byu-college-football-playoff-first-round-will-a-j-harris-sione-moa-play"
+      ],
+      "weather": null
+    },
+    {
+      "game": "Iowa vs Tennessee",
+      "at": "2026-12-18T23:52:46.086Z",
+      "urls": [
+        "https://www.rockytopinsider.com/2026/12/18/tennessee-football-vs-iowa-thursday-cfp-availability-report/",
+        "https://www.rockytopinsider.com/2026/12/16/tennessee-football-vs-iowa-wednesday-cfp-availability-report/",
+        "https://sports.yahoo.com/college-football/articles/tennessee-awaits-injury-decision-ahead-204500616.html",
+        "https://sports.yahoo.com/college-football/articles/tennessee-lists-7-1-questionable-185204761.html",
+        "https://en.as.com/ncaa/iowa-vs-tennessee-injury-report-whos-out-for-the-college-football-playoff-first-round-game-f202612-n/"
+      ],
+      "weather": null
+    },
+    {
+      "game": "Boise State vs Texas",
+      "at": "2026-12-18T23:52:46.249Z",
+      "urls": [
+        "https://broncosports.com/news/2026/12/17/college-football-playoff-round-one-availability-report",
+        "https://www.on3.com/teams/texas-longhorns/news/no-changes-for-texas-on-cfb-playoffs-thursday-injury-report-vs-boise-state/",
+        "https://www.sportsplayintel.com/sec-injury-report",
+        "https://sportsplayintel.com/sec-injury-report",
+        "https://www.herechapin.com/2026/12/17/boise-state-loses-dt-mikaio-edward-for-playoff-at-texas/"
+      ],
+      "weather": null
+    },
+    {
+      "game": "Texas Tech vs Miami",
+      "at": "2026-12-18T23:52:46.116Z",
+      "urls": [
+        "https://nypost.com/2026/12/17/sports/thomas-castellanos-ruled-eligible-for-texas-tech-in-latest-twist-cfp-saga/",
+        "https://www.covers.com/industry/castellanos-eligibility-uncertainty-swings-texas-tech-miami-odds-dec-16-2026",
+        "https://www.rotoballer.com/player-news?pa=sitefooter&sport=cfb",
+        "https://sports.yahoo.com/college-football/articles/texas-tech-play-castellanos-vs-171900273.html",
+        "https://sports.yahoo.com/college-football/articles/thomas-castellanos-judge-ruling-means-172534532.html"
+      ],
+      "weather": null
+    },
+    {
+      "game": "Cincinnati vs Alabama",
+      "at": "2026-12-18T23:52:46.208Z",
+      "urls": [
+        "https://sports.yahoo.com/college-football/articles/alabama-missing-starters-against-cincinnati-221830888.html",
+        "https://athlonsports.com/college-football/final-injury-report-for-cincinnati-alabama-gasparilla-bowl-will-ryan-coleman-williams-zabien-brown-play",
+        "https://thecrimsonsideline.com/injury-report",
+        "https://sports.yahoo.com/college-football/articles/final-injury-report-cincinnati-alabama-153000173.html",
+        "https://www.youtube.com/watch?v=zU1ze7yyAUs"
+      ],
+      "weather": null
+    }
+  ]
+}
