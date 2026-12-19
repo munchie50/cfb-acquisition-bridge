@@ -1,0 +1,25 @@
+{
+  "closure_mode": "later scheduler reconciliation",
+  "original_startup": "evidence/run_receipts/CFB_MARKET_MONITOR_20261219T190000Z_SLOT_RUN_STARTED.json",
+  "research_checkpoint": {
+    "path": "evidence/operational/CFB_MARKET_MONITOR_20261219T190000Z_SLOT_CONTINUATION.json",
+    "blob": "04cb8ccc01c9c1f1022e51a7e94ad2afbf1f627a"
+  },
+  "scheduler": {
+    "id": "aff1dc6f-7620-832e-8c0a-a821bab0adc8",
+    "recorded_status": "completed",
+    "scheduled_for": "2026-12-19T19:00:00Z",
+    "started_at": "2026-12-19T18:59:48.269013Z",
+    "completed_at": "2026-12-19T19:01:20.199125Z",
+    "role": "MARKET_MONITOR",
+    "run": "CFB_MARKET_MONITOR_20261219T190000Z_SLOT",
+    "task_id": "6ae766e788d881919726d0eeb44450dd"
+  },
+  "role": "MARKET_MONITOR",
+  "run": "CFB_MARKET_MONITOR_20261219T190000Z_SLOT",
+  "natural_delivery_credit": false,
+  "gaps": [
+    "Heartbeat reached REVIEW. The scheduled invocation ended without a publication request, selected afternoon sheet or terminal delivery. The mechanism that ended the invocation remains unverified."
+  ],
+  "manual_recovery": "evidence/run_receipts/CFB_MARKET_MONITOR_20261219T205614Z_MANUAL_RUN_STARTED.json"
+}
