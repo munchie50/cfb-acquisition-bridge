@@ -1,0 +1,115 @@
+{
+  "as_of_utc": "2026-12-19T06:24:58.505Z",
+  "scope": "Trip B rolling descriptive QA only. Away then home. Errors are forecast minus actual. Official PASS decisions unchanged. No ticket inputs. Cumulative December 18 CT finals. Includes the first two scores once.",
+  "bindings": [
+    {
+      "path": "evidence/audits/CFB_WEEK16_POSTSEASON_BINDINGS_20261214.json",
+      "blob": "1adc81113a37d548e9eb782fc28a073c9021ce7d"
+    },
+    {
+      "path": "evidence/operational/bowls_2026/20261218_trip_B_first_two_finals.json",
+      "blob": "f84049b74bfaaa3cb5484d341e7b267fb9cc61f0"
+    }
+  ],
+  "rows": [
+    {
+      "game_id": "401874405",
+      "teams": [
+        "UConn",
+        "Florida Atlantic"
+      ],
+      "final": [
+        42,
+        17
+      ],
+      "forecast_scores": [
+        31.04416444760664,
+        30.936821824327815
+      ],
+      "frozen_cutoff_utc": "2026-12-07T21:55:03+00:00",
+      "kickoff_utc": "2026-12-18T16:00:00+00:00",
+      "frozen_cbs_id": "50052525",
+      "live_cbs_id": "50052525",
+      "source_urls": [
+        "https://www.cbssports.com/college-football/gametracker/NCAAF_20261218_UCONN@FAU/",
+        "https://bowlseason.com/sports/bowl/schedule/2026-27"
+      ],
+      "verified_at": "2026-12-19T00:31:24.453Z",
+      "home_win_probability": 0.5260300862320423,
+      "forecast_margin": -0.10734262327882149,
+      "actual_margin": -25,
+      "forecast_total": 61.980986271934455,
+      "actual_total": 59,
+      "margin_error": 24.89265737672118,
+      "total_error": 2.980986271934455,
+      "brier": 0.27670765162128985,
+      "winner_correct": false
+    },
+    {
+      "game_id": "401874406",
+      "teams": [
+        "Cincinnati",
+        "Alabama"
+      ],
+      "final": [
+        27,
+        37
+      ],
+      "forecast_scores": [
+        23.680487029126414,
+        33.68070391302409
+      ],
+      "frozen_cutoff_utc": "2026-12-07T21:55:03+00:00",
+      "kickoff_utc": "2026-12-18T19:30:00+00:00",
+      "frozen_cbs_id": "50052504",
+      "live_cbs_id": "50052504",
+      "source_urls": [
+        "https://www.cbssports.com/college-football/gametracker/NCAAF_20261218_CINCY@BAMA/",
+        "https://bowlseason.com/sports/bowl/schedule/2026-27"
+      ],
+      "verified_at": "2026-12-19T00:31:24.453Z",
+      "home_win_probability": 0.7240153329271762,
+      "forecast_margin": 10.000216883897671,
+      "actual_margin": 10,
+      "forecast_total": 57.3611909421505,
+      "actual_total": 64,
+      "margin_error": 0.00021688389767149374,
+      "total_error": -6.6388090578495,
+      "brier": 0.07616753645929737,
+      "winner_correct": true
+    },
+    {
+      "game_id": "401874295",
+      "teams": [
+        "Indiana",
+        "BYU"
+      ],
+      "final": [
+        21,
+        31
+      ],
+      "forecast_scores": [
+        24.138449845223736,
+        25.208200079787932
+      ],
+      "frozen_cutoff_utc": "2026-12-07T21:55:03+00:00",
+      "kickoff_utc": "2026-12-19T01:00:00+00:00",
+      "frozen_cbs_id": "50052491",
+      "live_cbs_id": "50052491",
+      "source_urls": [
+        "https://www.cbssports.com/college-football/gametracker/NCAAF_20261218_IND@BYU/",
+        "https://iuhoosiers.com/sports/football/stats/2026/byu/boxscore/29240"
+      ],
+      "verified_at": "2026-12-19T06:24:58.505Z",
+      "home_win_probability": 0.5553021673239322,
+      "forecast_margin": 1.0697502345641965,
+      "actual_margin": 10,
+      "forecast_total": 49.34664992501167,
+      "actual_total": 52,
+      "margin_error": -8.930249765435804,
+      "total_error": -2.6533500749883316,
+      "brier": 0.19775616238679197,
+      "winner_correct": true
+    }
+  ]
+}
