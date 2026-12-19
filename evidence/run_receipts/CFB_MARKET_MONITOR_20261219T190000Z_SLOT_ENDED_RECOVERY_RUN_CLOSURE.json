@@ -1,0 +1,19 @@
+{
+  "classification": "RUN_INCOMPLETE",
+  "findings": {
+    "path": "evidence/operational/CFB_MARKET_MONITOR_20261219T190000Z_SLOT_ENDED_RECOVERY_FINDINGS.json",
+    "blob": "0703bf4ed421eff98e3d412a106d99cbc86dc58d"
+  },
+  "gaps": [
+    "Heartbeat reached REVIEW. The scheduled invocation ended without a publication request, selected afternoon sheet or terminal delivery. The mechanism that ended the invocation remains unverified."
+  ],
+  "original": "CFB_MARKET_MONITOR_20261219T190000Z_SLOT",
+  "run": "CFB_MARKET_MONITOR_20261219T190000Z_SLOT_ENDED_RECOVERY",
+  "terminal_candidate": {
+    "path": "evidence/run_receipts/CFB_MARKET_MONITOR_20261219T190000Z_SLOT_ENDED_RECOVERY_TERMINAL_CANDIDATE.json",
+    "blob": "82632a2551677eb1d497b9b5b005089a156a87e2"
+  },
+  "closure_basis": "issued after independent readback",
+  "scientific_effect": "none",
+  "champion_effect": "none"
+}
