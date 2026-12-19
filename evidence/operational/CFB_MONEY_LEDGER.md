@@ -220,3 +220,9 @@ Actual holdings NOT_RECONCILED. Settlement and collection unconfirmed. Do not re
 [Execution grades](CFB_EXECUTION_LEDGER.md) blob 635e3e4d17f3d3f0e7f1be70c1d5cd2a5187bbbc. Replace $25.00 held at cost on 03, 08 and 09 with $57.10 score gross. Increment +$32.10. Prior $250.00 estimate becomes $282.10 including $52.00 open at cost ($30 singles, $22 parlays). Excluding open tickets $173.00 + $57.10 = $230.10. Independent check $222.85 − $107.00 + $114.25 + $52.00 = $282.10.
 
 Trip to date 6–0, $55.00 graded and +$59.25. Estimated performance since Oct 31 +$193.05 excluding funding. No turnover change. Based on 13 supplied tickets. Actual holdings NOT_RECONCILED. No settlement or cash receipt assumed. Do not count returns again on collection. Possible extra $20 remains UNPOSTED.
+
+## DEC17_B_FINALS_03 • December 19 CT
+
+[Execution grades](CFB_EXECUTION_LEDGER.md) blob 9d6e921d60f41d3050d3645a7e7efb966f911452. Tickets 04, 07, 10 and 12 add $156.35 score gross against $27.00 held at cost. Increment +$129.35. Prior $282.10 estimate becomes $411.45 with $25.00 open at cost. Excluding open stakes $230.10 + $156.35 = $386.45. Check $222.85 − $107.00 + $270.60 + $25.00 = $411.45.
+
+13 reported tickets. 10–0, net +$188.60 on $82.00 graded. Estimated performance since Oct 31 +$322.40 excluding funding. No new turnover or cash flow. Actual holdings NOT_RECONCILED. No settlement or collection assumed. Avoid double credit on redemption. Possible extra $20 remains UNPOSTED.
