@@ -1,5 +1,7 @@
 # Market Monitor offseason review
 
+**Next investigation** — [December 18 Market Monitor rollback plan](#december-18-market-monitor-rollback-plan). Start here after the heartbeat trials. Check for later decisions before changing production.
+
 **Open • recorded December 16, 2026.** Start with the latest accepted Recovery Index and any later natural runs. This guide preserves the December 15 investigation and the next day's repairs. It changes no production authority. The Recovery Index entry MONITOR_RECOVERY_DEC15 points to [the detailed investigation](recovery.md).
 
 ## Two distinct failures
@@ -97,3 +99,60 @@ Monitor static-gate 50146083620 passed. The live afternoon Monitor candidate mat
 Health da21ffe1-73bc-8322-a679-5cd2dac76a91 reported a wrapper issue, recovered 24 history rows and exited after startup. Worker 50173053509 independently finished. [Delivery proof](../../run_receipts/CFB_HEALTH_20261217_1630CT_DELIVERY_VERIFICATION.json) and matching startup, findings, candidate and closure confirm natural audit delivery, RUN_INCOMPLETE. Both Monitor slots lacked delivery. Ledger binding, expired pickup and historical gaps are as of audit time. Later manual Monitor 230408Z cannot earn slot credit.
 
 Installed [Health prompt and rollback](dec17_health_repair.json) from 163eaf65e9c2dfed27d0690ba65334ea546ee0ba. Verified live text, all five enabled schedules and unchanged peer prompts. Replayed installed verifier against original records and nine isolated cases. The extra nested response is a tested possibility, not an established cause. The executable check now reads delivery proof and matches scheduler identity before credit. Cost is one additional read when closure exists plus bounded retries within the old wait budget. No measured runtime benefit yet. Check Dec 18 16:30 CT for actual producer reporting through delivery and accurate audit gaps. A producer exit remains possible even when the independent worker finishes.
+
+## December 18 Market Monitor rollback plan
+
+**Checkpoint • 2026-12-18, 6:11 pm CT • DESIGN ONLY • awaiting scheduled evidence.** The two live prompts matched the [heartbeat trial and rollback snapshots](dec18_heartbeat_trial.json) at main 506f96a251f347caf6f10526e0172c7f23f3d42b. No rollback stage has been activated. The goal is a timely, independently verified decision and reader delivery with less manual work. A longer run alone earns no credit.
+
+**Resume in a new chat** — Using the established CFB routine, open evidence/scheduler_qa/20261215_recovery/README.md on authenticated main in munchie50/cfb-acquisition-bridge. Find “December 18 • Market Monitor rollback plan”. Read later checkpoints first. Reconcile the heartbeat trials, identify the first missing operation, and resume the first applicable uncompleted stage within current authorization. Preserve bowl deadlines. Do not repeat accepted work.
+
+### 1. Recover the evidence
+
+Start at the latest accepted Recovery Index and its selected pointers, production routine and test controls, [scheduled handoff](../CFB_SCHEDULED_HANDOFF.md), [October comparison](recovery.md) and later changes to this guide. At design time the verified index was v1_343, with an older heading. Resolve by actual selector, bindings and later transactions. Refresh live task IDs, prompts, pins, enabled state, schedule, history and exact results. Reconcile later repairs before using any saved snapshot. Never reset the repository to an old commit.
+
+| Chicago slot | Expected run suffix | Question |
+|---|---|---|
+| Dec 18, 7:30 pm Evening | 20261218_1930CT | Did the producer stay through verification of the worker’s handoff, candidate, bound outputs and closure? |
+| Dec 19, 7 am Monitor | 20261219T130000Z_SLOT | Did the reviewer submit a fresh assessment and deliver both selected reader files? |
+| Dec 19, 1 pm Monitor | 20261219T190000Z_SLOT | Did the same configuration succeed a second time? |
+
+Monitor ID 6ae766e788d881919726d0eeb44450dd. Evening ID 6ae76df60e0c819182e2cfab1b83846a. Match actual scheduler IDs and scheduled_for, including early starts. Use the existing CFB_MARKET_MONITOR_ or CFB_EVENING_AVAILABILITY_ prefix. A missing or differently named receipt requires a history and commit search. Match latest-result text only by run ID.
+
+**Reference points.** October 29 completed in 27m09s and 18m25s with a continuous reviewer. October 30 stopped before visible startup in 1.29s. Neither the exact historical prompt nor a platform limit is proved. On Dec 18 the [morning](../../run_receipts/CFB_MARKET_MONITOR_20261218T130000Z_SLOT_ENDED_RECOVERY_RUN_CLOSURE.json) and [afternoon](../../run_receipts/CFB_MARKET_MONITOR_20261218T190000Z_SLOT_ENDED_RECOVERY_RUN_CLOSURE.json) runs lasted 89.6s and 86.8s. Review inputs were committed about 27s and 20s before exit. Worker source files were committed about 19s and 11s before exit. These are repository timestamps, not proof of when the reviewer read the files. Neither submitted a publication request. The [manual closure](../../run_receipts/CFB_MARKET_MONITOR_20261218T235148Z_MANUAL_RUN_CLOSURE.json) verifies the downstream path only.
+
+The trial polls pending GitHub artifacts roughly every 15 seconds within existing sleep budgets (Monitor 79s preparation and 80s verification, Evening 165s). Monitor also requests one partial checkpoint when useful. This is a combined intervention. It cannot isolate the effect of polling, guarantee runtime or keep the reviewer active during analysis. The last beat may exist only in session output. Record missing telemetry as unknown. Date guards restore old intervals after the named slots. They leave trial text installed. Verify the effective behavior before comparing later runs.
+
+### 2. Decide whether to proceed
+
+* Finish the scheduled observations before changing Monitor. A pending job remains pending. If there is urgent bowl work, use the existing manual route separately, preserve the original failure and prevent overlapping publication. Protect Dec 19 reassessment and Dec 20 placement, then use the live trip plan and earliest valid cutoffs thereafter.
+* Score Evening independently. Distinguish a delivered but incomplete research handoff from failure to verify it. Evening alone neither triggers Monitor rollback nor counts toward Monitor acceptance.
+* Two consecutive complete, timely natural Monitor runs with the same effective configuration stop the rollback sequence. A successful temporary trial still expires. Record the result and evaluate retention separately. Never imply a permanent fix from a date-limited experiment.
+* One success and one failure, different failure stages, or missing evidence are inconclusive. Compare against the next ordinary slot under its actual settings. Do not combine different configurations into a winning streak. If both trials stop at the same point, start the matching investigation below. A fully evidenced defect may be isolated immediately without waiting for another reproduction.
+* If there is no startup, check scheduling, active ID, connector response and pinned controller retrieval. If startup exists but inputs do not, inspect the exact collection job. If inputs exist without submission, inspect reviewer progress and proceed to the table. If a request exists, follow its exact commit through collection, publication, independent audit and delivery. For changed offers use fresh judgment and the numbered request process. For successful closure but missing reader report, investigate reporting alone. Do not remove upstream controls for a downstream failure.
+
+### 3. Test one change at a time
+
+Order is a priority list. Skip any step with no measured work to remove and record why. Compare the current accepted configuration against one candidate on identical retained inputs. The first three steps should reduce repeat work. Direct collection may take longer. Estimate its total time before considering live use.
+
+| Order | Smallest change to test | Evidence required to keep it |
+|---|---|---|
+| 1. Repeated reads | Trace calls by path, ref and phase. Reuse one identical immutable same-invocation read by verified blob. Keep fresh main, authority, quote, write-readback and independent verification checks. | Fewer calls or less waiting, identical inputs and decisions. Changed refs and conflicting content still stop the run. |
+| 2. Handoffs | Check whether the current compact review packet already starts analysis before optional sources finish. If an avoidable wait remains, start one independent research step from verified fixtures while the worker continues. Reconcile late evidence before submission. | Earlier substantive review with every due game covered, no competing writer, no stale assessment. Keep the existing publisher and verifier. |
+| 3. Recovery overlap | Trace actual resume branches. Remove one proven redundant restart or re-fetch after a verified checkpoint. Keep exact slot recovery, conflict detection, repricing, progress and idempotent retries. | Interrupt after startup, input, assessment and request. Each resumes at the correct next step with one receipt and at most one accepted publication. |
+| 4. Direct CBS collection | In isolation, check current runtime access, source permission, full history and capture compatibility. Replay one retained CBS capture through direct and worker paths. Only then time a bounded read-only current acquisition if supported. Never run two live publishers. | Same fixture IDs, kickoff, exclusions, six markets, timestamps and source lineage on identical data. Reconcile live price differences. Reject if unavailable, stale, slower without delivery benefit or incompatible with verification. |
+| 5. October workflow | Compare October 29 stage by stage with the surviving path. Rehearse one continuous reviewer through collection, judgment, submission and reader verification. Isolate one remaining difference per trial. | Current contracts, pricing, evidence, model and closure protections still pass. Keep the smallest proven change. If runtime access or termination remains unexplained, preserve a reproducible timeline and stop speculative reversions. |
+
+### 4. Release, verify and reverse
+
+1. Before each change save the actual main commit, affected blobs, exact prompt, controller pin, task ID, schedule, enabled state and inverse edit in this recovery directory. Record the single hypothesis and expected benefit. A trial snapshot is valid only if it matches what is currently installed. Keep all other roles and settings fixed.
+2. Run the existing scripts/test_cfb_monitor_recovery.cjs and scripts/test_cfb_scheduled_prompts.cjs checks in isolation. Confirm the harness reads the installed block through END_EXEC and the proposed block, beyond startup. The Dec 15 fixtures alone cannot prove either. Include October successes, Dec 18 incomplete slots, manual delivery, changed authority, stale offers, missing evidence, duplicate retries and mismatched receipts. No live writes during replay. Reconcile independent read-only comparisons before serializing changes.
+3. Within implementation authority, deploy only the tested delta to the existing Monitor. Fresh-read first, compare expected version, write, then independently read back the exact code, prompt, pin and unchanged cadence. No extra task, forced production run, schedule change or model promotion. Preserve sole Monitor publication authority, frozen inputs, earlier decisions, ledgers, real-ticket separation and independent closure.
+4. Compare elapsed time from actual start to startup, usable data, first assessment, submission, publication, closure and reader delivery. Separate measured waiting from research time where observed. Include calls, retries, manual minutes, missed deadlines and extra work. A longer run is acceptable only if it fits the live decision window and improves reliable delivery. No assumed 90-second ceiling.
+5. Require two consecutive unattended Monitor successes on the same effective version. Each needs a matched invocation and startup, fresh complete review, exact assessment and request, successful independent RUN_PASS with no gaps, verified selected Hot Sheet and companion, and timely reader delivery. Distinguish worker completion from reviewer reporting. A green job, scheduler completion, partial checkpoint, manual rescue or stale sheet is insufficient.
+6. On integrity risk, duplicate writes, stale data, lost coverage or deadline risk, stop the candidate immediately. For a repeat of the target failure without benefit, revert before testing the next change. For unrelated faults isolate and repair only that dependency. Restore only the changed fields if they still match the candidate. If they drifted, reconcile newer work first. Verify restored values and active outputs. Never erase valid newer decisions or financial history. Retain verified gains as the next baseline.
+
+### 5. Leave a checkpoint for the next chat
+
+Append one short entry here after each decision, with links to existing receipts and logs. Record slot and invocation ID, effective configuration and rollback reference, stage times in UTC, last observed beat, first missing artifact or exact error, independent result, timeliness, cost and benefit, disposition and next unfinished operation. Mark unavailable evidence explicitly. Preserve subsequent corrections by dated supersession.
+
+**Next operation at design time** — Read the Dec 18 Evening result and both Dec 19 Monitor results as they become available. No rollback has started. The original Dec 18 Monitor failures remain in history.
