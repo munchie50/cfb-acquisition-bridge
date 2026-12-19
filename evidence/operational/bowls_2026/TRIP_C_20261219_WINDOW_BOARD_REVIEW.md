@@ -19,6 +19,10 @@ Sunday reader preference: foreground the best supported points and total windows
 |9|Nebraska +3 vs Florida (later bowl)|Thu Dec 31, 11a|+3 (-115)|Recheck +3 or better|WATCH|Model favors Nebraska by 5.6. Verify personnel and kiosk terms before using this early leg.|
 |10|Wisconsin +4 vs Oklahoma (later bowl)|Sat Jan 2, 11a|+3.5 (-130)|Recheck +4 or better|WAIT|Model favors Wisconsin by 5.8. Half a point short. Renew price and lineup review.|
 
+## Sunday decision if no material news changes the case
+
+First analyst single: UTSA–Air Force under 54.5 at -110 or better, at 54.5 or higher. The 49.2 projection and option clock support the under with the known play-calling change included as a risk. Second: Wyoming ML at -130 or better on the available evidence that Hughes is expected back. A credible report he cannot start or will be materially limited reopens that pick. An unchanged report on the right tackle alone does not veto it. These are prospective analyst recommendations; use Sunday's updated football evidence and actual offered terms. The first pair is optional at +238 or better with both legs inside their windows. An unavailable or poor combined quote leaves the singles intact. Oregon State QB availability remains a material question for its own tickets. At the trip decision time choose or pass on that game individually. Keep official and ticket records separate.
+
 ## Parlays
 
 All are conditional ideas; get one-book terms and actual combined payout. Pass if any leg misses its window. No verified joint probability. Recheck Sunday morning, finalize by 13 CT or earlier. Previously held teams remain eligible; repeated legs share loss exposure. No prospective use after the earliest leg locks.
