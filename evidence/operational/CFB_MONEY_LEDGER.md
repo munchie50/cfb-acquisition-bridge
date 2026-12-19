@@ -202,3 +202,9 @@ Estimated pot $222.85 under normal settlement. Actual holdings NOT_RECONCILED. N
 [Execution ledger](CFB_EXECUTION_LEDGER.md) blob 0e1ea58d79ee6c8cb74531547699ce8930ff7aad, CFB_DEC17-01 through -10. $80.00 singles plus $10.00 parlays = $90.00 placed. Cumulative turnover $503.65 + $90.00 = $593.65 across 110 tickets. Further slips expected.
 
 Prior estimate $222.85 less $90.00 leaves $132.85 excluding these tickets, $222.85 carrying them at cost. Neither figure verifies cash on hand. Replace cost with actual returns as graded, without counting collection twice. No returns, new funding, withdrawal or P&L posted here. Possible separate $20 still UNPOSTED. Actual holdings NOT_RECONCILED. Allocation UNASSIGNED.
+
+## CFB_DEC17_B02 • December 17 Trip B • Partial intake
+
+[Execution ledger](CFB_EXECUTION_LEDGER.md) blob fe15933038425d809c68cd387917e22e46800076. Tickets 11–13 add $10 + $2 + $5 = $17.00. Trip totals $80 singles and $27 parlays, $107.00 across 13 tickets. Cumulative turnover $593.65 + $17.00 = $610.65 across 113 tickets.
+
+Estimated $132.85 less $17.00 leaves $115.85 excluding all 13 tickets. Carrying ungraded tickets at cost gives $222.85. Actual holdings NOT_RECONCILED. No funding, returns or profit posted. Possible separate $20 still UNPOSTED. Allocation UNASSIGNED. More slips expected.
