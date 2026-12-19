@@ -196,3 +196,9 @@ Execution source update for CFB_DEC12_MONEY_RECON_20261216. Use [corrected ticke
 [Execution grades](CFB_EXECUTION_LEDGER.md) 85ca98128366db9eba53cc99aec1b363a938baa2. Replaces the December 16 open-at-cost estimate for the two parlays. The earlier $194.25 estimate included $10.00 of open stakes. Replace that $10.00 with $38.60 printed gross, a net change of +$28.60. Independent check from the pre-batch estimate gives $163.90 − $47.00 + $105.95 = $222.85. December 12 batch net +$58.95, estimated betting performance since Oct 31 +$133.80 excluding funding.
 
 Estimated pot $222.85 under normal settlement. Actual holdings NOT_RECONCILED. No cash receipt assumed. Do not add the same returns again on redemption. The possible additional $20 remains UNPOSTED pending confirmation, which would make the estimate $242.85 only if separate incoming funds. No new deposit, withdrawal, wager or sandbox allocation.
+
+## CFB_DEC17_B01 • December 17 Trip B • Partial intake
+
+[Execution ledger](CFB_EXECUTION_LEDGER.md) blob 0e1ea58d79ee6c8cb74531547699ce8930ff7aad, CFB_DEC17-01 through -10. $80.00 singles plus $10.00 parlays = $90.00 placed. Cumulative turnover $503.65 + $90.00 = $593.65 across 110 tickets. Further slips expected.
+
+Prior estimate $222.85 less $90.00 leaves $132.85 excluding these tickets, $222.85 carrying them at cost. Neither figure verifies cash on hand. Replace cost with actual returns as graded, without counting collection twice. No returns, new funding, withdrawal or P&L posted here. Possible separate $20 still UNPOSTED. Actual holdings NOT_RECONCILED. Allocation UNASSIGNED.
