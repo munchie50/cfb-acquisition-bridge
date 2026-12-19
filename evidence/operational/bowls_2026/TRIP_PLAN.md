@@ -1,5 +1,22 @@
 # Bowl trip desk • December 16, 2026 through January 25, 2027
 
+## CFP advancement through January 25 (Central time)
+
+At every existing bowl review, apply newly confirmed finals to the bracket before screening the next placement window. Use the official [CFP bracket](https://collegefootballplayoff.com/documents/download/2026/12/7/2027_CFP_Bracket_Horizontal.pdf) and [CFP schedule](https://collegefootballplayoff.com/sports/football/schedule/2026-27) for the destination. Use the existing CBS/NCAA final check for the winner, even if the next odds page still says TBD.
+
+| Feeder | Destination | Kickoff CT |
+|---|---|---|
+| Texas Tech–Miami winner | Fiesta vs Utah | Dec 30, 6:30 p.m. |
+| Iowa–Tennessee winner | Cotton vs Notre Dame | Jan 1, 11 a.m. |
+| Indiana–BYU winner (BYU confirmed, 31–21) | Peach vs Georgia | Jan 1, 3 p.m. |
+| Boise State–Texas winner | Rose vs Wake Forest | Jan 1, 7 p.m. |
+| Rose winner and Peach winner | Orange semifinal | Jan 14, 6:30 p.m. |
+| Cotton winner and Fiesta winner | Sugar semifinal | Jan 15, 6:30 p.m. |
+| Orange winner and Sugar winner | National championship in Las Vegas | Jan 25, 6:30 p.m. |
+
+Update each participant independently as soon as its feeder final is confirmed. Retain the other feeder label until it finishes. Record the feeder event, directed final, source links and time, destination, confirmed participant and known opponent in the existing dated trip snapshot. Reuse that entry on later checks; append a correction if a source changes. If scores disagree or a board lists the wrong team, flag only that slot and continue the slate. A market listing alone is provisional. Link the destination to the existing Q, SF or Final trip and refresh prices when available. Keep any new projection tied to the new matchup and its own pregame timestamp. Finish the title-result handoff to regular QA on the existing schedule.
+
+
 User authorized one temporary fifth task. This is a decision-support overlay to the four existing tasks. Never place bets, post money, count an idea as a ticket, change frozen models, or award scheduled credit for recovery. Only Market Monitor may publish official decisions. Use the latest accepted Recovery Index on main and the selected Hot Sheet and companion. Keep this plan independent of publication pointer churn. User trip times override planning estimates if earlier. Central time throughout.
 
 |Block|Games|First card|Recovery review|Trip day|
