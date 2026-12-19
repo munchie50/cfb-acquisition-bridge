@@ -647,3 +647,22 @@ Printed maxima govern. A void on the Super Parlay can change its terms. No separ
 | CFB_DEC17-13 | UConn–FAU Under 69.5 | Georgia Southern ML, UNLV ML, LSU ML, James Madison ML, Nebraska +3 |
 
 Seven winning leg occurrences across five open parlays. No partial returns. Singles 03, 04, 05, 07 and 08 remain open. Graded 3–0 on $30.00, $57.15 gross and +$27.15 net. Ten open for $77.00. Additional slips expected starting at 14. Apply verified finals to any later uploads as applicable. No model or official decision changes.
+
+## DEC17_B_FINALS_02 • December 18 CT games reconciled December 19
+
+[Trip B results](bowls_2026/20261218_trip_B_finals.json) blob 471f8780309c4b9c01641a9c50fb193c2985d7df. Indiana 21, BYU 31. Total 52. BYU ML, BYU +1 and Over 43.5 won. Prior grades stand. Supersedes open status for 03, 08 and 09 and updates the remaining parlay legs. No new stakes, official credit or model changes.
+
+| Ticket | Selection | Grade | Stake | Score gross | Net |
+|---|---|---|---:|---:|---:|
+| CFB_DEC17-03 | BYU ML | WIN | $10.00 | $20.10 | +$10.10 |
+| CFB_DEC17-08 | Indiana–BYU Over 43.5 | WIN | $10.00 | $18.70 | +$8.70 |
+| CFB_DEC17-09 | Cincinnati +16.5 and BYU +1 | WIN | $5.00 | $18.30 | +$13.30 |
+
+| Open parlay | Newly won | Remaining |
+|---|---|---|
+| CFB_DEC17-10 | BYU +1 | Iowa +4 |
+| CFB_DEC17-11 | BYU ML | Oregon State ML, UNLV ML, Nebraska +3 |
+| CFB_DEC17-12 | BYU ML and Over 43.5 (same-game pair) | Iowa +4 |
+| CFB_DEC17-13 | No change | Georgia Southern ML, UNLV ML, LSU ML, James Madison ML, Nebraska +3 |
+
+Three new wins on $25.00 return $57.10 by score (+$32.10). Cumulative 6–0 on $55.00, $114.25 gross, +$59.25 net. Seven open for $52.00 including singles 04, 05, 07. Book settlement and collection unconfirmed. Additional slips can resume at 14.
