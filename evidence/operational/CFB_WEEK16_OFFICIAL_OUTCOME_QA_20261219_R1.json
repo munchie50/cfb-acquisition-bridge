@@ -1,0 +1,205 @@
+{
+  "as_of": "2026-12-19T15:24:09.482Z",
+  "scope": "Rolling postseason prospective S0 scorecard. Six independently corroborated finals, one row per original pregame game ID. Separate from Champion FIRST_FROZEN. Signed errors are forecast minus realized on the frozen home axis.",
+  "bindings": [
+    {
+      "path": "evidence/audits/CFB_WEEK16_POSTSEASON_BINDINGS_20261214.json",
+      "blob": "1adc81113a37d548e9eb782fc28a073c9021ce7d"
+    },
+    {
+      "path": "evidence/operational/CFB_WEEKLY_QA_20261219_0900CT_WORKER_WEEKLY_FINDINGS.json",
+      "blob": "01b027beb4dfdddeaf4ccfe87e39c9d44ca4e549"
+    },
+    {
+      "path": "evidence/operational/bowls_2026/20261217_trip_A_outcomes.json",
+      "blob": "dbec64155a82de61f01893dff65946794ed6d94c"
+    },
+    {
+      "path": "evidence/operational/bowls_2026/20261218_trip_B_finals.json",
+      "blob": "471f8780309c4b9c01641a9c50fb193c2985d7df"
+    }
+  ],
+  "summary": {
+    "games": 6,
+    "winner_correct": 5,
+    "margin_mae": 11.800379249447433,
+    "total_mae": 8.333937204579913,
+    "mean_brier": 0.17806075488986528
+  },
+  "games": [
+    {
+      "game_id": "401874295",
+      "teams": [
+        "Indiana",
+        "BYU"
+      ],
+      "original": {
+        "pred_margin": "1.0697502345641965",
+        "pred_total": "49.34664992501167",
+        "pred_win": "0.5553021673239322"
+      },
+      "cutoff": "2026-12-07T21:55:03+00:00",
+      "kickoff": "2026-12-19T01:00:00+00:00",
+      "final": [
+        21,
+        31
+      ],
+      "actual_home_margin": 10,
+      "actual_total": 52,
+      "winner_correct": true,
+      "margin_error": -8.930249765435804,
+      "total_error": -2.6533500749883316,
+      "brier": 0.19775616238679197,
+      "cbs_id": "50052491",
+      "ncaa_game": "/game/6677591",
+      "cbs": "https://www.cbssports.com/college-football/scoreboard/FBS/2026/postseason/bowls/",
+      "ncaa": "https://www.ncaa.com/scoreboard/football/fbs/2026/16/all-conf",
+      "retrieved": "2026-12-19T15:05:56.384373+00:00"
+    },
+    {
+      "game_id": "401874403",
+      "teams": [
+        "Kennesaw State",
+        "Tulsa"
+      ],
+      "original": {
+        "pred_margin": "7.4547439779501",
+        "pred_total": "55.011689949575064",
+        "pred_win": "0.6395981433235713"
+      },
+      "cutoff": "2026-12-07T21:55:03+00:00",
+      "kickoff": "2026-12-15T22:30:00+00:00",
+      "final": [
+        23,
+        29
+      ],
+      "actual_home_margin": 6,
+      "actual_total": 52,
+      "winner_correct": true,
+      "margin_error": 1.4547439779501001,
+      "total_error": 3.0116899495750644,
+      "brier": 0.12988949829581703,
+      "cbs_id": "50052514",
+      "ncaa_game": "/game/6679716",
+      "cbs": "https://www.cbssports.com/college-football/scoreboard/FBS/2026/postseason/bowls/",
+      "ncaa": "https://www.ncaa.com/scoreboard/football/fbs/2026/16/all-conf",
+      "retrieved": "2026-12-19T15:05:56.270954+00:00"
+    },
+    {
+      "game_id": "401874404",
+      "teams": [
+        "North Texas",
+        "Buffalo"
+      ],
+      "original": {
+        "pred_margin": "-1.5309397268569418",
+        "pred_total": "54.91045905574176",
+        "pred_win": "0.4366265888778831"
+      },
+      "cutoff": "2026-12-07T21:55:03+00:00",
+      "kickoff": "2026-12-16T02:00:00+00:00",
+      "final": [
+        44,
+        35
+      ],
+      "actual_home_margin": -9,
+      "actual_total": 79,
+      "winner_correct": true,
+      "margin_error": 7.469060273143058,
+      "total_error": -24.08954094425824,
+      "brier": 0.19064277811513594,
+      "cbs_id": "50055083",
+      "ncaa_game": "/game/6679701",
+      "cbs": "https://www.cbssports.com/college-football/scoreboard/FBS/2026/postseason/bowls/",
+      "ncaa": "https://www.ncaa.com/scoreboard/football/fbs/2026/16/all-conf",
+      "retrieved": "2026-12-19T15:05:56.296740+00:00"
+    },
+    {
+      "game_id": "401874405",
+      "teams": [
+        "UConn",
+        "Florida Atlantic"
+      ],
+      "original": {
+        "pred_margin": "-0.10734262327882149",
+        "pred_total": "61.980986271934455",
+        "pred_win": "0.5260300862320423"
+      },
+      "cutoff": "2026-12-07T21:55:03+00:00",
+      "kickoff": "2026-12-18T16:00:00+00:00",
+      "final": [
+        42,
+        17
+      ],
+      "actual_home_margin": -25,
+      "actual_total": 59,
+      "winner_correct": false,
+      "margin_error": 24.89265737672118,
+      "total_error": 2.980986271934455,
+      "brier": 0.27670765162128985,
+      "cbs_id": "50052525",
+      "ncaa_game": "/game/6679718",
+      "cbs": "https://www.cbssports.com/college-football/scoreboard/FBS/2026/postseason/bowls/",
+      "ncaa": "https://www.ncaa.com/scoreboard/football/fbs/2026/16/all-conf",
+      "retrieved": "2026-12-19T15:05:56.339156+00:00"
+    },
+    {
+      "game_id": "401874406",
+      "teams": [
+        "Cincinnati",
+        "Alabama"
+      ],
+      "original": {
+        "pred_margin": "10.000216883897671",
+        "pred_total": "57.3611909421505",
+        "pred_win": "0.7240153329271762"
+      },
+      "cutoff": "2026-12-07T21:55:03+00:00",
+      "kickoff": "2026-12-18T19:30:00+00:00",
+      "final": [
+        27,
+        37
+      ],
+      "actual_home_margin": 10,
+      "actual_total": 64,
+      "winner_correct": true,
+      "margin_error": 0.00021688389767149374,
+      "total_error": -6.6388090578495,
+      "brier": 0.07616753645929737,
+      "cbs_id": "50052504",
+      "ncaa_game": "/game/6679719",
+      "cbs": "https://www.cbssports.com/college-football/scoreboard/FBS/2026/postseason/bowls/",
+      "ncaa": "https://www.ncaa.com/scoreboard/football/fbs/2026/16/all-conf",
+      "retrieved": "2026-12-19T15:05:56.361417+00:00"
+    },
+    {
+      "game_id": "401932016",
+      "teams": [
+        "South Alabama",
+        "Fresno State"
+      ],
+      "original": {
+        "pred_margin": "2.944652780463212",
+        "pred_total": "55.62924692887388",
+        "pred_win": "0.5559269176578484"
+      },
+      "cutoff": "2026-12-07T21:55:03+00:00",
+      "kickoff": "2026-12-17T00:30:00+00:00",
+      "final": [
+        7,
+        38
+      ],
+      "actual_home_margin": 31,
+      "actual_total": 45,
+      "winner_correct": true,
+      "margin_error": -28.055347219536788,
+      "total_error": 10.629246928873883,
+      "brier": 0.19720090246085936,
+      "cbs_id": "50052530",
+      "ncaa_game": "/game/6679717",
+      "cbs": "https://www.cbssports.com/college-football/scoreboard/FBS/2026/postseason/bowls/",
+      "ncaa": "https://www.ncaa.com/scoreboard/football/fbs/2026/16/all-conf",
+      "retrieved": "2026-12-19T15:05:56.316992+00:00"
+    }
+  ]
+}
