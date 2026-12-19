@@ -1,0 +1,10 @@
+# Trip C Sunday pickup — Saturday evening personnel and market review
+
+Independent research supplement to TRIP_C_20261219_1407CT_DELTA.json and the 14:59 CT Monitor card. Prices here are Saturday reference points. Refresh all markets on Sunday.
+
+- Wyoming ML (last -128, limit -130). Wyoming's official preview says Tyler Hughes is set to return and its practice report documents participation after his forearm injury. Stronger evidence of expected participation than intent alone. Verify game role and right tackle Jenkins. https://gowyo.com/news/2026/12/16/football-cowboys-set-to-face-tulane-in-2026-isleta-new-mexico-bowl
+- Oregon State ML and -1. Dec 15 two-QB plan preceded Atkinson's Dec 18 portal reporting. Bowl participation still unresolved. Treat both and any shared parlay leg as the same lineup dependency. https://sports.yahoo.com/college-football/articles/oregon-state-plans-play-braden-234825271.html and https://www.rotowire.com/cfootball/headlines/braden-atkinson-injury-entering-transfer-portal-243183
+- UTSA–Air Force under 54.5. Frozen projection about 49.2. Air Force will share play-calling responsibilities. UTSA's reported portal linemen are tackle Breland and guard Hurth. Verify participation and pace. https://gazette.com/2026/12/18/air-force-play-calling-responsibilities-will-change-at-bowl-game/ and https://www.expressnews.com/sports/colleges/utsa/article/championship-reflections-utsa-turns-attention-22589400.php
+- Keep UNLV ML and -2.5 conditional on Arnold and Thomas. Keep Western Michigan +14 and UTSA +10 as number-triggered rechecks.
+
+Historical check of the five propositions with confirmed finals in TRIP_B_20261217_1401CT_WINDOWS.json as of this review: UConn–FAU under 68.5 (59), Cincinnati +16.5 (lost by 10), BYU ML (31–21), Iowa–Tennessee over 36.5 (49) would win. FAU ML (17–42) would lose. All five cleared=false in that snapshot. Descriptive only; not issued-win, execution or calibration evidence. Finals from CFB_WEEK16_OFFICIAL_OUTCOME_QA_20261219_R1.json and 20261219_trip_B_iowa_final.json. No new clearance or change to official decisions.
