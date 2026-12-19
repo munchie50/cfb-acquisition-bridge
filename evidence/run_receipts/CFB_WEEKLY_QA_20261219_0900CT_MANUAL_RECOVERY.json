@@ -1,0 +1,28 @@
+{
+  "as_of": "2026-12-19T15:26:55.422Z",
+  "original": "CFB_WEEKLY_QA_20261219_0900CT",
+  "scope": "Manual recovery of the six eligible prospective S0 finals and current selected-sheet binding. Original weekly closure remains RUN_INCOMPLETE.",
+  "scorecard": {
+    "path": "evidence/operational/CFB_WEEK16_OFFICIAL_OUTCOME_QA_20261219_R1.json",
+    "blob": "6a639ebff48ab7c60a68016858f2a03d5a234639"
+  },
+  "summary": {
+    "games": 6,
+    "winner_correct": 5,
+    "margin_mae": 11.800379249447433,
+    "total_mae": 8.333937204579913,
+    "mean_brier": 0.17806075488986528
+  },
+  "monitor_closure": {
+    "path": "evidence/run_receipts/CFB_MARKET_MONITOR_20261219T152311Z_MANUAL_RUN_CLOSURE.json",
+    "blob": "63519196b3c4c85406d95ff7c08aa032c64786c2"
+  },
+  "sheet": {
+    "path": "evidence/operational/CFB_WEEK16_HOT_SHEET_2026-12-19_0926CT.md",
+    "blob": "68b32855afb4120a00f6f3eaac6cf1cb58aaa8ec"
+  },
+  "execution_blob": "635e3e4d17f3d3f0e7f1be70c1d5cd2a5187bbbc",
+  "natural_0700_delivery": false,
+  "historical_gap": "07:00 scheduled Monitor stopped before publication. The manual delivery does not recover the missed scheduled window.",
+  "champion_effect": "none"
+}
