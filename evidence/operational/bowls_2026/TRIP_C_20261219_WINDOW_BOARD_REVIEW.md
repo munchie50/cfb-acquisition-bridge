@@ -4,12 +4,12 @@ Independent trip preview using Dec 19 CBS 14:56 CT quotes, evening personnel del
 
 Trip B reference: Trip_B_Windows.pdf v2, Dec 17 19:47 CT. Three in-range Friday point selections would have won: UConn-FAU under 69.5 (59), Cincinnati +16.5 (lost by 10), BYU +1.5 (won by 10). BYU ML was an alternative for the same game. Friday pair A also graded as a winning hypothetical combination. Holds and expired lines stay separate from in-range picks and actual wagers. In the Dec 19 14:07 Trip C delta rank_basis sorted original S0 for outright winners and explicitly ranked point markets separately. The 14:59 manual card inherited that ranking. Use rows/point windows and personnel evidence as the basis for the window board; outright picks remain one input.
 
-Sunday reader preference: foreground the best supported points and total windows, keeping ML only when its payout and win condition justify it. Later-bowl point comparisons below are prospective watches, not carried-over execution authorization. There are four primary conditional looks, one alternate and five watch/wait rows. All positions are analyst priority, not measured cover rates.
+Sunday reader preference: foreground the best supported points and total windows, keeping ML only when its payout and win condition justify it. Later-bowl point comparisons below are prospective watches, not carried-over execution authorization. The first two singles are analyst picks in their stated windows. Other entries retain their listed conditions. All positions are analyst priority, not measured cover rates.
 
 |Rank|Selection|Kickoff CT|Last seen|Window|Status|Why|
 |---:|---|---|---|---|---|---|
-|1|UTSA-Air Force under 54.5|Wed Dec 23, 4:30p|54.5 (-110)|54.5 or higher, -110 or better|BET IF|Model total 49.2. Check Air Force play-calling and UTSA line availability.|
-|2|Wyoming ML vs Tulane|Thu Dec 24, 1:30p|-128|-130 or better|BET IF|Hughes expected back. Confirm his role and Jenkins at right tackle.|
+|1|UTSA-Air Force under 54.5|Wed Dec 23, 4:30p|54.5 (-110)|54.5 or higher, -110 or better|PICK IN WINDOW|Model total 49.2. Play-calling and line availability are risks; reopen only on material news.|
+|2|Wyoming ML vs Tulane|Thu Dec 24, 1:30p|-128|-130 or better|PICK IN WINDOW|Hughes expected back. Reopen on credible news of absence or material limitation.|
 |3|UNLV -2.5 vs San Diego State|Thu Dec 24, 6p|-2.5 (-108)|-2.5 or better, -110 or better|BET IF|Verify Arnold and Thomas. A field-goal win covers. ML alternative -126, floor -130.|
 |4|Oregon State ML vs Stanford|Wed Dec 23, 6:30p|-114|-130 or better|BET IF|Confirm QB and tackle. A one-point win pays; laying -1 saves only six cents of juice.|
 |5|Western Michigan +14 vs Texas State|Mon Dec 21, 1:30p|+13.5 (-105)|+14 or higher, -110 or better|WAIT|A two-touchdown loss pushes at +14. Check line and receiver losses.|
@@ -25,9 +25,9 @@ First analyst single: UTSA–Air Force under 54.5 at -110 or better, at 54.5 or 
 
 ## Parlays
 
-All are conditional ideas; get one-book terms and actual combined payout. Pass if any leg misses its window. No verified joint probability. Recheck Sunday morning, finalize by 13 CT or earlier. Previously held teams remain eligible; repeated legs share loss exposure. No prospective use after the earliest leg locks.
+First pair is the analyst selection at +238 or better with both legs in range. For every parlay verify the single-book terms and actual combined payout. Pass if any leg misses its window. No verified joint probability. Recheck Sunday morning, finalize by 13 CT or earlier. Previously held teams remain eligible; repeated legs share loss exposure. No prospective use after the earliest leg locks.
 
-- **Trip C** Wyoming ML + UTSA-Air Force under 54.5. First pair. Check Hughes, the lines and pace.
+- **Trip C** Wyoming ML + UTSA-Air Force under 54.5. First pair, +238 or better. Use singles separately if the combination misses.
 - **Trip C** Oregon State ML + Wyoming ML + UNLV -2.5. Three-leg option if all three lineup checks clear.
 - **Trip C** Western Michigan +14 + UTSA-Air Force under 54.5 + Oregon State ML + UNLV -2.5. Wait for Western Michigan +14.
 - **Trip C** Western Michigan +14 + Arizona State +9.5 + Wyoming ML + UNLV -2.5 + UTSA-Air Force under 54.5. Long shot. Multiple independent conditions; Arizona State price misses.
