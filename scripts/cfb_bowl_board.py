@@ -33,6 +33,9 @@ def project(pages, lineage):
             # Same day's North Texas slug change (49666174245). Retain reversal gate.
             if key == ('50055083', 'NCAAF_20261215_BUFF@NORTX'):
                 key = ('50055083', 'NCAAF_20261215_BUFF@NTEXAS')
+            # The reserved Peach Bowl now has its first-round winner. It remains outside the frozen 40.
+            if key == ('50052622', 'NCAAF_20270101_BYU@UGA'):
+                key = ('50052622', 'NCAAF_20270101_TBD@UGA')
             key = aliases.get(key, key)
             if key in seen:
                 raise ValueError('duplicate CBS fixture')
