@@ -592,3 +592,23 @@ Score update only. Supersedes the two OPEN score grades in CFB_DEC12_TICKETS_202
 | CFB_DEC12-06 | 2429 | Army +3, Buffalo +11.5 | Fresno State ML | WIN | $5.00 | $28.05 | +$23.05 |
 
 Dec 12 batch 6–1, zero ungraded, $47.00 staked, $105.95 gross and +$58.95 by printed payouts. Four singles 4–0 and three parlays 2–1. No new wagers or turnover. Caesars settlement and redemption unconfirmed. No model credit or training.
+
+
+## December 17, 2026 • Caesars Sportsbook, Harrah’s Columbus • Trip B batch 1
+
+CFB_DEC17_B01 • Real money, allocation UNASSIGNED. More tickets expected. Issued before printed starts, local ticket clocks with no timezone printed. December 18 UConn–FAU 10:10, Cincinnati–Alabama 13:40, Indiana–BYU 19:15. December 19 Iowa–Tennessee 11:10 and Boise State–Texas 14:45. Use printed payouts. No scores, settlement or collection inferred.
+
+| Execution ID | Suffix | Issued | Selection or legs | Odds | Stake | Max win | Max payout | Grade | Score gross | Photo SHA-256 |
+|---|---|---|---|---:|---:|---:|---:|---|---:|---|
+| CFB_DEC17-01 | 7789 | 19:54 | UConn at Florida Atlantic Under 69.5 | -110 | $10.00 | $9.10 | $19.10 | UNGRADED | — | da7e01a3e3ef47d781bb8c8b73fc7a88e125db4725af4fc2dc14187436d04dc2 |
+| CFB_DEC17-02 | 8037 | 19:54 | Cincinnati +16.5 at Alabama | -112 | $10.00 | $8.95 | $18.95 | UNGRADED | — | 0290ead15e8bcbb4ce2cfc4fac895e5b723565089040f08cdd4cbba772027328 |
+| CFB_DEC17-03 | 2325 | 19:56 | BYU ML vs Indiana | +101 | $10.00 | $10.10 | $20.10 | UNGRADED | — | 135632a24f32d9d957071c9ddf09f1764a3bbd3c0bcb483268517eefc1dae975 |
+| CFB_DEC17-04 | 7069 | 19:56 | Iowa +4 at Tennessee | -110 | $10.00 | $9.10 | $19.10 | UNGRADED | — | 752c0c57a903c97ed7358c8a5fd18a9051f2d338754f0c76e3681824f4c26865 |
+| CFB_DEC17-05 | 2051 | 19:57 | Boise State +18.5 at Texas | -113 | $10.00 | $8.85 | $18.85 | UNGRADED | — | baa0a92ba5128671efe32c781d2bd2f46220c4fd74132f4d35ab5fe70341f301 |
+| CFB_DEC17-06 | 4713 | 19:57 | Cincinnati at Alabama Over 54.5 | -110 | $10.00 | $9.10 | $19.10 | UNGRADED | — | 644aff08e604e50316fad5916b13037295b3704d3336925ffdc536f962a50398 |
+| CFB_DEC17-07 | 6090 | 19:58 | Iowa at Tennessee Over 36.5 | -114 | $10.00 | $8.75 | $18.75 | UNGRADED | — | a053b7b0029b37ca7571476e639b5c572e167624b5505e4be15affd3e3ef8be3 |
+| CFB_DEC17-08 | 8992 | 19:59 | Indiana at BYU Over 43.5 | -115 | $10.00 | $8.70 | $18.70 | UNGRADED | — | 4d9347fbca2c4be9645007ba66e1e4c0325a5b88500b46a83035ea4cd008bcc6 |
+| CFB_DEC17-09 | 9833 | 20:00 | Cincinnati +16.5 -112 / BYU +1 -107 | +266 | $5.00 | $13.30 | $18.30 | UNGRADED | — | d5f53d3edcd54962d39b9c42727bec4e9ac4497963d8f5c0fad32a7a71a3aa45 |
+| CFB_DEC17-10 | 3733 | 20:01 | Iowa +4 -110 / Cincinnati +16.5 -112 / BYU +1 -107 / UConn at Florida Atlantic Under 69.5 -110 | +1235 | $5.00 | $61.75 | $66.75 | UNGRADED | — | f3cefa5e95980734eabf6059173fa17cf4bb45ddecb948ec4c32a211d345cb30 |
+
+Eight singles $80.00 and two parlays $10.00. Maximum gross $237.70 including $90.00 stake, maximum win $147.70. Count stakes once per ticket. BYU ML and BYU +1 are separate markets. Historical Trip B PASS decisions stand. Execution and outcome QA only, no recommendation credit or model use. Through batch 1, 110 tickets and $593.65 turnover. Continue at CFB_DEC17-11 after duplicate checks.
