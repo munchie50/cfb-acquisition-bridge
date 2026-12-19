@@ -1,0 +1,47 @@
+{
+  "as_of_utc": "2026-12-19T20:48:05.402Z",
+  "scope": "Iowa at Tennessee only. Trip B rolling descriptive QA. Forecast minus actual in home orientation. No decision changes or ticket inputs.",
+  "bindings": [
+    {
+      "path": "evidence/audits/CFB_WEEK16_POSTSEASON_BINDINGS_20261214.json",
+      "blob": "1adc81113a37d548e9eb782fc28a073c9021ce7d"
+    }
+  ],
+  "rows": [
+    {
+      "game_id": "401874296",
+      "teams": [
+        "Iowa",
+        "Tennessee"
+      ],
+      "final": [
+        25,
+        24
+      ],
+      "forecast_scores": [
+        20.51640736375907,
+        23.939076347565138
+      ],
+      "frozen_cutoff_utc": "2026-12-07T21:55:03+00:00",
+      "kickoff_utc": "2026-12-19T17:00:00+00:00",
+      "frozen_cbs_id": "50052492",
+      "live_cbs_id": "50052492",
+      "source_urls": [
+        "https://www.cbssports.com/college-football/gametracker/NCAAF_20261219_IOWA@TENN/",
+        "https://utsports.com/game-center/30512",
+        "https://site.api.espn.com/apis/site/v2/sports/football/college-football/summary?event=401874296"
+      ],
+      "verification": "Fresh reads supersede earlier in-progress snapshots. Tennessee end of 4th quarter. ESPN STATUS_FINAL completed true. CBS FINAL.",
+      "verified_at": "2026-12-19T20:48:05.402Z",
+      "home_win_probability": 0.5792847751056601,
+      "forecast_margin": 3.4226689838060693,
+      "actual_margin": -1,
+      "forecast_total": 44.455483711324206,
+      "actual_total": 49,
+      "margin_error": 4.422668983806069,
+      "total_error": -4.544516288675794,
+      "brier": 0.3355708506692152,
+      "winner_correct": false
+    }
+  ]
+}
