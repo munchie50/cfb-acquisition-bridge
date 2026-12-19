@@ -666,3 +666,16 @@ Seven winning leg occurrences across five open parlays. No partial returns. Sing
 | CFB_DEC17-13 | No change | Georgia Southern ML, UNLV ML, LSU ML, James Madison ML, Nebraska +3 |
 
 Three new wins on $25.00 return $57.10 by score (+$32.10). Cumulative 6–0 on $55.00, $114.25 gross, +$59.25 net. Seven open for $52.00 including singles 04, 05, 07. Book settlement and collection unconfirmed. Additional slips can resume at 14.
+
+## DEC17_B_FINALS_03 • December 19 CT • Iowa at Tennessee
+
+[Verified final](bowls_2026/20261219_trip_B_iowa_final.json) blob 1b09b788d998502d1cb976398a40292223e46adb. Iowa 25, Tennessee 24. Iowa +4 covered and 49 points cleared 36.5. Iowa was the final pending leg on 10 and 12. Prior grades stand. Supersedes open status for the four rows below.
+
+| Ticket | Selection | Grade | Stake | Score gross | Net |
+|---|---|---|---:|---:|---:|
+| CFB_DEC17-04 | Iowa +4 | WIN | $10.00 | $19.10 | +$9.10 |
+| CFB_DEC17-07 | Over 36.5 | WIN | $10.00 | $18.75 | +$8.75 |
+| CFB_DEC17-10 | Four-leg parlay | WIN | $5.00 | $66.75 | +$61.75 |
+| CFB_DEC17-12 | Five-leg Super Parlay | WIN | $2.00 | $51.75 | +$49.75 |
+
+Four wins on $27.00 return $156.35 by score (+$129.35). Trip 10–0 on $82.00, $270.60 gross, +$188.60. $25.00 open across 05 Boise State +18.5 ($10), 11 Oregon State ML / UNLV ML / Nebraska +3 remaining ($10) and 13 Georgia Southern ML / UNLV ML / LSU ML / James Madison ML / Nebraska +3 remaining ($5). Collection and settlement unconfirmed. No recommendation credit or model changes. Continue intake at 14.
