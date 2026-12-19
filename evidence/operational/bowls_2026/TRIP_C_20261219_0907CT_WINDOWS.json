@@ -1,0 +1,859 @@
+{
+  "as_of": "2026-12-19T15:07:01Z",
+  "quoted": "2026-12-19T15:05:04Z",
+  "source": [
+    "https://www.cbssports.com/college-football/odds/FBS/2026/postseason/bowls-16/",
+    "https://www.cbssports.com/college-football/odds/FBS/2026/postseason/bowls-17/",
+    "https://www.cbssports.com/college-football/odds/FBS/2026/postseason/bowls-18/"
+  ],
+  "scope": "Independent recovery, CBS mixed books. Offer times unknown. Refresh by 09:20 CT or earlier on news. Trip C Dec 20 09-15 CT, finalize by 13 or earlier expiry. No verified counter, derivative or combination. All 11 official inconclusive. No official or execution changes.",
+  "baseline": "evidence/operational/bowls_2026/TRIP_C_20261218_0900CT_WINDOWS.json",
+  "bindings": [
+    {
+      "blob": "9fa5a5dd84456a08f8a86de20b75db80c4d2ebd6",
+      "path": "evidence/CFB_ENGINE_CURRENT_RECOVERY_INDEX_v1_347.md"
+    },
+    {
+      "blob": "0bc4f286cfd9bf8ac9ce2685ec54f3b6d9fb4b8c",
+      "path": "evidence/operational/CFB_WEEK16_HOT_SHEET_2026-12-18_1757CT.md"
+    },
+    {
+      "blob": "38b00909441bbd25d753ee6b718e61870a10458f",
+      "path": "evidence/operational/CFB_MARKET_MONITOR_20261218T235148Z_MANUAL_BOWL_CARD.md"
+    },
+    {
+      "blob": "6c66b5174f4fe5f472679b6fdfa0130db4a762da",
+      "commit": "6d9e128dd6fccbd4037bed3ab364e567fd09859d",
+      "path": "evidence/run_receipts/CFB_MARKET_MONITOR_20261219T130000Z_SLOT_RUN_STARTED.json"
+    },
+    {
+      "path": "evidence/audits/CFB_WEEK16_POSTSEASON_BINDINGS_20261214.json",
+      "blob": "1adc81113a37d548e9eb782fc28a073c9021ce7d"
+    },
+    {
+      "path": "evidence/operational/bowls_2026/20261218_trip_B_finals.json",
+      "blob": "471f8780309c4b9c01641a9c50fb193c2985d7df"
+    },
+    {
+      "path": "evidence/operational/CFB_EXECUTION_LEDGER.md",
+      "blob": "635e3e4d17f3d3f0e7f1be70c1d5cd2a5187bbbc"
+    }
+  ],
+  "audit": "Weekly checked first. Dec 18 Health incomplete, findings verified. Monitor collection 50490558889 failed on new BYU@UGA ID, partial continuation, no terminal closure. Weekly QA to reconcile postseason identity and delivery. Manual Dec 18 17:57 sheet retained. Evening incomplete.",
+  "games": [
+    {
+      "game_id": "401874407",
+      "cbs_id": "50052515",
+      "teams": [
+        "App State",
+        "Middle Tennessee"
+      ],
+      "kickoff": "2026-12-21T16:00:00+00:00",
+      "six_sides": [
+        [
+          "APLST",
+          "o52.5 -105",
+          "-6.5 -120",
+          "-256",
+          "o51.5 -110"
+        ],
+        [
+          "MTSU",
+          "+3.5 -110",
+          "+7 -108",
+          "+220",
+          "u51.5 -105"
+        ]
+      ],
+      "ml_s0": [
+        0.61528,
+        0.38472
+      ],
+      "ml_be": [
+        0.719101,
+        0.3125
+      ],
+      "spread_room": [
+        -3.854991,
+        4.354991
+      ],
+      "over_under_room": [
+        2.933421,
+        -2.933421
+      ],
+      "weather": "Conway SC 11:00 AM: Sunny, 52°F (11°C)",
+      "assessment": "No reversal of Gagliano absence. Replacement risk."
+    },
+    {
+      "game_id": "401874408",
+      "cbs_id": "50052495",
+      "teams": [
+        "Western Michigan",
+        "Texas State"
+      ],
+      "kickoff": "2026-12-21T19:30:00+00:00",
+      "six_sides": [
+        [
+          "WMICH",
+          "o55.5 -110",
+          "+13.5 -105",
+          "+390",
+          "o55.5 -116"
+        ],
+        [
+          "TXSTSM",
+          "-6.5 -141",
+          "-13.5 -112",
+          "-500",
+          "u56.5 -108"
+        ]
+      ],
+      "ml_s0": [
+        0.39536,
+        0.60464
+      ],
+      "ml_be": [
+        0.204082,
+        0.833333
+      ],
+      "spread_room": [
+        8.625038,
+        -8.625038
+      ],
+      "over_under_room": [
+        1.515182,
+        -0.515182
+      ],
+      "weather": "Boise ID 12:00 PM: Intermittent clouds, 39°F (4°C)",
+      "assessment": "Jackson expected despite portal. WMU secondary risk and below +14."
+    },
+    {
+      "game_id": "401874409",
+      "cbs_id": "50052402",
+      "teams": [
+        "Delaware",
+        "Miami (OH)"
+      ],
+      "kickoff": "2026-12-22T18:30:00+00:00",
+      "six_sides": [
+        [
+          "DE",
+          "o52.5 -110",
+          "-2.5 -120",
+          "-142",
+          "o55.5 -110"
+        ],
+        [
+          "MIAOH",
+          "-2.5 -110",
+          "+3 -115",
+          "+124",
+          "u55.5 -108"
+        ]
+      ],
+      "ml_s0": [
+        0.52557,
+        0.47443
+      ],
+      "ml_be": [
+        0.586777,
+        0.446429
+      ],
+      "spread_room": [
+        -4.149868,
+        4.649868
+      ],
+      "over_under_room": [
+        -1.280274,
+        1.280274
+      ],
+      "weather": "Bayamón PR 02:00 PM: Mostly cloudy w/ showers, 90°F (32°C)",
+      "assessment": "Pass. Heat and showers add to center and QB concerns."
+    },
+    {
+      "game_id": "401874410",
+      "cbs_id": "50052505",
+      "teams": [
+        "Toledo",
+        "Georgia Southern"
+      ],
+      "kickoff": "2026-12-22T22:00:00+00:00",
+      "six_sides": [
+        [
+          "TOLEDO",
+          "o51.5 -110",
+          "+11 -108",
+          "+333",
+          "o53.5 -110"
+        ],
+        [
+          "GAS",
+          "-7.5 -114",
+          "-10.5 -112",
+          "-417",
+          "u53.5 -104"
+        ]
+      ],
+      "ml_s0": [
+        0.42411,
+        0.57589
+      ],
+      "ml_be": [
+        0.230947,
+        0.806576
+      ],
+      "spread_room": [
+        6.444706,
+        -5.944706
+      ],
+      "over_under_room": [
+        -2.965015,
+        2.965015
+      ],
+      "weather": "Orlando FL 05:00 PM: Intermittent clouds, 72°F (22°C)",
+      "assessment": "No new exposure. Georgia Southern ML held on 13. Richter loss, OC change."
+    },
+    {
+      "game_id": "401874411",
+      "cbs_id": "50052516",
+      "teams": [
+        "Arizona State",
+        "Washington"
+      ],
+      "kickoff": "2026-12-23T01:30:00+00:00",
+      "six_sides": [
+        [
+          "ARIZST",
+          "o46.5 -114",
+          "+9.5 -112",
+          "+260",
+          "o49.5 -112"
+        ],
+        [
+          "WASH",
+          "-3.5 -112",
+          "-7.5 -120",
+          "-319",
+          "u50.5 -110"
+        ]
+      ],
+      "ml_s0": [
+        0.42644,
+        0.57356
+      ],
+      "ml_be": [
+        0.277778,
+        0.761337
+      ],
+      "spread_room": [
+        4.465494,
+        -2.465494
+      ],
+      "over_under_room": [
+        3.04274,
+        -2.04274
+      ],
+      "weather": "Shreveport LA 07:00 PM: Mostly cloudy, 65°F (18°C)",
+      "assessment": "Pass at -112. Storms forecast 8-9 pm. Recheck protection."
+    },
+    {
+      "game_id": "401874412",
+      "cbs_id": "50052506",
+      "teams": [
+        "Louisiana",
+        "Jacksonville State"
+      ],
+      "kickoff": "2026-12-23T19:00:00+00:00",
+      "six_sides": [
+        [
+          "UL",
+          "o54.5 -110",
+          "-2.5 -122",
+          "-144",
+          "o48.5 -111"
+        ],
+        [
+          "JAXST",
+          "+1.5 -110",
+          "+3 -111",
+          "+130",
+          "u48.5 -105"
+        ]
+      ],
+      "ml_s0": [
+        0.3816,
+        0.6184
+      ],
+      "ml_be": [
+        0.590164,
+        0.434783
+      ],
+      "spread_room": [
+        -7.880638,
+        8.380638
+      ],
+      "over_under_room": [
+        4.140449,
+        -4.140449
+      ],
+      "weather": "New Orleans LA 01:00 PM: Cloudy, 72°F (22°C)",
+      "assessment": "Moran replaces Creel. No upset or ML parlay from old forecast."
+    },
+    {
+      "game_id": "401874413",
+      "cbs_id": "50052507",
+      "teams": [
+        "UTSA",
+        "Air Force"
+      ],
+      "kickoff": "2026-12-23T22:30:00+00:00",
+      "six_sides": [
+        [
+          "TXSA",
+          "o51.5 -110",
+          "+9.5 -110",
+          "+275",
+          "o54.5 -108"
+        ],
+        [
+          "AF",
+          "-7.5 -110",
+          "-9.5 -108",
+          "-334",
+          "u54.5 -108"
+        ]
+      ],
+      "ml_s0": [
+        0.415,
+        0.585
+      ],
+      "ml_be": [
+        0.266667,
+        0.769585
+      ],
+      "spread_room": [
+        4.924031,
+        -4.924031
+      ],
+      "over_under_room": [
+        -5.309264,
+        5.309264
+      ],
+      "weather": "Fort Worth TX 04:00 PM: Mostly cloudy, 46°F (8°C)",
+      "assessment": "Option clock supports under but check Medders support, UTSA tackles and interim pace. McCown committed per prior review."
+    },
+    {
+      "game_id": "401915245",
+      "cbs_id": "50052526",
+      "teams": [
+        "Stanford",
+        "Oregon State"
+      ],
+      "kickoff": "2026-12-24T00:30:00+00:00",
+      "six_sides": [
+        [
+          "STNFRD",
+          "o60.5 -110",
+          "+1.5 -114",
+          "-102",
+          "o64.5 -110"
+        ],
+        [
+          "OREGST",
+          "-1.5 -106",
+          "-1 -111",
+          "-118",
+          "u64.5 -105"
+        ]
+      ],
+      "ml_s0": [
+        0.22765,
+        0.77235
+      ],
+      "ml_be": [
+        0.50495,
+        0.541284
+      ],
+      "spread_room": [
+        -12.271736,
+        12.771736
+      ],
+      "over_under_room": [
+        -2.705043,
+        2.705043
+      ],
+      "weather": "San Diego CA 04:00 PM: Sunny, 60°F (16°C)",
+      "assessment": "Held 11. Atkinson portal plans reported after prior two-QB plan. No confirmed opt-out. No added exposure."
+    },
+    {
+      "game_id": "401874414",
+      "cbs_id": "50052517",
+      "teams": [
+        "Liberty",
+        "New Mexico"
+      ],
+      "kickoff": "2026-12-24T02:00:00+00:00",
+      "six_sides": [
+        [
+          "LIB",
+          "o40.5 -110",
+          "-3 -114",
+          "-154",
+          "o43.5 -110"
+        ],
+        [
+          "NMEX",
+          "+3.5 -106",
+          "+3.5 -120",
+          "+130",
+          "u43.5 -102"
+        ]
+      ],
+      "ml_s0": [
+        0.53814,
+        0.46186
+      ],
+      "ml_be": [
+        0.606299,
+        0.434783
+      ],
+      "spread_room": [
+        -2.303431,
+        2.803431
+      ],
+      "over_under_room": [
+        4.232653,
+        -4.232653
+      ],
+      "weather": "Frisco TX 08:00 PM: Intermittent clouds, 39°F (4°C)",
+      "assessment": "Pass on backfield and play-calling uncertainty."
+    },
+    {
+      "game_id": "401874415",
+      "cbs_id": "50052522",
+      "teams": [
+        "Wyoming",
+        "Tulane"
+      ],
+      "kickoff": "2026-12-24T19:30:00+00:00",
+      "six_sides": [
+        [
+          "WYO",
+          "o44.5 -110",
+          "-2 -111",
+          "-128",
+          "o45.5 -104"
+        ],
+        [
+          "TULANE",
+          "+3.5 +100",
+          "+2.5 -114",
+          "+110",
+          "u45.5 -111"
+        ]
+      ],
+      "ml_s0": [
+        0.60744,
+        0.39256
+      ],
+      "ml_be": [
+        0.561404,
+        0.47619
+      ],
+      "spread_room": [
+        0.381745,
+        0.118255
+      ],
+      "over_under_room": [
+        5.203311,
+        -5.203311
+      ],
+      "weather": "Albuquerque NM 12:00 PM: Sunny, 29°F (-2°C)",
+      "assessment": "Hughes intends return. Check clearance and Jenkins participation, not an assumed exit."
+    },
+    {
+      "game_id": "401874416",
+      "cbs_id": "50052508",
+      "teams": [
+        "San Diego State",
+        "UNLV"
+      ],
+      "kickoff": "2026-12-25T00:00:00+00:00",
+      "six_sides": [
+        [
+          "SDGST",
+          "o52.5 -104",
+          "+2.5 -110",
+          "+110",
+          "o50.5 -110"
+        ],
+        [
+          "UNLV",
+          "-2.5 -110",
+          "-2.5 -108",
+          "-130",
+          "u51.5 -120"
+        ]
+      ],
+      "ml_s0": [
+        0.40609,
+        0.59391
+      ],
+      "ml_be": [
+        0.47619,
+        0.565217
+      ],
+      "spread_room": [
+        -3.236316,
+        3.236316
+      ],
+      "over_under_room": [
+        1.938102,
+        -0.938102
+      ],
+      "weather": "Honolulu HI 02:00 PM: Partly sunny, 81°F (27°C)",
+      "assessment": "Held twice 11/13. Arnold and Thomas unresolved. No added exposure."
+    }
+  ],
+  "rows": [
+    {
+      "game_id": "401915245",
+      "pick": "OREGST",
+      "market": "ml",
+      "limit": null,
+      "reference": -130,
+      "hard_floor": -130,
+      "line": null,
+      "price": -118,
+      "quoted": "2026-12-19T15:05:04Z",
+      "kickoff": "2026-12-24T00:30:00+00:00",
+      "deadline": "2026-12-20T15:00:00-06:00",
+      "cleared": false,
+      "blocked": true,
+      "reason": "Held 11. Atkinson portal plans reported after prior two-QB plan. No confirmed opt-out. No added exposure.",
+      "comparison": {
+        "in_range": null,
+        "extra_break_even_pp": -2.393,
+        "old": "PASS",
+        "pilot": "PASS",
+        "flags": [
+          "review",
+          "blocked"
+        ],
+        "price_only": false
+      }
+    },
+    {
+      "game_id": "401874416",
+      "pick": "UNLV",
+      "market": "ml",
+      "limit": null,
+      "reference": -130,
+      "hard_floor": -130,
+      "line": null,
+      "price": -130,
+      "quoted": "2026-12-19T15:05:04Z",
+      "kickoff": "2026-12-25T00:00:00+00:00",
+      "deadline": "2026-12-20T15:00:00-06:00",
+      "cleared": false,
+      "blocked": true,
+      "reason": "Held twice 11/13. Arnold and Thomas unresolved. No added exposure.",
+      "comparison": {
+        "in_range": null,
+        "extra_break_even_pp": 0,
+        "old": "PASS",
+        "pilot": "PASS",
+        "flags": [
+          "review",
+          "blocked"
+        ],
+        "price_only": false
+      }
+    },
+    {
+      "game_id": "401874413",
+      "pick": "UTSA/AF",
+      "market": "under",
+      "limit": 54.5,
+      "reference": -110,
+      "hard_floor": -110,
+      "line": 54.5,
+      "price": -108,
+      "quoted": "2026-12-19T15:05:04Z",
+      "kickoff": "2026-12-23T22:30:00+00:00",
+      "deadline": "2026-12-20T15:00:00-06:00",
+      "cleared": false,
+      "blocked": false,
+      "reason": "Option clock supports under but check Medders support, UTSA tackles and interim pace. McCown committed per prior review.",
+      "comparison": {
+        "in_range": true,
+        "extra_break_even_pp": -0.458,
+        "old": "RECHECK",
+        "pilot": "RECHECK",
+        "flags": [
+          "review"
+        ],
+        "price_only": false
+      }
+    },
+    {
+      "game_id": "401874415",
+      "pick": "WYO",
+      "market": "ml",
+      "limit": null,
+      "reference": -130,
+      "hard_floor": -130,
+      "line": null,
+      "price": -128,
+      "quoted": "2026-12-19T15:05:04Z",
+      "kickoff": "2026-12-24T19:30:00+00:00",
+      "deadline": "2026-12-20T15:00:00-06:00",
+      "cleared": false,
+      "blocked": false,
+      "reason": "Hughes intends return. Check clearance and Jenkins participation, not an assumed exit.",
+      "comparison": {
+        "in_range": null,
+        "extra_break_even_pp": -0.381,
+        "old": "RECHECK",
+        "pilot": "RECHECK",
+        "flags": [
+          "review"
+        ],
+        "price_only": false
+      }
+    },
+    {
+      "game_id": "401874411",
+      "pick": "ARIZST",
+      "market": "spread",
+      "limit": 8.5,
+      "reference": -110,
+      "hard_floor": -110,
+      "line": 9.5,
+      "price": -112,
+      "quoted": "2026-12-19T15:05:04Z",
+      "kickoff": "2026-12-23T01:30:00+00:00",
+      "deadline": "2026-12-20T15:00:00-06:00",
+      "cleared": false,
+      "blocked": false,
+      "reason": "Pass at -112. Storms forecast 8-9 pm. Recheck protection.",
+      "comparison": {
+        "in_range": true,
+        "extra_break_even_pp": 0.449,
+        "old": "PASS",
+        "pilot": "PASS",
+        "flags": [
+          "review",
+          "hard price"
+        ],
+        "price_only": false
+      }
+    },
+    {
+      "game_id": "401874408",
+      "pick": "WMICH",
+      "market": "spread",
+      "limit": 14,
+      "reference": -110,
+      "hard_floor": -110,
+      "line": 13.5,
+      "price": -105,
+      "quoted": "2026-12-19T15:05:04Z",
+      "kickoff": "2026-12-21T19:30:00+00:00",
+      "deadline": "2026-12-20T15:00:00-06:00",
+      "cleared": false,
+      "blocked": false,
+      "reason": "Jackson expected despite portal. WMU secondary risk and below +14.",
+      "comparison": {
+        "in_range": false,
+        "extra_break_even_pp": -1.161,
+        "old": "PASS",
+        "pilot": "PASS",
+        "flags": [
+          "review",
+          "points"
+        ],
+        "price_only": false
+      }
+    },
+    {
+      "game_id": "401915245",
+      "pick": "OREGST",
+      "market": "spread",
+      "limit": -2.5,
+      "reference": -115,
+      "hard_floor": -115,
+      "line": -1,
+      "price": -111,
+      "quoted": "2026-12-19T15:05:04Z",
+      "kickoff": "2026-12-24T00:30:00+00:00",
+      "deadline": "2026-12-20T15:00:00-06:00",
+      "cleared": false,
+      "blocked": true,
+      "reason": "Held 11. Atkinson portal plans reported after prior two-QB plan. No confirmed opt-out. No added exposure.",
+      "comparison": {
+        "in_range": true,
+        "extra_break_even_pp": -0.882,
+        "old": "PASS",
+        "pilot": "PASS",
+        "flags": [
+          "review",
+          "blocked"
+        ],
+        "price_only": false
+      }
+    },
+    {
+      "game_id": "401874416",
+      "pick": "UNLV",
+      "market": "spread",
+      "limit": -2.5,
+      "reference": -110,
+      "hard_floor": -110,
+      "line": -2.5,
+      "price": -108,
+      "quoted": "2026-12-19T15:05:04Z",
+      "kickoff": "2026-12-25T00:00:00+00:00",
+      "deadline": "2026-12-20T15:00:00-06:00",
+      "cleared": false,
+      "blocked": true,
+      "reason": "Held twice 11/13. Arnold and Thomas unresolved. No added exposure.",
+      "comparison": {
+        "in_range": true,
+        "extra_break_even_pp": -0.458,
+        "old": "PASS",
+        "pilot": "PASS",
+        "flags": [
+          "review",
+          "blocked"
+        ],
+        "price_only": false
+      }
+    },
+    {
+      "game_id": "401874413",
+      "pick": "TXSA",
+      "market": "spread",
+      "limit": 10,
+      "reference": -110,
+      "hard_floor": -110,
+      "line": 9.5,
+      "price": -110,
+      "quoted": "2026-12-19T15:05:04Z",
+      "kickoff": "2026-12-23T22:30:00+00:00",
+      "deadline": "2026-12-20T15:00:00-06:00",
+      "cleared": false,
+      "blocked": false,
+      "reason": "Option clock supports under but check Medders support, UTSA tackles and interim pace. McCown committed per prior review.",
+      "comparison": {
+        "in_range": false,
+        "extra_break_even_pp": 0,
+        "old": "PASS",
+        "pilot": "PASS",
+        "flags": [
+          "review",
+          "points"
+        ],
+        "price_only": false
+      }
+    }
+  ],
+  "news": [
+    "https://theoddsbreakers.com/college-football-playoffs-bowls-december-18th-december-23th-plays-sports-betting/",
+    "https://sports.yahoo.com/college-football/articles/air-force-vs-utsa-prediction-090226441.html",
+    "https://crescentcitysports.com/tulane-jack-tchienchou-embraces-loyalty-grows-as-player/",
+    "https://d2outwijdswpio.cloudfront.net/news/2026/12/16/football-pokes-insider-resilient-tyler-hughes-ready-for-one-more-ride",
+    "https://sports.yahoo.com/college-football/articles/oregon-states-braden-atkinson-enter-012845714.html",
+    "https://www.actionnetwork.com/ncaaf/2026-college-football-bowl-news-tracker-opt-outs-transfer-portal-injuries-coaching-changes-updates",
+    "https://www.memorabletv.com/news/famous-idaho-potato-bowl-western-michigan-vs-texas-state/",
+    "https://sports.yahoo.com/college-football/articles/jack-moran-start-qb-jax-045900993.html",
+    "https://www.teamrankings.com/college-football/matchup/2026-independence-bowl-arizona-state-washington/injuries"
+  ],
+  "finalUpdates": [
+    {
+      "game_id": "401874406",
+      "cbs_id": "50052504",
+      "teams": [
+        "Cincinnati",
+        "Alabama"
+      ],
+      "kickoff": "2026-12-18T19:30:00+00:00",
+      "final": [
+        27,
+        37
+      ],
+      "verified_by": "2026-12-19T15:05:04Z",
+      "source_urls": [
+        "https://www.cbssports.com/college-football/gametracker/NCAAF_20261218_CINCY@BAMA/",
+        "https://www.cbssports.com/college-football/scoreboard/FBS/2026/postseason/bowls/",
+        "https://www.ncaa.com/scoreboard/football/fbs/2026/16/all-conf",
+        "https://www.ncaa.com/game/6679719"
+      ],
+      "change": "NCAA final corroboration added to existing CBS result. No duplicate score admission.",
+      "absolute_margin_error": 0.000217,
+      "absolute_total_error": 6.638809,
+      "brier": 0.076168
+    },
+    {
+      "game_id": "401874295",
+      "cbs_id": "50052491",
+      "teams": [
+        "Indiana",
+        "BYU"
+      ],
+      "kickoff": "2026-12-19T01:00:00+00:00",
+      "final": [
+        21,
+        31
+      ],
+      "verified_by": "2026-12-19T15:05:04Z",
+      "source_urls": [
+        "https://www.cbssports.com/college-football/gametracker/NCAAF_20261218_IND@BYU/",
+        "https://www.cbssports.com/college-football/scoreboard/FBS/2026/postseason/bowls/",
+        "https://www.ncaa.com/scoreboard/football/fbs/2026/16/all-conf",
+        "https://www.ncaa.com/game/6677591"
+      ],
+      "change": "NCAA final corroboration added to existing CBS result. No duplicate score admission.",
+      "absolute_margin_error": 8.93025,
+      "absolute_total_error": 2.65335,
+      "brier": 0.197756
+    }
+  ],
+  "qa": "First Dec 17 09:05 timely readings Cincinnati +15.5 -108 and BYU -102 both won, old and pilot 2-0 +1.9063 units each rule, incremental price-only 0. No wager attribution. Final CBS board +14.5 -122 and BYU -115, no verified close time. UConn already confirmed. Friday margins vary substantially. No training.",
+  "q": {
+    "id": "50052622",
+    "match": "BYU vs Georgia, Jan 1 2027 15 CT Mercedes-Benz Stadium Atlanta. Dec 27 Q with E only, recheck Dec 26. No paired S0, exclude from combinations.",
+    "markets": [
+      [
+        2,
+        "Fri Jan 1, 4:00pm",
+        "BYU",
+        "o47.5 -110",
+        "+17 -111",
+        "+625",
+        "o48.5 -111"
+      ],
+      [
+        2,
+        "Fri Jan 1, 4:00pm",
+        "UGA",
+        "-17 -110",
+        "-17 -108",
+        "-909",
+        "u48.5 -108"
+      ]
+    ],
+    "be": [
+      0.137931,
+      0.900892
+    ],
+    "sources": [
+      "https://collegefootballplayoff.com/documents/download/2026/12/7/2027_CFP_Bracket_Horizontal.pdf#page=1",
+      "https://collegefootballplayoff.com/sports/2026/12/12/R1-iu-at-byu",
+      "https://byucougars.com/news/2026/12/18/no-8-byu-makes-cfp-statement-with-31-21-win-over-no-9-indiana",
+      "https://collegefootballplayoff.com/news/2026/12/18/iu-byu-recap"
+    ]
+  },
+  "entertainment": "Retire prior pairs/triples and cross-block or season pools for repeated Oregon State, UNLV, Nebraska, LSU exposure. No replacements. Only independent under 54.5 -108 and Wyoming -128 remain RECHECK. Product only, no one-book eligibility or quote. Do not stack. Illustrative +243.06 vs minimum +238 if both clear. No stake.",
+  "format": "CBS team, opening field, spread, ML, total. Point room is not probability. City forecasts local hour on game date. Prior evidence retained where unchanged."
+}
