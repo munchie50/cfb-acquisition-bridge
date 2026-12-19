@@ -627,3 +627,23 @@ CFB_DEC17_B02 • Real money, allocation UNASSIGNED. Three pregame parlays in ph
 Dec 22 Toledo at Georgia Southern 16:00, Dec 23 Stanford at Oregon State 18:30, Dec 24 San Diego State at UNLV 18:00, Dec 26 James Madison at Pittsburgh 13:00, Dec 31 Florida at Nebraska 11:10, Jan 2 2027 Iowa State at LSU 18:30.
 
 Printed maxima govern. A void on the Super Parlay can change its terms. No separate stake for the SGP or repeated legs. Batch $17.00, maximum gross $360.40. Trip so far 13 tickets, $107.00 stake, maximum gross $598.10. No settlement or recommendation credit inferred. Execution and outcome QA only. Continue at CFB_DEC17-14.
+
+## DEC17_B_FINALS_01 • December 18, 2026 • First two finals
+
+[Verified results](bowls_2026/20261218_trip_B_first_two_finals.json) blob f84049b74bfaaa3cb5484d341e7b267fb9cc61f0. UConn 42–17 Florida Atlantic (59). Alabama 37–27 Cincinnati (64). Supersedes UNGRADED for the following three singles only. Score grades use ticket terms. Settlement and redemption unconfirmed.
+
+| Ticket | Selection | Grade | Stake | Score gross | Net |
+|---|---|---|---:|---:|---:|
+| CFB_DEC17-01 | Under 69.5 | WIN | $10.00 | $19.10 | +$9.10 |
+| CFB_DEC17-02 | Cincinnati +16.5 | WIN | $10.00 | $18.95 | +$8.95 |
+| CFB_DEC17-06 | Over 54.5 | WIN | $10.00 | $19.10 | +$9.10 |
+
+| Open parlay | Winning legs | Remaining |
+|---|---|---|
+| CFB_DEC17-09 | Cincinnati +16.5 | BYU +1 |
+| CFB_DEC17-10 | Cincinnati +16.5, UConn–FAU Under 69.5 | Iowa +4, BYU +1 |
+| CFB_DEC17-11 | Cincinnati +16.5 | BYU ML, Oregon State ML, UNLV ML, Nebraska +3 |
+| CFB_DEC17-12 | UConn–FAU Under 69.5, Cincinnati +16.5 | BYU ML with Over 43.5 as one SGP, Iowa +4 |
+| CFB_DEC17-13 | UConn–FAU Under 69.5 | Georgia Southern ML, UNLV ML, LSU ML, James Madison ML, Nebraska +3 |
+
+Seven winning leg occurrences across five open parlays. No partial returns. Singles 03, 04, 05, 07 and 08 remain open. Graded 3–0 on $30.00, $57.15 gross and +$27.15 net. Ten open for $77.00. Additional slips expected starting at 14. Apply verified finals to any later uploads as applicable. No model or official decision changes.
