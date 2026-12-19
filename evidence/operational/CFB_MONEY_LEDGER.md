@@ -208,3 +208,9 @@ Prior estimate $222.85 less $90.00 leaves $132.85 excluding these tickets, $222.
 [Execution ledger](CFB_EXECUTION_LEDGER.md) blob fe15933038425d809c68cd387917e22e46800076. Tickets 11–13 add $10 + $2 + $5 = $17.00. Trip totals $80 singles and $27 parlays, $107.00 across 13 tickets. Cumulative turnover $593.65 + $17.00 = $610.65 across 113 tickets.
 
 Estimated $132.85 less $17.00 leaves $115.85 excluding all 13 tickets. Carrying ungraded tickets at cost gives $222.85. Actual holdings NOT_RECONCILED. No funding, returns or profit posted. Possible separate $20 still UNPOSTED. Allocation UNASSIGNED. More slips expected.
+
+## DEC17_B_FINALS_01 • December 18, 2026
+
+[Execution grades](CFB_EXECUTION_LEDGER.md) blob 1a4cc2ba4c11033ee8b8fc7be96d6af3101443e7. Tickets 01, 02 and 06 return $57.15 by score on $30.00, net +$27.15. Five singles $50.00 and five parlays $27.00 remain open. No additional turnover. Estimated $115.85 + $57.15 = $173.00 excluding open wagers, or $250.00 carrying $77.00 at cost. Check $222.85 + $27.15 = $250.00. Estimated betting performance since Oct 31 +$160.95 excluding funding. Based on 13 tickets received so far for Dec 17.
+
+Actual holdings NOT_RECONCILED. Settlement and collection unconfirmed. Do not rebook returns on redemption. No new funds assumed. Possible $20 remains UNPOSTED.
