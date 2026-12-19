@@ -1,13 +1,56 @@
 """Project the four CBS bowl pages onto the exact retained schedule axis."""
-import json
 from lxml import html
 
-RESERVED = {
-    ('50052623','NCAAF_20261230_TBD@UTAH'),
-    ('50052621','NCAAF_20270101_TBD@ND'),
-    ('50052622','NCAAF_20270101_TBD@UGA'),
-    ('50052619','NCAAF_20270101_TBD@WAKE'),
+# Official 2026-27 CFP schedule: https://collegefootballplayoff.com/sports/football/schedule/2026-27
+# A listed participant identifies a bracket slot, not a verified final result.
+QUARTERFINALS = {
+    "50052623": ("20261230", "UTAH", {"TXTECH", "MIAMI"}),
+    "50052621": ("20270101", "ND", {"IOWA", "TENN"}),
+    "50052622": ("20270101", "UGA", {"IND", "BYU"}),
+    "50052619": ("20270101", "WAKE", {"BOISE", "TEXAS"}),
 }
+TEAM_ALIASES = {"TTU": "TXTECH", "MIA": "MIAMI", "BSU": "BOISE", "TEX": "TEXAS",
+                "WF": "WAKE", "WAKEFOREST": "WAKE", "GEORGIA": "UGA", "NDAME": "ND"}
+
+
+def branch(*ids):
+    teams = set()
+    for event in ids:
+        _, seeded, feeder = QUARTERFINALS[event]
+        teams.update(feeder | {seeded})
+    return teams
+
+ROSE = branch("50052619")
+PEACH = branch("50052622")
+COTTON = branch("50052621")
+FIESTA = branch("50052623")
+LATER_ROUNDS = {
+    "20270114": ("Orange", ROSE, PEACH),
+    "20270115": ("Sugar", COTTON, FIESTA),
+    "20270125": ("Championship", ROSE | PEACH, COTTON | FIESTA),
+}
+
+
+def reserved_slot(key):
+    event, label = key
+    if not event or not event.isdigit() or not label:
+        return None
+    prefix, _, pair = label.rpartition("_")
+    if not prefix.startswith("NCAAF_") or pair.count("@") != 1:
+        return None
+    date = prefix.removeprefix("NCAAF_")
+    away, home = (TEAM_ALIASES.get(t, t) for t in pair.split("@"))
+    if event in QUARTERFINALS:
+        when, seeded, feeder = QUARTERFINALS[event]
+        if date == when and ((home == seeded and away in feeder | {"TBD"}) or
+                             (away == seeded and home in feeder | {"TBD"})):
+            return event
+    elif date in LATER_ROUNDS:
+        name, left, right = LATER_ROUNDS[date]
+        left, right = left | {"TBD"}, right | {"TBD"}
+        if (away in left and home in right) or (home in left and away in right):
+            return name
+    return None
 
 def project(pages, lineage):
     from cfb_monitor_collection import board_projection
@@ -33,15 +76,17 @@ def project(pages, lineage):
             # Same day's North Texas slug change (49666174245). Retain reversal gate.
             if key == ('50055083', 'NCAAF_20261215_BUFF@NORTX'):
                 key = ('50055083', 'NCAAF_20261215_BUFF@NTEXAS')
-            # The reserved Peach Bowl now has its first-round winner. It remains outside the frozen 40.
-            if key == ('50052622', 'NCAAF_20270101_BYU@UGA'):
-                key = ('50052622', 'NCAAF_20270101_TBD@UGA')
+            slot = reserved_slot(key)
+            if slot is not None:
+                identity = ("CFP", slot)
+                if identity in seen:
+                    raise ValueError("duplicate CBS playoff slot " + slot)
+                seen.add(identity)
+                continue
             key = aliases.get(key, key)
             if key in seen:
                 raise ValueError('duplicate CBS fixture')
             seen.add(key)
-            if key in RESERVED:
-                continue
             r = expected.get(key)
             if not r or wk != r['source_week']:
                 raise ValueError('unrecognized CBS bowl identity '+str(key))
