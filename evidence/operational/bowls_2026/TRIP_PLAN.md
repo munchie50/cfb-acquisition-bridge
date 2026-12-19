@@ -1,5 +1,13 @@
 # Bowl trip desk • December 16, 2026 through January 25, 2027
 
+## Sunday Dec 20 Trip C window cards — current reader direction
+
+Deliver both phone-readable cards together in one PDF and in chat at the existing 09:00 CT review. Settle football decisions by 13:00 CT or earlier applicable cutoff. The 14:00 review reports material changes for the afternoon trip. Use the existing independent fallback if Monitor fails.
+
+Card 1: rank the ten strongest remaining opportunities available for Sunday's trip, starting with the entire Trip C slate and labeling any later-bowl entries. Review spread, total and both moneylines; rank football conviction and likelihood of winning alongside the usable points window. For each show opponent, kickoff CT, pick, current and worst playable number and one short reason. Ordinary juice movement alone does not remove a pick from the ranking. Apply FOOTBALL_FIRST.md to window eligibility, flag hard limits separately, and refresh quotes before use. Clearly distinguish playable, conditional, and pass/held. If fewer than ten are playable, show the remaining ranked looks and why they missed. Preserve official decisions and existing exposure.
+
+Card 2: aim for eight distinct parlay choices, two each of 2, 3, 4 and 5 legs, across Trip C and the remaining named bowl matchups. Lead with the combinations judged most likely to cash. Use strong legs first, diversify teams across alternatives, identify repeated anchors and existing exposures; avoid repackaging the same pair with extra legs as the entire menu. Label alternate and entertainment tickets. Use one game per leg unless a supported same-game quote and dependence analysis exist. Explicitly distinguish the best overall combination from the best longer ticket. Do not invent joint win probabilities, fill weak legs to reach a count, or label mixed-book products as book offers. Show the combined price actually available or mark it for a counter quote. An unposted price alone need not hide a useful ticket idea. Follow existing cutoff, confirmed-bracket and duplicate rules.
+
 ## CFP advancement through January 25 (Central time)
 
 At every existing bowl review, apply newly confirmed finals to the bracket before screening the next placement window. Use the official [CFP bracket](https://collegefootballplayoff.com/documents/download/2026/12/7/2027_CFP_Bracket_Horizontal.pdf) and [CFP schedule](https://collegefootballplayoff.com/sports/football/schedule/2026-27) for the destination. Use the existing CBS/NCAA final check for the winner, even if the next odds page still says TBD.
