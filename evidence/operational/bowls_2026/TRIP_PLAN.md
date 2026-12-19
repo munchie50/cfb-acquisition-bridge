@@ -1,5 +1,9 @@
 # Bowl trip desk • December 16, 2026 through January 25, 2027
 
+## Recommendation rule for all remaining bowl trips
+
+Screen the full available slate and rank singles by the chance the specific bet cashes at the displayed number. Rank parlays by the chance every leg wins. Decide BET, BET IF, WAIT or PASS from the football evidence, playable terms and timing. Bankroll balance, a trip budget, prior stakes, repeated exposure and reserving money for later trips must never hide, downgrade, defer or veto a pick or parlay. Show existing exposure as information after ranking. Apply any requested spending limit only when allocating stakes after recommendations are complete. A previously used team remains eligible whenever its game and market are available.
+
 ## Sunday Dec 20 Trip C window cards — current reader direction
 
 Deliver both phone-readable cards together in one PDF and in chat at the existing 09:00 CT review. Settle football decisions by 13:00 CT or earlier applicable cutoff. The 14:00 review reports material changes for the afternoon trip. Use the existing independent fallback if Monitor fails.
