@@ -612,3 +612,18 @@ CFB_DEC17_B01 • Real money, allocation UNASSIGNED. More tickets expected. Issu
 | CFB_DEC17-10 | 3733 | 20:01 | Iowa +4 -110 / Cincinnati +16.5 -112 / BYU +1 -107 / UConn at Florida Atlantic Under 69.5 -110 | +1235 | $5.00 | $61.75 | $66.75 | UNGRADED | — | f3cefa5e95980734eabf6059173fa17cf4bb45ddecb948ec4c32a211d345cb30 |
 
 Eight singles $80.00 and two parlays $10.00. Maximum gross $237.70 including $90.00 stake, maximum win $147.70. Count stakes once per ticket. BYU ML and BYU +1 are separate markets. Historical Trip B PASS decisions stand. Execution and outcome QA only, no recommendation credit or model use. Through batch 1, 110 tickets and $593.65 turnover. Continue at CFB_DEC17-11 after duplicate checks.
+
+
+## December 17, 2026 • Caesars Sportsbook, Harrah’s Columbus • Trip B batch 2
+
+CFB_DEC17_B02 • Real money, allocation UNASSIGNED. Three pregame parlays in photo order. Ticket times as printed. More slips expected. Retain batch 1 event times for shared games. Additional starts as printed in 2026 unless indicated below.
+
+| Execution ID | Suffix | Issued | Selection or legs | Odds | Stake | Max win | Max payout | Grade | Score gross | Photo SHA-256 |
+|---|---|---|---|---:|---:|---:|---:|---|---:|---|
+| CFB_DEC17-11 | 8773 | 20:03 | Cincinnati +16.5 -112 / BYU ML +101 / Oregon State ML -130 / UNLV ML -132 / Nebraska +3 -110 | +2159 | $10.00 | $215.85 | $225.85 | UNGRADED | — | 72f7bf47886b45248ee241ef927c3ecfdcdad196c25a1e3160f5f7a8cd151652 |
+| CFB_DEC17-12 | 7878 | 20:09 | Super Parlay with Indiana–BYU SGP (BYU ML and Over 43.5 together +275) / UConn–FAU Under 69.5 -110 / Cincinnati +16.5 -112 / Iowa +4 -110 | +2488 | $2.00 | $49.75 | $51.75 | UNGRADED | — | 10419f128608aac52579cd4dbf2d8dea842e8fdf176d176d43f95cbd16b351b0 |
+| CFB_DEC17-13 | 0697 | 20:08 | UConn–FAU Under 69.5 -110 / Georgia Southern ML -420 / UNLV ML -132 / LSU ML -260 / James Madison ML -197 / Nebraska +3 -110 | +1556 | $5.00 | $77.80 | $82.80 | UNGRADED | — | ea0d40fc9922ae125c19468dfcaa1fec23bf8666c53ea8a6bf5ab0e38989a567 |
+
+Dec 22 Toledo at Georgia Southern 16:00, Dec 23 Stanford at Oregon State 18:30, Dec 24 San Diego State at UNLV 18:00, Dec 26 James Madison at Pittsburgh 13:00, Dec 31 Florida at Nebraska 11:10, Jan 2 2027 Iowa State at LSU 18:30.
+
+Printed maxima govern. A void on the Super Parlay can change its terms. No separate stake for the SGP or repeated legs. Batch $17.00, maximum gross $360.40. Trip so far 13 tickets, $107.00 stake, maximum gross $598.10. No settlement or recommendation credit inferred. Execution and outcome QA only. Continue at CFB_DEC17-14.
