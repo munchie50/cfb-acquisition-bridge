@@ -214,3 +214,9 @@ Estimated $132.85 less $17.00 leaves $115.85 excluding all 13 tickets. Carrying 
 [Execution grades](CFB_EXECUTION_LEDGER.md) blob 1a4cc2ba4c11033ee8b8fc7be96d6af3101443e7. Tickets 01, 02 and 06 return $57.15 by score on $30.00, net +$27.15. Five singles $50.00 and five parlays $27.00 remain open. No additional turnover. Estimated $115.85 + $57.15 = $173.00 excluding open wagers, or $250.00 carrying $77.00 at cost. Check $222.85 + $27.15 = $250.00. Estimated betting performance since Oct 31 +$160.95 excluding funding. Based on 13 tickets received so far for Dec 17.
 
 Actual holdings NOT_RECONCILED. Settlement and collection unconfirmed. Do not rebook returns on redemption. No new funds assumed. Possible $20 remains UNPOSTED.
+
+## DEC17_B_FINALS_02 • December 18 CT games reconciled December 19
+
+[Execution grades](CFB_EXECUTION_LEDGER.md) blob 635e3e4d17f3d3f0e7f1be70c1d5cd2a5187bbbc. Replace $25.00 held at cost on 03, 08 and 09 with $57.10 score gross. Increment +$32.10. Prior $250.00 estimate becomes $282.10 including $52.00 open at cost ($30 singles, $22 parlays). Excluding open tickets $173.00 + $57.10 = $230.10. Independent check $222.85 − $107.00 + $114.25 + $52.00 = $282.10.
+
+Trip to date 6–0, $55.00 graded and +$59.25. Estimated performance since Oct 31 +$193.05 excluding funding. No turnover change. Based on 13 supplied tickets. Actual holdings NOT_RECONCILED. No settlement or cash receipt assumed. Do not count returns again on collection. Possible extra $20 remains UNPOSTED.
