@@ -1,0 +1,26 @@
+{
+  "closure_mode": "later scheduler reconciliation",
+  "original_startup": "evidence/run_receipts/CFB_MARKET_MONITOR_20261219T130000Z_SLOT_RUN_STARTED.json",
+  "research_checkpoint": {
+    "path": "evidence/operational/CFB_MARKET_MONITOR_20261219T130000Z_SLOT_CONTINUATION.json",
+    "blob": "bca3e033342284a90373127e788fb7371dba440d"
+  },
+  "scheduler": {
+    "id": "fd8203a4-76dc-8328-809d-b06937a92627",
+    "recorded_status": "completed",
+    "scheduled_for": "2026-12-19T13:00:00Z",
+    "started_at": "2026-12-19T13:01:39.923333Z",
+    "completed_at": "2026-12-19T13:03:26.200373Z",
+    "role": "MARKET_MONITOR",
+    "run": "CFB_MARKET_MONITOR_20261219T130000Z_SLOT",
+    "task_id": "6ae766e788d881919726d0eeb44450dd"
+  },
+  "role": "MARKET_MONITOR",
+  "run": "CFB_MARKET_MONITOR_20261219T130000Z_SLOT",
+  "natural_delivery_credit": false,
+  "gaps": [
+    "CBS collection rejected newly assigned Peach Bowl identity 50052622 BYU@UGA. The 07:00 CT run ended before publication and receives no natural delivery credit."
+  ],
+  "manual_recovery": "evidence/run_receipts/CFB_MARKET_MONITOR_20261219T152311Z_MANUAL_RUN_STARTED.json",
+  "collector_repair": "ca8709834b5106359a39272e172193a4cc2d33d5"
+}
