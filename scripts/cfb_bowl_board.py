@@ -9,7 +9,7 @@ QUARTERFINALS = {
     "50052622": ("20270101", "UGA", {"IND", "BYU"}),
     "50052619": ("20270101", "WAKE", {"BOISE", "TEXAS"}),
 }
-TEAM_ALIASES = {"TTU": "TXTECH", "MIA": "MIAMI", "BSU": "BOISE", "TEX": "TEXAS",
+TEAM_ALIASES = {"TTU": "TXTECH", "MIA": "MIAMI", "MIA-FL": "MIAMI", "BSU": "BOISE", "TEX": "TEXAS",
                 "WF": "WAKE", "WAKEFOREST": "WAKE", "GEORGIA": "UGA", "NDAME": "ND"}
 
 
