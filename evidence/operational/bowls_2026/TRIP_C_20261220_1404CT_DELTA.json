@@ -1,0 +1,141 @@
+{
+  "as_of_utc": "2026-12-20T20:05:28Z",
+  "desk": "Independent Trip C Dec 21–24 CT only. Changes from the corrected 10:57 board and 13:20 publication. Closed 13 CT. Planning ends 15 CT. No renewed authority.",
+  "baseline": "evidence/operational/bowls_2026/TRIP_C_20261220_1057CT_TRIP_ONLY_WINDOWS.json",
+  "bindings": [
+    {
+      "blob": "4ee2179f20abc3c373ecc1b831cd678a8f24b0da",
+      "path": "evidence/CFB_ENGINE_CURRENT_RECOVERY_INDEX_v1_355.md"
+    },
+    {
+      "blob": "a4ebeca41b7f950f33b2356bfc2f073b01f72fb9",
+      "path": "evidence/operational/CFB_WEEK16_HOT_SHEET_2026-12-20_1320CT.md"
+    },
+    {
+      "blob": "6fda7be7aca7841e6976a8837e3da56cb120e3b2",
+      "path": "evidence/operational/CFB_MARKET_MONITOR_20261220T190000Z_SLOT_BOWL_CARD_2.md"
+    },
+    {
+      "blob": "e3c68f762615f3473587d39e8a0d459cae8ac21d",
+      "path": "evidence/operational/CFB_MARKET_MONITOR_20261220T190000Z_SLOT_CBS_CAPTURE.md"
+    },
+    {
+      "path": "evidence/audits/CFB_WEEK16_POSTSEASON_BINDINGS_20261214.json",
+      "blob": "1adc81113a37d548e9eb782fc28a073c9021ce7d",
+      "purpose": "ACTIVE_WEEK16_LINEAGE: postseason prospective S0"
+    }
+  ],
+  "monitor": {
+    "id": "6ae766e788d881919726d0eeb44450dd",
+    "reported": "compiler failure",
+    "closure": "evidence/run_receipts/CFB_MARKET_MONITOR_20261220T190000Z_SLOT_RUN_CLOSURE.json",
+    "verified": "RUN_PASS via manual recovery. All 11 selected sheet rows PASS. No unattended credit."
+  },
+  "health": {
+    "id": "6ae76df2ece4819197f91fb10076dea7",
+    "closure": "evidence/run_receipts/CFB_HEALTH_20261219_1630CT_RUN_CLOSURE.json",
+    "classification": "RUN_INCOMPLETE",
+    "findings": {
+      "blob": "40366d93602ccd35e28c2edea5b04151d8c0d89c",
+      "path": "evidence/operational/CFB_HEALTH_20261219_1630CT_FINDINGS.json"
+    }
+  },
+  "weekly_qa": "Compiler failure followed by manual recovery. Weekly matched nine original games. No open finals or new result rows.",
+  "compare": {
+    "cbs_recovered_by": "2026-12-20T20:04:08Z",
+    "refresh_by": "2026-12-20T20:18:00Z or earlier on news. No renewal.",
+    "sources": [
+      "https://www.cbssports.com/college-football/odds/FBS/2026/postseason/bowls-16/",
+      "https://www.cbssports.com/college-football/odds/FBS/2026/postseason/bowls-17/"
+    ],
+    "scope": "All 66 CBS mixed-book prices compared against selected source by exact team pair and kickoff. Only one price change. No counter quotes.",
+    "delta": [
+      {
+        "id": "401874408",
+        "cbs_id": "50052495",
+        "event": "2026-12-21 Western Michigan vs Texas State",
+        "market": "Texas State ML",
+        "before": -521,
+        "after": -526,
+        "be_before": 0.8389694041867954,
+        "be_after": 0.8402555910543131,
+        "s0": 0.6046380391697348,
+        "source": "https://www.cbssports.com/college-football/odds/FBS/2026/postseason/bowls-16/",
+        "at": "2026-12-20T20:04:08Z",
+        "impact": "PASS unchanged"
+      }
+    ],
+    "dk_crosscheck": [
+      {
+        "id": "401874411",
+        "source": "https://site.api.espn.com/apis/site/v2/sports/football/college-football/summary?event=401874411",
+        "at": "2026-12-20T20:04:08Z",
+        "offer": "ASU +8.5 -108",
+        "impact": "Expired"
+      },
+      {
+        "id": "401874413",
+        "source": "https://site.api.espn.com/apis/site/v2/sports/football/college-football/summary?event=401874413",
+        "at": "2026-12-20T20:04:08Z",
+        "offer": "UTSA AF U54.5 -108",
+        "impact": "Expired"
+      },
+      {
+        "id": "401874415",
+        "source": "https://site.api.espn.com/apis/site/v2/sports/football/college-football/summary?event=401874415",
+        "at": "2026-12-20T20:04:08Z",
+        "offer": "Wyoming ML -130",
+        "impact": "Expired"
+      }
+    ]
+  },
+  "status_delta_from_1057": [
+    {
+      "id": "401874413",
+      "pick": "UTSA / Air Force",
+      "prior": "CONDITIONAL",
+      "selected": "PASS",
+      "basis": "13 CT conditional expired",
+      "at": "2026-12-20T19:20:15.871835Z",
+      "source": "evidence/operational/CFB_WEEK16_HOT_SHEET_2026-12-20_1320CT.md"
+    },
+    {
+      "id": "401874415",
+      "pick": "Wyoming",
+      "prior": "CONDITIONAL",
+      "selected": "PASS",
+      "basis": "13 CT conditional expired",
+      "at": "2026-12-20T19:20:15.871835Z",
+      "source": "evidence/operational/CFB_WEEK16_HOT_SHEET_2026-12-20_1320CT.md"
+    },
+    {
+      "id": "401874411",
+      "pick": "Arizona State",
+      "prior": "CONDITIONAL",
+      "selected": "PASS",
+      "basis": "13 CT conditional expired",
+      "at": "2026-12-20T19:20:15.871835Z",
+      "source": "evidence/operational/CFB_WEEK16_HOT_SHEET_2026-12-20_1320CT.md"
+    },
+    {
+      "id": "401874416",
+      "pick": "UNLV",
+      "prior": "INCONCLUSIVE",
+      "selected": "PASS",
+      "basis": "Arnold and Thomas not confirmed by 13 CT",
+      "at": "2026-12-20T19:20:15.871835Z",
+      "source": "evidence/operational/CFB_WEEK16_HOT_SHEET_2026-12-20_1320CT.md"
+    }
+  ],
+  "tickets": "0/16 eligible. A B C G expired. Others include failed gates or official passes. Prior A +238 and H +498 historical floors only. No book parlay quote. No cross-trip additions per Trip Plan.",
+  "news": {
+    "checked_by": "2026-12-20T20:04:30Z",
+    "sources": [
+      "https://gowyo.com/news/2026/12/16/football-pokes-insider-resilient-tyler-hughes-ready-for-one-more-ride",
+      "https://www.actionnetwork.com/ncaaf/2026-college-football-bowl-news-tracker-opt-outs-transfer-portal-injuries-coaching-changes-updates",
+      "https://www.sportsbookreview.com/picks/college-football/opt-out-tracker-injuries-transfers-coaching-changes-bowl-games-2026-27/"
+    ],
+    "weather": "Kickoff-hour local forecast Shreveport Dec22 storms 64F, Fort Worth Dec23 mostly sunny 47F, Albuquerque Dec24 mostly sunny 30F. No decision reversal."
+  },
+  "reader": "CFB_Trip_C_2026-12-20_Close.pdf"
+}
