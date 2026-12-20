@@ -1,0 +1,145 @@
+{
+  "scope": "Manual independent saved-evidence reconciliation; not fresh source acquisition or natural delivery credit",
+  "bindings": [
+    {
+      "path": "evidence/operational/CFB_WEEK16_OFFICIAL_OUTCOME_QA_20261220_R1.json",
+      "blob": "989b6546390e120399ac074763d6be0e546b41b3"
+    },
+    {
+      "path": "evidence/operational/CFB_WEEKLY_QA_20261220_0900CT_WORKER_WEEKLY_FINDINGS.json",
+      "blob": "d392b40c2c1985c7dda5594e587dd113f87d3d5d"
+    },
+    {
+      "path": "evidence/audits/CFB_WEEK16_POSTSEASON_BINDINGS_20261214.json",
+      "blob": "1adc81113a37d548e9eb782fc28a073c9021ce7d"
+    }
+  ],
+  "checks": [
+    {
+      "id": "401874295",
+      "original_exact": true,
+      "teams_exact": true,
+      "final_exact": true,
+      "cutoff_exact": true,
+      "margin_error": -8.930249765435804,
+      "total_error": -2.6533500749883316,
+      "brier": 0.19775616238679197,
+      "winner_correct": true,
+      "cbs_id_exception": null
+    },
+    {
+      "id": "401874296",
+      "original_exact": true,
+      "teams_exact": true,
+      "final_exact": true,
+      "cutoff_exact": true,
+      "margin_error": 4.422668983806069,
+      "total_error": -4.544516288675794,
+      "brier": 0.3355708506692152,
+      "winner_correct": false,
+      "cbs_id_exception": null
+    },
+    {
+      "id": "401874297",
+      "original_exact": true,
+      "teams_exact": true,
+      "final_exact": true,
+      "cutoff_exact": true,
+      "margin_error": -21.30112172411741,
+      "total_error": -9.179335958771958,
+      "brier": 0.12774016227634719,
+      "winner_correct": true,
+      "cbs_id_exception": null
+    },
+    {
+      "id": "401874298",
+      "original_exact": true,
+      "teams_exact": true,
+      "final_exact": true,
+      "cutoff_exact": true,
+      "margin_error": 8.07861793705322,
+      "total_error": -8.145800142259823,
+      "brier": 0.062049012459861635,
+      "winner_correct": true,
+      "cbs_id_exception": null
+    },
+    {
+      "id": "401874403",
+      "original_exact": true,
+      "teams_exact": true,
+      "final_exact": true,
+      "cutoff_exact": true,
+      "margin_error": 1.4547439779501001,
+      "total_error": 3.0116899495750644,
+      "brier": 0.12988949829581703,
+      "winner_correct": true,
+      "cbs_id_exception": null
+    },
+    {
+      "id": "401874404",
+      "original_exact": true,
+      "teams_exact": true,
+      "final_exact": true,
+      "cutoff_exact": true,
+      "margin_error": 7.469060273143058,
+      "total_error": -24.08954094425824,
+      "brier": 0.19064277811513594,
+      "winner_correct": true,
+      "cbs_id_exception": {
+        "scorecard": "50055083",
+        "worker": "50052503",
+        "observed": "50055083"
+      }
+    },
+    {
+      "id": "401874405",
+      "original_exact": true,
+      "teams_exact": true,
+      "final_exact": true,
+      "cutoff_exact": true,
+      "margin_error": 24.89265737672118,
+      "total_error": 2.980986271934455,
+      "brier": 0.27670765162128985,
+      "winner_correct": false,
+      "cbs_id_exception": null
+    },
+    {
+      "id": "401874406",
+      "original_exact": true,
+      "teams_exact": true,
+      "final_exact": true,
+      "cutoff_exact": true,
+      "margin_error": 0.00021688389767149374,
+      "total_error": -6.6388090578495,
+      "brier": 0.07616753645929737,
+      "winner_correct": true,
+      "cbs_id_exception": null
+    },
+    {
+      "id": "401932016",
+      "original_exact": true,
+      "teams_exact": true,
+      "final_exact": true,
+      "cutoff_exact": true,
+      "margin_error": -28.055347219536788,
+      "total_error": 10.629246928873883,
+      "brier": 0.19720090246085936,
+      "winner_correct": true,
+      "cbs_id_exception": null
+    }
+  ],
+  "summary": {
+    "games": 9,
+    "winner_correct": 7,
+    "margin_mae": 11.622742682406813,
+    "total_mae": 7.985919513020783,
+    "mean_brier": 0.17708050608273507
+  },
+  "status": "PASS_SAVED_EVIDENCE_RECONCILIATION",
+  "remaining": [
+    "Natural delivery proof",
+    "Full role closure and current Monitor publication",
+    "Decision timeliness verification"
+  ],
+  "champion_effect": "none"
+}
