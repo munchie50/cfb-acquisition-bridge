@@ -1,0 +1,58 @@
+{
+  "closure_mode": "later scheduler reconciliation",
+  "original_startup": "evidence/run_receipts/CFB_MARKET_MONITOR_20261220T130000Z_SLOT_RUN_STARTED.json",
+  "startup_blob": "4b0584b433e9bb12d3f45c8a287257109e0e80af",
+  "research_checkpoint": {
+    "path": "evidence/operational/CFB_MARKET_MONITOR_20261220T130000Z_SLOT_CONTINUATION.json",
+    "blob": "131810c4e40f1b4461039abf6bdbadb25dddd63d"
+  },
+  "scheduler": {
+    "id": "2dfcf889-6bd8-832f-886d-9224957a25db",
+    "recorded_status": "completed",
+    "scheduled_for": "2026-12-20T13:00:00Z",
+    "started_at": "2026-12-20T13:01:20.659082Z",
+    "completed_at": "2026-12-20T13:03:01.395908Z",
+    "role": "MARKET_MONITOR",
+    "run": "CFB_MARKET_MONITOR_20261220T130000Z_SLOT",
+    "task_id": "6ae766e788d881919726d0eeb44450dd"
+  },
+  "workflow": {
+    "run": 50628518844,
+    "attempt": 1,
+    "head": "fe9c8584cfc66272b69da9c3375e208864c0a2b2",
+    "status": "completed",
+    "conclusion": "failure",
+    "path": ".github/workflows/cfb_monitor_collection.yml",
+    "event": "push",
+    "collect_job": 156221781872,
+    "first_failure": "2026-12-20T13:02:00.0349206Z ValueError: unrecognized CBS bowl identity ('50052623', 'NCAAF_20261230_MIA-FL@UTAH')",
+    "jobs": [
+      {
+        "name": "collect",
+        "id": 156221781872,
+        "conclusion": "failure"
+      },
+      {
+        "name": "research-role",
+        "id": 156221934414,
+        "conclusion": "success"
+      },
+      {
+        "name": "verify-reviewed",
+        "id": 156221936457,
+        "conclusion": "skipped"
+      },
+      {
+        "name": "publish-reviewed",
+        "id": 156221936838,
+        "conclusion": "skipped"
+      }
+    ]
+  },
+  "role": "MARKET_MONITOR",
+  "run": "CFB_MARKET_MONITOR_20261220T130000Z_SLOT",
+  "natural_delivery_credit": false,
+  "gaps": [
+    "CBS collection rejected the newly resolved Miami–Utah Fiesta Bowl identity 50052623 (NCAAF_20261230_MIA-FL@UTAH). The original 07:00 CT invocation ended before review and publication."
+  ]
+}
