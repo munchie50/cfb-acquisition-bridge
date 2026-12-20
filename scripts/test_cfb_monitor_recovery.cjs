@@ -199,4 +199,107 @@ async function main(){
   store.set(req.companion.path,"corrupt");await assert.rejects(run(1,"resume",manualReceipt),/Binding mismatch/);
   console.log("PASS October historical terminals, early exit, 3 connector forms, blob/log fallback, slow and failed collection, identity, due review, capture, prior PASS, five interruptions, duplicate, manual reader replay and verifier negatives");
 }
-main().catch(e=>{console.error(e);process.exitCode=1});
+// The Dec 19 producer lost the cache at REVIEW. Only the virtual repository survives each call.
+async function coldReview(){
+  const folder="evidence/scheduler_qa/20261215_recovery/";
+  const before=json(folder+"dec18_heartbeat_trial.json").tasks.find(t=>t.id===startup.task_id).candidate;
+  const candidate=process.argv[2]?read(process.argv[2]):json(folder+"dec19_monitor_repair.json").candidate_prompt;
+  const block=p=>p.split(/^\/\/ @exec:.*\r?\n/m)[1].split("// END_EXEC")[0];
+  const AsyncFunction=Object.getPrototypeOf(async function(){}).constructor;
+  const run="CFB_MARKET_MONITOR_20261219T190000Z_SLOT",base=receipts+run,op=ops+run;
+  const input=json(op+"_REVIEW_INPUT.json"),start=json(input.startup.path),draft=input.review_input;
+  const actor={...start,recorded_status:"in_progress"};
+  const stamp=Date.parse(draft.source)+50000;
+  Date.now=()=>stamp;
+  const saved=json(receipts+"CFB_MARKET_MONITOR_20261219T205614Z_MANUAL_PUBLICATION.json");
+  const reviewed=json(saved.request.path);
+  const proof=Object.entries(reviewed.research_completion.stages).map(([k,v])=>[k,v.basis]);
+  const a={capture:draft.capture_blob,checked:draft.decision_rows.map(r=>r.game_id),summary:reviewed.summary,
+    reasoning:read(reviewed.review.path),card:read(reviewed.companion.path),stages:Object.fromEntries(proof),
+    sources:[{url:"https://example.invalid/replay",at:draft.source,findings:"offline coverage test only"}],changes:[],gaps:[]};
+  for(const day of [18,19])for(const hour of [13,19]){
+    const name="CFB_MARKET_MONITOR_202612"+day+"T"+hour+"0000Z_SLOT_ENDED_RECOVERY";
+    const end=json(receipts+name+"_RUN_CLOSURE.json");
+    assert.equal(end.classification,"RUN_INCOMPLETE");
+    assert.equal(end.findings.blob,sha(read(end.findings.path)));
+    assert.equal(json(end.findings.path).natural_delivery_credit,false);
+  }
+  store.clear();
+  let late=true,omit=false;
+  const writes=[];
+  async function cell(program,assessment=a,style=0){
+    const t=mock(style),keys=Object.keys(t),key=k=>keys.find(n=>n.toLowerCase().endsWith(k));
+    const wrap=d=>style===0?{structuredContent:{structuredContent:d}}:style===1?{result:d}:{content:[{type:"text",text:JSON.stringify(d)}]};
+    const file=t[key("fetch_file")],create=t[key("create_file")],fetch=t[key("fetch")];
+    t[key("peek")]=async()=>wrap({automations:[{id:start.task_id,run_details:{last_run:actor}}]});
+    t[key("fetch_blob")]=async({blob_sha})=>{
+      assert.equal(blob_sha,sha(code));
+      if(style===1)throw Error("fallback to main");
+      return wrap({content:code});
+    };
+    t[key("fetch_file")]=async args=>{
+      if((late&&args.path===op+"_WORKER_SOURCE.json")||(omit&&args.path===input.startup.path))
+        return {isError:true,structuredContent:{error_code:"NOT_FOUND"}};
+      return file(args);
+    };
+    t[key("fetch")]=async args=>{
+      const path=new URL(args.url).searchParams.get("path");
+      if(path===input.startup.path)return wrap({content:JSON.stringify([{sha:draft.head}])});
+      return fetch(args);
+    };
+    t[key("create_file")]=async args=>{writes.push(args.path);return create(args)};
+    const out=[],memory=new Map();
+    const fn=new AsyncFunction("tools","ALL_TOOLS","store","load","text","a","findings",program);
+    await fn(t,keys.map(name=>({name})),(k,v)=>memory.set(k,v),k=>memory.get(k),v=>out.push(v),assessment,"retained fixture review");
+    return out.find(v=>v?.state)??out.at(-1);
+  }
+  assert.equal(sha(read(input.startup.path)),input.startup.blob);
+  const old=await cell(block(before));
+  assert.equal(old.capture,draft.capture_blob);
+  await assert.rejects(cell('const run=eval("("+load("monitor")+")");text(await run("progress",{capture:load("monitorEvidence").capture,notes:findings}))'),/reading 'capture'/);
+  assert.doesNotMatch(block(candidate),/\b(?:load|store)\(/);
+  const board=await cell(block(candidate));
+  assert.equal(board.state,"REVIEW");assert.equal(board.games.length,40);
+  assert.deepEqual(board.games,old.games);assert.equal(board.capture,old.capture);
+  assert.equal(board.previousReview,read(input.screen.path));
+  const helper=board.submit.slice(0,board.submit.lastIndexOf("\n")+1);
+  const progress=helper+board.progressCall;
+  const refresh=helper+board.refresh;
+  actor.recorded_status="completed";await assert.rejects(cell(progress),/unique active/);actor.recorded_status="in_progress";
+  actor.id="unknown";await assert.rejects(cell(board.submit),/owned/);actor.id=start.id;
+  omit=true;await assert.rejects(cell(progress),/startup write failed/);omit=false;
+  await assert.rejects(cell(board.submit.replace(run,"CFB_MARKET_MONITOR_20261219T130000Z_SLOT")),/Different active slot/);
+  await assert.rejects(cell(board.submit,{...a,capture:"stale"}),/Explicit current review/);
+  await assert.rejects(cell(board.submit,{...a,checked:[]}),/Missing due/);
+  await assert.rejects(cell(board.submit,{...a,sources:[]}),/Explicit current review/);
+  Date.now=()=>stamp+901000;await assert.rejects(cell(board.submit),/Capture expired/);Date.now=()=>stamp;
+  assert.equal(writes.length,0);
+  const note=await cell(progress,undefined,1);
+  assert.equal(note.path,op+"_PROGRESS.json");
+  assert.equal(JSON.parse(store.get(note.path)).capture,board.capture);
+  late=false;
+  const fresh=await cell(refresh,undefined,2);
+  assert.equal(fresh.progress.notes,"retained fixture review");assert.equal(fresh.capture,board.capture);
+  assert.deepEqual(fresh.games,board.games);assert(fresh.sources.length);
+  const resumed=await cell(block(candidate));assert.equal(resumed.progressCall,null);
+  assert.equal((await cell(resumed.submit)).state,"CHECK_ACTIONS");
+  const target=base+"_PUBLICATION_REQUEST.json",req=JSON.parse(store.get(target));
+  assert.deepEqual(req.decision_rows,draft.decision_rows);assert.equal(req.capture_blob,board.capture);
+  assert.equal((await cell(board.submit)).state,"CHECK_ACTIONS");
+  assert.deepEqual(writes,[op+"_PROGRESS.json",op+"_ASSESSMENT.json",op+"_SOURCE_REVIEW.json",op+"_BOWL_CARD.md",op+"_REVIEW.md",target]);
+  // Only a separate verifier's delivery and both reader bindings may release the result.
+  const put=(path,value)=>{store.set(path,value);return {path,blob:sha(value)}};
+  const outputs={review:req.review,companion:req.companion,market:input.market,decision:input.decision,
+    source:put("test/cbs",draft.capture),handoff:put("test/handoff",run)};
+  assert.equal(outputs.source.blob,board.capture);
+  outputs.sheet=put("test/sheet",outputs.market.blob+" "+outputs.decision.blob);
+  const pointers=[{...outputs.sheet,purpose:"CURRENT_HOT_SHEET"},{...outputs.companion,purpose:"CURRENT_BOWL_COMPANION"}];
+  outputs.index=put("test/index","\x60\x60\x60cfb-frontier-json\n"+JSON.stringify({pointers})+"\n\x60\x60\x60");
+  put(base+"_PUBLICATION.json",JSON.stringify({run,outputs,request:{path:target,blob:sha(store.get(target))},collection:{run_id:19,head:createId(target)}}));
+  put(base+"_RUN_CLOSURE.json",JSON.stringify({run,role:start.role,classification:"RUN_PASS",gaps:[],outputs,audit:{run:19,status:"success",head:"isolated"}}));
+  const result=await cell(block(candidate));assert.equal(result.state,"RUN_PASS");assert.equal(result.links.length,2);
+  store.set(outputs.sheet.path,"altered");await assert.rejects(cell(block(candidate)),/Binding mismatch/);
+  assert.equal(writes.length,6);
+  console.log("PASS Dec 18/19 incomplete history preserved, Dec 19 cache failure reproduced, 40 rows unchanged, empty cache at progress, refresh, submit, retry and both reader checks");
+}
+main().then(coldReview).catch(e=>{console.error(e);process.exitCode=1});
