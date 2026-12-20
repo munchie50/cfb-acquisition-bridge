@@ -718,3 +718,19 @@ CFB_DEC20_C01. Nine user-supplied real-money pregame tickets, allocation UNASSIG
 | CFB_DEC20-09 | 6564 | 15:00 | 5-leg parlay in printed order: Dec 24 18:10 San Diego State at UNLV, UNLV -2.5 (-110) / UTSA +10 (-110) at Air Force / Oregon State ML (-124) vs Stanford / Wyoming ML (-130) at Tulane / Western Michigan +13.5 (-107) at Texas State | +2153 | $5.00 | $107.65 | $112.65 |
 
 Eight singles cost $140.00. One five-leg parlay costs $5.00. Total $145.00 at risk, $232.00 maximum win, $377.00 maximum gross. Each ticket counts once. Arizona State photo is blurred, with suffix transcribed as 4832. The separate $40.60 voucher is recorded in the money ledger. Next Trip C intake 10.
+
+## December 20, 2026 • Caesars Sportsbook, Harrah’s Columbus • Trip C batch 2
+
+CFB_DEC20_C02. Seven real-money pregame tickets OPEN and ungraded. Upload order. Local clocks as printed. All amounts follow printed terms. Allocation UNASSIGNED. The Nebraska single was placed on this trip for the Dec 31 game. Ticket photos are execution evidence only.
+
+| Execution ID | Suffix | Issued | Selection or legs in printed order | Odds | Stake | Max win | Max payout |
+|---|---|---|---|---:|---:|---:|---:|
+| CFB_DEC20-10 | 5859 | 14:56 | Dec 23 13:10 Louisiana -3 at Jacksonville State | -109 | $20.00 | $18.35 | $38.35 |
+| CFB_DEC20-11 | 4051 | 15:03 | Dec 22 12:40 Miami (OH) +2.5 (-102) vs Delaware / Dec 22 16:10 Toledo–Georgia Southern Under 52.5 (-112) | +275 | $5.00 | $13.75 | $18.75 |
+| CFB_DEC20-12 | 3054 | 15:07 | Dec 31 11:10 Nebraska +3 vs Florida | -110 | $30.00 | $27.25 | $57.25 |
+| CFB_DEC20-13 | 3540 | 14:56 | Dec 23 16:40 UTSA–Air Force Under 54.5 (-110) / Dec 24 13:40 Wyoming ML (-130) at Tulane | +238 | $10.00 | $23.80 | $33.80 |
+| CFB_DEC20-14 | 3521 | 14:59 | Dec 22 19:40 Arizona State +9 (-110) at Washington / Dec 23 16:40 UTSA–Air Force Under 54.5 (-110) / Dec 24 13:40 Wyoming ML (-130) at Tulane | +545 | $10.00 | $54.50 | $64.50 |
+| CFB_DEC20-15 | 2633 | 15:03 | Dec 22 19:40 Arizona State +9 (-110) at Washington / Dec 23 16:40 UTSA +10 (-110) at Air Force | +264 | $5.00 | $13.20 | $18.20 |
+| CFB_DEC20-16 | 8492 | 15:01 | Dec 23 16:40 UTSA–Air Force Over 54.5 (-110) / Dec 24 13:40 Wyoming ML (-130) at Tulane / Dec 22 19:40 Arizona State +9 (-110) at Washington / Dec 22 16:10 Toledo–Georgia Southern Under 52.5 (-112) / Dec 22 12:40 Miami (OH) +2.5 (-102) vs Delaware | +2317 | $5.00 | $115.85 | $120.85 |
+
+Two singles $50 and five parlays $35, total $85.00. Ticket 16 takes Over 54.5 in UTSA–Air Force. Tickets 08, 13 and 14 take Under 54.5 in that game. Their printed payouts cannot all be collected. Trip C now carries $230 on 16 open tickets. Trip B tickets 11 and 13 carry $15 with three and five remaining legs respectively. Next Trip C intake 17.
