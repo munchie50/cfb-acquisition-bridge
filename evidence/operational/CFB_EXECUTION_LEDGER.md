@@ -689,3 +689,14 @@ Four wins on $27.00 return $156.35 by score (+$129.35). Trip 10–0 on $82.00, $
 | CFB_DEC17-05 | 2051 | Boise State +18.5 at -113 | LOSS by 7.5 ATS | $10.00 | $0.00 | -$10.00 |
 
 Trip B 10–1 on $92.00 graded with $270.60 gross and +$178.60 net by score. Tickets 11 and 13 remain open for $10 and $5. Their remaining legs are unchanged from DEC17_B_FINALS_03. Total staked $107 across 13 tickets. No new placement, settlement or redemption recorded. No recommendation or training credit.
+
+## CFB_CLOSED_CASHED_20261220 • User-confirmed redemption
+
+Recorded 2026-12-20T16:47:23.724Z. The user confirmed “All closed tickets are cashed”. Mark all tickets already closed at this cutoff settled, with all winning proceeds collected. This supersedes earlier collection-pending notes. Losses have zero due. Preserve prior paid amounts, existing grades and original ticket evidence. The confirmation does not apply to later closures.
+
+| Batch | Cashed winners | Closed losses | Closed stake | Gross from printed payouts |
+|---|---|---|---:|---:|
+| CFB_DEC12 | 01, 02, 04, 05, 06, 07 | 03 | $47.00 | $105.95 |
+| CFB_DEC17 | 01, 02, 03, 04, 06, 07, 08, 09, 10, 12 | 05 | $92.00 | $270.60 |
+
+December totals are 16 winners and two losses on $139.00, with $376.55 gross and +$237.55 net using printed terms. The user confirmed collection without stating a separate dollar amount. No closed payout remains outstanding. CFB_DEC17-11 ($10) and CFB_DEC17-13 ($5) remain OPEN. No additional turnover, new wager or model input.
