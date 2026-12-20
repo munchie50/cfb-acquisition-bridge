@@ -67,6 +67,7 @@ jobs:
         timeout-minutes: 1
         env:
           PYTHONPATH: scripts
+          BEFORE: ${{ github.event.before }}
         run: |
           python - <<'PY'
           import hashlib
@@ -111,6 +112,19 @@ jobs:
               rows = [{key: value for key, value in row.items()
                        if key not in ('state_recorded_at_utc', 'state_evidence')}
                       for row in accepted.values()]
+          using_review = False
+          if manifest['event'] == 'push' and os.environ.get('BEFORE'):
+              requests = subprocess.check_output([
+                  'git', 'diff', '--diff-filter=A', '--name-only', os.environ['BEFORE'], head,
+                  '--', 'evidence/run_receipts/CFB_MARKET_MONITOR_*_PUBLICATION_REQUEST*.json',
+              ], text=True).splitlines()
+              if requests:
+                  request_path, = requests
+                  request = json.loads(Path(request_path).read_text())
+                  if request['capture_blob'] != gate.blob(capture):
+                      raise ValueError('CBS offers changed after review; inspect the new collection before resubmitting')
+                  rows = request['decision_rows']
+                  using_review = True
           if profile.name == 'WEEK11':
               market, decision = week.compile(market, decision, capture, lineage, cycle,
                                               as_of, manifest['recovered_by'], rows)
@@ -129,7 +143,7 @@ jobs:
           (proof / 'draft.md').write_text(draft)
           receipt = {
               'status': 'READ_ONLY_PREFLIGHT_VERIFIED',
-              'scope': 'Fresh source and deterministic draft with retained decisions',
+              'scope': 'Fresh source and deterministic draft with ' + ('reviewed decisions' if using_review else 'retained decisions'),
               'run_id': manifest['run_id'], 'attempt': manifest['run_attempt'],
               'event': manifest['event'], 'head': manifest['producer_head'],
               'source_recovered_by': manifest['recovered_by'], 'compiled_at': as_of,
