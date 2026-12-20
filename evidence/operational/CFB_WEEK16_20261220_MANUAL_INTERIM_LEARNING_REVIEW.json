@@ -1,0 +1,115 @@
+{
+  "scope": "Week 16 prospective S0 interim learning review, manual recovery; not FIRST_FROZEN champion admission or natural run closure",
+  "bindings": [
+    {
+      "path": "evidence/audits/CFB_WEEK16_20261220_MANUAL_SCORECARD_READBACK.json",
+      "blob": "2006ce576e19f717fc9cd7a6e8187c366ec16fd0"
+    },
+    {
+      "path": "evidence/audits/CFB_WEEK16_20261220_MANUAL_DECISION_TIMELINESS_READBACK.json",
+      "blob": "a86736598b76436f351b17a437adad21eecb79f4"
+    },
+    {
+      "path": "evidence/operational/CFB_WEEK16_OFFICIAL_OUTCOME_QA_20261220_R1.json",
+      "blob": "989b6546390e120399ac074763d6be0e546b41b3"
+    },
+    {
+      "path": "evidence/operational/CFB_WEEKLY_QA_20261220_0900CT_CONTINUATION.json",
+      "blob": "b053b233cb3774f8fb5a559679627e957a35e44f"
+    }
+  ],
+  "cohort": {
+    "completed": 9,
+    "pending": 31
+  },
+  "metrics": {
+    "games": 9,
+    "winner_correct": 7,
+    "margin_mae": 11.622742682406813,
+    "total_mae": 7.985919513020783,
+    "mean_brier": 0.17708050608273507
+  },
+  "diagnostics": {
+    "mean_signed_margin_error": -1.329861475168745,
+    "mean_signed_total_error": -4.2921588129355825,
+    "largest_margin_errors": [
+      {
+        "id": "401932016",
+        "teams": [
+          "South Alabama",
+          "Fresno State"
+        ],
+        "margin": -28.055347219536788,
+        "total": 10.629246928873883,
+        "brier": 0.19720090246085936
+      },
+      {
+        "id": "401874405",
+        "teams": [
+          "UConn",
+          "Florida Atlantic"
+        ],
+        "margin": 24.89265737672118,
+        "total": 2.980986271934455,
+        "brier": 0.27670765162128985
+      },
+      {
+        "id": "401874297",
+        "teams": [
+          "Boise State",
+          "Texas"
+        ],
+        "margin": -21.30112172411741,
+        "total": -9.179335958771958,
+        "brier": 0.12774016227634719
+      }
+    ],
+    "largest_total_errors": [
+      {
+        "id": "401874404",
+        "teams": [
+          "North Texas",
+          "Buffalo"
+        ],
+        "margin": 7.469060273143058,
+        "total": -24.08954094425824,
+        "brier": 0.19064277811513594
+      },
+      {
+        "id": "401932016",
+        "teams": [
+          "South Alabama",
+          "Fresno State"
+        ],
+        "margin": -28.055347219536788,
+        "total": 10.629246928873883,
+        "brier": 0.19720090246085936
+      },
+      {
+        "id": "401874297",
+        "teams": [
+          "Boise State",
+          "Texas"
+        ],
+        "margin": -21.30112172411741,
+        "total": -9.179335958771958,
+        "brier": 0.12774016227634719
+      }
+    ]
+  },
+  "decision_timeliness": {
+    "late_saved_publication": 3,
+    "timely_saved_publication": 6,
+    "pending": 31
+  },
+  "learning": "Review pre-event availability and pace evidence for largest residuals; small sample and overtime preclude causal inference. No calibration or promotion.",
+  "market_comparison": "No qualified closing benchmark in bound evidence; CLV unavailable.",
+  "execution": "Excluded from forecast evaluation; no settlement or cash inference.",
+  "remaining": [
+    "Canonical prospective cohort admission and role closure",
+    "Natural delivery proof",
+    "Monitor publication",
+    "Trip C fresh review"
+  ],
+  "status": "INTERIM_MANUAL_REVIEW_VERIFIED"
+}
