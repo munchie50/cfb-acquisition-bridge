@@ -1,0 +1,68 @@
+{
+  "schema": "CFB_PROSPECTIVE_CONDITIONAL_REVIEW_V2",
+  "game_id": "401874415",
+  "state": "CONDITIONAL",
+  "recorded_at_utc": "2026-12-20T16:37:29.704Z",
+  "original_lineage_blob": "1adc81113a37d548e9eb782fc28a073c9021ce7d",
+  "maturity": "CONTROLLED_BETA_RECOMMENDATION",
+  "market": "MONEYLINE",
+  "selection": "away",
+  "rationale": "Wyoming S0 60.74% against 56.52% break-even at -130. Hughes practiced and plans to return. Prefer ML for narrow wins.",
+  "model_review": "PROSPECTIVE S0: Tulane home-axis margin -2.38, total 50.70, Tulane win 39.3% (NEUTRAL)",
+  "material_sources": [
+    {
+      "url": "https://d2outwijdswpio.cloudfront.net/news/2026/12/16/football-pokes-insider-resilient-tyler-hughes-ready-for-one-more-ride",
+      "retrieved_at": "2026-12-20T16:37:01.769Z",
+      "finding": "Hughes practiced after forearm injury and plans to play."
+    },
+    {
+      "url": "https://www.actionnetwork.com/ncaaf/2026-college-football-bowl-news-tracker-opt-outs-transfer-portal-injuries-coaching-changes-updates",
+      "retrieved_at": "2026-12-20T16:37:01.999Z",
+      "finding": "Jenkins and Harris flagged for portal activity. Participation uncertain."
+    }
+  ],
+  "uncertainty": "Veto if Hughes is out or materially limited. Portal risk at tackle and running back can narrow the advantage.",
+  "decision_rule": "Verify full-game venue terms and personnel before use. Keep the saved line and price or better. Refresh within 15 minutes and on news. Veto if Hughes is out or materially limited. Portal risk at tackle and running back can narrow the advantage.",
+  "source_qualification": "ESPN summary DraftKings selection link. Retrieval time only, no provider update clock or local confirmation.",
+  "market_reference": {
+    "game_id": "401874415",
+    "market": "MONEYLINE",
+    "selection": "away",
+    "period": "PREGAME_FULL_GAME",
+    "kickoff_utc": "2026-12-24T19:30:00+00:00",
+    "kickoff_source_url": "https://www.cbssports.com/college-football/scoreboard/FBS/2026/postseason/bowls/",
+    "collection_start": "2026-12-20T16:36:49.754Z",
+    "collection_end": "2026-12-20T16:36:50.610Z",
+    "clock_semantics": "EXACT_RETRIEVAL",
+    "quotes": [
+      {
+        "game_id": "401874415",
+        "market": "MONEYLINE",
+        "selection": "away",
+        "period": "PREGAME_FULL_GAME",
+        "operator": "DraftKings",
+        "book": "DraftKings",
+        "operator_evidence_url": "https://sportsbook.draftkings.com/event/35159065?outcomes=0ML87597363_3",
+        "source_url": "https://site.api.espn.com/apis/site/v2/sports/football/college-football/summary?event=401874415",
+        "retrieved_at": "2026-12-20T16:36:50.610Z",
+        "offer_updated_at": null,
+        "line": null,
+        "price": -130
+      }
+    ]
+  },
+  "acceptable_number": {
+    "market": "MONEYLINE",
+    "selection": "away",
+    "line": null,
+    "minimum_price": -130,
+    "direction": "PRICE_ONLY"
+  },
+  "reconciliation_utc": "2026-12-20T19:00:00Z",
+  "planning_cutoff_utc": "2026-12-20T21:00:00Z",
+  "execution_window": {
+    "start_utc": "2026-12-20T16:37:59.704Z",
+    "end_utc": "2026-12-20T21:00:00Z"
+  },
+  "cutoff_basis": "Trip C Dec 20. Decide by 1 PM CT, close 3 PM CT or earlier departure or invalidating news."
+}
