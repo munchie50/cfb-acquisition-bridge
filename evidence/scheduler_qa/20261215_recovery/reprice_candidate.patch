@@ -1,0 +1,323 @@
+diff --git a/.github/workflows/cfb_monitor_collection.yml b/.github/workflows/cfb_monitor_collection.yml
+--- a/.github/workflows/cfb_monitor_collection.yml
++++ b/.github/workflows/cfb_monitor_collection.yml
+@@ -122,7 +122,15 @@
+                   request_path, = requests
+                   request = json.loads(Path(request_path).read_text())
+                   if request['capture_blob'] != gate.blob(capture):
+-                      raise ValueError('CBS offers changed after review; inspect the new collection before resubmitting')
++                      # A changed capture can request reassessment only. Never compile stale
++                      # proposed rows or reuse expired conditionals as an actionable draft.
++                      from cfb_reviewed_monitor_publication import reprice_input
++                      previous = reprice_input(request_path, request, capture, manifest)
++                      if previous['decision_rows'] != rows:
++                          raise ValueError('Accepted decisions advanced since review')
++                      (proof / 'reprice.json').write_text(json.dumps(previous))
++                      print('CFB_REVIEW_INPUT=' + json.dumps(previous))
++                      raise SystemExit(0)
+                   rows = request['decision_rows']
+                   using_review = True
+           if profile.name == 'WEEK11':
+@@ -158,7 +166,11 @@
+           (proof/'review_input.json').write_text(json.dumps(review_input))
+           print("CFB_REVIEW_INPUT="+json.dumps(review_input))
+           PY
+-          echo 'Read-only preflight draft compiled and audited with retained decisions' >> "$GITHUB_STEP_SUMMARY"
++          if [[ -f "$RUNNER_TEMP/proof/reprice.json" ]]; then
++            echo 'Verified source changed. Reassessment only, no draft.' >> "$GITHUB_STEP_SUMMARY"
++          else
++            echo 'Read-only preflight draft compiled and audited' >> "$GITHUB_STEP_SUMMARY"
++          fi
+       - uses: actions/upload-artifact@v4
+         id: preflight_upload
+         if: steps.preflight_compile.outcome == 'success'
+diff --git a/scripts/cfb_reviewed_monitor_publication.py b/scripts/cfb_reviewed_monitor_publication.py
+--- a/scripts/cfb_reviewed_monitor_publication.py
++++ b/scripts/cfb_reviewed_monitor_publication.py
+@@ -48,6 +48,25 @@
+     with path.open("x") as f:
+         f.write(content)
+     return path
++
++
++def reprice_input(request_path, req, capture, manifest):
++    """Bind changed prices to the invocation's accepted rows. Never a draft."""
++    name = req["run"]
++    if not re.fullmatch(r"CFB_MARKET_MONITOR_[A-Za-z0-9_]+", name):
++        raise ValueError("Invalid reprice invocation")
++    packet = json.loads((OPS / (name + "_REVIEW_INPUT.json")).read_text(), object_pairs_hook=gate.unique)
++    prior = packet["review_input"]
++    if (packet["run"] != name or packet["role"] != "MARKET_MONITOR"
++            or prior["profile"] != manifest["profile"]
++            or any(packet[k] != req[k] for k in ("startup", "index", "market", "decision", "evening"))
++            or gate.blob(capture) == req["capture_blob"]):
++        raise ValueError("Invalid changed-price evidence")
++    return dict(request=binding(Path(request_path)), capture=capture,
++                capture_blob=gate.blob(capture), source=manifest["recovered_by"],
++                run=manifest["run_id"], attempt=manifest["run_attempt"],
++                head=manifest["producer_head"], profile=manifest["profile"],
++                decision_rows=prior["decision_rows"])
+ 
+ 
+ def publish(request_path):
+@@ -91,17 +110,28 @@
+     collection = tmp / "collection"
+     proof = tmp / "preflight"
+     manifest = json.loads((collection/"manifest.json").read_text())
+-    receipt = json.loads((proof/"receipt.json").read_text())
+-    draft = (proof/"draft.md").read_bytes()
+-    if (receipt["run_id"],receipt["attempt"],receipt["head"],receipt["status"],receipt["draft_sha256"]) != (int(os.environ["GITHUB_RUN_ID"]),int(os.environ["GITHUB_RUN_ATTEMPT"]),os.environ["GITHUB_SHA"],"READ_ONLY_PREFLIGHT_VERIFIED",hashlib.sha256(draft).hexdigest()):
+-        raise ValueError("Preflight belongs to another collection or draft")
++    retry = proof / "reprice.json"
++    if retry.exists():
++        if (proof / "draft.md").exists() or (proof / "receipt.json").exists():
++            raise ValueError("Ambiguous changed-price evidence")
++    else:
++        receipt = json.loads((proof/"receipt.json").read_text())
++        draft = (proof/"draft.md").read_bytes()
++        if (receipt["run_id"],receipt["attempt"],receipt["head"],receipt["status"],receipt["draft_sha256"]) != (int(os.environ["GITHUB_RUN_ID"]),int(os.environ["GITHUB_RUN_ATTEMPT"]),os.environ["GITHUB_SHA"],"READ_ONLY_PREFLIGHT_VERIFIED",hashlib.sha256(draft).hexdigest()):
++            raise ValueError("Preflight belongs to another collection or draft")
+     archive = tmp / "recheck.zip"
+     with zipfile.ZipFile(archive,"w") as z:
+         for member in collection.iterdir():
+             z.write(member, member.name)
+     verified = tmp / "publication-source"
+-    verify(archive, verified, receipt["run_id"], receipt["attempt"], receipt["head"], "push")
++    verify(archive, verified, int(os.environ["GITHUB_RUN_ID"]), int(os.environ["GITHUB_RUN_ATTEMPT"]),
++           os.environ["GITHUB_SHA"], "push")
+     capture = (verified/"capture.md").read_text()
++    if retry.exists():
++        payload = json.loads(retry.read_text(), object_pairs_hook=gate.unique)
++        if payload != reprice_input(request_path, req, capture, manifest):
++            raise ValueError("Changed-price packet does not match verified evidence")
++        raise ValueError("CBS offers changed after review; inspect the new artifact before resubmitting")
+     if gate.blob(capture) != req["capture_blob"]:
+         raise ValueError("CBS offers changed after review; inspect the new artifact before resubmitting")
+     profile = active_profile(now)
+diff --git a/qa/replay_monitor_reprice.py b/qa/replay_monitor_reprice.py
+new file mode 100644
+--- /dev/null
++++ b/qa/replay_monitor_reprice.py
+@@ -0,0 +1,139 @@
++"""Replay the changed-price handoff offline, from the repository root.
++
++Use PYTHONPATH=scripts python3 qa/replay_monitor_reprice.py with PyYAML and Node.
++The network, git ancestry, source normalization, clock and downstream writes
++are simulated. Exercise the actual candidate handoff blocks and JS controller.
++"""
++from pathlib import Path
++import re, ast, io, json, hashlib, zipfile, os, tempfile, textwrap, contextlib, yaml
++from types import SimpleNamespace as Obj
++from unittest.mock import Mock
++import cfb_neutral_publication_gate as gate
++import subprocess as process
++root=Path.cwd()
++def read(p):return json.loads(Path(p).read_text())
++meta=dict(head="ee2d13921cc01e67b14c312bc488a54d889742c9", id=50668516907, attempt=1)
++meta["jobs"] = [
++    dict(id=j, name=name, head_sha=meta["head"], run_attempt=1, status="completed", conclusion=result)
++    for j, name, result in [
++        (156347004255, "collect", "success"),
++        (156347138895, "research-role", "success"),
++        (156347138937, "publish-reviewed", "failure"),
++        (156347228717, "verify-reviewed", "skipped"),
++    ]
++]
++head=meta['head']
++reqpath=Path('evidence/run_receipts/CFB_MARKET_MONITOR_20261220T190000Z_SLOT_PUBLICATION_REQUEST_2.json')
++req=read(reqpath)
++start=read('evidence/operational/CFB_MARKET_MONITOR_20261220T190000Z_SLOT_REVIEW_INPUT.json')
++cap=Path('evidence/operational/CFB_MARKET_MONITOR_20261220T190000Z_SLOT_CBS_CAPTURE.md').read_text()
++orig=start['review_input']
++req4=read('evidence/run_receipts/CFB_MARKET_MONITOR_20261220T190000Z_SLOT_PUBLICATION_REQUEST_4.json')
++assert req['capture_blob']==orig['capture_blob']!=gate.blob(cap)==req4['capture_blob']
++assert len(orig['decision_rows'])==40 and [r['state'] for r in orig['decision_rows']].count('CONDITIONAL')==3
++OPS=Path('evidence/operational')
++def extract(filename,names):
++    src=Path(filename).read_text()
++    code=ast.parse(src)
++    for n in code.body:
++        if isinstance(n,ast.FunctionDef) and n.name in names:
++            exec(ast.get_source_segment(src,n),globals())
++extract('scripts/cfb_reviewed_monitor_publication.py',['binding','reprice_input'])
++extract('scripts/cfb_monitor_collection.py',['verify','digest'])
++day='2026-12-20T19:17:49Z'
++profile=Obj(name="WEEK16",schema='CFB_WEEK16_MONITOR_COLLECTION_V1',url='fixture:offline',lineage_blob=start['lineage']['blob'])
++manifest=dict(schema=profile.schema,run_id=meta['id'],run_attempt=1,recovered_by=day,profile='WEEK16',producer_head=head,event='push',source_url=profile.url,lineage_blob=profile.lineage_blob)
++utc=lambda:gate.clock('2026-12-20T19:18:05Z')
++active_profile=lambda t:profile
++week=Obj(gate=gate)
++ROOT=root
++subprocess=Obj(run=Mock(),check_output=Mock(return_value=str(reqpath)))
++ZipFile=zipfile.ZipFile
++MAX_BYTES=8_000_000
++def inspect(pages,at):
++    assert len(pages)==4
++    return cap,{},{}
++def step(path):
++    s=next(d for d in yaml.safe_load(Path(path).read_text())['jobs']['collect']['steps'] if d.get('id')=='preflight_compile')['run']
++    code=s.split("\n",1)[1].split('\nPY\n')[0]
++    compile(code,path,'exec')
++    return code[code.index('using_review = False'):code.index("if profile.name == 'WEEK11':")].replace('from cfb_reviewed_monitor_publication import reprice_input','pass')
++workflow=step('.github/workflows/cfb_monitor_collection.yml')
++publisher=Path('scripts/cfb_reviewed_monitor_publication.py').read_text()
++compiler=textwrap.dedent(publisher[publisher.index('    collection = tmp /'):publisher.index('    profile = active_profile(now)')])
++os.environ.update(BEFORE='old',GITHUB_RUN_ID=str(meta['id']),GITHUB_RUN_ATTEMPT='1',GITHUB_SHA=head)
++sign='CBS offers changed after review; inspect the new artifact before resubmitting'
++def match(op,want):
++    try:op()
++    except Exception as err:
++        if want not in str(err):raise
++        return
++    raise AssertionError(want)
++def collect(which,src,rows,proof,how=workflow,changed=True):
++    subprocess.check_output.return_value=str(which)
++    d={**globals(),'rows':rows,'capture':src,'proof':proof}
++    out=io.StringIO()
++    try:
++        with contextlib.redirect_stdout(out):exec(how,d)
++    except SystemExit as e:
++        assert e.code==0 and changed
++        s=out.getvalue().splitlines()
++        assert len(s)==1 and s[0].startswith('CFB_REVIEW_INPUT={')
++        assert json.loads(s[0].split('=',1)[1])==read(proof/'reprice.json')
++        assert not (proof/'draft.md').exists()
++        return s[0]
++    assert not changed and d['using_review'] and d['rows']==req4['decision_rows']
++    assert not out.getvalue()
++def publish(marker,source=cap,variant='',action=req,normal=False):
++    with tempfile.TemporaryDirectory() as f:
++        tmp=Path(f)
++        collection=tmp/'collection';collection.mkdir()
++        proof=tmp/'preflight';proof.mkdir()
++        if marker is not None:
++            (proof/'reprice.json').write_text(json.dumps(marker))
++        if normal:
++            (proof/'draft.md').write_bytes(b'draft')
++            (proof/'receipt.json').write_text(json.dumps(dict(run_id=meta['id'],attempt=1,head=head,status='READ_ONLY_PREFLIGHT_VERIFIED',draft_sha256=hashlib.sha256(b'draft').hexdigest())))
++        files={f'cbs{i}.html':b'mocked html' for i in range(16,20)}
++        files['capture.md']=source.encode()
++        for k,v in files.items():(collection/k).write_bytes(v)
++        m=dict(manifest,coverage={},missing_markets={},files={k:digest(v)for k,v in files.items()})
++        if variant=='wrong':m.update(run_attempt=2)
++        if variant=='stale':m.update(recovered_by='2026-12-20T18:58:27Z')
++        if variant=='tamper':(collection/'capture.md').write_text('altered')
++        (collection/'manifest.json').write_text(json.dumps(m))
++        env={**globals(),'tmp':tmp,'req':action,'request_path':reqpath}
++        with contextlib.redirect_stdout(io.StringIO()):
++            exec(compiler,env)
++        assert not marker and normal and env['receipt']['status']=='READ_ONLY_PREFLIGHT_VERIFIED'
++with tempfile.TemporaryDirectory() as f:
++    pf=Path(f)
++    rows=orig['decision_rows']
++    match(lambda:collect(reqpath,cap,rows[:-1],pf),'Accepted decisions advanced')
++    collect(Path('evidence/run_receipts/CFB_MARKET_MONITOR_20261220T190000Z_SLOT_PUBLICATION_REQUEST_4.json'),cap,rows,pf,changed=False)
++    line=collect(reqpath,cap,rows,pf)
++    m=read(pf/'reprice.json')
++    assert m['decision_rows']==rows and m['request']==binding(reqpath) and m['capture_blob']==gate.blob(cap)
++    match(lambda:publish(m),sign)
++    match(lambda:publish(None),'receipt.json')
++    match(lambda:publish(m,normal=True),'Ambiguous')
++    match(lambda:publish(m,action=req4),'Invalid changed-price evidence')
++    match(lambda:publish(m,variant='tamper'),'digest mismatch')
++    match(lambda:publish(m,variant='stale'),'stale or future')
++    match(lambda:publish(m,variant='wrong'),'artifact identity')
++    for key in ['head','run','source','attempt','request','profile','capture_blob','capture','decision_rows']:
++        match(lambda:publish(dict(m,**{key:'changed'})),'does not match verified evidence')
++    publish(None,normal=True,action=req4)
++    print('PASS changed and matching capture branches, original rows and 16 rejections', flush=True)
++    def check_controller(payload):
++        fixture=dict(jobs=meta,marker=payload+'\n',reject='ValueError: '+sign+'\n')
++        process.run(['node','qa/replay_monitor_reprice.cjs'], input=json.dumps(fixture), text=True, check=True)
++    check_controller(day+' '+line)
++    # Move the simulated clock before the three reconciliation times.
++    day='2026-12-20T18:59:01Z'
++    utc=lambda:gate.clock('2026-12-20T18:59:17Z')
++    manifest['recovered_by']=day
++    early=collect(reqpath,cap,rows,pf)
++    match(lambda:publish(read(pf/'reprice.json')),sign)
++    print('PASS earlier clock also prompts reassessment without a draft',flush=True)
++    check_controller(day+' '+early)
+diff --git a/qa/replay_monitor_reprice.cjs b/qa/replay_monitor_reprice.cjs
+new file mode 100644
+--- /dev/null
++++ b/qa/replay_monitor_reprice.cjs
+@@ -0,0 +1,78 @@
++// Offline replay against the unmodified controller. No external calls.
++const fs=require("node:fs"),assert=require("node:assert/strict"),crypto=require("node:crypto");
++const read=p=>fs.readFileSync(p,"utf8"),get=p=>JSON.parse(read(p));
++const sha=s=>crypto.createHash("sha1").update("blob "+Buffer.byteLength(s)+"\0"+s).digest("hex");
++const controller=eval("("+read("scripts/cfb_monitor_task.js")+")");
++const fixture=JSON.parse(fs.readFileSync(0,'utf8'));
++const packet=get("evidence/operational/CFB_MARKET_MONITOR_20261220T190000Z_SLOT_REVIEW_INPUT.json"),x=packet.review_input,req=get("evidence/run_receipts/CFB_MARKET_MONITOR_20261220T190000Z_SLOT_PUBLICATION_REQUEST_2.json"),r4=get("evidence/run_receipts/CFB_MARKET_MONITOR_20261220T190000Z_SLOT_PUBLICATION_REQUEST_4.json"),meta=fixture.jobs;
++const receipt={...req.startup,commit:x.head,run:req.run,role:packet.role}, prefix="evidence/run_receipts/"+req.run+"_PUBLICATION_REQUEST";
++const marker=fixture.marker,newData=JSON.parse(marker.split(" CFB_REVIEW_INPUT=")[1]);
++Date.now=()=>Date.parse(newData.source)+22000;
++const template=[prefix+".json",prefix+"_2.json","evidence/operational/CFB_MARKET_MONITOR_20261220T190000Z_SLOT_REVIEW_INPUT.json",req.review.path,req.companion.path,packet.lineage.path];
++const record=s=>({sha:sha(s),content:s});
++const args={event:"push",status:"completed",conclusion:"failure",head_sha:meta.head,id:meta.id,run_attempt:1,path:".github/workflows/cfb_monitor_collection.yml"};
++let mem=new Map(),writes=[],log=marker;
++function reset(){
++  mem=new Map(template.map(p=>[p,record(read(p))]));
++  for (const key of ["market","decision","index","evening"])mem.set(packet[key].path,{sha:packet[key].blob});
++  writes=[];log=marker;
++}
++const tools={};
++for(const n of ["fetch","fetch_file","create_file","fetch_workflow_job_logs"]){
++  tools["mcp__codex_apps__github_"+n]=async({path,url,content,job_id})=>{
++    let data;
++    if(n==="fetch_file"){
++      if(!mem.has(path))return {isError:true,structuredContent:{error_code:"NOT_FOUND"}};
++      data=mem.get(path);
++    }else if(n==="fetch"){
++      let obj;
++      if(url.includes("/commits?"))obj=[{sha:meta.head}];
++      else if(url.includes("runs?head_sha="))obj={workflow_runs:[args]};
++      else if(url.endsWith("/jobs"))obj={jobs:meta.jobs};
++      else throw Error(url);
++      data={content:JSON.stringify(obj)};
++    }else if(n==="fetch_workflow_job_logs")data={content:job_id===156347004255?log:fixture.reject};
++    else {
++      assert.ok(!mem.has(path));writes.push(path);mem.set(path,record(content));data={commit_sha:sha(path)};
++    }
++    return {structuredContent:data};
++  };
++}
++const run=(step,a)=>controller(tools,step,receipt,a);
++(async()=>{
++  reset();
++  const result=await run('resume');
++  assert.equal(result.state,'REPRICE');assert.equal(result.capture,r4.capture_blob);
++  assert.equal(result.quotes,read('evidence/operational/CFB_MARKET_MONITOR_20261220T190000Z_SLOT_CBS_CAPTURE.md'));assert.equal(result.previousRequest,sha(read(prefix+'_2.json')));
++  assert.equal(result.priorReview,read(req.review.path));assert.equal(result.priorCard,read(req.companion.path));assert.equal(writes.length,0);
++  console.log("PASS changed capture reached REPRICE, prior card and review verified, zero writes");
++  for (const [edit,rx] of [
++    [()=>log='other',/Missing or ambiguous/],[()=>log+=log,/Missing or ambiguous/],
++    [{attempt:2},/Unrelated/],[{run:0},/Unrelated/],[{head:'bad'},/Unrelated/],
++    [{capture_blob:req.capture_blob},/Unrelated/],[{profile:"WEEK15"},/Changed slate/],
++    [{source:new Date(Date.now()-901000).toISOString()},/expired/],[{source:new Date(Date.now()+1000).toISOString()},/expired/],
++    [{decision_rows:req.decision_rows},/Changed slate/],
++    [()=>mem.set(packet.decision.path,{sha:'changed'}),/Changed authority/]]){
++      reset();
++      if(typeof edit==='function')edit();
++      else log='test CFB_REVIEW_INPUT='+JSON.stringify({...newData,...edit})+'\n';
++      await assert.rejects(run("resume"),rx);assert.equal(writes.length,0);
++  }
++  console.log("PASS 11 missing, duplicate, wrong-identity, stale, future, changed-row and advanced-authority cases");
++  reset();
++  if(Date.now()<Date.parse('2026-12-20T19:00:00Z'))return;
++  const changes=r4.decision_rows.filter((r,i)=>r.state!==x.decision_rows[i].state);
++  const review={capture:result.capture,summary:'replay QA only',reasoning:'QA changed analysis',card:'QA new card',previousRequest:result.previousRequest,reconciliation:'QA compared changed terms on every due row',
++    checked:x.decision_rows.map(r=>r.game_id),sources:[{url:'https://example.org/',at:newData.source,findings:'replay'}],gaps:[],changes,stages:Object.fromEntries(['six_market_review','personnel_review','venue_price_review','opportunity_screen','postseason_review'].map(k=>[k,'QA']))};
++  await assert.rejects(run('submit',{...review,reconciliation:""}),/Fresh price reconciliation/);
++  await assert.rejects(run('submit',{...review,card:result.priorCard.trim()}),/Reassess prices/);
++  await assert.rejects(run('submit',{...review,checked:[]}),/Missing due review|Unreviewed change/);
++  assert.equal(writes.length,0);
++  const response=await run('submit',review);
++  assert.equal(response.state,'VERIFY');assert.equal(response.request.path,prefix+'_3.json');
++  const retry=JSON.parse(mem.get(response.request.path).content);
++  assert.equal(retry.capture_blob,r4.capture_blob);assert.equal(retry.decision_rows.length,40);
++  assert.deepEqual(retry.decision_rows,r4.decision_rows);
++  assert.equal(writes.filter(s=>s.includes('_PUBLICATION_REQUEST')).length,1);
++  console.log('PASS 3 refused submissions, 1 simulated numbered request, all 40 rows and deadlines match successful request 4');
++})().catch(e=>{console.error(e.name,e.message.slice(0,260),e.stack.split('\n').filter(l=>l.includes('verify_candidate.cjs')).slice(-2));process.exitCode=1});
