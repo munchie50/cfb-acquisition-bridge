@@ -1,0 +1,32 @@
+{
+  "run": "CFB_EVENING_AVAILABILITY_20261219_1930CT_MANUAL_CONTINUATION",
+  "classification": "RUN_PASS",
+  "scope": "Manual downstream research and comparison only",
+  "stats": {
+    "unique": 31,
+    "gaps_covered": 31,
+    "markets": 186,
+    "changes": 26,
+    "trip_c": 11,
+    "expired": 9
+  },
+  "handoff": {
+    "path": "evidence/operational/CFB_EVENING_AVAILABILITY_20261219_1930CT_MANUAL_CONTINUATION_REVIEWED_AVAILABILITY_HANDOFF.json",
+    "blob": "412d203a547cedc4c3db83d9c5cb9fd958cccf7c",
+    "commit": {
+      "commit_sha": "0c725ea4cab6e18debaf3c10ac6678899ea550ad"
+    }
+  },
+  "original": "RUN_INCOMPLETE",
+  "natural_delivery_credit": false,
+  "terminal_candidate": {
+    "path": "evidence/run_receipts/CFB_EVENING_AVAILABILITY_20261219_1930CT_MANUAL_CONTINUATION_TERMINAL_CANDIDATE.json",
+    "blob": "bdee80e9284931228beaed4071d12748f553daa5",
+    "commit": {
+      "commit_sha": "650c3e8651a448ada2a26b31b7f6020f37fb3b1f"
+    }
+  },
+  "as_of": "2026-12-20T03:29:56.567Z",
+  "closure_basis": "Verified exact bytes and Git identities at creation and main. All 31 scheduled gaps matched. No natural delivery credit.",
+  "next": "Refresh on Sunday. Reassess Oregon State and LSU quarterbacks before linked tickets."
+}
