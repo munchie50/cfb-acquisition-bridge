@@ -1,0 +1,2242 @@
+{
+  "as_of": "2026-12-20T15:05:06Z",
+  "quoted": "2026-12-20T14:59:11Z",
+  "refresh_by": "2026-12-20T15:14:11Z or news",
+  "scope": "Independent C. Decide by 13 CT, 14 delta only, close 15 or earlier linked expiry. Unverified book terms. No changes to official actions.",
+  "source": [
+    "https://www.cbssports.com/college-football/odds/FBS/2026/postseason/bowls-16/",
+    "https://www.cbssports.com/college-football/odds/FBS/2026/postseason/bowls-17/",
+    "https://www.cbssports.com/college-football/odds/FBS/2026/postseason/bowls-18/",
+    "https://www.ncaa.com/scoreboard/football/fbs/2026/16/all-conf",
+    "https://www.cbssports.com/college-football/scoreboard/FBS/2026/postseason/bowls/"
+  ],
+  "baseline": [
+    "evidence/operational/bowls_2026/TRIP_C_20261219_WINDOW_BOARD_REVIEW.md",
+    "evidence/operational/bowls_2026/TRIP_C_20261219_1407CT_DELTA.json",
+    "evidence/operational/CFB_EVENING_AVAILABILITY_20261219_1930CT_MANUAL_CONTINUATION_REVIEWED_AVAILABILITY_HANDOFF.json",
+    "evidence/operational/bowls_2026/OPENING_SCREEN.md",
+    "evidence/operational/bowls_2026/TRIP_C_20261219_0907CT_WINDOWS.json"
+  ],
+  "bindings": [
+    {
+      "blob": "8155bb8a6e13ed6b4f9b6c26f5bd833e832cd176",
+      "path": "evidence/CFB_ENGINE_CURRENT_RECOVERY_INDEX_v1_351.md"
+    },
+    {
+      "blob": "aecfafc7ccde2b2f850d38ca85d92e72330c3039",
+      "path": "evidence/operational/CFB_WEEK16_HOT_SHEET_2026-12-19_1459CT.md"
+    },
+    {
+      "blob": "1a43ff934e9f0e9875d77e5ea02094ff0fed7b1e",
+      "path": "evidence/operational/CFB_MARKET_MONITOR_20261219T205614Z_MANUAL_BOWL_CARD.md"
+    },
+    {
+      "path": "evidence/audits/CFB_WEEK16_POSTSEASON_BINDINGS_20261214.json",
+      "blob": "1adc81113a37d548e9eb782fc28a073c9021ce7d"
+    }
+  ],
+  "audit": {
+    "monitor": "6ae766e788d881919726d0eeb44450dd",
+    "startup": {
+      "blob": "4b0584b433e9bb12d3f45c8a287257109e0e80af",
+      "commit": "fe9c8584cfc66272b69da9c3375e208864c0a2b2",
+      "path": "evidence/run_receipts/CFB_MARKET_MONITOR_20261220T130000Z_SLOT_RUN_STARTED.json"
+    },
+    "run": "CFB_MARKET_MONITOR_20261220T130000Z_SLOT",
+    "failure": "CBS 50052623 NCAAF_20261230_MIA-FL@UTAH collection failed before review. No new publication. Flag Weekly QA for bracket registration.",
+    "health": "6ae76df2ece4819197f91fb10076dea7 Dec19 incomplete despite later receipt. Selected Dec19 manual 1459 sheet 31 remaining originals INCONCLUSIVE.",
+    "weekly": "6ae76c7a6d38819190b5cae3bdd6cc53. Six dual-source games retained from CFB_WEEK16_OFFICIAL_OUTCOME_QA_20261219_R1.json. No prior final still missing.",
+    "comparison": "Cleared false for unverified book. Analyst status separate. Rank by qualitative ticket cash chance with lineup risk. No calibrated spread, total, push, derivative or joint percentages. No usable derivative offers on source pages."
+  },
+  "format": "Away/home. six_sides = CBS code, open display, spread price, ML, O on first/U second. Selected sheet contains first six-side observations. Current mixed books, offer time unknown. Model home axis, no new pair extrapolation.",
+  "games": [
+    {
+      "game_id": "401874407",
+      "cbs_id": "50052515",
+      "batch": "C",
+      "teams": [
+        "App State",
+        "Middle Tennessee"
+      ],
+      "kickoff": "2026-12-21T16:00:00+00:00",
+      "market_page": 0,
+      "six_sides": [
+        [
+          "APLST",
+          "o52.5 -105",
+          "-6.5 -130",
+          "-270",
+          "o51.5 -110"
+        ],
+        [
+          "MTSU",
+          "+3.5 -110",
+          "+7 -105",
+          "+235",
+          "u51.5 -105"
+        ]
+      ],
+      "ml_s0": [
+        0.61528,
+        0.38472
+      ],
+      "ml_be": [
+        0.72973,
+        0.29851
+      ],
+      "spread_room": [
+        -3.85499,
+        4.35499
+      ],
+      "ou_room": [
+        2.93342,
+        -2.93342
+      ],
+      "site": "Myrtle Beach Bowl, Brooks Stadium, Conway, SC",
+      "s0_score": [
+        28.539215186632237,
+        25.8942062980507
+      ],
+      "weather": "Conway, SC, United States: 11:00 AM: Sunny, 51°F (11°C) 12:00 PM: Sunny, 55°F (13°C)",
+      "risk": "Middle Tennessee QB Gagliano flagged for portal. Reassess replacement play."
+    },
+    {
+      "game_id": "401874408",
+      "cbs_id": "50052495",
+      "batch": "C",
+      "teams": [
+        "Western Michigan",
+        "Texas State"
+      ],
+      "kickoff": "2026-12-21T19:30:00+00:00",
+      "market_page": 0,
+      "six_sides": [
+        [
+          "WMICH",
+          "o55.5 -110",
+          "+13.5 -105",
+          "+390",
+          "o55.5 -116"
+        ],
+        [
+          "TXSTSM",
+          "-6.5 -141",
+          "-13.5 -112",
+          "-500",
+          "u56.5 -108"
+        ]
+      ],
+      "ml_s0": [
+        0.39536,
+        0.60464
+      ],
+      "ml_be": [
+        0.20408,
+        0.83333
+      ],
+      "spread_room": [
+        8.62504,
+        -8.62504
+      ],
+      "ou_room": [
+        1.51518,
+        -0.51518
+      ],
+      "site": "Potato Bowl, Albertsons Stadium, Boise, ID",
+      "s0_score": [
+        26.070109849642193,
+        30.945071869286828
+      ],
+      "weather": "Boise, ID, United States: 12:00 PM: Mostly cloudy, 40°F (5°C) 01:00 PM: Cloudy, 41°F (5°C)",
+      "risk": "WMU interim Bell and multiple secondary departures weaken the underdog case."
+    },
+    {
+      "game_id": "401874409",
+      "cbs_id": "50052402",
+      "batch": "C",
+      "teams": [
+        "Delaware",
+        "Miami (OH)"
+      ],
+      "kickoff": "2026-12-22T18:30:00+00:00",
+      "market_page": 1,
+      "six_sides": [
+        [
+          "DE",
+          "o52.5 -110",
+          "-2.5 -120",
+          "-142",
+          "o55.5 -110"
+        ],
+        [
+          "MIAOH",
+          "-2.5 -110",
+          "+3 -118",
+          "+120",
+          "u55.5 -105"
+        ]
+      ],
+      "ml_s0": [
+        0.52557,
+        0.47443
+      ],
+      "ml_be": [
+        0.58678,
+        0.45455
+      ],
+      "spread_room": [
+        -4.14987,
+        4.64987
+      ],
+      "ou_room": [
+        -1.28027,
+        1.28027
+      ],
+      "site": "Puerto Rico Bowl, Estadio Juan Ramon Loubriel, Bayamon",
+      "s0_score": [
+        26.28492916463801,
+        27.93479717730533
+      ],
+      "weather": "Bayamon, Puerto Rico: 02:00 PM: Mostly sunny, 89°F (31°C) 03:00 PM: Mostly sunny, 88°F (31°C)",
+      "risk": "Miami OH receiver Isom, center Manu, LB McCain and DT Andrews are portal risks. Check pass protection."
+    },
+    {
+      "game_id": "401874410",
+      "cbs_id": "50052505",
+      "batch": "C",
+      "teams": [
+        "Toledo",
+        "Georgia Southern"
+      ],
+      "kickoff": "2026-12-22T22:00:00+00:00",
+      "market_page": 1,
+      "six_sides": [
+        [
+          "TOLEDO",
+          "o51.5 -110",
+          "+11 -111",
+          "+340",
+          "o53.5 -110"
+        ],
+        [
+          "GAS",
+          "-7.5 -114",
+          "-10.5 -112",
+          "-426",
+          "u54.5 -110"
+        ]
+      ],
+      "ml_s0": [
+        0.42411,
+        0.57589
+      ],
+      "ml_be": [
+        0.22727,
+        0.80989
+      ],
+      "spread_room": [
+        6.44471,
+        -5.94471
+      ],
+      "ou_room": [
+        -2.96502,
+        3.96502
+      ],
+      "site": "Cure Bowl, Acrisure Bounce House, Orlando, FL",
+      "s0_score": [
+        22.989845298790364,
+        27.54513928248435
+      ],
+      "weather": "Orlando, FL, United States: 05:00 PM: Cloudy, 74°F (23°C) 06:00 PM: Showers, 73°F (23°C)",
+      "risk": "Toledo play-calling shifts to Ohradzansky. Richter exit leaves QB replacement uncertain."
+    },
+    {
+      "game_id": "401874411",
+      "cbs_id": "50052516",
+      "batch": "C",
+      "teams": [
+        "Arizona State",
+        "Washington"
+      ],
+      "kickoff": "2026-12-23T01:30:00+00:00",
+      "market_page": 1,
+      "six_sides": [
+        [
+          "ARIZST",
+          "o46.5 -114",
+          "+9.5 -111",
+          "+270",
+          "o49.5 -111"
+        ],
+        [
+          "WASH",
+          "-3.5 -112",
+          "-7.5 -120",
+          "-319",
+          "u50.5 -110"
+        ]
+      ],
+      "ml_s0": [
+        0.42644,
+        0.57356
+      ],
+      "ml_be": [
+        0.27027,
+        0.76134
+      ],
+      "spread_room": [
+        4.46549,
+        -2.46549
+      ],
+      "ou_room": [
+        3.04274,
+        -2.04274
+      ],
+      "site": "Independence Bowl, Independence Stadium, Shreveport, LA",
+      "s0_score": [
+        23.754117221730155,
+        28.788622795614508
+      ],
+      "weather": "Shreveport, LA, United States: 07:00 PM: Thunderstorms, 63°F (17°C) 08:00 PM: Thunderstorms, 63°F (17°C)",
+      "risk": "ASU receiver losses Miller and Harris matter. Williams returning next year alone cannot establish Washington bowl availability."
+    },
+    {
+      "game_id": "401874412",
+      "cbs_id": "50052506",
+      "batch": "C",
+      "teams": [
+        "Louisiana",
+        "Jacksonville State"
+      ],
+      "kickoff": "2026-12-23T19:00:00+00:00",
+      "market_page": 1,
+      "six_sides": [
+        [
+          "UL",
+          "o54.5 -110",
+          "-2.5 -122",
+          "-144",
+          "o48.5 -111"
+        ],
+        [
+          "JAXST",
+          "+1.5 -110",
+          "+3 -111",
+          "+130",
+          "u48.5 -105"
+        ]
+      ],
+      "ml_s0": [
+        0.3816,
+        0.6184
+      ],
+      "ml_be": [
+        0.59016,
+        0.43478
+      ],
+      "spread_room": [
+        -7.88064,
+        8.38064
+      ],
+      "ou_room": [
+        4.14045,
+        -4.14045
+      ],
+      "site": "New Orleans Bowl, Caesars Superdome, New Orleans, LA",
+      "s0_score": [
+        23.62990553945873,
+        29.010543334328926
+      ],
+      "weather": "Indoor",
+      "risk": "Jacksonville State QB Creel portal report. Reassess the offense with Moran."
+    },
+    {
+      "game_id": "401874413",
+      "cbs_id": "50052507",
+      "batch": "C",
+      "teams": [
+        "UTSA",
+        "Air Force"
+      ],
+      "kickoff": "2026-12-23T22:30:00+00:00",
+      "market_page": 1,
+      "six_sides": [
+        [
+          "TXSA",
+          "o51.5 -110",
+          "+10 -112",
+          "+290",
+          "o54.5 -110"
+        ],
+        [
+          "AF",
+          "-7.5 -110",
+          "-9.5 -110",
+          "-334",
+          "u54.5 -108"
+        ]
+      ],
+      "ml_s0": [
+        0.415,
+        0.585
+      ],
+      "ml_be": [
+        0.25641,
+        0.76959
+      ],
+      "spread_room": [
+        5.42403,
+        -4.92403
+      ],
+      "ou_room": [
+        -5.30926,
+        5.30926
+      ],
+      "site": "Armed Forces Bowl, Amon G. Carter Stadium, Fort Worth, TX",
+      "s0_score": [
+        22.307383641537022,
+        26.8833528112732
+      ],
+      "weather": "Fort Worth, TX, United States: 04:00 PM: Mostly sunny, 50°F (10°C) 05:00 PM: Mostly sunny, 49°F (9°C)",
+      "risk": "UTSA interim Loepp, portal reports at LT Breland and RG Hurth. Medders already replaced Szarka. Air Force play-calling transition adds pace risk."
+    },
+    {
+      "game_id": "401915245",
+      "cbs_id": "50052526",
+      "batch": "C",
+      "teams": [
+        "Stanford",
+        "Oregon State"
+      ],
+      "kickoff": "2026-12-24T00:30:00+00:00",
+      "market_page": 1,
+      "six_sides": [
+        [
+          "STNFRD",
+          "o60.5 -110",
+          "+1.5 -111",
+          "+105",
+          "o64.5 -108"
+        ],
+        [
+          "OREGST",
+          "-1.5 -106",
+          "-1.5 -105",
+          "-118",
+          "u64.5 -110"
+        ]
+      ],
+      "ml_s0": [
+        0.22765,
+        0.77235
+      ],
+      "ml_be": [
+        0.4878,
+        0.54128
+      ],
+      "spread_room": [
+        -12.27174,
+        12.27174
+      ],
+      "ou_room": [
+        -2.70504,
+        2.70504
+      ],
+      "site": "Poinsettia Bowl, Snapdragon Stadium, San Diego, California",
+      "s0_score": [
+        24.01161066010078,
+        37.78334683873142
+      ],
+      "weather": "San Diego, CA, United States: 04:00 PM: Sunny, 64°F (18°C) 05:00 PM: Clear, 61°F (16°C)",
+      "risk": "Atkinson portal news supersedes older two-QB assumption. Confirm Murphy role and LT Anderson."
+    },
+    {
+      "game_id": "401874414",
+      "cbs_id": "50052517",
+      "batch": "C",
+      "teams": [
+        "Liberty",
+        "New Mexico"
+      ],
+      "kickoff": "2026-12-24T02:00:00+00:00",
+      "market_page": 1,
+      "six_sides": [
+        [
+          "LIB",
+          "o40.5 -110",
+          "-3 -118",
+          "-160",
+          "o43.5 -118"
+        ],
+        [
+          "NMEX",
+          "+3.5 -106",
+          "+3.5 -120",
+          "+136",
+          "u44.5 -116"
+        ]
+      ],
+      "ml_s0": [
+        0.53814,
+        0.46186
+      ],
+      "ml_be": [
+        0.61538,
+        0.42373
+      ],
+      "spread_room": [
+        -2.30343,
+        2.80343
+      ],
+      "ou_room": [
+        4.23265,
+        -3.23265
+      ],
+      "site": "Frisco Bowl, Ford Center at The Star, Frisco, TX",
+      "s0_score": [
+        24.2146112704568,
+        23.51804214661155
+      ],
+      "weather": "Indoor",
+      "risk": "New Mexico center Robnett injury and Liberty RB Davis uncertainty affect run game."
+    },
+    {
+      "game_id": "401874415",
+      "cbs_id": "50052522",
+      "batch": "C",
+      "teams": [
+        "Wyoming",
+        "Tulane"
+      ],
+      "kickoff": "2026-12-24T19:30:00+00:00",
+      "market_page": 1,
+      "six_sides": [
+        [
+          "WYO",
+          "o44.5 -110",
+          "-2 -111",
+          "-128",
+          "o45.5 -104"
+        ],
+        [
+          "TULANE",
+          "+3.5 +100",
+          "+2.5 -114",
+          "+110",
+          "u45.5 -111"
+        ]
+      ],
+      "ml_s0": [
+        0.60744,
+        0.39256
+      ],
+      "ml_be": [
+        0.5614,
+        0.47619
+      ],
+      "spread_room": [
+        0.38175,
+        0.11825
+      ],
+      "ou_room": [
+        5.20331,
+        -5.20331
+      ],
+      "site": "New Mexico Bowl, University Stadium, Albuquerque, NM",
+      "s0_score": [
+        26.54252787179495,
+        24.160782649653502
+      ],
+      "weather": "Albuquerque, NM, United States: 12:00 PM: Mostly sunny, 30°F (-1°C) 01:00 PM: Mostly sunny, 33°F (0°C)",
+      "risk": "Hughes expected to return after practice. Wyoming RT Braylon Jenkins and RB Harris portal flags add risk."
+    },
+    {
+      "game_id": "401874416",
+      "cbs_id": "50052508",
+      "batch": "C",
+      "teams": [
+        "San Diego State",
+        "UNLV"
+      ],
+      "kickoff": "2026-12-25T00:00:00+00:00",
+      "market_page": 1,
+      "six_sides": [
+        [
+          "SDGST",
+          "o52.5 -104",
+          "+2.5 -111",
+          "+110",
+          "o50.5 -110"
+        ],
+        [
+          "UNLV",
+          "-2.5 -110",
+          "-2.5 -108",
+          "-126",
+          "u51.5 -120"
+        ]
+      ],
+      "ml_s0": [
+        0.40609,
+        0.59391
+      ],
+      "ml_be": [
+        0.47619,
+        0.55752
+      ],
+      "spread_room": [
+        -3.23632,
+        3.23632
+      ],
+      "ou_room": [
+        1.9381,
+        -0.9381
+      ],
+      "site": "Hawaii Bowl, Clarence T.C. Ching Athletics Complex, Honolulu, Hawaii",
+      "s0_score": [
+        23.35089330653039,
+        29.087208914240247
+      ],
+      "weather": "Honolulu, HI, United States: 02:00 PM: Partly sunny, 82°F (28°C) 03:00 PM: Mostly sunny, 81°F (27°C)",
+      "risk": "UNLV Arnold and Thomas expected by analyst only. Rudolph expected out. SDSU WR Hawkins and Napier portal risk."
+    },
+    {
+      "game_id": "401874417",
+      "cbs_id": "50052509",
+      "batch": "D",
+      "teams": [
+        "Virginia",
+        "Northwestern"
+      ],
+      "kickoff": "2026-12-26T17:00:00+00:00",
+      "market_page": 1,
+      "six_sides": [
+        [
+          "UVA",
+          "o41.5 -110",
+          "+2.5 -110",
+          "+120",
+          "o43.5 -102"
+        ],
+        [
+          "NWEST",
+          "+1.5 -115",
+          "-2.5 -108",
+          "-137",
+          "u43.5 -114"
+        ]
+      ],
+      "ml_s0": [
+        0.43855,
+        0.56145
+      ],
+      "ml_be": [
+        0.45455,
+        0.57806
+      ],
+      "spread_room": [
+        -0.92022,
+        0.92022
+      ],
+      "ou_room": [
+        6.81765,
+        -6.81765
+      ],
+      "site": "Pinstripe Bowl, Yankee Stadium, Bronx, NY",
+      "s0_score": [
+        23.448713369602608,
+        26.868935933493738
+      ],
+      "weather": "Later block. Renew on approach.",
+      "risk": "Northwestern coordinator change. Check Chiles availability separately from next season."
+    },
+    {
+      "game_id": "401874418",
+      "cbs_id": "50052518",
+      "batch": "D",
+      "teams": [
+        "James Madison",
+        "Pittsburgh"
+      ],
+      "kickoff": "2026-12-26T19:00:00+00:00",
+      "market_page": 1,
+      "six_sides": [
+        [
+          "JMAD",
+          "o53.5 -110",
+          "-4.5 -112",
+          "-200",
+          "o51.5 -108"
+        ],
+        [
+          "PITT",
+          "+3.5 -116",
+          "+5.5 -112",
+          "+170",
+          "u51.5 -110"
+        ]
+      ],
+      "ml_s0": [
+        0.64305,
+        0.35695
+      ],
+      "ml_be": [
+        0.66667,
+        0.37037
+      ],
+      "spread_room": [
+        -0.63476,
+        1.63476
+      ],
+      "ou_room": [
+        2.8204,
+        -2.8204
+      ],
+      "site": "Fenway Bowl, Fenway Park, Boston, MA",
+      "s0_score": [
+        29.092815203175356,
+        25.227580093045454
+      ],
+      "weather": "Later block. Renew on approach.",
+      "risk": "JMU left tackle Fox lost for season. Pitt interior line transfers matter."
+    },
+    {
+      "game_id": "401874419",
+      "cbs_id": "50052510",
+      "batch": "D",
+      "teams": [
+        "Illinois",
+        "North Carolina"
+      ],
+      "kickoff": "2026-12-26T20:30:00+00:00",
+      "market_page": 1,
+      "six_sides": [
+        [
+          "ILL",
+          "o49.5 -110",
+          "+6.5 -108",
+          "+205",
+          "o47.5 -110"
+        ],
+        [
+          "UNC",
+          "-2.5 -105",
+          "-6.5 -110",
+          "-235",
+          "u47.5 -105"
+        ]
+      ],
+      "ml_s0": [
+        0.44295,
+        0.55705
+      ],
+      "ml_be": [
+        0.32787,
+        0.70149
+      ],
+      "spread_room": [
+        2.43883,
+        -2.43883
+      ],
+      "ou_room": [
+        6.74691,
+        -6.74691
+      ],
+      "site": "Duke's Mayo Bowl, Bank of America Stadium, Charlotte, NC",
+      "s0_score": [
+        25.092869007432395,
+        29.154037745624425
+      ],
+      "weather": "Later block. Renew on approach.",
+      "risk": "Illinois Dixon and secondary opt-outs affect passing matchups."
+    },
+    {
+      "game_id": "401874420",
+      "cbs_id": "50052523",
+      "batch": "D",
+      "teams": [
+        "Marshall",
+        "Central Michigan"
+      ],
+      "kickoff": "2026-12-26T22:30:00+00:00",
+      "market_page": 1,
+      "six_sides": [
+        [
+          "MRSHL",
+          "o50.5 -110",
+          "-3.5 -110",
+          "-166",
+          "o47.5 -108"
+        ],
+        [
+          "CMICH",
+          "+2.5 -105",
+          "+3.5 -105",
+          "+145",
+          "u47.5 -110"
+        ]
+      ],
+      "ml_s0": [
+        0.47382,
+        0.52618
+      ],
+      "ml_be": [
+        0.62406,
+        0.40816
+      ],
+      "spread_room": [
+        -5.89253,
+        5.89253
+      ],
+      "ou_room": [
+        0.04307,
+        -0.04307
+      ],
+      "site": "68 Ventures Bowl, Hancock Whitney Stadium, Mobile, AL",
+      "s0_score": [
+        22.575269450108962,
+        24.96779907050432
+      ],
+      "weather": "Later block. Renew on approach.",
+      "risk": "Central Michigan QB Glasser portal flag. Check Beamon role."
+    },
+    {
+      "game_id": "401874422",
+      "cbs_id": "50052511",
+      "batch": "D",
+      "teams": [
+        "Minnesota",
+        "UCF"
+      ],
+      "kickoff": "2026-12-27T00:30:00+00:00",
+      "market_page": 1,
+      "six_sides": [
+        [
+          "MINN",
+          "o42.5 -114",
+          "+3 -108",
+          "+136",
+          "o41.5 -110"
+        ],
+        [
+          "UCF",
+          "-1.5 +100",
+          "-2.5 -120",
+          "-152",
+          "u41.5 -108"
+        ]
+      ],
+      "ml_s0": [
+        0.41793,
+        0.58207
+      ],
+      "ml_be": [
+        0.42373,
+        0.60317
+      ],
+      "spread_room": [
+        -3.05413,
+        3.55413
+      ],
+      "ou_room": [
+        7.22403,
+        -7.22403
+      ],
+      "site": "Cactus Bowl, Mountain America Stadium, Tempe, AZ",
+      "s0_score": [
+        21.334949900464036,
+        27.389084595554447
+      ],
+      "weather": "Later block. Renew on approach.",
+      "risk": "Minnesota QB Lindsey portal flag. Replacement has limited experience."
+    },
+    {
+      "game_id": "401874423",
+      "cbs_id": "50052496",
+      "batch": "E",
+      "teams": [
+        "Army",
+        "Virginia Tech"
+      ],
+      "kickoff": "2026-12-28T19:00:00+00:00",
+      "market_page": 1,
+      "six_sides": [
+        [
+          "ARMY",
+          "o50.5 -110",
+          "+2.5 -108",
+          "+116",
+          "o49.5 -110"
+        ],
+        [
+          "VATECH",
+          "-2.5 -120",
+          "-2 -111",
+          "-130",
+          "u49.5 -108"
+        ]
+      ],
+      "ml_s0": [
+        0.48264,
+        0.51736
+      ],
+      "ml_be": [
+        0.46296,
+        0.56522
+      ],
+      "spread_room": [
+        1.46435,
+        -0.96435
+      ],
+      "ou_room": [
+        2.85856,
+        -2.85856
+      ],
+      "site": "Military Bowl, Navy-Marine Corps Memorial Stadium, Annapolis, MD",
+      "s0_score": [
+        25.66145560492693,
+        26.69710504536475
+      ],
+      "weather": "Later block. Renew on approach.",
+      "risk": "Army guard Kloska out. Other interior line health affects option."
+    },
+    {
+      "game_id": "401915453",
+      "cbs_id": "50052527",
+      "batch": "E",
+      "teams": [
+        "Duke",
+        "Arizona"
+      ],
+      "kickoff": "2026-12-28T22:00:00+00:00",
+      "market_page": 1,
+      "six_sides": [
+        [
+          "DUKE",
+          "o50.5 -110",
+          "+5.5 -110",
+          "+180",
+          "o51.5 -105"
+        ],
+        [
+          "ARIZ",
+          "-6.5 +100",
+          "-5 -111",
+          "-200",
+          "u51.5 -111"
+        ]
+      ],
+      "ml_s0": [
+        0.40467,
+        0.59533
+      ],
+      "ml_be": [
+        0.35714,
+        0.66667
+      ],
+      "spread_room": [
+        0.2289,
+        0.2711
+      ],
+      "ou_room": [
+        0.9054,
+        -0.9054
+      ],
+      "site": "Holiday Bowl, Snapdragon Stadium, San Diego, California",
+      "s0_score": [
+        23.567149276807697,
+        28.838246508498415
+      ],
+      "weather": "Later block. Renew on approach.",
+      "risk": "Duke RB Sheppard stated intent to play. QB rotation uncertain."
+    },
+    {
+      "game_id": "401874424",
+      "cbs_id": "50052524",
+      "batch": "E",
+      "teams": [
+        "East Carolina",
+        "South Carolina"
+      ],
+      "kickoff": "2026-12-29T19:00:00+00:00",
+      "market_page": 2,
+      "six_sides": [
+        [
+          "ECU",
+          "o44.5 -105",
+          "+14.5 -108",
+          "+475",
+          "o46.5 -108"
+        ],
+        [
+          "SC",
+          "-12.5 -110",
+          "-14.5 -106",
+          "-625",
+          "u46.5 -108"
+        ]
+      ],
+      "ml_s0": [
+        0.42253,
+        0.57747
+      ],
+      "ml_be": [
+        0.17391,
+        0.86207
+      ],
+      "spread_room": [
+        9.54228,
+        -9.54228
+      ],
+      "ou_room": [
+        3.37528,
+        -3.37528
+      ],
+      "site": "Birmingham Bowl, Protective Stadium, Birmingham, Alabama",
+      "s0_score": [
+        22.458775786900603,
+        27.416500753036317
+      ],
+      "weather": "Later block. Renew on approach.",
+      "risk": "South Carolina receiver Harbor expected out. Revisit receiving depth."
+    },
+    {
+      "game_id": "401874425",
+      "cbs_id": "50052497",
+      "batch": "E",
+      "teams": [
+        "Oklahoma State",
+        "Clemson"
+      ],
+      "kickoff": "2026-12-29T22:30:00+00:00",
+      "market_page": 2,
+      "six_sides": [
+        [
+          "OKLAST",
+          "o49.5 -110",
+          "+2.5 -110",
+          "+112",
+          "o51.5 -105"
+        ],
+        [
+          "CLEM",
+          "+1.5 -116",
+          "-2.5 -108",
+          "-130",
+          "u51.5 -108"
+        ]
+      ],
+      "ml_s0": [
+        0.62933,
+        0.37067
+      ],
+      "ml_be": [
+        0.4717,
+        0.56522
+      ],
+      "spread_room": [
+        5.50193,
+        -5.50193
+      ],
+      "ou_room": [
+        4.00462,
+        -4.00462
+      ],
+      "site": "Pop-Tarts Bowl, Camping World Stadium, Orlando, FL",
+      "s0_score": [
+        29.253275978457804,
+        26.251348380903817
+      ],
+      "weather": "Later block. Renew on approach.",
+      "risk": "Oklahoma State QB Mestemaker portal flag. Recheck offense."
+    },
+    {
+      "game_id": "401874426",
+      "cbs_id": "50052498",
+      "batch": "E",
+      "teams": [
+        "Houston",
+        "Oregon"
+      ],
+      "kickoff": "2026-12-30T02:00:00+00:00",
+      "market_page": 2,
+      "six_sides": [
+        [
+          "HOU",
+          "o55.5 -108",
+          "+3.5 -122",
+          "+140",
+          "o56.5 -110"
+        ],
+        [
+          "OREG",
+          "-3.5 -106",
+          "-3 -115",
+          "-154",
+          "u56.5 -105"
+        ]
+      ],
+      "ml_s0": [
+        0.49715,
+        0.50285
+      ],
+      "ml_be": [
+        0.41667,
+        0.6063
+      ],
+      "spread_room": [
+        1.92363,
+        -1.42363
+      ],
+      "ou_room": [
+        -0.92151,
+        0.92151
+      ],
+      "site": "Alamo Bowl, Alamodome, San Antonio, TX",
+      "s0_score": [
+        27.001059331601194,
+        28.577432087012003
+      ],
+      "weather": "Later block. Renew on approach.",
+      "risk": "Oregon potential defensive front absences. Verify draft participation."
+    },
+    {
+      "game_id": "401874427",
+      "cbs_id": "50052512",
+      "batch": "E",
+      "teams": [
+        "Louisville",
+        "Auburn"
+      ],
+      "kickoff": "2026-12-30T16:30:00+00:00",
+      "market_page": 2,
+      "six_sides": [
+        [
+          "LVILLE",
+          "o53.5 -110",
+          "+7.5 -115",
+          "+225",
+          "o49.5 -110"
+        ],
+        [
+          "AUBURN",
+          "-1.5 -115",
+          "-7.5 +104",
+          "-260",
+          "u49.5 -108"
+        ]
+      ],
+      "ml_s0": [
+        0.58605,
+        0.41395
+      ],
+      "ml_be": [
+        0.30769,
+        0.72222
+      ],
+      "spread_room": [
+        9.93095,
+        -9.93095
+      ],
+      "ou_room": [
+        6.92922,
+        -6.92922
+      ],
+      "site": "Gator Bowl, EverBank Stadium, Jacksonville, FL",
+      "s0_score": [
+        29.430082120666892,
+        26.999137021008426
+      ],
+      "weather": "Later block. Renew on approach.",
+      "risk": "Louisville QB Kienholz reported out. Reevaluate substitute."
+    },
+    {
+      "game_id": "401874428",
+      "cbs_id": "50052499",
+      "batch": "E",
+      "teams": [
+        "Penn State",
+        "Kentucky"
+      ],
+      "kickoff": "2026-12-30T20:00:00+00:00",
+      "market_page": 2,
+      "six_sides": [
+        [
+          "PSU",
+          "o46.5 -112",
+          "+3 -111",
+          "+128",
+          "o44.5 -115"
+        ],
+        [
+          "UK",
+          "-2.5 -122",
+          "-2.5 -115",
+          "-147",
+          "u45.5 -118"
+        ]
+      ],
+      "ml_s0": [
+        0.51762,
+        0.48238
+      ],
+      "ml_be": [
+        0.4386,
+        0.59514
+      ],
+      "spread_room": [
+        2.60103,
+        -2.10103
+      ],
+      "ou_room": [
+        5.36093,
+        -4.36093
+      ],
+      "site": "Music City Bowl, Nissan Stadium, Nashville, TN",
+      "s0_score": [
+        24.73097987720527,
+        25.12995089859688
+      ],
+      "weather": "Later block. Renew on approach.",
+      "risk": "Kentucky tackle Heard and center Price potential absences."
+    },
+    {
+      "game_id": "401874429",
+      "cbs_id": "50052500",
+      "batch": "F",
+      "teams": [
+        "Florida",
+        "Nebraska"
+      ],
+      "kickoff": "2026-12-31T17:00:00+00:00",
+      "market_page": 2,
+      "six_sides": [
+        [
+          "FLA",
+          "o46.5 -110",
+          "-2.5 -118",
+          "-142",
+          "o47.5 -105"
+        ],
+        [
+          "NEB",
+          "+2.5 +100",
+          "+3 -115",
+          "+122",
+          "u47.5 -114"
+        ]
+      ],
+      "ml_s0": [
+        0.41725,
+        0.58275
+      ],
+      "ml_be": [
+        0.58678,
+        0.45045
+      ],
+      "spread_room": [
+        -8.14273,
+        8.64273
+      ],
+      "ou_room": [
+        3.30888,
+        -3.30888
+      ],
+      "site": "ReliaQuest Bowl, Raymond James Stadium, Tampa, FL",
+      "s0_score": [
+        22.583073448891426,
+        28.225808359151834
+      ],
+      "weather": "Tampa, FL, United States: Thursday, December 31: Sunshine and a few clouds, High: 71°F (22°C), Low: 53°F (12°C)",
+      "risk": "Florida RT Jones and WR Abrams portal reports. Check line continuity."
+    },
+    {
+      "game_id": "401874396",
+      "cbs_id": "50052528",
+      "batch": "F",
+      "teams": [
+        "SMU",
+        "UCLA"
+      ],
+      "kickoff": "2026-12-31T19:00:00+00:00",
+      "market_page": 2,
+      "six_sides": [
+        [
+          "SMU",
+          "o50.5 -105",
+          "+4.5 -110",
+          "+165",
+          "o48.5 -110"
+        ],
+        [
+          "UCLA",
+          "-4.5 -110",
+          "-4.5 -110",
+          "-196",
+          "u49.5 -114"
+        ]
+      ],
+      "ml_s0": [
+        0.42001,
+        0.57999
+      ],
+      "ml_be": [
+        0.37736,
+        0.66216
+      ],
+      "spread_room": [
+        -0.77868,
+        0.77868
+      ],
+      "ou_room": [
+        4.86841,
+        -3.86841
+      ],
+      "site": "Sun Bowl, Sun Bowl, El Paso, TX",
+      "s0_score": [
+        24.04486778711743,
+        29.323544364048754
+      ],
+      "weather": "Later block. Renew on approach.",
+      "risk": "UCLA QB Dieffenbach possible transfer. Check active depth."
+    },
+    {
+      "game_id": "401874430",
+      "cbs_id": "50052519",
+      "batch": "F",
+      "teams": [
+        "USC",
+        "Ole Miss"
+      ],
+      "kickoff": "2026-12-31T20:45:00+00:00",
+      "market_page": 2,
+      "six_sides": [
+        [
+          "USC",
+          "o57.5 -110",
+          "-1.5 -108",
+          "-118",
+          "o61.5 -112"
+        ],
+        [
+          "MISS",
+          "+2.5 -110",
+          "+1.5 -110",
+          "-102",
+          "u61.5 -105"
+        ]
+      ],
+      "ml_s0": [
+        0.49613,
+        0.50387
+      ],
+      "ml_be": [
+        0.54128,
+        0.50495
+      ],
+      "spread_room": [
+        -3.60411,
+        3.60411
+      ],
+      "ou_room": [
+        -5.63603,
+        5.63603
+      ],
+      "site": "Las Vegas Bowl, Allegiant Stadium, Paradise, NV",
+      "s0_score": [
+        26.879929325760205,
+        28.98404362280554
+      ],
+      "weather": "Later block. Renew on approach.",
+      "risk": "Ole Miss QB Chambliss indicated intent to play. Recheck closer to game."
+    },
+    {
+      "game_id": "401874431",
+      "cbs_id": "50052520",
+      "batch": "F",
+      "teams": [
+        "Baylor",
+        "Missouri"
+      ],
+      "kickoff": "2027-01-01T00:30:00+00:00",
+      "market_page": 2,
+      "six_sides": [
+        [
+          "BAYLOR",
+          "o45.5 -110",
+          "+3 -114",
+          "+125",
+          "o41.5 -110"
+        ],
+        [
+          "MIZZOU",
+          "-7.5 -115",
+          "-2.5 -120",
+          "-147",
+          "u41.5 -108"
+        ]
+      ],
+      "ml_s0": [
+        0.5388,
+        0.4612
+      ],
+      "ml_be": [
+        0.44444,
+        0.59514
+      ],
+      "spread_room": [
+        2.68016,
+        -2.18016
+      ],
+      "ou_room": [
+        10.16017,
+        -10.16017
+      ],
+      "site": "Texas Bowl, Reliant Stadium, Houston, TX",
+      "s0_score": [
+        25.67016627662275,
+        25.99000398922427
+      ],
+      "weather": "Later block. Renew on approach.",
+      "risk": "Missouri expects Zollers after Simmons opt-out."
+    },
+    {
+      "game_id": "401874432",
+      "cbs_id": "50052501",
+      "batch": "F",
+      "teams": [
+        "Oklahoma",
+        "Wisconsin"
+      ],
+      "kickoff": "2027-01-02T17:00:00+00:00",
+      "market_page": 2,
+      "six_sides": [
+        [
+          "OKLA",
+          "o36.5 -110",
+          "-3 -110",
+          "-154",
+          "o37.5 -110"
+        ],
+        [
+          "WISC",
+          "+5.5 -110",
+          "+3.5 -130",
+          "+140",
+          "u37.5 -108"
+        ]
+      ],
+      "ml_s0": [
+        0.41847,
+        0.58153
+      ],
+      "ml_be": [
+        0.6063,
+        0.41667
+      ],
+      "spread_room": [
+        -8.79369,
+        9.29369
+      ],
+      "ou_room": [
+        4.99468,
+        -4.99468
+      ],
+      "site": "Citrus Bowl, Camping World Stadium, Orlando, FL",
+      "s0_score": [
+        18.350491611738743,
+        24.144185085953534
+      ],
+      "weather": "Later block. Renew on approach.",
+      "risk": "Wisconsin LT Heywood season-ending injury. Oklahoma defensive draft decisions pending."
+    },
+    {
+      "game_id": "401874433",
+      "cbs_id": "50052521",
+      "batch": "F",
+      "teams": [
+        "Memphis",
+        "Louisiana Tech"
+      ],
+      "kickoff": "2027-01-02T20:30:00+00:00",
+      "market_page": 2,
+      "six_sides": [
+        [
+          "MEMP",
+          "o58.5 -110",
+          "-7.5 -110",
+          "-298",
+          "o55.5 -105"
+        ],
+        [
+          "LATECH",
+          "-3.5 -110",
+          "+7.5 +100",
+          "+260",
+          "u55.5 -108"
+        ]
+      ],
+      "ml_s0": [
+        0.52582,
+        0.47418
+      ],
+      "ml_be": [
+        0.74874,
+        0.27778
+      ],
+      "spread_room": [
+        -7.62713,
+        7.62713
+      ],
+      "ou_room": [
+        3.35382,
+        -3.35382
+      ],
+      "site": "First Responder Bowl, Gerald J. Ford Stadium, Dallas, TX",
+      "s0_score": [
+        29.363343809934047,
+        29.490476609658874
+      ],
+      "weather": "Later block. Renew on approach.",
+      "risk": "Memphis defensive coordinator change and QB Stokes portal flag."
+    },
+    {
+      "game_id": "401923399",
+      "cbs_id": "50052529",
+      "batch": "F",
+      "teams": [
+        "Ohio",
+        "North Dakota State"
+      ],
+      "kickoff": "2027-01-02T21:30:00+00:00",
+      "market_page": 2,
+      "six_sides": [
+        [
+          "OHIO",
+          "o43.5 -110",
+          "+10.5 -114",
+          "+320",
+          "o44.5 -110"
+        ],
+        [
+          "NDST",
+          "-10.5 -110",
+          "-10.5 +100",
+          "-385",
+          "u44.5 -110"
+        ]
+      ],
+      "ml_s0": [
+        0.3831,
+        0.6169
+      ],
+      "ml_be": [
+        0.2381,
+        0.79381
+      ],
+      "spread_room": [
+        4.15893,
+        -4.15893
+      ],
+      "ou_room": [
+        4.39911,
+        -4.39911
+      ],
+      "site": "Arizona Bowl, Casino Del Sol Stadium, Tucson, AZ",
+      "s0_score": [
+        21.279018396963238,
+        27.62009245340527
+      ],
+      "weather": "Later block. Renew on approach.",
+      "risk": "Ohio Poulos and NDSU Hayes injury risk. Confirm roles."
+    },
+    {
+      "game_id": "401874395",
+      "cbs_id": "50052513",
+      "batch": "F",
+      "teams": [
+        "Iowa State",
+        "LSU"
+      ],
+      "kickoff": "2027-01-03T00:30:00+00:00",
+      "market_page": 2,
+      "six_sides": [
+        [
+          "IOWAST",
+          "o51.5 -104",
+          "+7 -105",
+          "+220",
+          "o52.5 -102"
+        ],
+        [
+          "LSU",
+          "-6.5 -110",
+          "-6.5 -124",
+          "-265",
+          "u52.5 -112"
+        ]
+      ],
+      "ml_s0": [
+        0.24299,
+        0.75701
+      ],
+      "ml_be": [
+        0.3125,
+        0.72603
+      ],
+      "spread_room": [
+        -5.70421,
+        6.20421
+      ],
+      "ou_room": [
+        1.84998,
+        -1.84998
+      ],
+      "site": "Liberty Bowl, Simmons Bank Liberty Stadium, Memphis, TN",
+      "s0_score": [
+        20.822886350177292,
+        33.527092378749174
+      ],
+      "weather": "Later block. Renew on approach.",
+      "risk": "LSU Leavitt portal report conflicts with earlier prep report. Longstreet a possibility. Recheck before any linked parlay."
+    }
+  ],
+  "rows": [
+    {
+      "game_id": "401874413",
+      "pick": "UTSA/AF",
+      "market": "under",
+      "limit": 54.5,
+      "reference": -110,
+      "hard_floor": -110,
+      "line": 54.5,
+      "price": -108,
+      "quoted": "2026-12-20T14:59:11Z",
+      "kickoff": "2026-12-23T22:30:00+00:00",
+      "deadline": "2026-12-20T15:00:00-06:00",
+      "cleared": false,
+      "blocked": false,
+      "reason": "49.19 and option clock. Play calling and short fields threaten.",
+      "analyst": "BET",
+      "comparison": {
+        "in_range": true,
+        "extra_break_even_pp": -0.458,
+        "old": "RECHECK",
+        "pilot": "RECHECK",
+        "flags": [
+          "review"
+        ],
+        "price_only": false
+      }
+    },
+    {
+      "game_id": "401874415",
+      "pick": "WYO",
+      "market": "ml",
+      "limit": null,
+      "reference": -130,
+      "hard_floor": -130,
+      "line": null,
+      "price": -128,
+      "quoted": "2026-12-20T14:59:11Z",
+      "kickoff": "2026-12-24T19:30:00+00:00",
+      "deadline": "2026-12-20T15:00:00-06:00",
+      "cleared": false,
+      "blocked": false,
+      "reason": "Hughes expected back. Pass on material limitation. ML protects wins by 1 or 2.",
+      "analyst": "BET",
+      "comparison": {
+        "in_range": null,
+        "extra_break_even_pp": -0.381,
+        "old": "RECHECK",
+        "pilot": "RECHECK",
+        "flags": [
+          "review"
+        ],
+        "price_only": false
+      }
+    },
+    {
+      "game_id": "401874429",
+      "pick": "NEB",
+      "market": "spread",
+      "limit": 3,
+      "hard_floor": -115,
+      "reference": -115,
+      "kickoff": "2026-12-31T17:00:00+00:00",
+      "deadline": "2026-12-20T15:00:00-06:00",
+      "cleared": false,
+      "blocked": false,
+      "line": 3,
+      "price": -115,
+      "quoted": "2026-12-20T14:59:11Z",
+      "reason": "S0 Nebraska by 5.64. Florida RT and WR portal flags. Watch OC turnover. Analyst price guard.",
+      "analyst": "BET IF early F terms",
+      "comparison": {
+        "in_range": true,
+        "extra_break_even_pp": 0,
+        "old": "RECHECK",
+        "pilot": "RECHECK",
+        "flags": [
+          "review"
+        ],
+        "price_only": false
+      }
+    },
+    {
+      "game_id": "401874416",
+      "pick": "UNLV",
+      "market": "ml",
+      "limit": null,
+      "reference": -130,
+      "hard_floor": -130,
+      "line": null,
+      "price": -126,
+      "quoted": "2026-12-20T14:59:11Z",
+      "kickoff": "2026-12-25T00:00:00+00:00",
+      "deadline": "2026-12-20T15:00:00-06:00",
+      "cleared": false,
+      "blocked": false,
+      "reason": "Arnold and Thomas expected only. Confirm both or pass by 13 CT. Covers narrow wins.",
+      "analyst": "BET IF",
+      "comparison": {
+        "in_range": null,
+        "extra_break_even_pp": -0.77,
+        "old": "RECHECK",
+        "pilot": "RECHECK",
+        "flags": [
+          "review"
+        ],
+        "price_only": false
+      }
+    },
+    {
+      "game_id": "401874416",
+      "pick": "UNLV",
+      "market": "spread",
+      "limit": -2.5,
+      "reference": -110,
+      "hard_floor": -110,
+      "line": -2.5,
+      "price": -108,
+      "quoted": "2026-12-20T14:59:11Z",
+      "kickoff": "2026-12-25T00:00:00+00:00",
+      "deadline": "2026-12-20T15:00:00-06:00",
+      "cleared": false,
+      "blocked": false,
+      "reason": "Same check. Three wins at a better payout but one or two loses.",
+      "analyst": "alternative IF",
+      "comparison": {
+        "in_range": true,
+        "extra_break_even_pp": -0.458,
+        "old": "RECHECK",
+        "pilot": "RECHECK",
+        "flags": [
+          "review"
+        ],
+        "price_only": false
+      }
+    },
+    {
+      "game_id": "401874408",
+      "pick": "WMICH",
+      "market": "spread",
+      "limit": 14,
+      "reference": -110,
+      "hard_floor": -110,
+      "line": 13.5,
+      "price": -105,
+      "quoted": "2026-12-20T14:59:11Z",
+      "kickoff": "2026-12-21T19:30:00+00:00",
+      "deadline": "2026-12-20T15:00:00-06:00",
+      "cleared": false,
+      "blocked": false,
+      "reason": "Interim staff and secondary attrition. Need push protection at 14.",
+      "analyst": "PASS",
+      "comparison": {
+        "in_range": false,
+        "extra_break_even_pp": -1.161,
+        "old": "PASS",
+        "pilot": "PASS",
+        "flags": [
+          "review",
+          "points"
+        ],
+        "price_only": false
+      }
+    },
+    {
+      "game_id": "401874413",
+      "pick": "TXSA",
+      "market": "spread",
+      "limit": 10,
+      "reference": -110,
+      "hard_floor": -110,
+      "line": 10,
+      "price": -112,
+      "quoted": "2026-12-20T14:59:11Z",
+      "kickoff": "2026-12-23T22:30:00+00:00",
+      "deadline": "2026-12-20T15:00:00-06:00",
+      "cleared": false,
+      "blocked": false,
+      "reason": "UTSA OL risk. Ten pushes but price misses.",
+      "analyst": "PASS",
+      "comparison": {
+        "in_range": true,
+        "extra_break_even_pp": 0.449,
+        "old": "PASS",
+        "pilot": "PASS",
+        "flags": [
+          "review",
+          "hard price"
+        ],
+        "price_only": false
+      }
+    },
+    {
+      "game_id": "401874411",
+      "pick": "ARIZST",
+      "market": "spread",
+      "limit": 8.5,
+      "reference": -110,
+      "hard_floor": -110,
+      "line": 9.5,
+      "price": -111,
+      "quoted": "2026-12-20T14:59:11Z",
+      "kickoff": "2026-12-23T01:30:00+00:00",
+      "deadline": "2026-12-20T15:00:00-06:00",
+      "cleared": false,
+      "blocked": false,
+      "reason": "Receiver attrition, storms and hard price miss.",
+      "analyst": "PASS",
+      "comparison": {
+        "in_range": true,
+        "extra_break_even_pp": 0.226,
+        "old": "PASS",
+        "pilot": "PASS",
+        "flags": [
+          "review",
+          "hard price"
+        ],
+        "price_only": false
+      }
+    },
+    {
+      "game_id": "401874432",
+      "pick": "WISC",
+      "market": "spread",
+      "limit": 4,
+      "hard_floor": -110,
+      "reference": -110,
+      "kickoff": "2027-01-02T17:00:00+00:00",
+      "deadline": "2026-12-20T15:00:00-06:00",
+      "cleared": false,
+      "blocked": false,
+      "line": 3.5,
+      "price": -130,
+      "quoted": "2026-12-20T14:59:11Z",
+      "reason": "LT out, need four for push protection. Analyst price guard.",
+      "analyst": "PASS",
+      "comparison": {
+        "in_range": false,
+        "extra_break_even_pp": 4.141,
+        "old": "PASS",
+        "pilot": "PASS",
+        "flags": [
+          "review",
+          "points",
+          "hard price"
+        ],
+        "price_only": false
+      }
+    },
+    {
+      "game_id": "401915245",
+      "pick": "OREGST",
+      "market": "ml",
+      "limit": null,
+      "reference": -130,
+      "hard_floor": -130,
+      "line": null,
+      "price": -118,
+      "quoted": "2026-12-20T14:59:11Z",
+      "kickoff": "2026-12-24T00:30:00+00:00",
+      "deadline": "2026-12-20T15:00:00-06:00",
+      "cleared": false,
+      "blocked": true,
+      "reason": "Atkinson portal, Murphy role and LT Anderson unresolved. Pass.",
+      "analyst": "PASS",
+      "comparison": {
+        "in_range": null,
+        "extra_break_even_pp": -2.393,
+        "old": "PASS",
+        "pilot": "PASS",
+        "flags": [
+          "review",
+          "blocked"
+        ],
+        "price_only": false
+      }
+    },
+    {
+      "game_id": "401915245",
+      "pick": "OREGST",
+      "market": "spread",
+      "limit": -2.5,
+      "reference": -115,
+      "hard_floor": -115,
+      "line": -1.5,
+      "price": -105,
+      "quoted": "2026-12-20T14:59:11Z",
+      "kickoff": "2026-12-24T00:30:00+00:00",
+      "deadline": "2026-12-20T15:00:00-06:00",
+      "cleared": false,
+      "blocked": true,
+      "reason": "Prefer ML to laying 1.5. Same personnel veto.",
+      "analyst": "PASS",
+      "comparison": {
+        "in_range": true,
+        "extra_break_even_pp": -2.269,
+        "old": "PASS",
+        "pilot": "PASS",
+        "flags": [
+          "review",
+          "blocked"
+        ],
+        "price_only": false
+      }
+    }
+  ],
+  "rank": "First 10 rows. 11 is alternative only. NEB and WISC price guards are analyst terms. UNLV needs both by 13 CT or pass. Wyoming out or materially limited veto. Do not stack alternatives.",
+  "parlays": [
+    {
+      "id": "C2",
+      "legs": [
+        1,
+        2
+      ],
+      "floor": 238,
+      "one_book_quote": null
+    },
+    {
+      "id": "C3",
+      "legs": [
+        1,
+        2,
+        4
+      ],
+      "floor": 498,
+      "one_book_quote": null
+    },
+    {
+      "id": "C4",
+      "legs": [
+        6,
+        7,
+        2,
+        5
+      ],
+      "floor": 1132,
+      "one_book_quote": null
+    },
+    {
+      "id": "C5",
+      "legs": [
+        6,
+        8,
+        1,
+        2,
+        5
+      ],
+      "floor": 2251,
+      "one_book_quote": null
+    },
+    {
+      "id": "X2",
+      "legs": [
+        2,
+        3
+      ],
+      "floor": 231,
+      "one_book_quote": null
+    },
+    {
+      "id": "X3",
+      "legs": [
+        1,
+        3,
+        4
+      ],
+      "floor": 532,
+      "one_book_quote": null
+    },
+    {
+      "id": "X4",
+      "legs": [
+        6,
+        5,
+        3,
+        9
+      ],
+      "floor": 1201,
+      "one_book_quote": null
+    },
+    {
+      "id": "X5",
+      "legs": [
+        6,
+        8,
+        1,
+        3,
+        9
+      ],
+      "floor": 2384,
+      "one_book_quote": null
+    }
+  ],
+  "parlay_rules": "C and cross-season X, ranked within group by ticket. Leg indices 1-based. C2 best saved limit, other filters rounded up from leg floors. X2 early option. C3 and X3 conditional. Four and five entertainment pass. All one-book terms must qualify, earliest expiry. Shared UNLV and Nebraska with 11/13 and Oregon State with 11. No exclusion due to exposure.",
+  "news": [
+    "https://www.actionnetwork.com/ncaaf/2026-college-football-bowl-news-tracker-opt-outs-transfer-portal-injuries-coaching-changes-updates",
+    "https://www.abqjournal.com/sports/portal-activity-seems-to-favor-tulane/3184155",
+    "https://sports.yahoo.com/college-football/articles/sam-leavitt-play-liberty-bowl-212443995.html",
+    "https://lb-web01.lasvegassun.com/news/2026/dec/08/unlv-football-chasing-unfinished-bowl-business-in/",
+    "https://sports.yahoo.com/college-football/articles/oregon-state-plans-play-braden-234825271.html",
+    "https://arizonasports.com/ncaa/arizona-state/asu-football/independence-bowl-jake-fette-demond-williams-washington",
+    "https://www.actionnetwork.com/ncaaf/2026-college-football-bowl-news-tracker-opt-outs-transfer-portal-injuries-coaching-changes-updates/embed",
+    "https://sports.yahoo.com/college-football/articles/brent-venables-declines-talk-bowl-170057563.html"
+  ],
+  "watch": "Georgia Southern -426 and JMU -200 exceed model fair cost. LSU -265 beyond -244 screen and Leavitt reports conflicting. No inferred opt-out. No extension of B. No derivative substitution.",
+  "finalUpdates": [
+    {
+      "revision": "NCAA confirmation of 20261219_trip_B_iowa_final.json",
+      "game_id": "401874296",
+      "cbs_id": "50052492",
+      "event": "NCAAF_20261219_IOWA@TENN",
+      "teams": [
+        "Iowa",
+        "Tennessee"
+      ],
+      "score": [
+        25,
+        24
+      ],
+      "status": "final",
+      "home_margin": -1,
+      "total": 49,
+      "s0_home_margin": 3.4226689838060693,
+      "s0_total": 44.455483711324206,
+      "s0_home_win": 0.5792847751056601,
+      "abs_margin_error": 4.422669,
+      "abs_total_error": 4.544516,
+      "brier": 0.335571,
+      "confirmed_by": "2026-12-20T14:59:11Z",
+      "sources": [
+        "https://www.ncaa.com/scoreboard/football/fbs/2026/16/all-conf",
+        "https://www.cbssports.com/college-football/scoreboard/FBS/2026/postseason/bowls/",
+        "https://www.cbssports.com/college-football/gametracker/boxscore/NCAAF_20261219_IOWA@TENN/",
+        "https://www.ncaa.com/game/6677592"
+      ]
+    },
+    {
+      "revision": "new",
+      "game_id": "401874297",
+      "cbs_id": "50052493",
+      "event": "NCAAF_20261219_BOISE@TEXAS",
+      "teams": [
+        "Boise State",
+        "Texas"
+      ],
+      "score": [
+        18,
+        44
+      ],
+      "status": "final",
+      "home_margin": 26,
+      "total": 62,
+      "s0_home_margin": 4.698878275882589,
+      "s0_total": 52.82066404122804,
+      "s0_home_win": 0.6425924423345987,
+      "abs_margin_error": 21.301122,
+      "abs_total_error": 9.179336,
+      "brier": 0.12774,
+      "confirmed_by": "2026-12-20T14:59:11Z",
+      "sources": [
+        "https://www.ncaa.com/scoreboard/football/fbs/2026/16/all-conf",
+        "https://www.cbssports.com/college-football/scoreboard/FBS/2026/postseason/bowls/",
+        "https://www.cbssports.com/college-football/gametracker/boxscore/NCAAF_20261219_BOISE@TEXAS/",
+        "https://www.ncaa.com/game/6677588"
+      ]
+    },
+    {
+      "revision": "new",
+      "game_id": "401874298",
+      "cbs_id": "50052494",
+      "event": "NCAAF_20261219_TXTECH@MIAMI",
+      "teams": [
+        "Texas Tech",
+        "Miami"
+      ],
+      "score": [
+        33,
+        35
+      ],
+      "status": "final 2OT",
+      "home_margin": 2,
+      "total": 68,
+      "s0_home_margin": 10.07861793705322,
+      "s0_total": 59.85419985774018,
+      "s0_home_win": 0.7509036080954571,
+      "abs_margin_error": 8.078618,
+      "abs_total_error": 8.1458,
+      "brier": 0.062049,
+      "confirmed_by": "2026-12-20T14:59:11Z",
+      "sources": [
+        "https://www.ncaa.com/scoreboard/football/fbs/2026/16/all-conf",
+        "https://www.cbssports.com/college-football/scoreboard/FBS/2026/postseason/bowls/",
+        "https://www.cbssports.com/college-football/gametracker/boxscore/NCAAF_20261219_TXTECH@MIAMI/",
+        "https://www.ncaa.com/game/6677595"
+      ]
+    }
+  ],
+  "qa": "All three totals above projection including 2OT. Largest margin miss Texas. No inference from three. No closing prices or new price-only rule grades established. Execution excluded.",
+  "q": [
+    {
+      "confirmed": [
+        "MIAMI",
+        "UTAH"
+      ],
+      "destination": "Fiesta Bowl, State Farm Stadium, Glendale, AZ",
+      "kickoff": "2026-12-30T18:30:00-06:00",
+      "feeder": "401874298",
+      "source": "https://collegefootballplayoff.com/game-center/58",
+      "market": [
+        [
+          2,
+          "Wed Dec 30, 7:30pm",
+          "MIAMI",
+          "o58.5 -111",
+          "-1.5 -108",
+          "-120",
+          "o60.5 -105"
+        ],
+        [
+          2,
+          "Wed Dec 30, 7:30pm",
+          "UTAH",
+          "+2.5 -111",
+          "+1.5 -111",
+          "+100",
+          "u60.5 -114"
+        ]
+      ],
+      "ml_be": [
+        0.5454545454545454,
+        0.5
+      ]
+    },
+    {
+      "confirmed": [
+        "IOWA",
+        "ND"
+      ],
+      "destination": "Cotton Bowl, AT&T Stadium, Arlington, TX",
+      "kickoff": "2027-01-01T11:00:00-06:00",
+      "feeder": "401874296",
+      "source": "https://collegefootballplayoff.com/sports/2026/12/19/QF-cotton-preview",
+      "market": [
+        [
+          2,
+          "Fri Jan 1, 12:00pm",
+          "IOWA",
+          "o43.5 -112",
+          "+10 -111",
+          "+320",
+          "o43.5 -105"
+        ],
+        [
+          2,
+          "Fri Jan 1, 12:00pm",
+          "ND",
+          "-10 -110",
+          "-10 -108",
+          "-400",
+          "u43.5 -114"
+        ]
+      ],
+      "ml_be": [
+        0.23809523809523808,
+        0.8
+      ]
+    },
+    {
+      "confirmed": [
+        "BYU",
+        "UGA"
+      ],
+      "destination": "Peach Bowl, Mercedes-Benz Stadium, Atlanta, GA",
+      "kickoff": "2027-01-01T15:00:00-06:00",
+      "feeder": "evidence/operational/bowls_2026/TRIP_C_20261219_0907CT_WINDOWS.json#q",
+      "source": "https://collegefootballplayoff.com/documents/download/2026/12/19/2027_CFP_Bracket_Horizontal_2026-1219_A.pdf#page=1",
+      "market": [
+        [
+          2,
+          "Fri Jan 1, 4:00pm",
+          "BYU",
+          "o47.5 -110",
+          "+17 -108",
+          "+650",
+          "o49.5 -108"
+        ],
+        [
+          2,
+          "Fri Jan 1, 4:00pm",
+          "UGA",
+          "-17 -110",
+          "-17 -111",
+          "-909",
+          "u49.5 -111"
+        ]
+      ],
+      "ml_be": [
+        0.13333333333333333,
+        0.9008919722497523
+      ]
+    },
+    {
+      "confirmed": [
+        "TEXAS",
+        "WAKE"
+      ],
+      "destination": "Rose Bowl, Rose Bowl, Pasadena, CA",
+      "kickoff": "2027-01-01T19:00:00-06:00",
+      "feeder": "401874297",
+      "source": "https://collegefootballplayoff.com/sports/2026/12/20/QF-rose-preview",
+      "market": [
+        [
+          2,
+          "Fri Jan 1, 8:00pm",
+          "TEXAS",
+          "—",
+          "—",
+          "—",
+          "—"
+        ],
+        [
+          2,
+          "Fri Jan 1, 8:00pm",
+          "WAKE",
+          "—",
+          "—",
+          "—",
+          "—"
+        ]
+      ],
+      "ml_be": [
+        null,
+        null
+      ]
+    }
+  ],
+  "bracket": "https://collegefootballplayoff.com/documents/download/2026/12/19/2027_CFP_Bracket_Horizontal_2026-1219_A.pdf#page=1",
+  "q_rule": "Q Dec27 only. No paired S0. Use linked final IDs with timestamps above. Rose unpriced. Reuse BYU. No SF assumptions."
+}
