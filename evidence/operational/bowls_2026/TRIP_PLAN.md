@@ -6,7 +6,15 @@ Screen the full available slate and rank singles by the chance the specific bet 
 
 Build the window card from specific bets with a supported football case at the offered number. Screen both spreads, both totals directions, both moneylines and any available team totals, halves, alternate lines or props with usable evidence. Apply the existing point windows and binding limits; ordinary juice changes remain advisory under the football-first rule. Rank playable and conditional bets by the likelihood the ticket cashes, taking the price and payout into account when recommending it. A numerical outright-win estimate gives a moneyline no priority over a well-supported spread or total. Compare alternative markets on the same team and explain which is preferable at the actual quotes. Keep outright favorites outside their binding windows on a separately labeled watchlist, below the actionable board. Show fewer than ten actionable candidates if necessary. Build parlay alternatives from independently reviewed eligible legs across markets and vary shared anchors when supported. Preserve uncertainty and identify unavailable markets or missing market-specific probability evidence.
 
-## Sunday Dec 20 Trip C window cards — current reader direction
+## Trip C window cards • December 20 user correction
+
+This instruction supersedes the earlier Sunday cross-trip display and eight-ticket menu for Trip C. Use only Dec 21–24 Central games on both pages. Keep later bowls and cross-trip combinations off these two cards. Show the best ten distinct Trip C matchups when supported, then useful alternate markets separately. Keep strong football cases visible even when the price misses. Show the observed number, price, preferred terms and whether price, points or personnel are the issue. Keep binding limits and official PASS decisions explicit. Distinguish analyst looks from the official conditional picks.
+
+Offer more varied 2–5 leg choices within Trip C, using one selection per game on each ticket. Show useful options even when waiting on a quote. Identify repeats, lineup holds and longer shots. Calculated examples are separate from actual sportsbook offers. Preserve earlier deadlines, verify all legs at one book and refresh before use. Continue the existing 1 PM decision and 2 PM changes review.
+
+[10:57 AM Trip C board](TRIP_C_20261220_1057CT_TRIP_ONLY_WINDOWS.json) contains ten matchups, three alternate bets and sixteen combinations. Use its scope for subsequent Trip C updates, refreshing evidence and offers. Earlier controls remain in effect wherever compatible.
+
+## Earlier Sunday Dec 20 direction • superseded for Trip C scope and menu size
 
 Read the [Saturday evening manual handoff](../CFB_EVENING_AVAILABILITY_20261219_1930CT_MANUAL_CONTINUATION_REVIEWED_AVAILABILITY_HANDOFF.json) for 31 dated personnel reviews and the evening CBS comparison. Refresh Sunday offers and check Oregon State and LSU quarterback reports before using affected legs.
 
