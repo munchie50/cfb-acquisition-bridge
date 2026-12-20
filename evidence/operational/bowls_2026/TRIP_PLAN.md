@@ -8,6 +8,8 @@ Build the window card from specific bets with a supported football case at the o
 
 ## Sunday Dec 20 Trip C window cards — current reader direction
 
+Read the [Saturday evening manual handoff](../CFB_EVENING_AVAILABILITY_20261219_1930CT_MANUAL_CONTINUATION_REVIEWED_AVAILABILITY_HANDOFF.json) for 31 dated personnel reviews and the evening CBS comparison. Refresh Sunday offers and check Oregon State and LSU quarterback reports before using affected legs.
+
 Start Sunday's refresh from [Saturday's corrected ticket-level window board](TRIP_C_20261219_WINDOW_BOARD_REVIEW.md). Apply changed offers, participation and later-bowl evidence before ranking. The earlier Saturday outright-win list is an ML input only.
 
 Deliver both phone-readable cards together in one PDF and in chat at the existing 09:00 CT review. Settle football decisions by 13:00 CT or earlier applicable cutoff. The 14:00 review reports material changes for the afternoon trip. Use the existing independent fallback if Monitor fails.
