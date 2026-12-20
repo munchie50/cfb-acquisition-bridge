@@ -1,0 +1,30 @@
+{
+  "run": "CFB_EVENING_AVAILABILITY_20261219_1930CT_MANUAL_CONTINUATION",
+  "parent": "CFB_EVENING_AVAILABILITY_20261219_1930CT",
+  "scheduled_id": "4c2c95c7-50f4-8320-aac2-339b7bf15642",
+  "scheduler": {
+    "id": "4c2c95c7-50f4-8320-aac2-339b7bf15642",
+    "recorded_status": "completed",
+    "scheduled_for": "2026-12-20T01:30:00Z",
+    "started_at": "2026-12-20T01:34:19.266332Z",
+    "completed_at": "2026-12-20T01:34:49.859731Z",
+    "chat_ref": {
+      "type": "chatgpt",
+      "id": "6aebdbec-d088-83ea-b11a-57952ef0d515"
+    }
+  },
+  "head": "25445fee371a419d1b8b9d67ae55969b7f72ca42",
+  "as_of": "2026-12-20T03:27:53.630Z",
+  "original": "RUN_INCOMPLETE",
+  "inputs": {
+    "handoff": {
+      "blob": "1a30d249f4879766f1b0a50e40cef2f974dbb03e",
+      "path": "evidence/operational/CFB_EVENING_AVAILABILITY_20261219_1930CT_REVIEWED_AVAILABILITY_HANDOFF.json"
+    },
+    "review": {
+      "blob": "464ba5b4c5accca72807bbc1b952c1f5bf9d51f2",
+      "path": "evidence/operational/CFB_EVENING_AVAILABILITY_20261219_1930CT_WORKER_SOURCE.json"
+    }
+  },
+  "scope": "Manual Evening personnel and price reconciliation. Scheduled identity recovered from slot history after original startup lookup failed."
+}
