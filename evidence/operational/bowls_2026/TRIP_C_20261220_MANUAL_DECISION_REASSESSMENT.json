@@ -1,0 +1,293 @@
+{
+  "scope": "Trip C manual decision reassessment, independent analyst lane; not official publication",
+  "bindings": [
+    {
+      "path": "evidence/operational/bowls_2026/TRIP_C_20261220_0905CT_WINDOWS.json",
+      "blob": "28882a15f5389f2be9a1d34def23478414b8de89"
+    },
+    {
+      "path": "evidence/operational/bowls_2026/TRIP_C_20261220_0922CT_MANUAL_MARKET_DELTA.json",
+      "blob": "c84ff5ac72437822b6319f920892b3beb64296a1"
+    },
+    {
+      "path": "evidence/operational/bowls_2026/TRIP_C_20261220_MANUAL_AVAILABILITY_REVIEW.json",
+      "blob": "2ae390348f486062727374020122c4fd4231b1a9"
+    },
+    {
+      "path": "evidence/operational/bowls_2026/TRIP_C_20261220_MANUAL_AVAILABILITY_REVIEW_R2.json",
+      "blob": "266741e7536341654f44169339fbc498e85350f0"
+    }
+  ],
+  "rows": [
+    {
+      "game_id": "401874413",
+      "pick": "UTSA/AF",
+      "market": "under",
+      "prior": "BET",
+      "quote": "u54.5 -108",
+      "limit": 54.5,
+      "availability": {
+        "id": "401874413",
+        "finding": "Air Force Thiessen reported calling bowl plays despite departure; Szarka out; multiple depth chart absences; UTSA interim Loepp and OL portal reports",
+        "status": "UNRESOLVED",
+        "impact": "Correct prior play-calling uncertainty; pace and short-field risks remain"
+      },
+      "disposition": "RECHECK_REQUIRED",
+      "cleared": false,
+      "reason": "No current verified offer and personnel clearance; do not promote independent analyst position"
+    },
+    {
+      "game_id": "401874415",
+      "pick": "WYO",
+      "market": "ml",
+      "prior": "BET",
+      "quote": "-128",
+      "limit": null,
+      "availability": {
+        "game_id": "401874415",
+        "status": "QUESTIONABLE",
+        "evidence": "Hughes practiced Dec 6, return expected but no current clearance; Bogar out.",
+        "effect": "Retain material limitation veto."
+      },
+      "disposition": "RECHECK_REQUIRED",
+      "cleared": false,
+      "reason": "No current verified offer and personnel clearance; do not promote independent analyst position"
+    },
+    {
+      "game_id": "401874429",
+      "pick": "NEB",
+      "market": "spread",
+      "prior": "BET IF early F terms",
+      "quote": "+3 -115",
+      "limit": 3,
+      "availability": {
+        "game_id": "401874429",
+        "status": "REPORTED_OUT",
+        "evidence": "Nebraska Marshall and Whittington season-ending injuries; Glenn Thomas bowl play caller per tracker.",
+        "effect": "Include defensive attrition in early review."
+      },
+      "disposition": "RECHECK_REQUIRED",
+      "cleared": false,
+      "reason": "No current verified offer and personnel clearance; do not promote independent analyst position"
+    },
+    {
+      "game_id": "401874416",
+      "pick": "UNLV",
+      "market": "ml",
+      "prior": "BET IF",
+      "quote": "-126",
+      "limit": null,
+      "availability": {
+        "game_id": "401874416",
+        "status": "UNRESOLVED",
+        "evidence": "Rudolph confirmed out; Arnold and Jai'Den Thomas expected by analyst, not confirmed; SDSU bowl notes report four offensive absences.",
+        "effect": "Existing personnel condition not satisfied."
+      },
+      "disposition": "RECHECK_REQUIRED",
+      "cleared": false,
+      "reason": "No current verified offer and personnel clearance; do not promote independent analyst position"
+    },
+    {
+      "game_id": "401874416",
+      "pick": "UNLV",
+      "market": "spread",
+      "prior": "alternative IF",
+      "quote": "-2.5 -108",
+      "limit": -2.5,
+      "availability": {
+        "game_id": "401874416",
+        "status": "UNRESOLVED",
+        "evidence": "Rudolph confirmed out; Arnold and Jai'Den Thomas expected by analyst, not confirmed; SDSU bowl notes report four offensive absences.",
+        "effect": "Existing personnel condition not satisfied."
+      },
+      "disposition": "RECHECK_REQUIRED",
+      "cleared": false,
+      "reason": "No current verified offer and personnel clearance; do not promote independent analyst position"
+    },
+    {
+      "game_id": "401874408",
+      "pick": "WMICH",
+      "market": "spread",
+      "prior": "PASS",
+      "quote": "+13.5 -105",
+      "limit": 14,
+      "availability": {
+        "id": "401874408",
+        "finding": "WMU interim Bell, multiple defensive portal reports; Texas State interim DC, OL and WR portal reports; Jackson expected not confirmed",
+        "status": "UNRESOLVED",
+        "impact": "Retain existing points and personnel restrictions"
+      },
+      "disposition": "RETAIN_PASS",
+      "cleared": false,
+      "reason": "Existing pass not superseded by qualified evidence"
+    },
+    {
+      "game_id": "401874413",
+      "pick": "TXSA",
+      "market": "spread",
+      "prior": "PASS",
+      "quote": "+10 -112",
+      "limit": 10,
+      "availability": {
+        "id": "401874413",
+        "finding": "Air Force Thiessen reported calling bowl plays despite departure; Szarka out; multiple depth chart absences; UTSA interim Loepp and OL portal reports",
+        "status": "UNRESOLVED",
+        "impact": "Correct prior play-calling uncertainty; pace and short-field risks remain"
+      },
+      "disposition": "RETAIN_PASS",
+      "cleared": false,
+      "reason": "Existing pass not superseded by qualified evidence"
+    },
+    {
+      "game_id": "401874411",
+      "pick": "ARIZST",
+      "market": "spread",
+      "prior": "PASS",
+      "quote": "+9 -108",
+      "limit": 8.5,
+      "availability": {
+        "game_id": "401874411",
+        "status": "REPORTED_OUT",
+        "evidence": "Washington RB Carr and Cooley reported out per coach Dec 14; additional backfield losses.",
+        "effect": "Reassess offensive depth; no automatic clearance."
+      },
+      "disposition": "RETAIN_PASS",
+      "cleared": false,
+      "reason": "Existing pass not superseded by qualified evidence"
+    },
+    {
+      "game_id": "401874432",
+      "pick": "WISC",
+      "market": "spread",
+      "prior": "PASS",
+      "quote": "+3.5 -130",
+      "limit": 4,
+      "availability": null,
+      "disposition": "RETAIN_PASS",
+      "cleared": false,
+      "reason": "Existing pass not superseded by qualified evidence"
+    },
+    {
+      "game_id": "401915245",
+      "pick": "OREGST",
+      "market": "ml",
+      "prior": "PASS",
+      "quote": "-118",
+      "limit": null,
+      "availability": {
+        "game_id": "401915245",
+        "status": "CONFLICT",
+        "evidence": "Dec 15 two-QB plan predates newer Atkinson portal report; Anderson clearance absent.",
+        "effect": "Retain existing veto."
+      },
+      "disposition": "RETAIN_PASS",
+      "cleared": false,
+      "reason": "Existing pass not superseded by qualified evidence"
+    },
+    {
+      "game_id": "401915245",
+      "pick": "OREGST",
+      "market": "spread",
+      "prior": "PASS",
+      "quote": "-1.5 -106",
+      "limit": -2.5,
+      "availability": {
+        "game_id": "401915245",
+        "status": "CONFLICT",
+        "evidence": "Dec 15 two-QB plan predates newer Atkinson portal report; Anderson clearance absent.",
+        "effect": "Retain existing veto."
+      },
+      "disposition": "RETAIN_PASS",
+      "cleared": false,
+      "reason": "Existing pass not superseded by qualified evidence"
+    }
+  ],
+  "parlays": [
+    {
+      "id": "C2",
+      "legs": [
+        1,
+        2
+      ],
+      "disposition": "NOT_CLEARED",
+      "reason": "No verified single-book quote and all legs not cleared"
+    },
+    {
+      "id": "C3",
+      "legs": [
+        1,
+        2,
+        4
+      ],
+      "disposition": "NOT_CLEARED",
+      "reason": "No verified single-book quote and all legs not cleared"
+    },
+    {
+      "id": "C4",
+      "legs": [
+        6,
+        7,
+        2,
+        5
+      ],
+      "disposition": "NOT_CLEARED",
+      "reason": "No verified single-book quote and all legs not cleared"
+    },
+    {
+      "id": "C5",
+      "legs": [
+        6,
+        8,
+        1,
+        2,
+        5
+      ],
+      "disposition": "NOT_CLEARED",
+      "reason": "No verified single-book quote and all legs not cleared"
+    },
+    {
+      "id": "X2",
+      "legs": [
+        2,
+        3
+      ],
+      "disposition": "NOT_CLEARED",
+      "reason": "No verified single-book quote and all legs not cleared"
+    },
+    {
+      "id": "X3",
+      "legs": [
+        1,
+        3,
+        4
+      ],
+      "disposition": "NOT_CLEARED",
+      "reason": "No verified single-book quote and all legs not cleared"
+    },
+    {
+      "id": "X4",
+      "legs": [
+        6,
+        5,
+        3,
+        9
+      ],
+      "disposition": "NOT_CLEARED",
+      "reason": "No verified single-book quote and all legs not cleared"
+    },
+    {
+      "id": "X5",
+      "legs": [
+        6,
+        8,
+        1,
+        3,
+        9
+      ],
+      "disposition": "NOT_CLEARED",
+      "reason": "No verified single-book quote and all legs not cleared"
+    }
+  ],
+  "remaining": "Fresh offers, direct personnel evidence, canonical publication",
+  "status": "REASSESSED_NOT_CLEARED"
+}
