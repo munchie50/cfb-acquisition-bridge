@@ -66607,3 +66607,580 @@ All remaining 60 governed games retain their recorded reconciliation deadlines a
   ]
 }
 ```
+
+```cfb-week16-source-v1
+{
+  "path": "evidence/operational/CFB_MARKET_MONITOR_20261220T163326Z_MANUAL_CBS_CAPTURE.md",
+  "blob": "2fcf516558304d00f85a02b85a6aac6e65a79d81",
+  "recovered_by": "2026-12-20T16:40:26.924797+00:00"
+}
+```
+
+```cfb-week16-decision-v1
+{
+  "schema": "CFB_WEEKLY_CONDITIONAL_DECISION_V3",
+  "cycle_id": "CFB_MARKET_MONITOR_20261220T164057Z",
+  "as_of_utc": "2026-12-20T16:40:57.401608+00:00",
+  "rows": [
+    {
+      "game_id": "401874403",
+      "state": "PASS",
+      "reason": "Late manual review, original window missed. Tulsa QB transition and line uncertainty.",
+      "reconciliation_utc": null,
+      "planning_cutoff_utc": null,
+      "cutoff_authority": "UNVERIFIED",
+      "acceptable_number": null,
+      "execution_window": null,
+      "state_recorded_at_utc": "2026-12-14T23:55:19.592827+00:00",
+      "state_evidence": "CFB_MARKET_MONITOR_20261214T235519Z",
+      "review_ref": null
+    },
+    {
+      "game_id": "401874404",
+      "state": "PASS",
+      "reason": "Late manual review, original window missed. Expired Buffalo limit. Center out and RB uncertain.",
+      "reconciliation_utc": null,
+      "planning_cutoff_utc": null,
+      "cutoff_authority": "UNVERIFIED",
+      "acceptable_number": null,
+      "execution_window": null,
+      "state_recorded_at_utc": "2026-12-14T23:55:19.592827+00:00",
+      "state_evidence": "CFB_MARKET_MONITOR_20261214T235519Z",
+      "review_ref": null
+    },
+    {
+      "game_id": "401932016",
+      "state": "PASS",
+      "reason": "Late manual review, original window missed. Line losses and coordinator turnover. Watch threshold missed.",
+      "reconciliation_utc": null,
+      "planning_cutoff_utc": null,
+      "cutoff_authority": "UNVERIFIED",
+      "acceptable_number": null,
+      "execution_window": null,
+      "state_recorded_at_utc": "2026-12-14T23:55:19.592827+00:00",
+      "state_evidence": "CFB_MARKET_MONITOR_20261214T235519Z",
+      "review_ref": null
+    },
+    {
+      "game_id": "401874405",
+      "state": "PASS",
+      "reason": "FAU +2.5 misses a field goal. Reassess interim play calling and UConn blocking before using +3.5 or the under.",
+      "reconciliation_utc": null,
+      "planning_cutoff_utc": null,
+      "cutoff_authority": "UNVERIFIED",
+      "acceptable_number": null,
+      "execution_window": null,
+      "state_recorded_at_utc": "2026-12-14T23:55:19.592827+00:00",
+      "state_evidence": "CFB_MARKET_MONITOR_20261214T235519Z",
+      "review_ref": null
+    },
+    {
+      "game_id": "401874406",
+      "state": "PASS",
+      "reason": "Cincinnati +14 gives a push at two touchdowns. Verify OL and interim staff before considering +14.5. Alabama also changed offensive coordinator.",
+      "reconciliation_utc": null,
+      "planning_cutoff_utc": null,
+      "cutoff_authority": "UNVERIFIED",
+      "acceptable_number": null,
+      "execution_window": null,
+      "state_recorded_at_utc": "2026-12-14T23:55:19.592827+00:00",
+      "state_evidence": "CFB_MARKET_MONITOR_20261214T235519Z",
+      "review_ref": null
+    },
+    {
+      "game_id": "401874295",
+      "state": "PASS",
+      "reason": "Over 44.5 has 4.85 points of room. One fewer touchdown erases it. Check Provo conditions and backfield availability.",
+      "reconciliation_utc": null,
+      "planning_cutoff_utc": null,
+      "cutoff_authority": "UNVERIFIED",
+      "acceptable_number": null,
+      "execution_window": null,
+      "state_recorded_at_utc": "2026-12-14T23:55:19.592827+00:00",
+      "state_evidence": "CFB_MARKET_MONITOR_20261214T235519Z",
+      "review_ref": null
+    },
+    {
+      "game_id": "401874296",
+      "state": "PASS",
+      "reason": "Over 36.5 has 7.96 points of room. A ten-point pace correction reverses it. Recheck weather and possessions.",
+      "reconciliation_utc": null,
+      "planning_cutoff_utc": null,
+      "cutoff_authority": "UNVERIFIED",
+      "acceptable_number": null,
+      "execution_window": null,
+      "state_recorded_at_utc": "2026-12-14T23:55:19.592827+00:00",
+      "state_evidence": "CFB_MARKET_MONITOR_20261214T235519Z",
+      "review_ref": null
+    },
+    {
+      "game_id": "401874297",
+      "state": "PASS",
+      "reason": "Boise +19 has 14.30 raw points of room. Schedule strength, pass protection and quarterback availability need validation. A two-touchdown adjustment leaves just 0.30.",
+      "reconciliation_utc": null,
+      "planning_cutoff_utc": null,
+      "cutoff_authority": "UNVERIFIED",
+      "acceptable_number": null,
+      "execution_window": null,
+      "state_recorded_at_utc": "2026-12-14T23:55:19.592827+00:00",
+      "state_evidence": "CFB_MARKET_MONITOR_20261214T235519Z",
+      "review_ref": null
+    },
+    {
+      "game_id": "401874298",
+      "state": "PASS",
+      "reason": "Miami \u22127 offers push protection at a touchdown. Confirm lineup and explosive-play matchups. One extra touchdown defeats the under lean.",
+      "reconciliation_utc": null,
+      "planning_cutoff_utc": null,
+      "cutoff_authority": "UNVERIFIED",
+      "acceptable_number": null,
+      "execution_window": null,
+      "state_recorded_at_utc": "2026-12-14T23:55:19.592827+00:00",
+      "state_evidence": "CFB_MARKET_MONITOR_20261214T235519Z",
+      "review_ref": null
+    },
+    {
+      "game_id": "401874407",
+      "state": "PASS",
+      "reason": "Gagliano reported out. App State line losses temper the favorite. The replacement QB makes +7 and the over too dependent on the old offense.",
+      "reconciliation_utc": null,
+      "planning_cutoff_utc": null,
+      "cutoff_authority": "UNVERIFIED",
+      "acceptable_number": null,
+      "execution_window": null,
+      "state_recorded_at_utc": "2026-12-20T16:40:57.401608+00:00",
+      "state_evidence": "CFB_MARKET_MONITOR_20261220T164057Z",
+      "review_ref": null
+    },
+    {
+      "game_id": "401874408",
+      "state": "PASS",
+      "reason": "Interim staff and secondary losses raise blowout risk. Require WMU +14 at -110 or better for push protection. Texas State staff turnover also limits favorite confidence.",
+      "reconciliation_utc": null,
+      "planning_cutoff_utc": null,
+      "cutoff_authority": "UNVERIFIED",
+      "acceptable_number": null,
+      "execution_window": null,
+      "state_recorded_at_utc": "2026-12-20T16:40:57.401608+00:00",
+      "state_evidence": "CFB_MARKET_MONITOR_20261220T164057Z",
+      "review_ref": null
+    },
+    {
+      "game_id": "401874409",
+      "state": "PASS",
+      "reason": "Miami QB and center uncertainty erode the home cushion. Heat adds fatigue variance. No side or total with a stable advantage.",
+      "reconciliation_utc": null,
+      "planning_cutoff_utc": null,
+      "cutoff_authority": "UNVERIFIED",
+      "acceptable_number": null,
+      "execution_window": null,
+      "state_recorded_at_utc": "2026-12-20T16:40:57.401608+00:00",
+      "state_evidence": "CFB_MARKET_MONITOR_20261220T164057Z",
+      "review_ref": null
+    },
+    {
+      "game_id": "401874410",
+      "state": "PASS",
+      "reason": "Richter absence and coordinator change weaken Toledo. Georgia Southern price needs over 80% versus 57.6% S0. No reliable adjustment supports paying it.",
+      "reconciliation_utc": null,
+      "planning_cutoff_utc": null,
+      "cutoff_authority": "UNVERIFIED",
+      "acceptable_number": null,
+      "execution_window": null,
+      "state_recorded_at_utc": "2026-12-20T16:40:57.401608+00:00",
+      "state_evidence": "CFB_MARKET_MONITOR_20261220T164057Z",
+      "review_ref": null
+    },
+    {
+      "game_id": "401874411",
+      "state": "CONDITIONAL",
+      "reason": "S0 Washington by 5.03. Backfield attrition and forecast thunderstorms support taking more than eight with Arizona State.",
+      "reconciliation_utc": "2026-12-20T19:00:00Z",
+      "planning_cutoff_utc": "2026-12-20T21:00:00Z",
+      "cutoff_authority": "REVIEW_EVIDENCED",
+      "acceptable_number": {
+        "market": "SPREAD",
+        "selection": "away",
+        "line": 8.5,
+        "minimum_price": -110,
+        "direction": "AT_LEAST"
+      },
+      "execution_window": {
+        "start_utc": "2026-12-20T16:38:00.958Z",
+        "end_utc": "2026-12-20T21:00:00Z"
+      },
+      "review_ref": {
+        "path": "evidence/operational/recommendation_reviews/CFB_MARKET_MONITOR_20261220T163326Z_MANUAL_401874411.json",
+        "blob": "ebde80ac214d942cb47209e63279e5c110e56fad",
+        "commit": "6198f649d222d8fe47e7a17364643352f9fb930f"
+      },
+      "state_recorded_at_utc": "2026-12-20T16:40:57.401608+00:00",
+      "state_evidence": "CFB_MARKET_MONITOR_20261220T164057Z"
+    },
+    {
+      "game_id": "401874412",
+      "state": "PASS",
+      "reason": "Creel reported out. Moran changes both upset and scoring outlook. No reliable replacement split supports the dog or total.",
+      "reconciliation_utc": null,
+      "planning_cutoff_utc": null,
+      "cutoff_authority": "UNVERIFIED",
+      "acceptable_number": null,
+      "execution_window": null,
+      "state_recorded_at_utc": "2026-12-20T16:40:57.401608+00:00",
+      "state_evidence": "CFB_MARKET_MONITOR_20261220T164057Z",
+      "review_ref": null
+    },
+    {
+      "game_id": "401874413",
+      "state": "CONDITIONAL",
+      "reason": "S0 total 49.19 against 54.5. Option possessions and protection concerns favor the under with play-calling continuity.",
+      "reconciliation_utc": "2026-12-20T19:00:00Z",
+      "planning_cutoff_utc": "2026-12-20T21:00:00Z",
+      "cutoff_authority": "REVIEW_EVIDENCED",
+      "acceptable_number": {
+        "market": "TOTAL",
+        "selection": "under",
+        "line": 54.5,
+        "minimum_price": -110,
+        "direction": "AT_LEAST"
+      },
+      "execution_window": {
+        "start_utc": "2026-12-20T16:37:58.391Z",
+        "end_utc": "2026-12-20T21:00:00Z"
+      },
+      "review_ref": {
+        "path": "evidence/operational/recommendation_reviews/CFB_MARKET_MONITOR_20261220T163326Z_MANUAL_401874413.json",
+        "blob": "a3325196ba01be178185af144d00f51e3d55e29b",
+        "commit": "18a0b88d7f1570541014d8b4feea6717c8d053df"
+      },
+      "state_recorded_at_utc": "2026-12-20T16:40:57.401608+00:00",
+      "state_evidence": "CFB_MARKET_MONITOR_20261220T164057Z"
+    },
+    {
+      "game_id": "401915245",
+      "state": "PASS",
+      "reason": "Atkinson portal news weakens the older two-QB plan. Murphy role and Anderson availability unresolved. Do not extrapolate the full S0 margin.",
+      "reconciliation_utc": null,
+      "planning_cutoff_utc": null,
+      "cutoff_authority": "UNVERIFIED",
+      "acceptable_number": null,
+      "execution_window": null,
+      "state_recorded_at_utc": "2026-12-20T16:40:57.401608+00:00",
+      "state_evidence": "CFB_MARKET_MONITOR_20261220T164057Z",
+      "review_ref": null
+    },
+    {
+      "game_id": "401874414",
+      "state": "PASS",
+      "reason": "New Mexico center injuries and staff turnover cloud pace. Liberty backfield uncertainty reduces confidence in either rushing attack. No total despite model lean.",
+      "reconciliation_utc": null,
+      "planning_cutoff_utc": null,
+      "cutoff_authority": "UNVERIFIED",
+      "acceptable_number": null,
+      "execution_window": null,
+      "state_recorded_at_utc": "2026-12-20T16:40:57.401608+00:00",
+      "state_evidence": "CFB_MARKET_MONITOR_20261220T164057Z",
+      "review_ref": null
+    },
+    {
+      "game_id": "401874415",
+      "state": "CONDITIONAL",
+      "reason": "Wyoming S0 60.74% against 56.52% break-even at -130. Hughes practiced and plans to return. Prefer ML for narrow wins.",
+      "reconciliation_utc": "2026-12-20T19:00:00Z",
+      "planning_cutoff_utc": "2026-12-20T21:00:00Z",
+      "cutoff_authority": "REVIEW_EVIDENCED",
+      "acceptable_number": {
+        "market": "MONEYLINE",
+        "selection": "away",
+        "line": null,
+        "minimum_price": -130,
+        "direction": "PRICE_ONLY"
+      },
+      "execution_window": {
+        "start_utc": "2026-12-20T16:37:59.704Z",
+        "end_utc": "2026-12-20T21:00:00Z"
+      },
+      "review_ref": {
+        "path": "evidence/operational/recommendation_reviews/CFB_MARKET_MONITOR_20261220T163326Z_MANUAL_401874415.json",
+        "blob": "b8a80816d9d6b3b45ed45d16524952aea9cc7056",
+        "commit": "6a90a7b76066359fd73852d30b96485559b0bd16"
+      },
+      "state_recorded_at_utc": "2026-12-20T16:40:57.401608+00:00",
+      "state_evidence": "CFB_MARKET_MONITOR_20261220T164057Z"
+    },
+    {
+      "game_id": "401874416",
+      "state": "INCONCLUSIVE",
+      "reason": "Confirm Arnold and Thomas by 1 PM CT or pass. Neither verified in current team preview.",
+      "reconciliation_utc": "2026-12-20T19:00:00Z",
+      "planning_cutoff_utc": null,
+      "cutoff_authority": "UNVERIFIED",
+      "acceptable_number": null,
+      "execution_window": null,
+      "state_recorded_at_utc": "2026-12-20T16:40:57.401608+00:00",
+      "state_evidence": "CFB_MARKET_MONITOR_20261220T164057Z",
+      "review_ref": null
+    },
+    {
+      "game_id": "401874417",
+      "state": "INCONCLUSIVE",
+      "reason": "Full v5.3 opportunity screening pending",
+      "reconciliation_utc": "2026-12-24T19:00:00Z",
+      "planning_cutoff_utc": null,
+      "cutoff_authority": "UNVERIFIED",
+      "acceptable_number": null,
+      "execution_window": null,
+      "state_recorded_at_utc": "2026-12-14T23:55:19.592827+00:00",
+      "state_evidence": "CFB_MARKET_MONITOR_20261214T235519Z",
+      "review_ref": null
+    },
+    {
+      "game_id": "401874418",
+      "state": "INCONCLUSIVE",
+      "reason": "Full v5.3 opportunity screening pending",
+      "reconciliation_utc": "2026-12-24T19:00:00Z",
+      "planning_cutoff_utc": null,
+      "cutoff_authority": "UNVERIFIED",
+      "acceptable_number": null,
+      "execution_window": null,
+      "state_recorded_at_utc": "2026-12-14T23:55:19.592827+00:00",
+      "state_evidence": "CFB_MARKET_MONITOR_20261214T235519Z",
+      "review_ref": null
+    },
+    {
+      "game_id": "401874419",
+      "state": "INCONCLUSIVE",
+      "reason": "Full v5.3 opportunity screening pending",
+      "reconciliation_utc": "2026-12-24T19:00:00Z",
+      "planning_cutoff_utc": null,
+      "cutoff_authority": "UNVERIFIED",
+      "acceptable_number": null,
+      "execution_window": null,
+      "state_recorded_at_utc": "2026-12-14T23:55:19.592827+00:00",
+      "state_evidence": "CFB_MARKET_MONITOR_20261214T235519Z",
+      "review_ref": null
+    },
+    {
+      "game_id": "401874420",
+      "state": "INCONCLUSIVE",
+      "reason": "Full v5.3 opportunity screening pending",
+      "reconciliation_utc": "2026-12-24T19:00:00Z",
+      "planning_cutoff_utc": null,
+      "cutoff_authority": "UNVERIFIED",
+      "acceptable_number": null,
+      "execution_window": null,
+      "state_recorded_at_utc": "2026-12-14T23:55:19.592827+00:00",
+      "state_evidence": "CFB_MARKET_MONITOR_20261214T235519Z",
+      "review_ref": null
+    },
+    {
+      "game_id": "401874422",
+      "state": "INCONCLUSIVE",
+      "reason": "Full v5.3 opportunity screening pending",
+      "reconciliation_utc": "2026-12-24T19:00:00Z",
+      "planning_cutoff_utc": null,
+      "cutoff_authority": "UNVERIFIED",
+      "acceptable_number": null,
+      "execution_window": null,
+      "state_recorded_at_utc": "2026-12-14T23:55:19.592827+00:00",
+      "state_evidence": "CFB_MARKET_MONITOR_20261214T235519Z",
+      "review_ref": null
+    },
+    {
+      "game_id": "401874423",
+      "state": "INCONCLUSIVE",
+      "reason": "Full v5.3 opportunity screening pending",
+      "reconciliation_utc": "2026-12-28T13:00:00Z",
+      "planning_cutoff_utc": null,
+      "cutoff_authority": "UNVERIFIED",
+      "acceptable_number": null,
+      "execution_window": null,
+      "state_recorded_at_utc": "2026-12-14T23:55:19.592827+00:00",
+      "state_evidence": "CFB_MARKET_MONITOR_20261214T235519Z",
+      "review_ref": null
+    },
+    {
+      "game_id": "401915453",
+      "state": "INCONCLUSIVE",
+      "reason": "Full v5.3 opportunity screening pending",
+      "reconciliation_utc": "2026-12-28T13:00:00Z",
+      "planning_cutoff_utc": null,
+      "cutoff_authority": "UNVERIFIED",
+      "acceptable_number": null,
+      "execution_window": null,
+      "state_recorded_at_utc": "2026-12-14T23:55:19.592827+00:00",
+      "state_evidence": "CFB_MARKET_MONITOR_20261214T235519Z",
+      "review_ref": null
+    },
+    {
+      "game_id": "401874424",
+      "state": "INCONCLUSIVE",
+      "reason": "Full v5.3 opportunity screening pending",
+      "reconciliation_utc": "2026-12-28T13:00:00Z",
+      "planning_cutoff_utc": null,
+      "cutoff_authority": "UNVERIFIED",
+      "acceptable_number": null,
+      "execution_window": null,
+      "state_recorded_at_utc": "2026-12-14T23:55:19.592827+00:00",
+      "state_evidence": "CFB_MARKET_MONITOR_20261214T235519Z",
+      "review_ref": null
+    },
+    {
+      "game_id": "401874425",
+      "state": "INCONCLUSIVE",
+      "reason": "Full v5.3 opportunity screening pending",
+      "reconciliation_utc": "2026-12-28T13:00:00Z",
+      "planning_cutoff_utc": null,
+      "cutoff_authority": "UNVERIFIED",
+      "acceptable_number": null,
+      "execution_window": null,
+      "state_recorded_at_utc": "2026-12-14T23:55:19.592827+00:00",
+      "state_evidence": "CFB_MARKET_MONITOR_20261214T235519Z",
+      "review_ref": null
+    },
+    {
+      "game_id": "401874426",
+      "state": "INCONCLUSIVE",
+      "reason": "Full v5.3 opportunity screening pending",
+      "reconciliation_utc": "2026-12-28T13:00:00Z",
+      "planning_cutoff_utc": null,
+      "cutoff_authority": "UNVERIFIED",
+      "acceptable_number": null,
+      "execution_window": null,
+      "state_recorded_at_utc": "2026-12-14T23:55:19.592827+00:00",
+      "state_evidence": "CFB_MARKET_MONITOR_20261214T235519Z",
+      "review_ref": null
+    },
+    {
+      "game_id": "401874427",
+      "state": "INCONCLUSIVE",
+      "reason": "Full v5.3 opportunity screening pending",
+      "reconciliation_utc": "2026-12-28T13:00:00Z",
+      "planning_cutoff_utc": null,
+      "cutoff_authority": "UNVERIFIED",
+      "acceptable_number": null,
+      "execution_window": null,
+      "state_recorded_at_utc": "2026-12-14T23:55:19.592827+00:00",
+      "state_evidence": "CFB_MARKET_MONITOR_20261214T235519Z",
+      "review_ref": null
+    },
+    {
+      "game_id": "401874428",
+      "state": "INCONCLUSIVE",
+      "reason": "Full v5.3 opportunity screening pending",
+      "reconciliation_utc": "2026-12-28T13:00:00Z",
+      "planning_cutoff_utc": null,
+      "cutoff_authority": "UNVERIFIED",
+      "acceptable_number": null,
+      "execution_window": null,
+      "state_recorded_at_utc": "2026-12-14T23:55:19.592827+00:00",
+      "state_evidence": "CFB_MARKET_MONITOR_20261214T235519Z",
+      "review_ref": null
+    },
+    {
+      "game_id": "401874429",
+      "state": "INCONCLUSIVE",
+      "reason": "Full v5.3 opportunity screening pending",
+      "reconciliation_utc": "2026-12-30T19:00:00Z",
+      "planning_cutoff_utc": null,
+      "cutoff_authority": "UNVERIFIED",
+      "acceptable_number": null,
+      "execution_window": null,
+      "state_recorded_at_utc": "2026-12-14T23:55:19.592827+00:00",
+      "state_evidence": "CFB_MARKET_MONITOR_20261214T235519Z",
+      "review_ref": null
+    },
+    {
+      "game_id": "401874396",
+      "state": "INCONCLUSIVE",
+      "reason": "Full v5.3 opportunity screening pending",
+      "reconciliation_utc": "2026-12-30T19:00:00Z",
+      "planning_cutoff_utc": null,
+      "cutoff_authority": "UNVERIFIED",
+      "acceptable_number": null,
+      "execution_window": null,
+      "state_recorded_at_utc": "2026-12-14T23:55:19.592827+00:00",
+      "state_evidence": "CFB_MARKET_MONITOR_20261214T235519Z",
+      "review_ref": null
+    },
+    {
+      "game_id": "401874430",
+      "state": "INCONCLUSIVE",
+      "reason": "Full v5.3 opportunity screening pending",
+      "reconciliation_utc": "2026-12-30T19:00:00Z",
+      "planning_cutoff_utc": null,
+      "cutoff_authority": "UNVERIFIED",
+      "acceptable_number": null,
+      "execution_window": null,
+      "state_recorded_at_utc": "2026-12-14T23:55:19.592827+00:00",
+      "state_evidence": "CFB_MARKET_MONITOR_20261214T235519Z",
+      "review_ref": null
+    },
+    {
+      "game_id": "401874431",
+      "state": "INCONCLUSIVE",
+      "reason": "Full v5.3 opportunity screening pending",
+      "reconciliation_utc": "2026-12-30T19:00:00Z",
+      "planning_cutoff_utc": null,
+      "cutoff_authority": "UNVERIFIED",
+      "acceptable_number": null,
+      "execution_window": null,
+      "state_recorded_at_utc": "2026-12-14T23:55:19.592827+00:00",
+      "state_evidence": "CFB_MARKET_MONITOR_20261214T235519Z",
+      "review_ref": null
+    },
+    {
+      "game_id": "401874432",
+      "state": "INCONCLUSIVE",
+      "reason": "Full v5.3 opportunity screening pending",
+      "reconciliation_utc": "2026-12-30T19:00:00Z",
+      "planning_cutoff_utc": null,
+      "cutoff_authority": "UNVERIFIED",
+      "acceptable_number": null,
+      "execution_window": null,
+      "state_recorded_at_utc": "2026-12-14T23:55:19.592827+00:00",
+      "state_evidence": "CFB_MARKET_MONITOR_20261214T235519Z",
+      "review_ref": null
+    },
+    {
+      "game_id": "401874433",
+      "state": "INCONCLUSIVE",
+      "reason": "Full v5.3 opportunity screening pending",
+      "reconciliation_utc": "2026-12-30T19:00:00Z",
+      "planning_cutoff_utc": null,
+      "cutoff_authority": "UNVERIFIED",
+      "acceptable_number": null,
+      "execution_window": null,
+      "state_recorded_at_utc": "2026-12-14T23:55:19.592827+00:00",
+      "state_evidence": "CFB_MARKET_MONITOR_20261214T235519Z",
+      "review_ref": null
+    },
+    {
+      "game_id": "401923399",
+      "state": "INCONCLUSIVE",
+      "reason": "Full v5.3 opportunity screening pending",
+      "reconciliation_utc": "2026-12-30T19:00:00Z",
+      "planning_cutoff_utc": null,
+      "cutoff_authority": "UNVERIFIED",
+      "acceptable_number": null,
+      "execution_window": null,
+      "state_recorded_at_utc": "2026-12-14T23:55:19.592827+00:00",
+      "state_evidence": "CFB_MARKET_MONITOR_20261214T235519Z",
+      "review_ref": null
+    },
+    {
+      "game_id": "401874395",
+      "state": "INCONCLUSIVE",
+      "reason": "Full v5.3 opportunity screening pending",
+      "reconciliation_utc": "2026-12-30T19:00:00Z",
+      "planning_cutoff_utc": null,
+      "cutoff_authority": "UNVERIFIED",
+      "acceptable_number": null,
+      "execution_window": null,
+      "state_recorded_at_utc": "2026-12-14T23:55:19.592827+00:00",
+      "state_evidence": "CFB_MARKET_MONITOR_20261214T235519Z",
+      "review_ref": null
+    }
+  ]
+}
+```
