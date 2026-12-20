@@ -1,0 +1,904 @@
+{
+  "run": "CFB_EVENING_AVAILABILITY_20261219_1930CT_MANUAL_CONTINUATION",
+  "role": "EVENING_AVAILABILITY",
+  "owner": "MARKET_MONITOR",
+  "as_of": "2026-12-20T03:29:45.412Z",
+  "next_monitor_ct": "2026-12-20T07:00:00-06:00",
+  "summary": "31 dated fixture reviews. Wyoming ML -125 and UTSA-Air Force under 54.5 -108 inside Saturday analyst windows. Oregon State -118, -1.5. Recheck Atkinson and late LSU QB news. Refresh before use.",
+  "startup": {
+    "path": "evidence/run_receipts/CFB_EVENING_AVAILABILITY_20261219_1930CT_MANUAL_CONTINUATION_RUN_STARTED.json",
+    "blob": "8d68aaec5eb05bac0baebcb6f5026100453da6fd",
+    "commit": {
+      "commit_sha": "b7c8ed8562220090dee1e63d12a09770eb7559e8"
+    }
+  },
+  "inputs": [
+    {
+      "blob": "7cf3995cc4d9aaf8a63ba4b964956bfd4a184024",
+      "path": "evidence/CFB_ENGINE_CURRENT_RECOVERY_INDEX_v1_350.md"
+    },
+    {
+      "path": "evidence/operational/CFB_EVENING_AVAILABILITY_20261219_1930CT_REVIEWED_AVAILABILITY_HANDOFF.json",
+      "blob": "1a30d249f4879766f1b0a50e40cef2f974dbb03e"
+    },
+    {
+      "path": "evidence/run_receipts/CFB_EVENING_AVAILABILITY_20261219_1930CT_RUN_CLOSURE.json",
+      "blob": "efc0618f18252092cbbc415d541526f650a855ac"
+    },
+    {
+      "path": "evidence/operational/CFB_EVENING_AVAILABILITY_20261217_1930CT_MANUAL_CONTINUATION_REVIEWED_AVAILABILITY_HANDOFF.json",
+      "blob": "d4c841b9874473e6f4d4e8368a3a76ab09892b3a"
+    },
+    {
+      "path": "evidence/operational/CFB_WEEK16_HOT_SHEET_2026-12-19_1459CT.md",
+      "blob": "aecfafc7ccde2b2f850d38ca85d92e72330c3039"
+    },
+    {
+      "path": "evidence/operational/CFB_EVENING_AVAILABILITY_20261219_1930CT_WORKER_SOURCE.json",
+      "blob": "464ba5b4c5accca72807bbc1b952c1f5bf9d51f2"
+    }
+  ],
+  "qualified_collection": {
+    "attempt": 1,
+    "capture": "e461795845d27d6dbb5f8322c365c255bc1377ae",
+    "head": "5cd91c5df47293b828c58219221b305d25c8d0ba",
+    "recovered_by": "2026-12-20T01:34:43.187228+00:00",
+    "run": 50565617900
+  },
+  "deadline_collisions": [],
+  "policy": "Dated secondary leads only. Portal flags alone cannot establish absence. Original scheduled closure incomplete. Manual downstream evidence for Sunday review.",
+  "market_comparison": {
+    "unique": 31,
+    "gaps_covered": 31,
+    "markets": 186,
+    "changes": 26,
+    "trip_c": 11,
+    "expired": 9
+  },
+  "source_diagnostics": "Scheduled source errors: 30 opponent matching, 5 empty documents, 1 without attributed evidence. Recovered by reading the dated full tracker by matchup.",
+  "personnel_source": {
+    "url": "https://www.actionnetwork.com/ncaaf/2026-college-football-bowl-news-tracker-opt-outs-transfer-portal-injuries-coaching-changes-updates",
+    "updated": "2026-12-19 10:32 EST",
+    "scope": "Action Network bowl sections. Section line numbers refer to retrieved text."
+  },
+  "weather_scope": "Refresh venue forecasts Sunday. No new weather clearance.",
+  "rows": [
+    {
+      "game_id": "401874407",
+      "teams": [
+        "App State",
+        "Middle Tennessee"
+      ],
+      "batch": "C",
+      "kickoff": "2026-12-21T16:00:00+00:00",
+      "checked": 6,
+      "changes": [],
+      "personnel": "Middle Tennessee QB Gagliano flagged for portal. Reassess replacement play.",
+      "tracker_section": "L150: ## Myrtle Beach Bowl: Appalachian State vs. Middle Tennessee",
+      "sources": [
+        "https://www.actionnetwork.com/ncaaf/2026-college-football-bowl-news-tracker-opt-outs-transfer-portal-injuries-coaching-changes-updates"
+      ],
+      "source_date": "2026-12-19",
+      "status": "manual_gap_review"
+    },
+    {
+      "game_id": "401874408",
+      "teams": [
+        "Western Michigan",
+        "Texas State"
+      ],
+      "batch": "C",
+      "kickoff": "2026-12-21T19:30:00+00:00",
+      "checked": 6,
+      "changes": [],
+      "personnel": "WMU interim Bell and multiple secondary departures weaken the underdog case.",
+      "tracker_section": "L183: ## Famous Idaho Potato Bowl: Western Michigan vs. Texas State",
+      "sources": [
+        "https://www.actionnetwork.com/ncaaf/2026-college-football-bowl-news-tracker-opt-outs-transfer-portal-injuries-coaching-changes-updates"
+      ],
+      "source_date": "2026-12-19",
+      "status": "manual_gap_review"
+    },
+    {
+      "game_id": "401874409",
+      "teams": [
+        "Delaware",
+        "Miami (OH)"
+      ],
+      "batch": "C",
+      "kickoff": "2026-12-22T18:30:00+00:00",
+      "checked": 6,
+      "changes": [
+        {
+          "side": "home_spread",
+          "old": [
+            3,
+            -115
+          ],
+          "now": [
+            3,
+            -118
+          ]
+        }
+      ],
+      "personnel": "Miami OH receiver Isom, center Manu, LB McCain and DT Andrews are portal risks. Check pass protection.",
+      "tracker_section": "L237: ## Puerto Rico Bowl: Delaware vs. Miami (OH)",
+      "sources": [
+        "https://www.actionnetwork.com/ncaaf/2026-college-football-bowl-news-tracker-opt-outs-transfer-portal-injuries-coaching-changes-updates"
+      ],
+      "source_date": "2026-12-19",
+      "status": "manual_gap_review"
+    },
+    {
+      "game_id": "401874410",
+      "teams": [
+        "Toledo",
+        "Georgia Southern"
+      ],
+      "batch": "C",
+      "kickoff": "2026-12-22T22:00:00+00:00",
+      "checked": 6,
+      "changes": [
+        {
+          "side": "away_ml",
+          "old": [
+            350
+          ],
+          "now": [
+            340
+          ]
+        }
+      ],
+      "personnel": "Toledo play-calling shifts to Ohradzansky. Richter exit leaves QB replacement uncertain.",
+      "tracker_section": "L265: ## Cure Bowl: Toledo vs. Georgia Southern",
+      "sources": [
+        "https://www.actionnetwork.com/ncaaf/2026-college-football-bowl-news-tracker-opt-outs-transfer-portal-injuries-coaching-changes-updates"
+      ],
+      "source_date": "2026-12-19",
+      "status": "manual_gap_review"
+    },
+    {
+      "game_id": "401874411",
+      "teams": [
+        "Arizona State",
+        "Washington"
+      ],
+      "batch": "C",
+      "kickoff": "2026-12-23T01:30:00+00:00",
+      "checked": 6,
+      "changes": [
+        {
+          "side": "away_spread",
+          "old": [
+            9.5,
+            -111
+          ],
+          "now": [
+            9.5,
+            -112
+          ]
+        },
+        {
+          "side": "over",
+          "old": [
+            49.5,
+            -111
+          ],
+          "now": [
+            49.5,
+            -112
+          ]
+        }
+      ],
+      "personnel": "ASU receiver losses Miller and Harris matter. Williams returning next year alone cannot establish Washington bowl availability.",
+      "tracker_section": "L302: ## Independence Bowl: Arizona State vs. Washington",
+      "sources": [
+        "https://www.actionnetwork.com/ncaaf/2026-college-football-bowl-news-tracker-opt-outs-transfer-portal-injuries-coaching-changes-updates"
+      ],
+      "source_date": "2026-12-19",
+      "status": "manual_gap_review"
+    },
+    {
+      "game_id": "401874412",
+      "teams": [
+        "Louisiana",
+        "Jacksonville State"
+      ],
+      "batch": "C",
+      "kickoff": "2026-12-23T19:00:00+00:00",
+      "checked": 6,
+      "changes": [],
+      "personnel": "Jacksonville State QB Creel portal report. Reassess the offense with Moran.",
+      "tracker_section": "L351: ## New Orleans Bowl: Louisiana vs. Jacksonville State",
+      "sources": [
+        "https://www.actionnetwork.com/ncaaf/2026-college-football-bowl-news-tracker-opt-outs-transfer-portal-injuries-coaching-changes-updates"
+      ],
+      "source_date": "2026-12-19",
+      "status": "manual_gap_review"
+    },
+    {
+      "game_id": "401874413",
+      "teams": [
+        "UTSA",
+        "Air Force"
+      ],
+      "batch": "C",
+      "kickoff": "2026-12-23T22:30:00+00:00",
+      "checked": 6,
+      "changes": [
+        {
+          "side": "away_spread",
+          "old": [
+            9.5,
+            -108
+          ],
+          "now": [
+            9.5,
+            -105
+          ]
+        },
+        {
+          "side": "away_ml",
+          "old": [
+            275
+          ],
+          "now": [
+            280
+          ]
+        },
+        {
+          "side": "home_spread",
+          "old": [
+            -9.5,
+            -108
+          ],
+          "now": [
+            -9.5,
+            -110
+          ]
+        },
+        {
+          "side": "under",
+          "old": [
+            54.5,
+            -110
+          ],
+          "now": [
+            54.5,
+            -108
+          ]
+        }
+      ],
+      "personnel": "UTSA interim Loepp, portal reports at LT Breland and RG Hurth. Medders already replaced Szarka. Air Force play-calling transition adds pace risk.",
+      "tracker_section": "L397: ## Armed Forces Bowl: UTSA vs. Air Force",
+      "sources": [
+        "https://www.actionnetwork.com/ncaaf/2026-college-football-bowl-news-tracker-opt-outs-transfer-portal-injuries-coaching-changes-updates",
+        "https://gazette.com/2026/12/18/air-force-play-calling-responsibilities-will-change-at-bowl-game/"
+      ],
+      "source_date": "2026-12-19",
+      "status": "manual_gap_review"
+    },
+    {
+      "game_id": "401915245",
+      "teams": [
+        "Stanford",
+        "Oregon State"
+      ],
+      "batch": "C",
+      "kickoff": "2026-12-24T00:30:00+00:00",
+      "checked": 6,
+      "changes": [
+        {
+          "side": "away_spread",
+          "old": [
+            1.5,
+            -114
+          ],
+          "now": [
+            1.5,
+            -111
+          ]
+        },
+        {
+          "side": "away_ml",
+          "old": [
+            -102
+          ],
+          "now": [
+            105
+          ]
+        },
+        {
+          "side": "home_spread",
+          "old": [
+            -1,
+            -108
+          ],
+          "now": [
+            -1.5,
+            -106
+          ]
+        },
+        {
+          "side": "home_ml",
+          "old": [
+            -114
+          ],
+          "now": [
+            -118
+          ]
+        },
+        {
+          "side": "over",
+          "old": [
+            64.5,
+            -110
+          ],
+          "now": [
+            64.5,
+            -108
+          ]
+        },
+        {
+          "side": "under",
+          "old": [
+            64.5,
+            -105
+          ],
+          "now": [
+            64.5,
+            -110
+          ]
+        }
+      ],
+      "personnel": "Atkinson portal news supersedes older two-QB assumption. Confirm Murphy role and LT Anderson.",
+      "tracker_section": "L437: ## Poinsettia Bowl: Stanford vs. Oregon State",
+      "sources": [
+        "https://www.actionnetwork.com/ncaaf/2026-college-football-bowl-news-tracker-opt-outs-transfer-portal-injuries-coaching-changes-updates"
+      ],
+      "source_date": "2026-12-19",
+      "status": "manual_gap_review"
+    },
+    {
+      "game_id": "401874414",
+      "teams": [
+        "Liberty",
+        "New Mexico"
+      ],
+      "batch": "C",
+      "kickoff": "2026-12-24T02:00:00+00:00",
+      "checked": 6,
+      "changes": [
+        {
+          "side": "away_ml",
+          "old": [
+            -156
+          ],
+          "now": [
+            -160
+          ]
+        },
+        {
+          "side": "over",
+          "old": [
+            43.5,
+            -110
+          ],
+          "now": [
+            43.5,
+            -114
+          ]
+        },
+        {
+          "side": "under",
+          "old": [
+            43.5,
+            -105
+          ],
+          "now": [
+            44.5,
+            -116
+          ]
+        }
+      ],
+      "personnel": "New Mexico center Robnett injury and Liberty RB Davis uncertainty affect run game.",
+      "tracker_section": "L486: ## Frisco Bowl: Liberty vs. New Mexico",
+      "sources": [
+        "https://www.actionnetwork.com/ncaaf/2026-college-football-bowl-news-tracker-opt-outs-transfer-portal-injuries-coaching-changes-updates"
+      ],
+      "source_date": "2026-12-19",
+      "status": "manual_gap_review"
+    },
+    {
+      "game_id": "401874415",
+      "teams": [
+        "Wyoming",
+        "Tulane"
+      ],
+      "batch": "C",
+      "kickoff": "2026-12-24T19:30:00+00:00",
+      "checked": 6,
+      "changes": [
+        {
+          "side": "away_spread",
+          "old": [
+            -2,
+            -111
+          ],
+          "now": [
+            -1.5,
+            -115
+          ]
+        },
+        {
+          "side": "away_ml",
+          "old": [
+            -128
+          ],
+          "now": [
+            -125
+          ]
+        },
+        {
+          "side": "home_ml",
+          "old": [
+            110
+          ],
+          "now": [
+            108
+          ]
+        }
+      ],
+      "personnel": "Hughes expected to return after practice. Wyoming RT Braylon Jenkins and RB Harris portal flags add risk.",
+      "tracker_section": "L528: ## New Mexico Bowl: Wyoming vs. Tulane",
+      "sources": [
+        "https://www.actionnetwork.com/ncaaf/2026-college-football-bowl-news-tracker-opt-outs-transfer-portal-injuries-coaching-changes-updates",
+        "https://gowyo.com/news/2026/12/16/football-pokes-insider-resilient-tyler-hughes-ready-for-one-more-ride"
+      ],
+      "source_date": "2026-12-19",
+      "status": "manual_gap_review"
+    },
+    {
+      "game_id": "401874416",
+      "teams": [
+        "San Diego State",
+        "UNLV"
+      ],
+      "batch": "C",
+      "kickoff": "2026-12-25T00:00:00+00:00",
+      "checked": 6,
+      "changes": [],
+      "personnel": "UNLV Arnold and Thomas expected by analyst only. Rudolph expected out. SDSU WR Hawkins and Napier portal risk.",
+      "tracker_section": "L567: ## Hawaii Bowl: San Diego State vs. UNLV",
+      "sources": [
+        "https://www.actionnetwork.com/ncaaf/2026-college-football-bowl-news-tracker-opt-outs-transfer-portal-injuries-coaching-changes-updates"
+      ],
+      "source_date": "2026-12-19",
+      "status": "manual_gap_review"
+    },
+    {
+      "game_id": "401874417",
+      "teams": [
+        "Virginia",
+        "Northwestern"
+      ],
+      "batch": "D",
+      "kickoff": "2026-12-26T17:00:00+00:00",
+      "checked": 6,
+      "changes": [],
+      "personnel": "Northwestern coordinator change. Check Chiles availability separately from next season.",
+      "tracker_section": "L613: ## Pinstripe Bowl: Virginia vs. Northwestern",
+      "sources": [
+        "https://www.actionnetwork.com/ncaaf/2026-college-football-bowl-news-tracker-opt-outs-transfer-portal-injuries-coaching-changes-updates"
+      ],
+      "source_date": "2026-12-19",
+      "status": "manual_gap_review"
+    },
+    {
+      "game_id": "401874418",
+      "teams": [
+        "James Madison",
+        "Pittsburgh"
+      ],
+      "batch": "D",
+      "kickoff": "2026-12-26T19:00:00+00:00",
+      "checked": 6,
+      "changes": [],
+      "personnel": "JMU left tackle Fox lost for season. Pitt interior line transfers matter.",
+      "tracker_section": "L667: ## Fenway Bowl: James Madison vs. Pitt",
+      "sources": [
+        "https://www.actionnetwork.com/ncaaf/2026-college-football-bowl-news-tracker-opt-outs-transfer-portal-injuries-coaching-changes-updates"
+      ],
+      "source_date": "2026-12-19",
+      "status": "manual_gap_review"
+    },
+    {
+      "game_id": "401874419",
+      "teams": [
+        "Illinois",
+        "North Carolina"
+      ],
+      "batch": "D",
+      "kickoff": "2026-12-26T20:30:00+00:00",
+      "checked": 6,
+      "changes": [],
+      "personnel": "Illinois Dixon and secondary opt-outs affect passing matchups.",
+      "tracker_section": "L718: ## Duke's Mayo Bowl: Illinois vs. UNC",
+      "sources": [
+        "https://www.actionnetwork.com/ncaaf/2026-college-football-bowl-news-tracker-opt-outs-transfer-portal-injuries-coaching-changes-updates"
+      ],
+      "source_date": "2026-12-19",
+      "status": "manual_gap_review"
+    },
+    {
+      "game_id": "401874420",
+      "teams": [
+        "Marshall",
+        "Central Michigan"
+      ],
+      "batch": "D",
+      "kickoff": "2026-12-26T22:30:00+00:00",
+      "checked": 6,
+      "changes": [],
+      "personnel": "Central Michigan QB Glasser portal flag. Check Beamon role.",
+      "tracker_section": "L771: ## 68 Ventures Bowl: Marshall vs. Central Michigan",
+      "sources": [
+        "https://www.actionnetwork.com/ncaaf/2026-college-football-bowl-news-tracker-opt-outs-transfer-portal-injuries-coaching-changes-updates"
+      ],
+      "source_date": "2026-12-19",
+      "status": "manual_gap_review"
+    },
+    {
+      "game_id": "401874422",
+      "teams": [
+        "Minnesota",
+        "UCF"
+      ],
+      "batch": "D",
+      "kickoff": "2026-12-27T00:30:00+00:00",
+      "checked": 6,
+      "changes": [],
+      "personnel": "Minnesota QB Lindsey portal flag. Replacement has limited experience.",
+      "tracker_section": "L818: ## Cactus Bowl: Minnesota vs. UCF",
+      "sources": [
+        "https://www.actionnetwork.com/ncaaf/2026-college-football-bowl-news-tracker-opt-outs-transfer-portal-injuries-coaching-changes-updates"
+      ],
+      "source_date": "2026-12-19",
+      "status": "manual_gap_review"
+    },
+    {
+      "game_id": "401874423",
+      "teams": [
+        "Army",
+        "Virginia Tech"
+      ],
+      "batch": "E",
+      "kickoff": "2026-12-28T19:00:00+00:00",
+      "checked": 6,
+      "changes": [
+        {
+          "side": "away_spread",
+          "old": [
+            2.5,
+            -112
+          ],
+          "now": [
+            2.5,
+            -108
+          ]
+        },
+        {
+          "side": "away_ml",
+          "old": [
+            114
+          ],
+          "now": [
+            116
+          ]
+        }
+      ],
+      "personnel": "Army guard Kloska out. Other interior line health affects option.",
+      "tracker_section": "L874: ## Military Bowl: Army vs. Virginia Tech",
+      "sources": [
+        "https://www.actionnetwork.com/ncaaf/2026-college-football-bowl-news-tracker-opt-outs-transfer-portal-injuries-coaching-changes-updates"
+      ],
+      "source_date": "2026-12-19",
+      "status": "manual_gap_review"
+    },
+    {
+      "game_id": "401915453",
+      "teams": [
+        "Duke",
+        "Arizona"
+      ],
+      "batch": "E",
+      "kickoff": "2026-12-28T22:00:00+00:00",
+      "checked": 6,
+      "changes": [],
+      "personnel": "Duke RB Sheppard stated intent to play. QB rotation uncertain.",
+      "tracker_section": "L917: ## Holiday Bowl: Duke vs. Arizona",
+      "sources": [
+        "https://www.actionnetwork.com/ncaaf/2026-college-football-bowl-news-tracker-opt-outs-transfer-portal-injuries-coaching-changes-updates"
+      ],
+      "source_date": "2026-12-19",
+      "status": "manual_gap_review"
+    },
+    {
+      "game_id": "401874424",
+      "teams": [
+        "East Carolina",
+        "South Carolina"
+      ],
+      "batch": "E",
+      "kickoff": "2026-12-29T19:00:00+00:00",
+      "checked": 6,
+      "changes": [
+        {
+          "side": "home_ml",
+          "old": [
+            -599
+          ],
+          "now": [
+            -625
+          ]
+        },
+        {
+          "side": "under",
+          "old": [
+            46.5,
+            -110
+          ],
+          "now": [
+            46.5,
+            -108
+          ]
+        }
+      ],
+      "personnel": "South Carolina receiver Harbor expected out. Revisit receiving depth.",
+      "tracker_section": "L976: ## Birmingham Bowl: East Carolina vs. South Carolina",
+      "sources": [
+        "https://www.actionnetwork.com/ncaaf/2026-college-football-bowl-news-tracker-opt-outs-transfer-portal-injuries-coaching-changes-updates"
+      ],
+      "source_date": "2026-12-19",
+      "status": "manual_gap_review"
+    },
+    {
+      "game_id": "401874425",
+      "teams": [
+        "Oklahoma State",
+        "Clemson"
+      ],
+      "batch": "E",
+      "kickoff": "2026-12-29T22:30:00+00:00",
+      "checked": 6,
+      "changes": [
+        {
+          "side": "under",
+          "old": [
+            51.5,
+            -114
+          ],
+          "now": [
+            51.5,
+            -108
+          ]
+        }
+      ],
+      "personnel": "Oklahoma State QB Mestemaker portal flag. Recheck offense.",
+      "tracker_section": "L1009: ## Pop-Tarts Bowl: Oklahoma State vs. Clemson",
+      "sources": [
+        "https://www.actionnetwork.com/ncaaf/2026-college-football-bowl-news-tracker-opt-outs-transfer-portal-injuries-coaching-changes-updates"
+      ],
+      "source_date": "2026-12-19",
+      "status": "manual_gap_review"
+    },
+    {
+      "game_id": "401874426",
+      "teams": [
+        "Houston",
+        "Oregon"
+      ],
+      "batch": "E",
+      "kickoff": "2026-12-30T02:00:00+00:00",
+      "checked": 6,
+      "changes": [],
+      "personnel": "Oregon potential defensive front absences. Verify draft participation.",
+      "tracker_section": "L1075: ## Alamo Bowl: Houston vs. Oregon",
+      "sources": [
+        "https://www.actionnetwork.com/ncaaf/2026-college-football-bowl-news-tracker-opt-outs-transfer-portal-injuries-coaching-changes-updates"
+      ],
+      "source_date": "2026-12-19",
+      "status": "manual_gap_review"
+    },
+    {
+      "game_id": "401874427",
+      "teams": [
+        "Louisville",
+        "Auburn"
+      ],
+      "batch": "E",
+      "kickoff": "2026-12-30T16:30:00+00:00",
+      "checked": 6,
+      "changes": [],
+      "personnel": "Louisville QB Kienholz reported out. Reevaluate substitute.",
+      "tracker_section": "L1126: ## Gator Bowl: Louisville vs. Auburn",
+      "sources": [
+        "https://www.actionnetwork.com/ncaaf/2026-college-football-bowl-news-tracker-opt-outs-transfer-portal-injuries-coaching-changes-updates"
+      ],
+      "source_date": "2026-12-19",
+      "status": "manual_gap_review"
+    },
+    {
+      "game_id": "401874428",
+      "teams": [
+        "Penn State",
+        "Kentucky"
+      ],
+      "batch": "E",
+      "kickoff": "2026-12-30T20:00:00+00:00",
+      "checked": 6,
+      "changes": [],
+      "personnel": "Kentucky tackle Heard and center Price potential absences.",
+      "tracker_section": "L1175: ## Music City Bowl: Penn State vs. Kentucky",
+      "sources": [
+        "https://www.actionnetwork.com/ncaaf/2026-college-football-bowl-news-tracker-opt-outs-transfer-portal-injuries-coaching-changes-updates"
+      ],
+      "source_date": "2026-12-19",
+      "status": "manual_gap_review"
+    },
+    {
+      "game_id": "401874429",
+      "teams": [
+        "Florida",
+        "Nebraska"
+      ],
+      "batch": "F",
+      "kickoff": "2026-12-31T17:00:00+00:00",
+      "checked": 6,
+      "changes": [],
+      "personnel": "Florida RT Jones and WR Abrams portal reports. Check line continuity.",
+      "tracker_section": "L1233: ## ReliaQuest Bowl: Florida vs. Nebraska",
+      "sources": [
+        "https://www.actionnetwork.com/ncaaf/2026-college-football-bowl-news-tracker-opt-outs-transfer-portal-injuries-coaching-changes-updates"
+      ],
+      "source_date": "2026-12-19",
+      "status": "manual_gap_review"
+    },
+    {
+      "game_id": "401874396",
+      "teams": [
+        "SMU",
+        "UCLA"
+      ],
+      "batch": "F",
+      "kickoff": "2026-12-31T19:00:00+00:00",
+      "checked": 6,
+      "changes": [],
+      "personnel": "UCLA QB Dieffenbach possible transfer. Check active depth.",
+      "tracker_section": "L1290: ## Sun Bowl: SMU vs. UCLA",
+      "sources": [
+        "https://www.actionnetwork.com/ncaaf/2026-college-football-bowl-news-tracker-opt-outs-transfer-portal-injuries-coaching-changes-updates"
+      ],
+      "source_date": "2026-12-19",
+      "status": "manual_gap_review"
+    },
+    {
+      "game_id": "401874430",
+      "teams": [
+        "USC",
+        "Ole Miss"
+      ],
+      "batch": "F",
+      "kickoff": "2026-12-31T20:45:00+00:00",
+      "checked": 6,
+      "changes": [],
+      "personnel": "Ole Miss QB Chambliss indicated intent to play. Recheck closer to game.",
+      "tracker_section": "L1342: ## Las Vegas Bowl: USC vs. Ole Miss",
+      "sources": [
+        "https://www.actionnetwork.com/ncaaf/2026-college-football-bowl-news-tracker-opt-outs-transfer-portal-injuries-coaching-changes-updates"
+      ],
+      "source_date": "2026-12-19",
+      "status": "manual_gap_review"
+    },
+    {
+      "game_id": "401874431",
+      "teams": [
+        "Baylor",
+        "Missouri"
+      ],
+      "batch": "F",
+      "kickoff": "2027-01-01T00:30:00+00:00",
+      "checked": 6,
+      "changes": [
+        {
+          "side": "away_ml",
+          "old": [
+            130
+          ],
+          "now": [
+            125
+          ]
+        }
+      ],
+      "personnel": "Missouri expects Zollers after Simmons opt-out.",
+      "tracker_section": "L1397: ## Texas Bowl: Baylor vs. Missouri",
+      "sources": [
+        "https://www.actionnetwork.com/ncaaf/2026-college-football-bowl-news-tracker-opt-outs-transfer-portal-injuries-coaching-changes-updates"
+      ],
+      "source_date": "2026-12-19",
+      "status": "manual_gap_review"
+    },
+    {
+      "game_id": "401874432",
+      "teams": [
+        "Oklahoma",
+        "Wisconsin"
+      ],
+      "batch": "F",
+      "kickoff": "2027-01-02T17:00:00+00:00",
+      "checked": 6,
+      "changes": [],
+      "personnel": "Wisconsin LT Heywood season-ending injury. Oklahoma defensive draft decisions pending.",
+      "tracker_section": "L1453: ## Citrus Bowl: Oklahoma vs. Wisconsin",
+      "sources": [
+        "https://www.actionnetwork.com/ncaaf/2026-college-football-bowl-news-tracker-opt-outs-transfer-portal-injuries-coaching-changes-updates"
+      ],
+      "source_date": "2026-12-19",
+      "status": "manual_gap_review"
+    },
+    {
+      "game_id": "401874433",
+      "teams": [
+        "Memphis",
+        "Louisiana Tech"
+      ],
+      "batch": "F",
+      "kickoff": "2027-01-02T20:30:00+00:00",
+      "checked": 6,
+      "changes": [],
+      "personnel": "Memphis defensive coordinator change and QB Stokes portal flag.",
+      "tracker_section": "L1503: ## First Responder Bowl: Memphis vs. Louisiana Tech",
+      "sources": [
+        "https://www.actionnetwork.com/ncaaf/2026-college-football-bowl-news-tracker-opt-outs-transfer-portal-injuries-coaching-changes-updates"
+      ],
+      "source_date": "2026-12-19",
+      "status": "manual_gap_review"
+    },
+    {
+      "game_id": "401923399",
+      "teams": [
+        "Ohio",
+        "North Dakota State"
+      ],
+      "batch": "F",
+      "kickoff": "2027-01-02T21:30:00+00:00",
+      "checked": 6,
+      "changes": [],
+      "personnel": "Ohio Poulos and NDSU Hayes injury risk. Confirm roles.",
+      "tracker_section": "L1570: ## Arizona Bowl: Ohio vs. North Dakota State",
+      "sources": [
+        "https://www.actionnetwork.com/ncaaf/2026-college-football-bowl-news-tracker-opt-outs-transfer-portal-injuries-coaching-changes-updates"
+      ],
+      "source_date": "2026-12-19",
+      "status": "manual_gap_review"
+    },
+    {
+      "game_id": "401874395",
+      "teams": [
+        "Iowa State",
+        "LSU"
+      ],
+      "batch": "F",
+      "kickoff": "2027-01-03T00:30:00+00:00",
+      "checked": 6,
+      "changes": [],
+      "personnel": "LSU Leavitt portal report conflicts with earlier prep report. Longstreet a possibility. Recheck before any linked parlay.",
+      "tracker_section": "L1607: ## Liberty Bowl: Iowa State vs. LSU",
+      "sources": [
+        "https://www.actionnetwork.com/ncaaf/2026-college-football-bowl-news-tracker-opt-outs-transfer-portal-injuries-coaching-changes-updates"
+      ],
+      "source_date": "2026-12-19",
+      "status": "manual_gap_review"
+    }
+  ]
+}
