@@ -1,0 +1,67 @@
+{
+  "run": "CFB_HEALTH_20261219_1630CT",
+  "review_date_ct": "2026-12-20",
+  "mode": "manual retrospective reconciliation",
+  "original_closure": {
+    "path": "evidence/run_receipts/CFB_HEALTH_20261219_1630CT_RUN_CLOSURE.json",
+    "blob": "5e65a48d9669eacf787049b4eda2ca3764c0a10c"
+  },
+  "original_delivery_verification": {
+    "path": "evidence/run_receipts/CFB_HEALTH_20261219_1630CT_DELIVERY_VERIFICATION.json",
+    "blob": "8db00605b2bd163752e78ea70d9424aed2159672"
+  },
+  "original_result": "RUN_INCOMPLETE",
+  "natural_delivery_credit": false,
+  "monitor_slots": [
+    {
+      "slot": "2026-12-19T07:00:00-06:00",
+      "scheduler_run": "fd8203a4-76dc-8328-809d-b06937a92627",
+      "natural_result": "RUN_INCOMPLETE",
+      "first_failure": "CBS collection rejected newly assigned Peach Bowl identity 50052622 BYU@UGA. The 07:00 CT run ended before publication and receives no natural delivery credit.",
+      "findings": {
+        "path": "evidence/operational/CFB_MARKET_MONITOR_20261219T130000Z_SLOT_ENDED_RECOVERY_FINDINGS.json",
+        "blob": "3f85027669f4864431a9e469ca21cc4888bcd3b3"
+      },
+      "closure": {
+        "path": "evidence/run_receipts/CFB_MARKET_MONITOR_20261219T130000Z_SLOT_ENDED_RECOVERY_RUN_CLOSURE.json",
+        "blob": "6f8be6b950a0e6e8f2d8806564f6a8eda870932c"
+      },
+      "later_manual_pass": {
+        "path": "evidence/run_receipts/CFB_MARKET_MONITOR_20261219T152311Z_MANUAL_RUN_CLOSURE.json",
+        "blob": "63519196b3c4c85406d95ff7c08aa032c64786c2"
+      }
+    },
+    {
+      "slot": "2026-12-19T13:00:00-06:00",
+      "scheduler_run": "aff1dc6f-7620-832e-8c0a-a821bab0adc8",
+      "natural_result": "RUN_INCOMPLETE",
+      "first_failure": "Heartbeat reached REVIEW. The scheduled invocation ended without a publication request, selected afternoon sheet or terminal delivery. The mechanism that ended the invocation remains unverified.",
+      "findings": {
+        "path": "evidence/operational/CFB_MARKET_MONITOR_20261219T190000Z_SLOT_ENDED_RECOVERY_FINDINGS.json",
+        "blob": "0703bf4ed421eff98e3d412a106d99cbc86dc58d"
+      },
+      "closure": {
+        "path": "evidence/run_receipts/CFB_MARKET_MONITOR_20261219T190000Z_SLOT_ENDED_RECOVERY_RUN_CLOSURE.json",
+        "blob": "3f35fc5653c1177899e1a38df00c666504e22da8"
+      },
+      "later_manual_pass": {
+        "path": "evidence/run_receipts/CFB_MARKET_MONITOR_20261219T205614Z_MANUAL_RUN_CLOSURE.json",
+        "blob": "e51fc1fc6ac38dd70bbf63888b8977c8cf02ab5a"
+      }
+    }
+  ],
+  "opening_batch": {
+    "status": "Late manual pickup verified. The December 14 supplement records that the 15:00 CT planning cutoff was missed. Buffalo's expired authorization was withdrawn and the three opening games remained PASS. Timely review at 07:00 CT remains unverified.",
+    "evidence": [
+      {
+        "path": "evidence/operational/CFB_20261214_MANUAL_HOT_SHEET_SUPPLEMENT.md",
+        "blob": "fc91ced073df2c3f549c9ef0d7fce32a6973813d"
+      },
+      {
+        "path": "evidence/operational/CFB_MARKET_MONITOR_20261214T235218Z_MANUAL_BOWL_CARD.md",
+        "blob": "1da8aff2b0833b8c5f3b758280894d8b681a68eb"
+      }
+    ]
+  },
+  "outstanding_history": "Historical coverage watermark retained per 27c9f0bc and Dec 7 manual recovery 69c1509c: Oct 9 Monitor terminal/rejection trace, Oct 10 QA artifact and terminal, Kansas–Oklahoma State printed-clock timezone."
+}
