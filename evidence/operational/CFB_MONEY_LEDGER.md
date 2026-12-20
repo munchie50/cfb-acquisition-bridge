@@ -226,3 +226,9 @@ Trip to date 6–0, $55.00 graded and +$59.25. Estimated performance since Oct 3
 [Execution grades](CFB_EXECUTION_LEDGER.md) blob 9d6e921d60f41d3050d3645a7e7efb966f911452. Tickets 04, 07, 10 and 12 add $156.35 score gross against $27.00 held at cost. Increment +$129.35. Prior $282.10 estimate becomes $411.45 with $25.00 open at cost. Excluding open stakes $230.10 + $156.35 = $386.45. Check $222.85 − $107.00 + $270.60 + $25.00 = $411.45.
 
 13 reported tickets. 10–0, net +$188.60 on $82.00 graded. Estimated performance since Oct 31 +$322.40 excluding funding. No new turnover or cash flow. Actual holdings NOT_RECONCILED. No settlement or collection assumed. Avoid double credit on redemption. Possible extra $20 remains UNPOSTED.
+
+## DEC17_B_FINALS_04 • December 20 CT
+
+[Execution grades](CFB_EXECUTION_LEDGER.md) blob 5e2f774689fa3b65e56e4065a9e9c2c5457284bb. Remove the $10.00 held at cost for losing ticket 05 once. No payout. $411.45 − $10.00 = $401.45 including $15.00 still open at cost on 11 and 13. Excluding open stakes $386.45. Check $222.85 − $107.00 + $270.60 + $15.00 = $401.45.
+
+Trip B 10–1 by score, $92 graded, +$178.60. Estimated performance since Oct 31 +$312.40 excluding funding. No added turnover or cash flow. Actual holdings NOT_RECONCILED. Settlement and collection unconfirmed. Possible extra $20 remains UNPOSTED. Do not count score returns twice.
