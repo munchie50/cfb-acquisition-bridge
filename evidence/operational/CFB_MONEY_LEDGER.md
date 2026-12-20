@@ -238,3 +238,9 @@ Trip B 10–1 by score, $92 graded, +$178.60. Estimated performance since Oct 31
 The user confirmed all closed tickets cashed. [Execution ledger](CFB_EXECUTION_LEDGER.md) blob 70489487c63a2ddec5bedac52299d1a86aaeefe1. Closed winnings awaiting collection are $0.00 at this cutoff. The December gross of $105.95 + $270.60 = $376.55 uses the recorded ticket payouts and was already included. Collection changes status only. Additional credit $0.00. Earlier settled amounts stand.
 
 Estimated funds excluding open stakes remain $386.45 ($115.85 after the two December batches plus $376.55 gross). Tickets 11 and 13 from December 17 carry $15.00 at cost, for $401.45 estimated total. No new cash count, funding, withdrawal, turnover or profit adjustment. The possible separate $20 remains unposted. Do not credit these returns again.
+
+## CFB_DEC20_C01 • December 20 Trip C • Nine open tickets
+
+[Execution ledger](CFB_EXECUTION_LEDGER.md) blob 17861a83d25cf9267c5f6aaa6a819efbca6b2eca. Eight singles $140.00 plus one five-leg parlay $5.00 = $145.00 placed. Cumulative turnover $610.65 + $145.00 = $755.65 on 122 tickets. Estimated funds excluding open stakes $386.45 − $145.00 = $241.45. Trip B carries $15.00 on two tickets and Trip C carries $145.00 on nine. Total $160.00 open at cost on 11 tickets. Estimated total $241.45 + $160.00 = $401.45. No realized P&L on this batch.
+
+Harrah's Columbus kiosk 6 issued a $40.60 voucher at 15:07 on December 20 (suffix 0947). Face value documented. Source of funds, redemption and complete cash holdings unconfirmed. No incremental funding, win, withdrawal or settlement posted for the voucher. Actual holdings NOT_RECONCILED. The earlier possible separate $20 remains unposted.

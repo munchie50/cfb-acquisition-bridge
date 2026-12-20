@@ -700,3 +700,21 @@ Recorded 2026-12-20T16:47:23.724Z. The user confirmed “All closed tickets are 
 | CFB_DEC17 | 01, 02, 03, 04, 06, 07, 08, 09, 10, 12 | 05 | $92.00 | $270.60 |
 
 December totals are 16 winners and two losses on $139.00, with $376.55 gross and +$237.55 net using printed terms. The user confirmed collection without stating a separate dollar amount. No closed payout remains outstanding. CFB_DEC17-11 ($10) and CFB_DEC17-13 ($5) remain OPEN. No additional turnover, new wager or model input.
+
+## December 20, 2026 • Caesars Sportsbook, Harrah’s Columbus • Trip C batch 1
+
+CFB_DEC20_C01. Nine user-supplied real-money pregame tickets, allocation UNASSIGNED. Local clocks as printed. All nine OPEN and ungraded. Printed max payouts include stake. Original upload order with the voucher excluded. Ticket images are execution evidence only.
+
+| Execution ID | Suffix | Issued | Selection or legs | Odds | Stake | Max win | Max payout |
+|---|---|---|---|---:|---:|---:|---:|
+| CFB_DEC20-01 | 6352 | 15:06 | Dec 21 13:40 Western Michigan at Texas State, Western Michigan +13.5 | -107 | $10.00 | $9.35 | $19.35 |
+| CFB_DEC20-02 | 4216 | 14:55 | Dec 23 20:10 Liberty at New Mexico, New Mexico +3 | -108 | $20.00 | $18.50 | $38.50 |
+| CFB_DEC20-03 | 1816 | 14:55 | Dec 22 12:40 Delaware at Miami (OH), Miami (OH) +2.5 | -102 | $20.00 | $19.60 | $39.60 |
+| CFB_DEC20-04 | 3597 | 14:54 | Dec 23 18:40 Stanford at Oregon State, Oregon State ML | -124 | $20.00 | $16.15 | $36.15 |
+| CFB_DEC20-05 | 3016 | 14:54 | Dec 22 16:10 Toledo at Georgia Southern, Under 52.5 | -112 | $10.00 | $8.95 | $18.95 |
+| CFB_DEC20-06 | 4832 | 14:53 | Dec 22 Arizona State at Washington, Arizona State +9 | -110 | $20.00 | $18.20 | $38.20 |
+| CFB_DEC20-07 | 9939 | 14:52 | Dec 24 13:40 Wyoming at Tulane, Wyoming ML | -130 | $20.00 | $15.40 | $35.40 |
+| CFB_DEC20-08 | 9515 | 14:52 | Dec 23 16:40 UTSA at Air Force, Under 54.5 | -110 | $20.00 | $18.20 | $38.20 |
+| CFB_DEC20-09 | 6564 | 15:00 | 5-leg parlay in printed order: Dec 24 18:10 San Diego State at UNLV, UNLV -2.5 (-110) / UTSA +10 (-110) at Air Force / Oregon State ML (-124) vs Stanford / Wyoming ML (-130) at Tulane / Western Michigan +13.5 (-107) at Texas State | +2153 | $5.00 | $107.65 | $112.65 |
+
+Eight singles cost $140.00. One five-leg parlay costs $5.00. Total $145.00 at risk, $232.00 maximum win, $377.00 maximum gross. Each ticket counts once. Arizona State photo is blurred, with suffix transcribed as 4832. The separate $40.60 voucher is recorded in the money ledger. Next Trip C intake 10.
