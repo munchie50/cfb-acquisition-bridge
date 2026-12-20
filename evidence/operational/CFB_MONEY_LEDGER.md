@@ -232,3 +232,9 @@ Trip to date 6–0, $55.00 graded and +$59.25. Estimated performance since Oct 3
 [Execution grades](CFB_EXECUTION_LEDGER.md) blob 5e2f774689fa3b65e56e4065a9e9c2c5457284bb. Remove the $10.00 held at cost for losing ticket 05 once. No payout. $411.45 − $10.00 = $401.45 including $15.00 still open at cost on 11 and 13. Excluding open stakes $386.45. Check $222.85 − $107.00 + $270.60 + $15.00 = $401.45.
 
 Trip B 10–1 by score, $92 graded, +$178.60. Estimated performance since Oct 31 +$312.40 excluding funding. No added turnover or cash flow. Actual holdings NOT_RECONCILED. Settlement and collection unconfirmed. Possible extra $20 remains UNPOSTED. Do not count score returns twice.
+
+## CFB_CLOSED_CASHED_20261220 • Collection confirmed December 20
+
+The user confirmed all closed tickets cashed. [Execution ledger](CFB_EXECUTION_LEDGER.md) blob 70489487c63a2ddec5bedac52299d1a86aaeefe1. Closed winnings awaiting collection are $0.00 at this cutoff. The December gross of $105.95 + $270.60 = $376.55 uses the recorded ticket payouts and was already included. Collection changes status only. Additional credit $0.00. Earlier settled amounts stand.
+
+Estimated funds excluding open stakes remain $386.45 ($115.85 after the two December batches plus $376.55 gross). Tickets 11 and 13 from December 17 carry $15.00 at cost, for $401.45 estimated total. No new cash count, funding, withdrawal, turnover or profit adjustment. The possible separate $20 remains unposted. Do not credit these returns again.
