@@ -679,3 +679,13 @@ Three new wins on $25.00 return $57.10 by score (+$32.10). Cumulative 6–0 on $
 | CFB_DEC17-12 | Five-leg Super Parlay | WIN | $2.00 | $51.75 | +$49.75 |
 
 Four wins on $27.00 return $156.35 by score (+$129.35). Trip 10–0 on $82.00, $270.60 gross, +$188.60. $25.00 open across 05 Boise State +18.5 ($10), 11 Oregon State ML / UNLV ML / Nebraska +3 remaining ($10) and 13 Georgia Southern ML / UNLV ML / LSU ML / James Madison ML / Nebraska +3 remaining ($5). Collection and settlement unconfirmed. No recommendation credit or model changes. Continue intake at 14.
+
+## DEC17_B_FINALS_04 • December 20 CT • Boise State at Texas
+
+[Dual-source outcome](CFB_WEEK16_OFFICIAL_OUTCOME_QA_20261220_R1.json) 989b6546390e120399ac074763d6be0e546b41b3. December 19 game 401874297, CBS 50052493, NCAA 6677588. Boise State 18, Texas 44. Supersedes the open grade for ticket 05 only.
+
+| Ticket | Suffix | Selection | Score grade | Stake | Gross | Net |
+|---|---|---|---|---:|---:|---:|
+| CFB_DEC17-05 | 2051 | Boise State +18.5 at -113 | LOSS by 7.5 ATS | $10.00 | $0.00 | -$10.00 |
+
+Trip B 10–1 on $92.00 graded with $270.60 gross and +$178.60 net by score. Tickets 11 and 13 remain open for $10 and $5. Their remaining legs are unchanged from DEC17_B_FINALS_03. Total staked $107 across 13 tickets. No new placement, settlement or redemption recorded. No recommendation or training credit.
