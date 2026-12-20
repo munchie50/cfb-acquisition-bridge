@@ -1,0 +1,2627 @@
+{
+  "as_of": "2026-12-20T17:17:20.504Z",
+  "scope": "Independent Trip C analyst supplement only. December 21-24 CT, 11 games. No Monitor change, venue approval, placements, accounts, scheduler changes or model update.",
+  "quoted": "BetSharp published 11:08-11 CT, retrieved 11:16 CT. DraftKings via ESPN and CBS retrieved 11:08 CT. Snapshot, reprice all expired numbers.",
+  "refresh_by": "15 minutes after source update or immediately on news. Do not reset based on retrieval time.",
+  "deadline": "Dec 20 decide by 13 CT, reprice at 14 CT, end at 15 CT or earlier departure or adverse news.",
+  "bindings": [
+    {
+      "path": "evidence/operational/CFB_WEEK16_HOT_SHEET_2026-12-20_1040CT.md",
+      "blob": "f486853eb15a507e7a926d591919e387bc338b9d",
+      "purpose": "CURRENT_HOT_SHEET: CFB_MARKET_MONITOR_20261220T163326Z_MANUAL"
+    },
+    {
+      "path": "evidence/audits/CFB_WEEK16_POSTSEASON_BINDINGS_20261214.json",
+      "blob": "1adc81113a37d548e9eb782fc28a073c9021ce7d",
+      "purpose": "ACTIVE_WEEK16_LINEAGE: postseason prospective S0"
+    },
+    {
+      "path": "evidence/operational/CFB_MARKET_MONITOR_20261220T163326Z_MANUAL_BOWL_CARD_2.md",
+      "blob": "1736555a3bd4faf6ef4e5c7ac0deff2d301cb2b9",
+      "purpose": "CURRENT_BOWL_COMPANION: staged decisions"
+    },
+    {
+      "path": "evidence/operational/bowls_2026/TRIP_C_20261220_1040CT_WINDOWS.json",
+      "blob": "1f56cf42c0c85cb27b7e3c2aa15f70c716774800",
+      "purpose": "TRIP_C_DEC20_WINDOWS: manual price and personnel comparison"
+    },
+    {
+      "path": "evidence/operational/bowls_2026/TRIP_C_20261220_1057CT_TRIP_ONLY_WINDOWS.json",
+      "blob": "4f5df342bcc41a5b6fae3dd8bab1bee141c277db",
+      "purpose": "Previous analyst scope and comparison only"
+    }
+  ],
+  "rank": "Evidence-weighted analyst order for 10 distinct games. Includes watchlist. Six alternatives. Hard price limits separate. Other -110 references for expense comparison only. No estimated cover or parlay probabilities.",
+  "method": "Home refers to second team, neutral field. S0 unchanged. Paired stats are away, home: team, Sagarin rating through Dec 12, schedule rank, BetIQ ATS and O/U records. Season total is sum of two offenses and defenses divided by 2. Recent is average of full scores for both teams last five. Nine prior bowl total errors (final minus model) averaged +4.29, median +4.54 and mean +1.82 excluding largest. Stress adds median to S0 as sensitivity, not forecast or calibration. Related diagnostics are not independent observations.",
+  "games": [
+    {
+      "game_id": "401874407",
+      "teams": [
+        "App State",
+        "Middle Tennessee"
+      ],
+      "kickoff": "2026-12-21T16:00:00+00:00",
+      "batch": "C",
+      "model": {
+        "pred_margin": "-2.6450088885815344",
+        "pred_total": "54.43342148468294",
+        "pred_win": "0.384723210342682"
+      },
+      "dk": {
+        "url": "https://site.api.espn.com/apis/site/v2/sports/football/college-football/summary?event=401874407",
+        "end": "2026-12-20T17:08:06.911Z",
+        "teams": [
+          [
+            "home",
+            "MTSU"
+          ],
+          [
+            "away",
+            "APP"
+          ]
+        ],
+        "provider": "DraftKings",
+        "select": {
+          "pointSpreadaway": [
+            "-7",
+            "-115"
+          ],
+          "pointSpreadhome": [
+            "+7",
+            "-105"
+          ],
+          "moneylineaway": [
+            null,
+            "-270"
+          ],
+          "moneylinehome": [
+            null,
+            "+220"
+          ],
+          "totalunder": [
+            "u51.5",
+            "-105"
+          ],
+          "totalover": [
+            "o51.5",
+            "-115"
+          ]
+        }
+      },
+      "cbs": [
+        [
+          "APLST",
+          "o52.5 -105",
+          "-6.5 -130",
+          "-270",
+          "o51.5 -110"
+        ],
+        [
+          "MTSU",
+          "+3.5 -110",
+          "+7 -105",
+          "+235",
+          "u51.5 -105"
+        ]
+      ],
+      "cbsUrl": "https://www.cbssports.com/college-football/odds/FBS/2026/postseason/bowls-16/",
+      "cbsAt": "2026-12-20T17:08:16.834Z",
+      "spread_total_ml_change_vs_1057": null,
+      "comparison_url": "https://betsharp.com/ncaaf/game/2026-12-21-app-state-mountaineers-at-middle-tennessee-blue-raiders",
+      "comparison_posted": "2026-12-20T17:11:00Z",
+      "comparison_retrieved": "2026-12-20T17:16:51.284Z",
+      "ppg": [
+        [
+          "APP",
+          23.9,
+          22.7
+        ],
+        [
+          "MTSU",
+          28.8,
+          30.8
+        ]
+      ],
+      "season_total": 53.1,
+      "recent": [
+        [
+          "MTSU",
+          [
+            72,
+            93,
+            51,
+            59,
+            84
+          ]
+        ],
+        [
+          "APP",
+          [
+            22,
+            62,
+            36,
+            33,
+            33
+          ]
+        ]
+      ],
+      "recent_game_total": 54.5,
+      "home_espn_win_pct": 42.9,
+      "paired_stats": [
+        [
+          "Appalachian State",
+          53.94,
+          118,
+          "6-6-0",
+          "5-7-0"
+        ],
+        [
+          "Middle Tennessee",
+          53.05,
+          126,
+          "8-4-0",
+          "7-5-0"
+        ]
+      ],
+      "sagarin_home_margin": -0.89,
+      "stress_total": 58.98,
+      "parlays_before": 0,
+      "parlays_after": 0
+    },
+    {
+      "game_id": "401874408",
+      "teams": [
+        "Western Michigan",
+        "Texas State"
+      ],
+      "kickoff": "2026-12-21T19:30:00+00:00",
+      "batch": "C",
+      "model": {
+        "pred_margin": "4.874962019644638",
+        "pred_total": "57.01518171892902",
+        "pred_win": "0.6046380391697348"
+      },
+      "dk": {
+        "url": "https://site.api.espn.com/apis/site/v2/sports/football/college-football/summary?event=401874408",
+        "end": "2026-12-20T17:08:06.944Z",
+        "teams": [
+          [
+            "home",
+            "TXST"
+          ],
+          [
+            "away",
+            "WMU"
+          ]
+        ],
+        "provider": "DraftKings",
+        "select": {
+          "pointSpreadaway": [
+            "+13.5",
+            "-108"
+          ],
+          "pointSpreadhome": [
+            "-13.5",
+            "-112"
+          ],
+          "moneylineaway": [
+            null,
+            "+390"
+          ],
+          "moneylinehome": [
+            null,
+            "-520"
+          ],
+          "totalunder": [
+            "u56.5",
+            "-108"
+          ],
+          "totalover": [
+            "o56.5",
+            "-112"
+          ]
+        }
+      },
+      "cbs": [
+        [
+          "WMICH",
+          "o55.5 -110",
+          "+13.5 -105",
+          "+400",
+          "o55.5 -116"
+        ],
+        [
+          "TXSTSM",
+          "-6.5 -141",
+          "-13.5 -112",
+          "-521",
+          "u56.5 -108"
+        ]
+      ],
+      "cbsUrl": "https://www.cbssports.com/college-football/odds/FBS/2026/postseason/bowls-16/",
+      "cbsAt": "2026-12-20T17:08:16.834Z",
+      "spread_total_ml_change_vs_1057": [
+        [
+          "WMICH",
+          "o55.5 -110",
+          "+13.5 -105",
+          "+390",
+          "o55.5 -116"
+        ],
+        [
+          "TXSTSM",
+          "-6.5 -141",
+          "-13.5 -112",
+          "-500",
+          "u56.5 -108"
+        ]
+      ],
+      "comparison_url": "https://betsharp.com/ncaaf/game/2026-12-21-western-michigan-broncos-at-texas-state-bobcats",
+      "comparison_posted": "2026-12-20T17:11:00Z",
+      "comparison_retrieved": "2026-12-20T17:16:11.585Z",
+      "ppg": [
+        [
+          "WMU",
+          28,
+          20.2
+        ],
+        [
+          "TXST",
+          38.1,
+          30.3
+        ]
+      ],
+      "season_total": 58.3,
+      "recent": [
+        [
+          "TXST",
+          [
+            91,
+            63,
+            72,
+            56,
+            68
+          ]
+        ],
+        [
+          "WMU",
+          [
+            83,
+            33,
+            56,
+            61,
+            52
+          ]
+        ]
+      ],
+      "recent_game_total": 63.5,
+      "home_espn_win_pct": 69.8,
+      "paired_stats": [
+        [
+          "Western Michigan",
+          60.7,
+          128,
+          "3-8-0",
+          "7-5-0"
+        ],
+        [
+          "Texas State",
+          71.41,
+          73,
+          "6-6-0",
+          "8-4-0"
+        ]
+      ],
+      "sagarin_home_margin": 10.71,
+      "stress_total": 61.56,
+      "parlays_before": 2,
+      "parlays_after": 7
+    },
+    {
+      "game_id": "401874409",
+      "teams": [
+        "Delaware",
+        "Miami (OH)"
+      ],
+      "kickoff": "2026-12-22T18:30:00+00:00",
+      "batch": "C",
+      "model": {
+        "pred_margin": "1.6498680126673209",
+        "pred_total": "54.21972634194334",
+        "pred_win": "0.4744265998369148"
+      },
+      "dk": {
+        "url": "https://site.api.espn.com/apis/site/v2/sports/football/college-football/summary?event=401874409",
+        "end": "2026-12-20T17:08:06.874Z",
+        "teams": [
+          [
+            "home",
+            "M-OH"
+          ],
+          [
+            "away",
+            "DEL"
+          ]
+        ],
+        "provider": "DraftKings",
+        "select": {
+          "pointSpreadaway": [
+            "-3",
+            "-102"
+          ],
+          "pointSpreadhome": [
+            "+3",
+            "-118"
+          ],
+          "moneylineaway": [
+            null,
+            "-142"
+          ],
+          "moneylinehome": [
+            null,
+            "+120"
+          ],
+          "totalunder": [
+            "u55.5",
+            "-108"
+          ],
+          "totalover": [
+            "o55.5",
+            "-112"
+          ]
+        }
+      },
+      "cbs": [
+        [
+          "DE",
+          "o52.5 -110",
+          "-2.5 -120",
+          "-142",
+          "o55.5 -110"
+        ],
+        [
+          "MIAOH",
+          "-2.5 -110",
+          "+3 -118",
+          "+120",
+          "u55.5 -105"
+        ]
+      ],
+      "cbsUrl": "https://www.cbssports.com/college-football/odds/FBS/2026/postseason/bowls-17/",
+      "cbsAt": "2026-12-20T17:08:17.556Z",
+      "spread_total_ml_change_vs_1057": null,
+      "comparison_url": "https://betsharp.com/ncaaf/game/2026-12-22-delaware-blue-hens-at-miami-oh-redhawks",
+      "comparison_posted": "2026-12-20T17:11:00Z",
+      "comparison_retrieved": "2026-12-20T17:16:50.805Z",
+      "ppg": [
+        [
+          "DEL",
+          29.4,
+          28
+        ],
+        [
+          "M-OH",
+          27.4,
+          23.7
+        ]
+      ],
+      "season_total": 54.25,
+      "recent": [
+        [
+          "M-OH",
+          [
+            55,
+            65,
+            51,
+            23,
+            52
+          ]
+        ],
+        [
+          "DEL",
+          [
+            56,
+            82,
+            40,
+            72,
+            42
+          ]
+        ]
+      ],
+      "recent_game_total": 53.8,
+      "home_espn_win_pct": 55,
+      "paired_stats": [
+        [
+          "Delaware",
+          56.49,
+          111,
+          "7-5-0",
+          "6-6-0"
+        ],
+        [
+          "Miami-Ohio",
+          58.98,
+          129,
+          "6-5-1",
+          "9-3-0"
+        ]
+      ],
+      "sagarin_home_margin": 2.49,
+      "stress_total": 58.76,
+      "parlays_before": 5,
+      "parlays_after": 7
+    },
+    {
+      "game_id": "401874410",
+      "teams": [
+        "Toledo",
+        "Georgia Southern"
+      ],
+      "kickoff": "2026-12-22T22:00:00+00:00",
+      "batch": "C",
+      "model": {
+        "pred_margin": "4.5552939836939865",
+        "pred_total": "50.53498458127471",
+        "pred_win": "0.5758853949029655"
+      },
+      "dk": {
+        "url": "https://site.api.espn.com/apis/site/v2/sports/football/college-football/summary?event=401874410",
+        "end": "2026-12-20T17:08:07.003Z",
+        "teams": [
+          [
+            "home",
+            "GASO"
+          ],
+          [
+            "away",
+            "TOL"
+          ]
+        ],
+        "provider": "DraftKings",
+        "select": {
+          "pointSpreadaway": [
+            "+10.5",
+            "-108"
+          ],
+          "pointSpreadhome": [
+            "-10.5",
+            "-112"
+          ],
+          "moneylineaway": [
+            null,
+            "+330"
+          ],
+          "moneylinehome": [
+            null,
+            "-425"
+          ],
+          "totalunder": [
+            "u53.5",
+            "-110"
+          ],
+          "totalover": [
+            "o53.5",
+            "-110"
+          ]
+        }
+      },
+      "cbs": [
+        [
+          "TOLEDO",
+          "o51.5 -110",
+          "+10.5 -108",
+          "+333",
+          "o53.5 -110"
+        ],
+        [
+          "GAS",
+          "-7.5 -114",
+          "-10.5 -110",
+          "-417",
+          "u53.5 -108"
+        ]
+      ],
+      "cbsUrl": "https://www.cbssports.com/college-football/odds/FBS/2026/postseason/bowls-17/",
+      "cbsAt": "2026-12-20T17:08:17.556Z",
+      "spread_total_ml_change_vs_1057": null,
+      "comparison_url": "https://betsharp.com/ncaaf/game/2026-12-22-toledo-rockets-at-georgia-southern-eagles",
+      "comparison_posted": "2026-12-20T17:11:00Z",
+      "comparison_retrieved": "2026-12-20T17:16:11.206Z",
+      "ppg": [
+        [
+          "TOL",
+          31.8,
+          20.5
+        ],
+        [
+          "GASO",
+          30.8,
+          17
+        ]
+      ],
+      "season_total": 50.05,
+      "recent": [
+        [
+          "GASO",
+          [
+            62,
+            51,
+            52,
+            44,
+            58
+          ]
+        ],
+        [
+          "TOL",
+          [
+            37,
+            24,
+            19,
+            65,
+            33
+          ]
+        ]
+      ],
+      "recent_game_total": 44.5,
+      "home_espn_win_pct": 68.3,
+      "paired_stats": [
+        [
+          "Toledo",
+          61.41,
+          135,
+          "6-6-1",
+          "7-6-0"
+        ],
+        [
+          "Georgia Southern",
+          71.89,
+          91,
+          "12-1-0",
+          "6-7-0"
+        ]
+      ],
+      "sagarin_home_margin": 10.48,
+      "stress_total": 55.08,
+      "parlays_before": 5,
+      "parlays_after": 8
+    },
+    {
+      "game_id": "401874411",
+      "teams": [
+        "Arizona State",
+        "Washington"
+      ],
+      "kickoff": "2026-12-23T01:30:00+00:00",
+      "batch": "C",
+      "model": {
+        "pred_margin": "5.03450557388435",
+        "pred_total": "52.54274001734466",
+        "pred_win": "0.5735621063562466"
+      },
+      "dk": {
+        "url": "https://site.api.espn.com/apis/site/v2/sports/football/college-football/summary?event=401874411",
+        "end": "2026-12-20T17:08:07.869Z",
+        "teams": [
+          [
+            "home",
+            "WASH"
+          ],
+          [
+            "away",
+            "ASU"
+          ]
+        ],
+        "provider": "DraftKings",
+        "select": {
+          "pointSpreadaway": [
+            "+8.5",
+            "-108"
+          ],
+          "pointSpreadhome": [
+            "-8.5",
+            "-112"
+          ],
+          "moneylineaway": [
+            null,
+            "+260"
+          ],
+          "moneylinehome": [
+            null,
+            "-325"
+          ],
+          "totalunder": [
+            "u49.5",
+            "-108"
+          ],
+          "totalover": [
+            "o49.5",
+            "-112"
+          ]
+        }
+      },
+      "cbs": [
+        [
+          "ARIZST",
+          "o46.5 -114",
+          "+9 -108",
+          "+270",
+          "o49.5 -112"
+        ],
+        [
+          "WASH",
+          "-3.5 -112",
+          "-7.5 -120",
+          "-319",
+          "u50.5 -110"
+        ]
+      ],
+      "cbsUrl": "https://www.cbssports.com/college-football/odds/FBS/2026/postseason/bowls-17/",
+      "cbsAt": "2026-12-20T17:08:17.556Z",
+      "spread_total_ml_change_vs_1057": null,
+      "comparison_url": "https://betsharp.com/ncaaf/game/2026-12-22-arizona-state-sun-devils-at-washington-huskies",
+      "comparison_posted": "2026-12-20T17:11:00Z",
+      "comparison_retrieved": "2026-12-20T17:16:11.392Z",
+      "ppg": [
+        [
+          "ASU",
+          27.5,
+          27.6
+        ],
+        [
+          "WASH",
+          26.5,
+          21.8
+        ]
+      ],
+      "season_total": 51.7,
+      "recent": [
+        [
+          "WASH",
+          [
+            27,
+            53,
+            35,
+            51,
+            60
+          ]
+        ],
+        [
+          "ASU",
+          [
+            47,
+            30,
+            39,
+            57,
+            63
+          ]
+        ]
+      ],
+      "recent_game_total": 46.2,
+      "home_espn_win_pct": 62,
+      "paired_stats": [
+        [
+          "Arizona State",
+          74.73,
+          34,
+          "7-5-0",
+          "6-6-0"
+        ],
+        [
+          "Washington",
+          83.2,
+          28,
+          "6-6-0",
+          "7-5-0"
+        ]
+      ],
+      "sagarin_home_margin": 8.47,
+      "stress_total": 57.09,
+      "parlays_before": 9,
+      "parlays_after": 6
+    },
+    {
+      "game_id": "401874412",
+      "teams": [
+        "Louisiana",
+        "Jacksonville State"
+      ],
+      "kickoff": "2026-12-23T19:00:00+00:00",
+      "batch": "C",
+      "model": {
+        "pred_margin": "5.380637794870195",
+        "pred_total": "52.640448873787655",
+        "pred_win": "0.6184031440068256"
+      },
+      "dk": {
+        "url": "https://site.api.espn.com/apis/site/v2/sports/football/college-football/summary?event=401874412",
+        "end": "2026-12-20T17:08:07.866Z",
+        "teams": [
+          [
+            "home",
+            "JXST"
+          ],
+          [
+            "away",
+            "UL"
+          ]
+        ],
+        "provider": "DraftKings",
+        "select": {
+          "pointSpreadaway": [
+            "-3",
+            "-108"
+          ],
+          "pointSpreadhome": [
+            "+3",
+            "-112"
+          ],
+          "moneylineaway": [
+            null,
+            "-155"
+          ],
+          "moneylinehome": [
+            null,
+            "+130"
+          ],
+          "totalunder": [
+            "u48.5",
+            "-105"
+          ],
+          "totalover": [
+            "o48.5",
+            "-115"
+          ]
+        }
+      },
+      "cbs": [
+        [
+          "UL",
+          "o54.5 -110",
+          "-2.5 -122",
+          "-144",
+          "o48.5 -111"
+        ],
+        [
+          "JAXST",
+          "+1.5 -110",
+          "+3 -111",
+          "+130",
+          "u48.5 -105"
+        ]
+      ],
+      "cbsUrl": "https://www.cbssports.com/college-football/odds/FBS/2026/postseason/bowls-17/",
+      "cbsAt": "2026-12-20T17:08:17.556Z",
+      "spread_total_ml_change_vs_1057": null,
+      "comparison_url": "https://betsharp.com/ncaaf/game/2026-12-23-louisiana-ragin-cajuns-at-jacksonville-state-gamecocks",
+      "comparison_posted": "2026-12-20T17:11:00Z",
+      "comparison_retrieved": "2026-12-20T17:16:11.491Z",
+      "ppg": [
+        [
+          "UL",
+          32.4,
+          23.3
+        ],
+        [
+          "JXST",
+          27.6,
+          19.8
+        ]
+      ],
+      "season_total": 51.55,
+      "recent": [
+        [
+          "JXST",
+          [
+            61,
+            58,
+            45,
+            42,
+            37
+          ]
+        ],
+        [
+          "UL",
+          [
+            66,
+            54,
+            63,
+            62,
+            78
+          ]
+        ]
+      ],
+      "recent_game_total": 56.6,
+      "home_espn_win_pct": 48.1,
+      "paired_stats": [
+        [
+          "Louisiana-Lafayette",
+          62.3,
+          131,
+          "7-4-1",
+          "6-6-0"
+        ],
+        [
+          "Jacksonville State",
+          62.8,
+          121,
+          "7-6-0",
+          "7-6-0"
+        ]
+      ],
+      "sagarin_home_margin": 0.5,
+      "stress_total": 57.18,
+      "parlays_before": 0,
+      "parlays_after": 0
+    },
+    {
+      "game_id": "401874413",
+      "teams": [
+        "UTSA",
+        "Air Force"
+      ],
+      "kickoff": "2026-12-23T22:30:00+00:00",
+      "batch": "C",
+      "model": {
+        "pred_margin": "4.5759691697361795",
+        "pred_total": "49.19073645281022",
+        "pred_win": "0.5850007267592187"
+      },
+      "dk": {
+        "url": "https://site.api.espn.com/apis/site/v2/sports/football/college-football/summary?event=401874413",
+        "end": "2026-12-20T17:08:07.666Z",
+        "teams": [
+          [
+            "home",
+            "AFA"
+          ],
+          [
+            "away",
+            "UTSA"
+          ]
+        ],
+        "provider": "DraftKings",
+        "select": {
+          "pointSpreadaway": [
+            "+10",
+            "-112"
+          ],
+          "pointSpreadhome": [
+            "-10",
+            "-108"
+          ],
+          "moneylineaway": [
+            null,
+            "+280"
+          ],
+          "moneylinehome": [
+            null,
+            "-355"
+          ],
+          "totalunder": [
+            "u54.5",
+            "-108"
+          ],
+          "totalover": [
+            "o54.5",
+            "-112"
+          ]
+        }
+      },
+      "cbs": [
+        [
+          "TXSA",
+          "o51.5 -110",
+          "+10 -112",
+          "+290",
+          "o54.5 -110"
+        ],
+        [
+          "AF",
+          "-7.5 -110",
+          "-9.5 -110",
+          "-334",
+          "u54.5 -108"
+        ]
+      ],
+      "cbsUrl": "https://www.cbssports.com/college-football/odds/FBS/2026/postseason/bowls-17/",
+      "cbsAt": "2026-12-20T17:08:17.556Z",
+      "spread_total_ml_change_vs_1057": null,
+      "comparison_url": "https://betsharp.com/ncaaf/game/2026-12-23-utsa-roadrunners-at-air-force-falcons",
+      "comparison_posted": "2026-12-20T17:11:00Z",
+      "comparison_retrieved": "2026-12-20T17:16:11.467Z",
+      "ppg": [
+        [
+          "UTSA",
+          32.2,
+          27.8
+        ],
+        [
+          "AFA",
+          29.4,
+          20.1
+        ]
+      ],
+      "season_total": 54.75,
+      "recent": [
+        [
+          "AFA",
+          [
+            61,
+            45,
+            27,
+            55,
+            61
+          ]
+        ],
+        [
+          "UTSA",
+          [
+            89,
+            51,
+            36,
+            50,
+            77
+          ]
+        ]
+      ],
+      "recent_game_total": 55.2,
+      "home_espn_win_pct": 50.6,
+      "paired_stats": [
+        [
+          "UTSA",
+          67.4,
+          81,
+          "7-5-1",
+          "7-6-0"
+        ],
+        [
+          "Air Force",
+          64.99,
+          99,
+          "8-4-0",
+          "7-5-0"
+        ]
+      ],
+      "sagarin_home_margin": -2.41,
+      "stress_total": 53.74,
+      "parlays_before": 10,
+      "parlays_after": 8
+    },
+    {
+      "game_id": "401915245",
+      "teams": [
+        "Stanford",
+        "Oregon State"
+      ],
+      "kickoff": "2026-12-24T00:30:00+00:00",
+      "batch": "C",
+      "model": {
+        "pred_margin": "13.77173617863064",
+        "pred_total": "61.7949574988322",
+        "pred_win": "0.7723456396519146"
+      },
+      "dk": {
+        "url": "https://site.api.espn.com/apis/site/v2/sports/football/college-football/summary?event=401915245",
+        "end": "2026-12-20T17:08:07.845Z",
+        "teams": [
+          [
+            "home",
+            "ORST"
+          ],
+          [
+            "away",
+            "STAN"
+          ]
+        ],
+        "provider": "DraftKings",
+        "select": {
+          "pointSpreadaway": [
+            "+1.5",
+            "-108"
+          ],
+          "pointSpreadhome": [
+            "-1.5",
+            "-112"
+          ],
+          "moneylineaway": [
+            null,
+            "+105"
+          ],
+          "moneylinehome": [
+            null,
+            "-125"
+          ],
+          "totalunder": [
+            "u64.5",
+            "-110"
+          ],
+          "totalover": [
+            "o64.5",
+            "-110"
+          ]
+        }
+      },
+      "cbs": [
+        [
+          "STNFRD",
+          "o60.5 -110",
+          "+1.5 -108",
+          "+105",
+          "o64.5 -108"
+        ],
+        [
+          "OREGST",
+          "-1.5 -106",
+          "-1.5 -106",
+          "-118",
+          "u64.5 -110"
+        ]
+      ],
+      "cbsUrl": "https://www.cbssports.com/college-football/odds/FBS/2026/postseason/bowls-17/",
+      "cbsAt": "2026-12-20T17:08:17.556Z",
+      "spread_total_ml_change_vs_1057": null,
+      "comparison_url": "https://betsharp.com/ncaaf/game/2026-12-23-stanford-cardinal-at-oregon-state-beavers",
+      "comparison_posted": "2026-12-20T17:08:00Z",
+      "comparison_retrieved": "2026-12-20T17:16:11.320Z",
+      "ppg": [
+        [
+          "STAN",
+          25.2,
+          35
+        ],
+        [
+          "ORST",
+          37.7,
+          26.8
+        ]
+      ],
+      "season_total": 62.35,
+      "recent": [
+        [
+          "ORST",
+          [
+            60,
+            63,
+            87,
+            55,
+            48
+          ]
+        ],
+        [
+          "STAN",
+          [
+            59,
+            76,
+            62,
+            72,
+            69
+          ]
+        ]
+      ],
+      "recent_game_total": 65.1,
+      "home_espn_win_pct": 69,
+      "paired_stats": [
+        [
+          "Stanford",
+          68.21,
+          51,
+          "6-6-0",
+          "10-2-0"
+        ],
+        [
+          "Oregon State",
+          70.57,
+          74,
+          "8-4-0",
+          "9-3-0"
+        ]
+      ],
+      "sagarin_home_margin": 2.36,
+      "stress_total": 66.34,
+      "parlays_before": 3,
+      "parlays_after": 6
+    },
+    {
+      "game_id": "401874414",
+      "teams": [
+        "Liberty",
+        "New Mexico"
+      ],
+      "kickoff": "2026-12-24T02:00:00+00:00",
+      "batch": "C",
+      "model": {
+        "pred_margin": "-0.6965691238452534",
+        "pred_total": "47.73265341706835",
+        "pred_win": "0.4618555792392755"
+      },
+      "dk": {
+        "url": "https://site.api.espn.com/apis/site/v2/sports/football/college-football/summary?event=401874414",
+        "end": "2026-12-20T17:08:08.636Z",
+        "teams": [
+          [
+            "home",
+            "UNM"
+          ],
+          [
+            "away",
+            "LIB"
+          ]
+        ],
+        "provider": "DraftKings",
+        "select": {
+          "pointSpreadaway": [
+            "-3",
+            "-118"
+          ],
+          "pointSpreadhome": [
+            "+3",
+            "-102"
+          ],
+          "moneylineaway": [
+            null,
+            "-162"
+          ],
+          "moneylinehome": [
+            null,
+            "+136"
+          ],
+          "totalunder": [
+            "u44.5",
+            "-118"
+          ],
+          "totalover": [
+            "o44.5",
+            "-102"
+          ]
+        }
+      },
+      "cbs": [
+        [
+          "LIB",
+          "o40.5 -110",
+          "-3 -118",
+          "-160",
+          "o43.5 -118"
+        ],
+        [
+          "NMEX",
+          "+3.5 -106",
+          "+3.5 -120",
+          "+136",
+          "u44.5 -116"
+        ]
+      ],
+      "cbsUrl": "https://www.cbssports.com/college-football/odds/FBS/2026/postseason/bowls-17/",
+      "cbsAt": "2026-12-20T17:08:17.556Z",
+      "spread_total_ml_change_vs_1057": null,
+      "comparison_url": "https://betsharp.com/ncaaf/game/2026-12-23-liberty-flames-at-new-mexico-lobos",
+      "comparison_posted": "2026-12-20T17:11:00Z",
+      "comparison_retrieved": "2026-12-20T17:16:11.169Z",
+      "ppg": [
+        [
+          "LIB",
+          34,
+          16
+        ],
+        [
+          "UNM",
+          32.6,
+          14
+        ]
+      ],
+      "season_total": 48.3,
+      "recent": [
+        [
+          "UNM",
+          [
+            34,
+            38,
+            41,
+            61,
+            57
+          ]
+        ],
+        [
+          "LIB",
+          [
+            44,
+            51,
+            59,
+            81,
+            37
+          ]
+        ]
+      ],
+      "recent_game_total": 50.3,
+      "home_espn_win_pct": 57.7,
+      "paired_stats": [
+        [
+          "Liberty",
+          68.45,
+          137,
+          "9-4-0",
+          "5-8-0"
+        ],
+        [
+          "New Mexico",
+          71.49,
+          102,
+          "8-5-0",
+          "6-7-0"
+        ]
+      ],
+      "sagarin_home_margin": 3.04,
+      "stress_total": 52.28,
+      "parlays_before": 0,
+      "parlays_after": 0
+    },
+    {
+      "game_id": "401874415",
+      "teams": [
+        "Wyoming",
+        "Tulane"
+      ],
+      "kickoff": "2026-12-24T19:30:00+00:00",
+      "batch": "C",
+      "model": {
+        "pred_margin": "-2.381745222141447",
+        "pred_total": "50.70331052144845",
+        "pred_win": "0.39256249044890024"
+      },
+      "dk": {
+        "url": "https://site.api.espn.com/apis/site/v2/sports/football/college-football/summary?event=401874415",
+        "end": "2026-12-20T17:08:08.664Z",
+        "teams": [
+          [
+            "home",
+            "TULN"
+          ],
+          [
+            "away",
+            "WYO"
+          ]
+        ],
+        "provider": "DraftKings",
+        "select": {
+          "pointSpreadaway": [
+            "-2.5",
+            "-102"
+          ],
+          "pointSpreadhome": [
+            "+2.5",
+            "-118"
+          ],
+          "moneylineaway": [
+            null,
+            "-130"
+          ],
+          "moneylinehome": [
+            null,
+            "+110"
+          ],
+          "totalunder": [
+            "u45.5",
+            "-112"
+          ],
+          "totalover": [
+            "o45.5",
+            "-108"
+          ]
+        }
+      },
+      "cbs": [
+        [
+          "WYO",
+          "o44.5 -110",
+          "-2 -111",
+          "-128",
+          "o45.5 -104"
+        ],
+        [
+          "TULANE",
+          "+3.5 +100",
+          "+2.5 -114",
+          "+110",
+          "u45.5 -111"
+        ]
+      ],
+      "cbsUrl": "https://www.cbssports.com/college-football/odds/FBS/2026/postseason/bowls-17/",
+      "cbsAt": "2026-12-20T17:08:17.556Z",
+      "spread_total_ml_change_vs_1057": null,
+      "comparison_url": "https://betsharp.com/ncaaf/game/2026-12-24-wyoming-cowboys-at-tulane-green-wave",
+      "comparison_posted": "2026-12-20T17:11:00Z",
+      "comparison_retrieved": "2026-12-20T17:16:11.317Z",
+      "ppg": [
+        [
+          "WYO",
+          20.9,
+          20.9
+        ],
+        [
+          "TULN",
+          21.8,
+          28.2
+        ]
+      ],
+      "season_total": 45.9,
+      "recent": [
+        [
+          "TULN",
+          [
+            69,
+            70,
+            37,
+            52,
+            58
+          ]
+        ],
+        [
+          "WYO",
+          [
+            42,
+            76,
+            42,
+            41,
+            27
+          ]
+        ]
+      ],
+      "recent_game_total": 51.4,
+      "home_espn_win_pct": 51.5,
+      "paired_stats": [
+        [
+          "Wyoming",
+          57.39,
+          108,
+          "7-5-0",
+          "5-7-0"
+        ],
+        [
+          "Tulane",
+          57.19,
+          80,
+          "6-6-0",
+          "6-6-0"
+        ]
+      ],
+      "sagarin_home_margin": -0.2,
+      "stress_total": 55.25,
+      "parlays_before": 10,
+      "parlays_after": 5
+    },
+    {
+      "game_id": "401874416",
+      "teams": [
+        "San Diego State",
+        "UNLV"
+      ],
+      "kickoff": "2026-12-25T00:00:00+00:00",
+      "batch": "C",
+      "model": {
+        "pred_margin": "5.736315607709855",
+        "pred_total": "52.43810222077064",
+        "pred_win": "0.5939096970078216"
+      },
+      "dk": {
+        "url": "https://site.api.espn.com/apis/site/v2/sports/football/college-football/summary?event=401874416",
+        "end": "2026-12-20T17:08:08.588Z",
+        "teams": [
+          [
+            "home",
+            "UNLV"
+          ],
+          [
+            "away",
+            "SDSU"
+          ]
+        ],
+        "provider": "DraftKings",
+        "select": {
+          "pointSpreadaway": [
+            "+2.5",
+            "-112"
+          ],
+          "pointSpreadhome": [
+            "-2.5",
+            "-108"
+          ],
+          "moneylineaway": [
+            null,
+            "+110"
+          ],
+          "moneylinehome": [
+            null,
+            "-130"
+          ],
+          "totalunder": [
+            "u51.5",
+            "-120"
+          ],
+          "totalover": [
+            "o51.5",
+            "+100"
+          ]
+        }
+      },
+      "cbs": [
+        [
+          "SDGST",
+          "o52.5 -104",
+          "+2.5 -111",
+          "+110",
+          "o50.5 -110"
+        ],
+        [
+          "UNLV",
+          "-2.5 -110",
+          "-2.5 -108",
+          "-126",
+          "u51.5 -120"
+        ]
+      ],
+      "cbsUrl": "https://www.cbssports.com/college-football/odds/FBS/2026/postseason/bowls-17/",
+      "cbsAt": "2026-12-20T17:08:17.556Z",
+      "spread_total_ml_change_vs_1057": null,
+      "comparison_url": "https://betsharp.com/ncaaf/game/2026-12-24-san-diego-state-aztecs-at-unlv-rebels",
+      "comparison_posted": "2026-12-20T17:11:00Z",
+      "comparison_retrieved": "2026-12-20T17:16:11.373Z",
+      "ppg": [
+        [
+          "SDSU",
+          24.7,
+          30
+        ],
+        [
+          "UNLV",
+          26.2,
+          23.7
+        ]
+      ],
+      "season_total": 52.3,
+      "recent": [
+        [
+          "UNLV",
+          [
+            55,
+            76,
+            38,
+            46,
+            48
+          ]
+        ],
+        [
+          "SDSU",
+          [
+            46,
+            43,
+            42,
+            34,
+            45
+          ]
+        ]
+      ],
+      "recent_game_total": 47.3,
+      "home_espn_win_pct": 56.4,
+      "paired_stats": [
+        [
+          "San Diego State",
+          62.78,
+          72,
+          "6-7-0",
+          "6-7-0"
+        ],
+        [
+          "UNLV",
+          63.26,
+          95,
+          "6-6-0",
+          "4-8-0"
+        ]
+      ],
+      "sagarin_home_margin": 0.48,
+      "stress_total": 56.98,
+      "parlays_before": 5,
+      "parlays_after": 7
+    }
+  ],
+  "rows": [
+    {
+      "game_id": "401874409",
+      "pick": "Miami OH",
+      "market": "spread",
+      "limit": 3,
+      "hard_floor": null,
+      "reference": -110,
+      "line": 3,
+      "price": -116,
+      "quoted": "2026-12-20T17:11:00Z",
+      "kickoff": "2026-12-22T18:30:00+00:00",
+      "deadline": "2026-12-20T15:00:00-06:00",
+      "cleared": false,
+      "blocked": false,
+      "analyst": "RISES",
+      "reason": "Best new side. Bellisari led three wins. Both rating checks favor Miami outright. Keep the full field goal given OL losses.",
+      "source": "https://betsharp.com/ncaaf/game/2026-12-22-delaware-blue-hens-at-miami-oh-redhawks",
+      "official_game": "PASS",
+      "official_selection": false,
+      "rank": 1,
+      "by_book": {
+        "DK": -118,
+        "MGM": -118,
+        "BR": -122,
+        "FAN": -116
+      },
+      "comparison": {
+        "in_range": true,
+        "extra_break_even_pp": 1.323,
+        "old": "RECHECK",
+        "pilot": "RECHECK",
+        "flags": [
+          "review"
+        ],
+        "price_only": false
+      }
+    },
+    {
+      "game_id": "401874413",
+      "pick": "UTSA",
+      "market": "spread",
+      "limit": 10,
+      "hard_floor": -110,
+      "reference": -110,
+      "line": 10,
+      "price": -111,
+      "quoted": "2026-12-20T17:11:00Z",
+      "kickoff": "2026-12-23T22:30:00+00:00",
+      "deadline": "2026-12-20T15:00:00-06:00",
+      "cleared": false,
+      "blocked": false,
+      "analyst": "PRICE ONLY",
+      "reason": "Stronger football case than the under at +10. S0 trails by 4.58 but Sagarin favors UTSA by 2.41. Still one cent outside the saved price.",
+      "source": "https://betsharp.com/ncaaf/game/2026-12-23-utsa-roadrunners-at-air-force-falcons",
+      "official_game": "CONDITIONAL",
+      "official_selection": false,
+      "rank": 2,
+      "by_book": {
+        "DK": -112,
+        "FAN": -111
+      },
+      "comparison": {
+        "in_range": true,
+        "extra_break_even_pp": 0.226,
+        "old": "PASS",
+        "pilot": "PASS",
+        "flags": [
+          "review",
+          "hard price"
+        ],
+        "price_only": false
+      }
+    },
+    {
+      "game_id": "401874410",
+      "pick": "Toledo vs Georgia Southern",
+      "market": "under",
+      "limit": 53.5,
+      "hard_floor": null,
+      "reference": -110,
+      "line": 54.5,
+      "price": -116,
+      "quoted": "2026-12-20T17:11:00Z",
+      "kickoff": "2026-12-22T22:00:00+00:00",
+      "deadline": "2026-12-20T15:00:00-06:00",
+      "cleared": false,
+      "blocked": false,
+      "analyst": "CAUTION",
+      "reason": "Prefer 54.5. Toledo starting QB out. Both teams generate sacks. Short fields and offensive pace are the counterargument.",
+      "source": "https://betsharp.com/ncaaf/game/2026-12-22-toledo-rockets-at-georgia-southern-eagles",
+      "official_game": "PASS",
+      "official_selection": false,
+      "rank": 3,
+      "by_book": {
+        "BR": -121,
+        "FAN": -116
+      },
+      "comparison": {
+        "in_range": true,
+        "extra_break_even_pp": 1.323,
+        "old": "RECHECK",
+        "pilot": "RECHECK",
+        "flags": [
+          "review"
+        ],
+        "price_only": false
+      }
+    },
+    {
+      "game_id": "401874411",
+      "pick": "Arizona State",
+      "market": "spread",
+      "limit": 8.5,
+      "hard_floor": -110,
+      "reference": -110,
+      "line": 9,
+      "price": -105,
+      "quoted": "2026-12-20T17:11:00Z",
+      "kickoff": "2026-12-23T01:30:00+00:00",
+      "deadline": "2026-12-20T15:00:00-06:00",
+      "cleared": false,
+      "blocked": false,
+      "analyst": "THINNER",
+      "reason": "Sagarin has Washington by 8.47 and ASU receivers depleted. Prefer +9 over +8.5. Storms raise variance.",
+      "source": "https://betsharp.com/ncaaf/game/2026-12-22-arizona-state-sun-devils-at-washington-huskies",
+      "official_game": "CONDITIONAL",
+      "official_selection": true,
+      "rank": 4,
+      "by_book": {
+        "MGM": -108,
+        "BR": -114,
+        "FAN": -105
+      },
+      "comparison": {
+        "in_range": true,
+        "extra_break_even_pp": -1.161,
+        "old": "RECHECK",
+        "pilot": "RECHECK",
+        "flags": [
+          "review"
+        ],
+        "price_only": false
+      }
+    },
+    {
+      "game_id": "401874408",
+      "pick": "Western Michigan",
+      "market": "spread",
+      "limit": 14,
+      "hard_floor": -110,
+      "reference": -110,
+      "line": 14,
+      "price": -108,
+      "quoted": "2026-12-20T17:11:00Z",
+      "kickoff": "2026-12-21T19:30:00+00:00",
+      "deadline": "2026-12-20T15:00:00-06:00",
+      "cleared": false,
+      "blocked": false,
+      "analyst": "LINE FOUND",
+      "reason": "Previously short. At 14 a two-TD loss pushes. Texas State faced the stronger schedule. Secondary risks persist.",
+      "source": "https://betsharp.com/ncaaf/game/2026-12-21-western-michigan-broncos-at-texas-state-bobcats",
+      "official_game": "PASS",
+      "official_selection": false,
+      "rank": 5,
+      "by_book": {
+        "BR": -108,
+        "FAN": -116
+      },
+      "comparison": {
+        "in_range": true,
+        "extra_break_even_pp": -0.458,
+        "old": "RECHECK",
+        "pilot": "RECHECK",
+        "flags": [
+          "review"
+        ],
+        "price_only": false
+      }
+    },
+    {
+      "game_id": "401874415",
+      "pick": "Wyoming",
+      "market": "ml",
+      "limit": null,
+      "hard_floor": -130,
+      "reference": -130,
+      "line": null,
+      "price": -128,
+      "quoted": "2026-12-20T17:11:00Z",
+      "kickoff": "2026-12-24T19:30:00+00:00",
+      "deadline": "2026-12-20T15:00:00-06:00",
+      "cleared": false,
+      "blocked": false,
+      "analyst": "DOWNGRADE",
+      "reason": "Portal absences and Hughes returning from injury. Season S0 vs ESPN sharply disagree. Remove as default parlay leg.",
+      "source": "https://betsharp.com/ncaaf/game/2026-12-24-wyoming-cowboys-at-tulane-green-wave",
+      "official_game": "CONDITIONAL",
+      "official_selection": true,
+      "rank": 6,
+      "by_book": {
+        "365": -128,
+        "DK": -130,
+        "FD": -130,
+        "MGM": -130,
+        "BR": -141,
+        "FAN": -141
+      },
+      "comparison": {
+        "in_range": null,
+        "extra_break_even_pp": -0.381,
+        "old": "RECHECK",
+        "pilot": "RECHECK",
+        "flags": [
+          "review"
+        ],
+        "price_only": false
+      }
+    },
+    {
+      "game_id": "401874416",
+      "pick": "UNLV",
+      "market": "ml",
+      "limit": null,
+      "hard_floor": -130,
+      "reference": -130,
+      "line": null,
+      "price": -126,
+      "quoted": "2026-12-20T17:11:00Z",
+      "kickoff": "2026-12-25T00:00:00+00:00",
+      "deadline": "2026-12-20T15:00:00-06:00",
+      "cleared": false,
+      "blocked": true,
+      "analyst": "HOLD",
+      "reason": "Arnold intends to play. Need Thomas and Arnold by 1 pm CT. Strong SDSU rushing pair against 186.5 allowed offsets four SDSU offensive absences.",
+      "source": "https://betsharp.com/ncaaf/game/2026-12-24-san-diego-state-aztecs-at-unlv-rebels",
+      "official_game": "INCONCLUSIVE",
+      "official_selection": false,
+      "rank": 7,
+      "by_book": {
+        "365": -128,
+        "DK": -130,
+        "FD": -126,
+        "MGM": -130,
+        "BR": -136,
+        "FAN": -132
+      },
+      "comparison": {
+        "in_range": null,
+        "extra_break_even_pp": -0.77,
+        "old": "PASS",
+        "pilot": "PASS",
+        "flags": [
+          "review",
+          "blocked"
+        ],
+        "price_only": false
+      }
+    },
+    {
+      "game_id": "401915245",
+      "pick": "Stanford vs Oregon State",
+      "market": "over",
+      "limit": 64.5,
+      "hard_floor": null,
+      "reference": -110,
+      "line": 64.5,
+      "price": -108,
+      "quoted": "2026-12-20T17:08:00Z",
+      "kickoff": "2026-12-24T00:30:00+00:00",
+      "deadline": "2026-12-20T15:00:00-06:00",
+      "cleared": false,
+      "blocked": true,
+      "analyst": "WATCH",
+      "reason": "Both teams frequently went over. Oregon State QB uncertainty and 61.79 S0 mean no automatic over.",
+      "source": "https://betsharp.com/ncaaf/game/2026-12-23-stanford-cardinal-at-oregon-state-beavers",
+      "official_game": "PASS",
+      "official_selection": false,
+      "rank": 8,
+      "by_book": {
+        "365": -110,
+        "DK": -110,
+        "FD": -110,
+        "MGM": -108,
+        "BR": -114,
+        "FAN": -116
+      },
+      "comparison": {
+        "in_range": true,
+        "extra_break_even_pp": -0.458,
+        "old": "PASS",
+        "pilot": "PASS",
+        "flags": [
+          "review",
+          "blocked"
+        ],
+        "price_only": false
+      }
+    },
+    {
+      "game_id": "401874414",
+      "pick": "New Mexico",
+      "market": "spread",
+      "limit": 3.5,
+      "hard_floor": null,
+      "reference": -110,
+      "line": 3.5,
+      "price": -118,
+      "quoted": "2026-12-20T17:11:00Z",
+      "kickoff": "2026-12-24T02:00:00+00:00",
+      "deadline": "2026-12-20T15:00:00-06:00",
+      "cleared": false,
+      "blocked": false,
+      "analyst": "DOWNGRADE",
+      "reason": "Humphrey out. Liberty allows just 97.4 rush yds. Protect a field goal. No multi-leg use.",
+      "source": "https://betsharp.com/ncaaf/game/2026-12-23-liberty-flames-at-new-mexico-lobos",
+      "official_game": "PASS",
+      "official_selection": false,
+      "rank": 9,
+      "by_book": {
+        "365": -118,
+        "FD": -120,
+        "FAN": -120
+      },
+      "comparison": {
+        "in_range": true,
+        "extra_break_even_pp": 1.747,
+        "old": "RECHECK",
+        "pilot": "RECHECK",
+        "flags": [
+          "review"
+        ],
+        "price_only": false
+      }
+    },
+    {
+      "game_id": "401874412",
+      "pick": "Louisiana",
+      "market": "spread",
+      "limit": -2.5,
+      "hard_floor": null,
+      "reference": -110,
+      "line": -2.5,
+      "price": -121,
+      "quoted": "2026-12-20T17:11:00Z",
+      "kickoff": "2026-12-23T19:00:00+00:00",
+      "deadline": "2026-12-20T15:00:00-06:00",
+      "cleared": false,
+      "blocked": false,
+      "analyst": "THIN",
+      "reason": "Jacksonville State turns to Moran but Louisiana missing four. Both rating checks favor Jacksonville State. Protect win by three.",
+      "source": "https://betsharp.com/ncaaf/game/2026-12-23-louisiana-ragin-cajuns-at-jacksonville-state-gamecocks",
+      "official_game": "PASS",
+      "official_selection": false,
+      "rank": 10,
+      "by_book": {
+        "365": -122,
+        "FD": -122,
+        "BR": -121,
+        "FAN": -125
+      },
+      "comparison": {
+        "in_range": true,
+        "extra_break_even_pp": 2.37,
+        "old": "RECHECK",
+        "pilot": "RECHECK",
+        "flags": [
+          "review"
+        ],
+        "price_only": false
+      }
+    },
+    {
+      "game_id": "401874413",
+      "pick": "UTSA vs Air Force",
+      "market": "under",
+      "limit": 54.5,
+      "hard_floor": -110,
+      "reference": -110,
+      "line": 54.5,
+      "price": -108,
+      "quoted": "2026-12-20T17:11:00Z",
+      "kickoff": "2026-12-23T22:30:00+00:00",
+      "deadline": "2026-12-20T15:00:00-06:00",
+      "cleared": false,
+      "blocked": false,
+      "analyst": "THINNER",
+      "reason": "Option clock supports the under but team means and new group play-calling challenge it. Choose spread or total separately.",
+      "source": "https://betsharp.com/ncaaf/game/2026-12-23-utsa-roadrunners-at-air-force-falcons",
+      "official_game": "CONDITIONAL",
+      "official_selection": true,
+      "rank": 11,
+      "by_book": {
+        "365": -110,
+        "DK": -108,
+        "FD": -110,
+        "MGM": -108,
+        "BR": -112,
+        "FAN": -111
+      },
+      "comparison": {
+        "in_range": true,
+        "extra_break_even_pp": -0.458,
+        "old": "RECHECK",
+        "pilot": "RECHECK",
+        "flags": [
+          "review"
+        ],
+        "price_only": false
+      }
+    },
+    {
+      "game_id": "401874415",
+      "pick": "Wyoming vs Tulane",
+      "market": "over",
+      "limit": 45.5,
+      "hard_floor": null,
+      "reference": -110,
+      "line": 45.5,
+      "price": -104,
+      "quoted": "2026-12-20T17:11:00Z",
+      "kickoff": "2026-12-24T19:30:00+00:00",
+      "deadline": "2026-12-20T15:00:00-06:00",
+      "cleared": false,
+      "blocked": false,
+      "analyst": "WATCH",
+      "reason": "Hughes and Tulane rush defense support the over. Pace and Wyoming absences undermine it. Avoid if Hughes limited.",
+      "source": "https://betsharp.com/ncaaf/game/2026-12-24-wyoming-cowboys-at-tulane-green-wave",
+      "official_game": "CONDITIONAL",
+      "official_selection": false,
+      "rank": 12,
+      "by_book": {
+        "365": -108,
+        "DK": -108,
+        "FD": -104,
+        "MGM": -108,
+        "BR": -110,
+        "FAN": -111
+      },
+      "comparison": {
+        "in_range": true,
+        "extra_break_even_pp": -1.401,
+        "old": "RECHECK",
+        "pilot": "RECHECK",
+        "flags": [
+          "review"
+        ],
+        "price_only": false
+      }
+    },
+    {
+      "game_id": "401874408",
+      "pick": "WMU vs Texas State",
+      "market": "over",
+      "limit": 56.5,
+      "hard_floor": null,
+      "reference": -110,
+      "line": 56.5,
+      "price": -105,
+      "quoted": "2026-12-20T17:11:00Z",
+      "kickoff": "2026-12-21T19:30:00+00:00",
+      "deadline": "2026-12-20T15:00:00-06:00",
+      "cleared": false,
+      "blocked": false,
+      "analyst": "LEAN",
+      "reason": "Season matchup midpoint 58.3 and combined last-five mean 63.5. Texas State turnover at receiver and OL can slow it.",
+      "source": "https://betsharp.com/ncaaf/game/2026-12-21-western-michigan-broncos-at-texas-state-bobcats",
+      "official_game": "PASS",
+      "official_selection": false,
+      "rank": 13,
+      "by_book": {
+        "365": -111,
+        "DK": -112,
+        "FD": -113,
+        "MGM": -105,
+        "BR": -108,
+        "FAN": -111
+      },
+      "comparison": {
+        "in_range": true,
+        "extra_break_even_pp": -1.161,
+        "old": "RECHECK",
+        "pilot": "RECHECK",
+        "flags": [
+          "review"
+        ],
+        "price_only": false
+      }
+    },
+    {
+      "game_id": "401915245",
+      "pick": "Oregon State",
+      "market": "ml",
+      "limit": null,
+      "hard_floor": -130,
+      "reference": -130,
+      "line": null,
+      "price": -118,
+      "quoted": "2026-12-20T17:08:00Z",
+      "kickoff": "2026-12-24T00:30:00+00:00",
+      "deadline": "2026-12-20T15:00:00-06:00",
+      "cleared": false,
+      "blocked": true,
+      "analyst": "HOLD",
+      "reason": "Murphy has carried offense recently. Must resolve quarterback plan and tackle usage by 1 pm CT. No automatic return to 77.2% forecast.",
+      "source": "https://betsharp.com/ncaaf/game/2026-12-23-stanford-cardinal-at-oregon-state-beavers",
+      "official_game": "PASS",
+      "official_selection": false,
+      "rank": 14,
+      "by_book": {
+        "365": -123,
+        "DK": -125,
+        "FD": -118,
+        "MGM": -120,
+        "BR": -125,
+        "FAN": -125
+      },
+      "comparison": {
+        "in_range": null,
+        "extra_break_even_pp": -2.393,
+        "old": "PASS",
+        "pilot": "PASS",
+        "flags": [
+          "review",
+          "blocked"
+        ],
+        "price_only": false
+      }
+    },
+    {
+      "game_id": "401874416",
+      "pick": "UNLV",
+      "market": "spread",
+      "limit": -2.5,
+      "hard_floor": -110,
+      "reference": -110,
+      "line": -2.5,
+      "price": -105,
+      "quoted": "2026-12-20T17:11:00Z",
+      "kickoff": "2026-12-25T00:00:00+00:00",
+      "deadline": "2026-12-20T15:00:00-06:00",
+      "cleared": false,
+      "blocked": true,
+      "analyst": "HOLD",
+      "reason": "Use instead of ML for a better payout only if both confirmed. Thin power gap.",
+      "source": "https://betsharp.com/ncaaf/game/2026-12-24-san-diego-state-aztecs-at-unlv-rebels",
+      "official_game": "INCONCLUSIVE",
+      "official_selection": false,
+      "rank": 15,
+      "by_book": {
+        "365": -109,
+        "DK": -108,
+        "FD": -108,
+        "MGM": -108,
+        "BR": -110,
+        "FAN": -105
+      },
+      "comparison": {
+        "in_range": true,
+        "extra_break_even_pp": -1.161,
+        "old": "PASS",
+        "pilot": "PASS",
+        "flags": [
+          "review",
+          "blocked"
+        ],
+        "price_only": false
+      }
+    },
+    {
+      "game_id": "401874410",
+      "pick": "Georgia Southern",
+      "market": "spread",
+      "limit": -9.5,
+      "hard_floor": null,
+      "reference": -110,
+      "line": -9.5,
+      "price": -124,
+      "quoted": "2026-12-20T17:11:00Z",
+      "kickoff": "2026-12-22T22:00:00+00:00",
+      "deadline": "2026-12-20T15:00:00-06:00",
+      "cleared": false,
+      "blocked": false,
+      "analyst": "WATCH",
+      "reason": "12-1 ATS and defensive pressure against backup QB support the side. S0 only 4.56, expensive alternate below 10. Avoid the heavy ML.",
+      "source": "https://betsharp.com/ncaaf/game/2026-12-22-toledo-rockets-at-georgia-southern-eagles",
+      "official_game": "PASS",
+      "official_selection": false,
+      "rank": 16,
+      "by_book": {
+        "BR": -124,
+        "FAN": -125
+      },
+      "comparison": {
+        "in_range": true,
+        "extra_break_even_pp": 2.976,
+        "old": "RECHECK",
+        "pilot": "RECHECK",
+        "flags": [
+          "review"
+        ],
+        "price_only": false
+      }
+    }
+  ],
+  "omitted": "App State vs Middle Tennessee. Starting QB missing for MTSU, but App -270 needs 73.0% vs S0 61.5%. PASS.",
+  "parlays": [
+    {
+      "id": "A",
+      "legs": [
+        1,
+        3
+      ],
+      "example": {
+        "k": "FAN",
+        "prices": [
+          -116,
+          -116
+        ],
+        "fails": [],
+        "example": 247
+      },
+      "floor": null,
+      "one_book_quote": null
+    },
+    {
+      "id": "B",
+      "legs": [
+        5,
+        15
+      ],
+      "example": {
+        "k": "BR",
+        "prices": [
+          -108,
+          -110
+        ],
+        "fails": [],
+        "example": 268
+      },
+      "floor": null,
+      "one_book_quote": null
+    },
+    {
+      "id": "C",
+      "legs": [
+        4,
+        6
+      ],
+      "example": {
+        "k": "MGM",
+        "prices": [
+          -108,
+          -130
+        ],
+        "fails": [],
+        "example": 241
+      },
+      "floor": null,
+      "one_book_quote": null
+    },
+    {
+      "id": "D",
+      "legs": [
+        2,
+        4
+      ],
+      "example": {
+        "k": "FAN",
+        "prices": [
+          -111,
+          -105
+        ],
+        "fails": [
+          2
+        ],
+        "example": 271
+      },
+      "floor": null,
+      "one_book_quote": null
+    },
+    {
+      "id": "E",
+      "legs": [
+        3,
+        13
+      ],
+      "example": {
+        "k": "FAN",
+        "prices": [
+          -116,
+          -111
+        ],
+        "fails": [],
+        "example": 254
+      },
+      "floor": null,
+      "one_book_quote": null
+    },
+    {
+      "id": "F",
+      "legs": [
+        5,
+        1
+      ],
+      "example": {
+        "k": "BR",
+        "prices": [
+          -108,
+          -122
+        ],
+        "fails": [],
+        "example": 250
+      },
+      "floor": null,
+      "one_book_quote": null
+    },
+    {
+      "id": "G",
+      "legs": [
+        11,
+        6
+      ],
+      "example": {
+        "k": "DK",
+        "prices": [
+          -108,
+          -130
+        ],
+        "fails": [],
+        "example": 241
+      },
+      "floor": 238,
+      "one_book_quote": null
+    },
+    {
+      "id": "H",
+      "legs": [
+        1,
+        3,
+        4
+      ],
+      "example": {
+        "k": "FAN",
+        "prices": [
+          -116,
+          -116,
+          -105
+        ],
+        "fails": [],
+        "example": 577
+      },
+      "floor": null,
+      "one_book_quote": null
+    },
+    {
+      "id": "I",
+      "legs": [
+        1,
+        5,
+        2
+      ],
+      "example": {
+        "k": "FAN",
+        "prices": [
+          -116,
+          -116,
+          -111
+        ],
+        "fails": [
+          5,
+          2
+        ],
+        "example": 559
+      },
+      "floor": null,
+      "one_book_quote": null
+    },
+    {
+      "id": "J",
+      "legs": [
+        13,
+        7,
+        8
+      ],
+      "example": {
+        "k": "MGM",
+        "prices": [
+          -105,
+          -130,
+          -108
+        ],
+        "fails": [],
+        "example": 565
+      },
+      "floor": null,
+      "one_book_quote": null
+    },
+    {
+      "id": "K",
+      "legs": [
+        4,
+        6,
+        11
+      ],
+      "example": {
+        "k": "MGM",
+        "prices": [
+          -108,
+          -130,
+          -108
+        ],
+        "fails": [],
+        "example": 556
+      },
+      "floor": null,
+      "one_book_quote": null
+    },
+    {
+      "id": "L",
+      "legs": [
+        1,
+        16,
+        14
+      ],
+      "example": {
+        "k": "FAN",
+        "prices": [
+          -116,
+          -125,
+          -125
+        ],
+        "fails": [],
+        "example": 503
+      },
+      "floor": null,
+      "one_book_quote": null
+    },
+    {
+      "id": "M",
+      "legs": [
+        11,
+        8,
+        7
+      ],
+      "example": {
+        "k": "MGM",
+        "prices": [
+          -108,
+          -108,
+          -130
+        ],
+        "fails": [],
+        "example": 556
+      },
+      "floor": null,
+      "one_book_quote": null
+    },
+    {
+      "id": "N",
+      "legs": [
+        1,
+        3,
+        5,
+        15
+      ],
+      "example": {
+        "k": "BR",
+        "prices": [
+          -122,
+          -121,
+          -108,
+          -110
+        ],
+        "fails": [],
+        "example": 1122
+      },
+      "floor": null,
+      "one_book_quote": null
+    },
+    {
+      "id": "O",
+      "legs": [
+        4,
+        11,
+        8,
+        6
+      ],
+      "example": {
+        "k": "MGM",
+        "prices": [
+          -108,
+          -108,
+          -108,
+          -130
+        ],
+        "fails": [],
+        "example": 1164
+      },
+      "floor": null,
+      "one_book_quote": null
+    },
+    {
+      "id": "P",
+      "legs": [
+        2,
+        8,
+        15,
+        16
+      ],
+      "example": {
+        "k": "FAN",
+        "prices": [
+          -111,
+          -116,
+          -105,
+          -125
+        ],
+        "fails": [
+          2
+        ],
+        "example": 1144
+      },
+      "floor": null,
+      "one_book_quote": null
+    },
+    {
+      "id": "Q",
+      "legs": [
+        1,
+        3,
+        4,
+        13,
+        15
+      ],
+      "example": {
+        "k": "FAN",
+        "prices": [
+          -116,
+          -116,
+          -105,
+          -111,
+          -105
+        ],
+        "fails": [],
+        "example": 2412
+      },
+      "floor": null,
+      "one_book_quote": null
+    },
+    {
+      "id": "R",
+      "legs": [
+        2,
+        6,
+        14,
+        16,
+        15
+      ],
+      "example": {
+        "k": "FAN",
+        "prices": [
+          -111,
+          -141,
+          -125,
+          -125,
+          -105
+        ],
+        "fails": [
+          2,
+          6
+        ],
+        "example": 1955
+      },
+      "floor": null,
+      "one_book_quote": null
+    }
+  ],
+  "parlay_rules": "One-based row numbers. No combined quote. Each example uses one comparison book, product of decimal single quotes without push. Fails indicates rows missing saved price at that book. Respect original hard floors and controls. A B C use six different games. Only C G K use solely official conditional picks. Confirm Arnold and Thomas by 1 CT, Oregon State QB and LT by 1 CT or pass affected tickets. Skip Wyoming if Hughes out or limited. Overlap with open 11 and 13 tracked separately. Full-game totals only.",
+  "sources": [
+    {
+      "url": "https://www.aol.com/articles/thrust-starting-qb-role-wattersons-100047000.html",
+      "at": "2026-12-20T16:57:27.248Z"
+    },
+    {
+      "url": "https://www.toledoblade.com/sports/ut/2026/12/16/quarterback-richter-miss-bowl-game-enter-transfer-portal/stories/20261216094",
+      "at": "2026-12-20T16:57:27.165Z"
+    },
+    {
+      "url": "https://goaztecs.com/news/2026/12/16/san-diego-state-returns-to-sheraton-hawaii-bowl-to-face-unlv-on-christmas-eve",
+      "at": "2026-12-20T16:57:27.267Z"
+    },
+    {
+      "url": "https://goutsa.com/news/2026/10/17/roadrunners-remain-undefeated-in-league-play-with-38-34-victory-over-navy",
+      "at": "2026-12-20T16:57:27.178Z"
+    },
+    {
+      "url": "https://miamiredhawks.com/news/2026/12/2/football-redhawks-to-face-delaware-in-puerto-rico-bowl",
+      "at": "2026-12-20T16:57:48.816Z"
+    },
+    {
+      "url": "https://goblueraiders.com/news/2026/12/12/football-gagliano-to-enter-transfer-portal-will-not-play-in-myrtle-beach-bowl",
+      "at": "2026-12-20T16:57:48.738Z"
+    },
+    {
+      "url": "https://libertyflames.com/news/2026/12/17/football-press-conference-frisco-bowl",
+      "at": "2026-12-20T16:57:48.824Z"
+    },
+    {
+      "url": "https://osubeavers.com/documents/download/2026/12/17/261223_Oregon_State_Football_vs_Stanford_Poinsettia_Game_Notes.pdf",
+      "at": "2026-12-20T16:57:48.784Z"
+    },
+    {
+      "url": "https://wmubroncos.com/news/2026/12/19/football-broncos-set-for-potato-bowl-showdown-with-bobcats.aspx",
+      "at": "2026-12-20T16:58:13.570Z"
+    },
+    {
+      "url": "https://sports.yahoo.com/college-football/articles/jack-moran-start-qb-jax-045900993.html",
+      "at": "2026-12-20T16:58:13.536Z"
+    },
+    {
+      "url": "https://www.footballdb.com/college-football/teams/fbs/tulane",
+      "at": "2026-12-20T16:58:13.520Z"
+    },
+    {
+      "url": "https://gowyo.com/news/2026/12/16/football-pokes-insider-resilient-tyler-hughes-ready-for-one-more-ride",
+      "at": "2026-12-20T16:58:13.541Z"
+    },
+    {
+      "url": "https://www.sportsbookreview.com/picks/college-football/opt-out-tracker-injuries-transfers-coaching-changes-bowl-games-2026-27/",
+      "at": "2026-12-20T16:37:01.927Z"
+    },
+    {
+      "url": "https://www.actionnetwork.com/ncaaf/2026-college-football-bowl-news-tracker-opt-outs-transfer-portal-injuries-coaching-changes-updates",
+      "at": "2026-12-20T16:37:01.999Z"
+    },
+    {
+      "url": "https://sagarin.com/sports/cfsend.htm"
+    },
+    {
+      "url": "https://betiq.teamrankings.com/college-football/betting-trends/spread-ats-records/"
+    },
+    {
+      "url": "https://betiq.teamrankings.com/college-football/betting-trends/over-under-records/"
+    },
+    {
+      "url": "https://www.abqjournal.com/sports/rb-scottre-humphrey-ruled-out-for-frisco-bowl/3183898"
+    },
+    {
+      "url": "https://www.on3.com/teams/oregon-state-beavers/news/oregon-state-qb-braden-atkinson-plans-to-enter-transfer-portal/"
+    },
+    {
+      "url": "https://gostanford.com/news/2026/12/06/stanford-secures-poinsettia-bowl-berth"
+    },
+    {
+      "url": "https://betiq.teamrankings.com/college-football/betting-trends/spread-ats-records-as-underdog/"
+    },
+    {
+      "url": "https://betiq.teamrankings.com/college-football/betting-trends/spread-ats-records-as-favorite/"
+    },
+    {
+      "url": "https://www.teamrankings.com/college-football/matchup/2026-armed-forces-bowl-utsa-air-force/efficiency"
+    },
+    {
+      "url": "https://www.teamrankings.com/college-football/matchup/2026-new-mexico-bowl-wyoming-tulane/efficiency"
+    },
+    {
+      "url": "https://www.sportsgrid.com/ncaaf/article/for-mullen-and-the-rebels-recruiting-never-stops"
+    },
+    {
+      "url": "https://www.acadiananewsfirst.com/2026/12/18/desormeaux-were-never-going-be-stepping-stone/"
+    },
+    {
+      "url": "https://betiq.teamrankings.com/college-football/matchups/2026-cure-bowl-toledo-georgia-southern/stats-comparison/"
+    },
+    {
+      "url": "https://www.abqjournal.com/sports/portal-activity-seems-to-favor-tulane/3184155"
+    },
+    {
+      "url": "https://gazette.com/2026/12/18/air-force-play-calling-responsibilities-will-change-at-bowl-game/"
+    },
+    {
+      "url": "https://arizonasports.com/ncaa/arizona-state/asu-football/raiden-vines-bright-reed-harris-bowl"
+    }
+  ],
+  "displayTime": "11:08–11:11 AM",
+  "quotes_note": "Desk refreshed 11:16 CT. Earliest source expires 11:23 CT. New quotes required at time of action. No venue verification. The 11:16 CT check found no change in any of the 16 exact-line price grids since the 11:09-10 pull.",
+  "analyst_summary": {
+    "preferred_pair": "A",
+    "preferred_triple": "H",
+    "price_miss_single": 2,
+    "parlays_reprice": [
+      "D",
+      "I",
+      "P",
+      "R"
+    ],
+    "notes": "A and H share both base legs. The first three pairs have six separate games. Wyoming appears five times out of 18 rather than ten out of 16. No lineup holds waived. UTSA +10 at -111 adds 0.226 percentage points in break-even cost over -110 excluding pushes. Air Force's play-calling change, the 54.75 season blend and 55.2 recent total temper the under. Toledo vs Georgia Southern has the better recent scoring case but the 55.08 sensitivity shows why the additional point is valuable. Miami margin and win projections differ. The 47.4% S0 outright estimate is not a cover probability. The prior official PASS or CONDITIONAL decision stands pending the authorized check.",
+    "reasoning": "Review of the S0 margins, independent opponent-adjusted rating, recent/season scores, lineup risk, price, push numbers and prior signals. The analyst order is qualitative and provisional. No retraining, formal model override or ticket used in ranking."
+  }
+}
