@@ -1,0 +1,631 @@
+{
+  "scope": "Manual decision timeliness audit of canonical ledger publication history; no backdating or natural delivery credit; independent analyst cards and execution are not canonical decision proof",
+  "bindings": [
+    {
+      "path": "evidence/operational/CFB_DECISION_WAIT_LEDGER.md",
+      "blob": "cf88b9b6d14bb182b07f90b99bde35d9cb1f2ad6"
+    },
+    {
+      "path": "evidence/audits/CFB_WEEK16_POSTSEASON_BINDINGS_20261214.json",
+      "blob": "1adc81113a37d548e9eb782fc28a073c9021ce7d"
+    },
+    {
+      "path": "evidence/operational/CFB_WEEKLY_QA_20261220_0900CT_CONTINUATION.json",
+      "blob": "b053b233cb3774f8fb5a559679627e957a35e44f"
+    }
+  ],
+  "blocks": 10,
+  "totals": {
+    "late_saved_publication": 3,
+    "timely_saved_publication": 6,
+    "pending": 31
+  },
+  "rows": [
+    {
+      "game_id": "401874403",
+      "deadline": "2026-12-14T19:00:00+00:00",
+      "deadline_matches": true,
+      "prior_status": "due_unverified",
+      "first_terminal": {
+        "publication": "2026-12-14T23:55:19.592827+00:00",
+        "state": "PASS",
+        "recorded": "2026-12-14T23:55:19.592827+00:00",
+        "reason": "Late manual review, original window missed. Tulsa QB transition and line uncertainty."
+      },
+      "latest": {
+        "publication": "2026-12-19T20:59:40.414499+00:00",
+        "state": "PASS",
+        "recorded": "2026-12-14T23:55:19.592827+00:00",
+        "reason": "Late manual review, original window missed. Tulsa QB transition and line uncertainty."
+      },
+      "classification": "late_saved_publication"
+    },
+    {
+      "game_id": "401874404",
+      "deadline": "2026-12-14T19:00:00+00:00",
+      "deadline_matches": true,
+      "prior_status": "due_unverified",
+      "first_terminal": {
+        "publication": "2026-12-14T23:55:19.592827+00:00",
+        "state": "PASS",
+        "recorded": "2026-12-14T23:55:19.592827+00:00",
+        "reason": "Late manual review, original window missed. Expired Buffalo limit. Center out and RB uncertain."
+      },
+      "latest": {
+        "publication": "2026-12-19T20:59:40.414499+00:00",
+        "state": "PASS",
+        "recorded": "2026-12-14T23:55:19.592827+00:00",
+        "reason": "Late manual review, original window missed. Expired Buffalo limit. Center out and RB uncertain."
+      },
+      "classification": "late_saved_publication"
+    },
+    {
+      "game_id": "401932016",
+      "deadline": "2026-12-14T19:00:00+00:00",
+      "deadline_matches": true,
+      "prior_status": "due_unverified",
+      "first_terminal": {
+        "publication": "2026-12-14T23:55:19.592827+00:00",
+        "state": "PASS",
+        "recorded": "2026-12-14T23:55:19.592827+00:00",
+        "reason": "Late manual review, original window missed. Line losses and coordinator turnover. Watch threshold missed."
+      },
+      "latest": {
+        "publication": "2026-12-19T20:59:40.414499+00:00",
+        "state": "PASS",
+        "recorded": "2026-12-14T23:55:19.592827+00:00",
+        "reason": "Late manual review, original window missed. Line losses and coordinator turnover. Watch threshold missed."
+      },
+      "classification": "late_saved_publication"
+    },
+    {
+      "game_id": "401874405",
+      "deadline": "2026-12-17T19:00:00+00:00",
+      "deadline_matches": true,
+      "prior_status": "due_unverified",
+      "first_terminal": {
+        "publication": "2026-12-14T23:55:19.592827+00:00",
+        "state": "PASS",
+        "recorded": "2026-12-14T23:55:19.592827+00:00",
+        "reason": "FAU +2.5 misses a field goal. Reassess interim play calling and UConn blocking before using +3.5 or the under."
+      },
+      "latest": {
+        "publication": "2026-12-19T20:59:40.414499+00:00",
+        "state": "PASS",
+        "recorded": "2026-12-14T23:55:19.592827+00:00",
+        "reason": "FAU +2.5 misses a field goal. Reassess interim play calling and UConn blocking before using +3.5 or the under."
+      },
+      "classification": "timely_saved_publication"
+    },
+    {
+      "game_id": "401874406",
+      "deadline": "2026-12-17T19:00:00+00:00",
+      "deadline_matches": true,
+      "prior_status": "due_unverified",
+      "first_terminal": {
+        "publication": "2026-12-14T23:55:19.592827+00:00",
+        "state": "PASS",
+        "recorded": "2026-12-14T23:55:19.592827+00:00",
+        "reason": "Cincinnati +14 gives a push at two touchdowns. Verify OL and interim staff before considering +14.5. Alabama also changed offensive coordinator."
+      },
+      "latest": {
+        "publication": "2026-12-19T20:59:40.414499+00:00",
+        "state": "PASS",
+        "recorded": "2026-12-14T23:55:19.592827+00:00",
+        "reason": "Cincinnati +14 gives a push at two touchdowns. Verify OL and interim staff before considering +14.5. Alabama also changed offensive coordinator."
+      },
+      "classification": "timely_saved_publication"
+    },
+    {
+      "game_id": "401874295",
+      "deadline": "2026-12-17T19:00:00+00:00",
+      "deadline_matches": true,
+      "prior_status": "due_unverified",
+      "first_terminal": {
+        "publication": "2026-12-14T23:55:19.592827+00:00",
+        "state": "PASS",
+        "recorded": "2026-12-14T23:55:19.592827+00:00",
+        "reason": "Over 44.5 has 4.85 points of room. One fewer touchdown erases it. Check Provo conditions and backfield availability."
+      },
+      "latest": {
+        "publication": "2026-12-19T20:59:40.414499+00:00",
+        "state": "PASS",
+        "recorded": "2026-12-14T23:55:19.592827+00:00",
+        "reason": "Over 44.5 has 4.85 points of room. One fewer touchdown erases it. Check Provo conditions and backfield availability."
+      },
+      "classification": "timely_saved_publication"
+    },
+    {
+      "game_id": "401874296",
+      "deadline": "2026-12-17T19:00:00+00:00",
+      "deadline_matches": true,
+      "prior_status": "due_unverified",
+      "first_terminal": {
+        "publication": "2026-12-14T23:55:19.592827+00:00",
+        "state": "PASS",
+        "recorded": "2026-12-14T23:55:19.592827+00:00",
+        "reason": "Over 36.5 has 7.96 points of room. A ten-point pace correction reverses it. Recheck weather and possessions."
+      },
+      "latest": {
+        "publication": "2026-12-19T20:59:40.414499+00:00",
+        "state": "PASS",
+        "recorded": "2026-12-14T23:55:19.592827+00:00",
+        "reason": "Over 36.5 has 7.96 points of room. A ten-point pace correction reverses it. Recheck weather and possessions."
+      },
+      "classification": "timely_saved_publication"
+    },
+    {
+      "game_id": "401874297",
+      "deadline": "2026-12-17T19:00:00+00:00",
+      "deadline_matches": true,
+      "prior_status": "due_unverified",
+      "first_terminal": {
+        "publication": "2026-12-14T23:55:19.592827+00:00",
+        "state": "PASS",
+        "recorded": "2026-12-14T23:55:19.592827+00:00",
+        "reason": "Boise +19 has 14.30 raw points of room. Schedule strength, pass protection and quarterback availability need validation. A two-touchdown adjustment leaves just 0.30."
+      },
+      "latest": {
+        "publication": "2026-12-19T20:59:40.414499+00:00",
+        "state": "PASS",
+        "recorded": "2026-12-14T23:55:19.592827+00:00",
+        "reason": "Boise +19 has 14.30 raw points of room. Schedule strength, pass protection and quarterback availability need validation. A two-touchdown adjustment leaves just 0.30."
+      },
+      "classification": "timely_saved_publication"
+    },
+    {
+      "game_id": "401874298",
+      "deadline": "2026-12-17T19:00:00+00:00",
+      "deadline_matches": true,
+      "prior_status": "due_unverified",
+      "first_terminal": {
+        "publication": "2026-12-14T23:55:19.592827+00:00",
+        "state": "PASS",
+        "recorded": "2026-12-14T23:55:19.592827+00:00",
+        "reason": "Miami −7 offers push protection at a touchdown. Confirm lineup and explosive-play matchups. One extra touchdown defeats the under lean."
+      },
+      "latest": {
+        "publication": "2026-12-19T20:59:40.414499+00:00",
+        "state": "PASS",
+        "recorded": "2026-12-14T23:55:19.592827+00:00",
+        "reason": "Miami −7 offers push protection at a touchdown. Confirm lineup and explosive-play matchups. One extra touchdown defeats the under lean."
+      },
+      "classification": "timely_saved_publication"
+    },
+    {
+      "game_id": "401874407",
+      "deadline": "2026-12-21T13:00:00+00:00",
+      "deadline_matches": true,
+      "prior_status": "pending",
+      "first_terminal": null,
+      "latest": {
+        "publication": "2026-12-19T20:59:40.414499+00:00",
+        "state": "INCONCLUSIVE",
+        "recorded": "2026-12-14T23:55:19.592827+00:00",
+        "reason": "Full v5.3 opportunity screening pending"
+      },
+      "classification": "pending"
+    },
+    {
+      "game_id": "401874408",
+      "deadline": "2026-12-21T13:00:00+00:00",
+      "deadline_matches": true,
+      "prior_status": "pending",
+      "first_terminal": null,
+      "latest": {
+        "publication": "2026-12-19T20:59:40.414499+00:00",
+        "state": "INCONCLUSIVE",
+        "recorded": "2026-12-14T23:55:19.592827+00:00",
+        "reason": "Full v5.3 opportunity screening pending"
+      },
+      "classification": "pending"
+    },
+    {
+      "game_id": "401874409",
+      "deadline": "2026-12-21T13:00:00+00:00",
+      "deadline_matches": true,
+      "prior_status": "pending",
+      "first_terminal": null,
+      "latest": {
+        "publication": "2026-12-19T20:59:40.414499+00:00",
+        "state": "INCONCLUSIVE",
+        "recorded": "2026-12-14T23:55:19.592827+00:00",
+        "reason": "Full v5.3 opportunity screening pending"
+      },
+      "classification": "pending"
+    },
+    {
+      "game_id": "401874410",
+      "deadline": "2026-12-21T13:00:00+00:00",
+      "deadline_matches": true,
+      "prior_status": "pending",
+      "first_terminal": null,
+      "latest": {
+        "publication": "2026-12-19T20:59:40.414499+00:00",
+        "state": "INCONCLUSIVE",
+        "recorded": "2026-12-14T23:55:19.592827+00:00",
+        "reason": "Full v5.3 opportunity screening pending"
+      },
+      "classification": "pending"
+    },
+    {
+      "game_id": "401874411",
+      "deadline": "2026-12-21T13:00:00+00:00",
+      "deadline_matches": true,
+      "prior_status": "pending",
+      "first_terminal": null,
+      "latest": {
+        "publication": "2026-12-19T20:59:40.414499+00:00",
+        "state": "INCONCLUSIVE",
+        "recorded": "2026-12-14T23:55:19.592827+00:00",
+        "reason": "Full v5.3 opportunity screening pending"
+      },
+      "classification": "pending"
+    },
+    {
+      "game_id": "401874412",
+      "deadline": "2026-12-21T13:00:00+00:00",
+      "deadline_matches": true,
+      "prior_status": "pending",
+      "first_terminal": null,
+      "latest": {
+        "publication": "2026-12-19T20:59:40.414499+00:00",
+        "state": "INCONCLUSIVE",
+        "recorded": "2026-12-14T23:55:19.592827+00:00",
+        "reason": "Full v5.3 opportunity screening pending"
+      },
+      "classification": "pending"
+    },
+    {
+      "game_id": "401874413",
+      "deadline": "2026-12-21T13:00:00+00:00",
+      "deadline_matches": true,
+      "prior_status": "pending",
+      "first_terminal": null,
+      "latest": {
+        "publication": "2026-12-19T20:59:40.414499+00:00",
+        "state": "INCONCLUSIVE",
+        "recorded": "2026-12-14T23:55:19.592827+00:00",
+        "reason": "Full v5.3 opportunity screening pending"
+      },
+      "classification": "pending"
+    },
+    {
+      "game_id": "401915245",
+      "deadline": "2026-12-21T13:00:00+00:00",
+      "deadline_matches": true,
+      "prior_status": "pending",
+      "first_terminal": null,
+      "latest": {
+        "publication": "2026-12-19T20:59:40.414499+00:00",
+        "state": "INCONCLUSIVE",
+        "recorded": "2026-12-14T23:55:19.592827+00:00",
+        "reason": "Full v5.3 opportunity screening pending"
+      },
+      "classification": "pending"
+    },
+    {
+      "game_id": "401874414",
+      "deadline": "2026-12-21T13:00:00+00:00",
+      "deadline_matches": true,
+      "prior_status": "pending",
+      "first_terminal": null,
+      "latest": {
+        "publication": "2026-12-19T20:59:40.414499+00:00",
+        "state": "INCONCLUSIVE",
+        "recorded": "2026-12-14T23:55:19.592827+00:00",
+        "reason": "Full v5.3 opportunity screening pending"
+      },
+      "classification": "pending"
+    },
+    {
+      "game_id": "401874415",
+      "deadline": "2026-12-21T13:00:00+00:00",
+      "deadline_matches": true,
+      "prior_status": "pending",
+      "first_terminal": null,
+      "latest": {
+        "publication": "2026-12-19T20:59:40.414499+00:00",
+        "state": "INCONCLUSIVE",
+        "recorded": "2026-12-14T23:55:19.592827+00:00",
+        "reason": "Full v5.3 opportunity screening pending"
+      },
+      "classification": "pending"
+    },
+    {
+      "game_id": "401874416",
+      "deadline": "2026-12-21T13:00:00+00:00",
+      "deadline_matches": true,
+      "prior_status": "pending",
+      "first_terminal": null,
+      "latest": {
+        "publication": "2026-12-19T20:59:40.414499+00:00",
+        "state": "INCONCLUSIVE",
+        "recorded": "2026-12-14T23:55:19.592827+00:00",
+        "reason": "Full v5.3 opportunity screening pending"
+      },
+      "classification": "pending"
+    },
+    {
+      "game_id": "401874417",
+      "deadline": "2026-12-24T19:00:00+00:00",
+      "deadline_matches": true,
+      "prior_status": "pending",
+      "first_terminal": null,
+      "latest": {
+        "publication": "2026-12-19T20:59:40.414499+00:00",
+        "state": "INCONCLUSIVE",
+        "recorded": "2026-12-14T23:55:19.592827+00:00",
+        "reason": "Full v5.3 opportunity screening pending"
+      },
+      "classification": "pending"
+    },
+    {
+      "game_id": "401874418",
+      "deadline": "2026-12-24T19:00:00+00:00",
+      "deadline_matches": true,
+      "prior_status": "pending",
+      "first_terminal": null,
+      "latest": {
+        "publication": "2026-12-19T20:59:40.414499+00:00",
+        "state": "INCONCLUSIVE",
+        "recorded": "2026-12-14T23:55:19.592827+00:00",
+        "reason": "Full v5.3 opportunity screening pending"
+      },
+      "classification": "pending"
+    },
+    {
+      "game_id": "401874419",
+      "deadline": "2026-12-24T19:00:00+00:00",
+      "deadline_matches": true,
+      "prior_status": "pending",
+      "first_terminal": null,
+      "latest": {
+        "publication": "2026-12-19T20:59:40.414499+00:00",
+        "state": "INCONCLUSIVE",
+        "recorded": "2026-12-14T23:55:19.592827+00:00",
+        "reason": "Full v5.3 opportunity screening pending"
+      },
+      "classification": "pending"
+    },
+    {
+      "game_id": "401874420",
+      "deadline": "2026-12-24T19:00:00+00:00",
+      "deadline_matches": true,
+      "prior_status": "pending",
+      "first_terminal": null,
+      "latest": {
+        "publication": "2026-12-19T20:59:40.414499+00:00",
+        "state": "INCONCLUSIVE",
+        "recorded": "2026-12-14T23:55:19.592827+00:00",
+        "reason": "Full v5.3 opportunity screening pending"
+      },
+      "classification": "pending"
+    },
+    {
+      "game_id": "401874422",
+      "deadline": "2026-12-24T19:00:00+00:00",
+      "deadline_matches": true,
+      "prior_status": "pending",
+      "first_terminal": null,
+      "latest": {
+        "publication": "2026-12-19T20:59:40.414499+00:00",
+        "state": "INCONCLUSIVE",
+        "recorded": "2026-12-14T23:55:19.592827+00:00",
+        "reason": "Full v5.3 opportunity screening pending"
+      },
+      "classification": "pending"
+    },
+    {
+      "game_id": "401874423",
+      "deadline": "2026-12-28T13:00:00+00:00",
+      "deadline_matches": true,
+      "prior_status": "pending",
+      "first_terminal": null,
+      "latest": {
+        "publication": "2026-12-19T20:59:40.414499+00:00",
+        "state": "INCONCLUSIVE",
+        "recorded": "2026-12-14T23:55:19.592827+00:00",
+        "reason": "Full v5.3 opportunity screening pending"
+      },
+      "classification": "pending"
+    },
+    {
+      "game_id": "401915453",
+      "deadline": "2026-12-28T13:00:00+00:00",
+      "deadline_matches": true,
+      "prior_status": "pending",
+      "first_terminal": null,
+      "latest": {
+        "publication": "2026-12-19T20:59:40.414499+00:00",
+        "state": "INCONCLUSIVE",
+        "recorded": "2026-12-14T23:55:19.592827+00:00",
+        "reason": "Full v5.3 opportunity screening pending"
+      },
+      "classification": "pending"
+    },
+    {
+      "game_id": "401874424",
+      "deadline": "2026-12-28T13:00:00+00:00",
+      "deadline_matches": true,
+      "prior_status": "pending",
+      "first_terminal": null,
+      "latest": {
+        "publication": "2026-12-19T20:59:40.414499+00:00",
+        "state": "INCONCLUSIVE",
+        "recorded": "2026-12-14T23:55:19.592827+00:00",
+        "reason": "Full v5.3 opportunity screening pending"
+      },
+      "classification": "pending"
+    },
+    {
+      "game_id": "401874425",
+      "deadline": "2026-12-28T13:00:00+00:00",
+      "deadline_matches": true,
+      "prior_status": "pending",
+      "first_terminal": null,
+      "latest": {
+        "publication": "2026-12-19T20:59:40.414499+00:00",
+        "state": "INCONCLUSIVE",
+        "recorded": "2026-12-14T23:55:19.592827+00:00",
+        "reason": "Full v5.3 opportunity screening pending"
+      },
+      "classification": "pending"
+    },
+    {
+      "game_id": "401874426",
+      "deadline": "2026-12-28T13:00:00+00:00",
+      "deadline_matches": true,
+      "prior_status": "pending",
+      "first_terminal": null,
+      "latest": {
+        "publication": "2026-12-19T20:59:40.414499+00:00",
+        "state": "INCONCLUSIVE",
+        "recorded": "2026-12-14T23:55:19.592827+00:00",
+        "reason": "Full v5.3 opportunity screening pending"
+      },
+      "classification": "pending"
+    },
+    {
+      "game_id": "401874427",
+      "deadline": "2026-12-28T13:00:00+00:00",
+      "deadline_matches": true,
+      "prior_status": "pending",
+      "first_terminal": null,
+      "latest": {
+        "publication": "2026-12-19T20:59:40.414499+00:00",
+        "state": "INCONCLUSIVE",
+        "recorded": "2026-12-14T23:55:19.592827+00:00",
+        "reason": "Full v5.3 opportunity screening pending"
+      },
+      "classification": "pending"
+    },
+    {
+      "game_id": "401874428",
+      "deadline": "2026-12-28T13:00:00+00:00",
+      "deadline_matches": true,
+      "prior_status": "pending",
+      "first_terminal": null,
+      "latest": {
+        "publication": "2026-12-19T20:59:40.414499+00:00",
+        "state": "INCONCLUSIVE",
+        "recorded": "2026-12-14T23:55:19.592827+00:00",
+        "reason": "Full v5.3 opportunity screening pending"
+      },
+      "classification": "pending"
+    },
+    {
+      "game_id": "401874429",
+      "deadline": "2026-12-30T19:00:00+00:00",
+      "deadline_matches": true,
+      "prior_status": "pending",
+      "first_terminal": null,
+      "latest": {
+        "publication": "2026-12-19T20:59:40.414499+00:00",
+        "state": "INCONCLUSIVE",
+        "recorded": "2026-12-14T23:55:19.592827+00:00",
+        "reason": "Full v5.3 opportunity screening pending"
+      },
+      "classification": "pending"
+    },
+    {
+      "game_id": "401874396",
+      "deadline": "2026-12-30T19:00:00+00:00",
+      "deadline_matches": true,
+      "prior_status": "pending",
+      "first_terminal": null,
+      "latest": {
+        "publication": "2026-12-19T20:59:40.414499+00:00",
+        "state": "INCONCLUSIVE",
+        "recorded": "2026-12-14T23:55:19.592827+00:00",
+        "reason": "Full v5.3 opportunity screening pending"
+      },
+      "classification": "pending"
+    },
+    {
+      "game_id": "401874430",
+      "deadline": "2026-12-30T19:00:00+00:00",
+      "deadline_matches": true,
+      "prior_status": "pending",
+      "first_terminal": null,
+      "latest": {
+        "publication": "2026-12-19T20:59:40.414499+00:00",
+        "state": "INCONCLUSIVE",
+        "recorded": "2026-12-14T23:55:19.592827+00:00",
+        "reason": "Full v5.3 opportunity screening pending"
+      },
+      "classification": "pending"
+    },
+    {
+      "game_id": "401874431",
+      "deadline": "2026-12-30T19:00:00+00:00",
+      "deadline_matches": true,
+      "prior_status": "pending",
+      "first_terminal": null,
+      "latest": {
+        "publication": "2026-12-19T20:59:40.414499+00:00",
+        "state": "INCONCLUSIVE",
+        "recorded": "2026-12-14T23:55:19.592827+00:00",
+        "reason": "Full v5.3 opportunity screening pending"
+      },
+      "classification": "pending"
+    },
+    {
+      "game_id": "401874432",
+      "deadline": "2026-12-30T19:00:00+00:00",
+      "deadline_matches": true,
+      "prior_status": "pending",
+      "first_terminal": null,
+      "latest": {
+        "publication": "2026-12-19T20:59:40.414499+00:00",
+        "state": "INCONCLUSIVE",
+        "recorded": "2026-12-14T23:55:19.592827+00:00",
+        "reason": "Full v5.3 opportunity screening pending"
+      },
+      "classification": "pending"
+    },
+    {
+      "game_id": "401874433",
+      "deadline": "2026-12-30T19:00:00+00:00",
+      "deadline_matches": true,
+      "prior_status": "pending",
+      "first_terminal": null,
+      "latest": {
+        "publication": "2026-12-19T20:59:40.414499+00:00",
+        "state": "INCONCLUSIVE",
+        "recorded": "2026-12-14T23:55:19.592827+00:00",
+        "reason": "Full v5.3 opportunity screening pending"
+      },
+      "classification": "pending"
+    },
+    {
+      "game_id": "401923399",
+      "deadline": "2026-12-30T19:00:00+00:00",
+      "deadline_matches": true,
+      "prior_status": "pending",
+      "first_terminal": null,
+      "latest": {
+        "publication": "2026-12-19T20:59:40.414499+00:00",
+        "state": "INCONCLUSIVE",
+        "recorded": "2026-12-14T23:55:19.592827+00:00",
+        "reason": "Full v5.3 opportunity screening pending"
+      },
+      "classification": "pending"
+    },
+    {
+      "game_id": "401874395",
+      "deadline": "2026-12-30T19:00:00+00:00",
+      "deadline_matches": true,
+      "prior_status": "pending",
+      "first_terminal": null,
+      "latest": {
+        "publication": "2026-12-19T20:59:40.414499+00:00",
+        "state": "INCONCLUSIVE",
+        "recorded": "2026-12-14T23:55:19.592827+00:00",
+        "reason": "Full v5.3 opportunity screening pending"
+      },
+      "classification": "pending"
+    }
+  ],
+  "remaining": "Check independent pre-event authority and any conflicting timestamps before canonical status change."
+}
