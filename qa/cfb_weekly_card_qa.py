@@ -1,0 +1,245 @@
+"""Offline research replay of one immutable cfb-card-v1 board. From repo root:
+
+PYTHONPATH=scripts python3 qa/cfb_weekly_card_qa.py CARD FINALS [--previous PRIOR] [--checks CHECKS]
+
+Use the published pregame snapshots and independently qualified outcomes. FINALS
+is a JSON object keyed by game_id. Each QUALIFIED_FINAL has source, kickoff,
+retrieved, integer away and home scores, and teams [away, home] matching the card.
+Missing outcomes stay pending. CHECKS is an optional array of exact quote rechecks
+{id, verified:true, source, at, available:bool, line, price} for this card.
+All clocks require offsets. Combined prices require price_kind BOOK_OFFER, book
+and source. Inputs exclude slips. Results are hypothetical at $5 per priced row.
+"""
+
+import argparse
+from collections import Counter
+from datetime import datetime, timezone
+import json
+from pathlib import Path
+
+from cfb_grade_paired_straights import compare_graded_pair
+from cfb_parlay_matrix import grade_leg, identity, scenario_returns, timestamp
+from cfb_recovery_navigation_reader import unique
+
+
+HOLDS = {"WATCH", "PASS", "EXPIRED"}
+STATES = HOLDS | {"BET", "BET IF"}
+
+
+def summary(rows):
+    counts = Counter(row["grade"] for row in rows)
+    priced = [row["net_cents"] for row in rows if row["net_cents"] is not None]
+    stake = 500 * len(priced)
+    decided = counts["WIN"] + counts["LOSS"]
+    return dict(rows=len(rows), games=len({g for row in rows for g in row["games"]}),
+                results=dict(counts), win_rate=counts["WIN"] / decided if decided else None,
+                priced_finals=len(priced), stake_cents=stake,
+                net_cents=sum(priced) if priced else None,
+                roi=sum(priced) / stake if stake else None)
+
+
+def grouped(rows, key):
+    return {value: summary([row for row in rows if row[key] == value])
+            for value in sorted({row[key] for row in rows})}
+
+
+def net(grade, price):
+    if price is None:
+        return None
+    result = "ALL_PUSH" if grade == "PUSH" else grade
+    return scenario_returns(result, price)["500"]["net_cents"]
+
+
+def validate_row(row, ids, at):
+    key, price = row["id"], row["price"]
+    if not isinstance(key, str) or not key.strip() or key in ids:
+        raise ValueError("missing or duplicate row ID")
+    ids.add(key)
+    if price is not None and (type(price) is not int or abs(price) < 100):
+        raise ValueError(f"invalid American price for {key}")
+    if row["status"] not in STATES:
+        raise ValueError(f"invalid status for {key}")
+    if row.get("quoted") and timestamp(row["quoted"]) > at:
+        raise ValueError(f"quote after snapshot for {key}")
+
+
+def grade_single(row, finals, now):
+    game, market, side = row["game_id"], row["market"], row["side"]
+    if market not in ("spread", "ml", "over", "under"):
+        return "UNSUPPORTED"
+    if market in ("over", "under"):
+        if side != market:
+            raise ValueError(f"total direction mismatch for {game}")
+        market = "total"
+    if row["line"] is None and market != "ml":
+        return "NO_LINE"
+    key = identity(dict(row, market=market.upper()))
+    final = finals.get(game)
+    if final and final["status"] == "QUALIFIED_FINAL":
+        kickoff = timestamp(row["kickoff"])
+        if (timestamp(final["kickoff"]) != kickoff
+                or not kickoff < timestamp(final["retrieved"]) <= now
+                or final["away"] == final["home"]
+                or final["teams"] != row["teams"]):
+            raise ValueError(f"check directed final or chronology for {game}")
+    return grade_leg(key, finals)
+
+
+def grade_combo(legs):
+    outcomes = {leg["grade"] for leg in legs}
+    if outcomes & {"UNSUPPORTED", "NO_LINE"}:
+        return "UNGRADABLE"
+    if "PENDING" in outcomes:
+        return "PENDING"
+    if "LOSS" in outcomes:
+        return "LOSS"
+    if outcomes == {"PUSH"}:
+        return "ALL_PUSH"
+    return "PUSH_REPRICE_REQUIRED" if "PUSH" in outcomes else "WIN"
+
+
+def replay(card, finals, now):
+    at = timestamp(card["as_of"])
+    if (card["schema"] != "cfb-card-v1" or not isinstance(card["scope"], str)
+            or not card["scope"].strip() or at > now):
+        raise ValueError("invalid card or future snapshot")
+    singles, parlays, fixtures = {}, [], {}
+    ids, markets, ranks, ranked_games, builds = set(), set(), set(), set(), set()
+    for row in card["singles"]:
+        validate_row(row, ids, at)
+        game, rank = row["game_id"], row["rank"]
+        if not isinstance(game, str) or not game.strip():
+            raise ValueError("missing game ID")
+        kickoff, expires = timestamp(row["kickoff"]), timestamp(row["expires"])
+        teams = row["teams"]
+        if (not isinstance(teams, list) or len(teams) != 2 or teams[0] == teams[1]
+                or not all(isinstance(team, str) and team.strip() for team in teams)):
+            raise ValueError(f"invalid ordered teams for {game}")
+        fixture = (kickoff, teams)
+        key = (game, row["market"], row["side"], row["line"])
+        if key in markets or fixtures.setdefault(game, fixture) != fixture:
+            raise ValueError(f"duplicate selection or conflicting game {game}")
+        markets.add(key)
+        if at >= kickoff or expires > kickoff:
+            raise ValueError(f"post-kickoff window for {game}")
+        if rank is not None:
+            if type(rank) is not int or rank < 1 or rank in ranks or game in ranked_games:
+                raise ValueError(f"duplicate ranked fixture or invalid rank for {game}")
+            ranks.add(rank)
+            ranked_games.add(game)
+        grade = grade_single(row, finals, now)
+        active = at < expires and row["status"] != "EXPIRED"
+        singles[row["id"]] = dict(row, games=[game], grade=grade, active=active,
+                                  net_cents=net(grade, row["price"]) if active else None)
+
+    for row in card["parlays"]:
+        validate_row(row, ids, at)
+        if not isinstance(row["legs"], list) or any(key not in singles for key in row["legs"]):
+            raise ValueError("invalid parlay leg list")
+        legs = [singles[key] for key in row["legs"]]
+        games = [leg["game_id"] for leg in legs]
+        build = tuple(sorted(row["legs"]))
+        if len(legs) < 2 or len(set(games)) != len(legs) or build in builds:
+            raise ValueError("duplicate build, same-game legs or short parlay")
+        builds.add(build)
+        grade = grade_combo(legs)
+        expires = timestamp(row["expires"])
+        quoted = (row.get("price_kind") == "BOOK_OFFER" and (row.get("book") or "").strip()
+                  and (row.get("source") or "").strip() and row["status"] != "EXPIRED"
+                  and at < expires and all(leg["active"] for leg in legs))
+        parlays.append(dict(row, games=games, length=len(legs), grade=grade,
+                            group=row.get("group") or "unspecified",
+                            net_cents=net(grade, row["price"]) if quoted else None))
+    return singles, parlays
+
+
+def availability(singles, checks, at, now):
+    seen, available, checked = set(), set(), set()
+    for check in checks:
+        key = check["id"]
+        if key not in singles:
+            raise ValueError(f"unknown recheck row {key}")
+        row = singles[key]
+        observed = timestamp(check["at"])
+        if (check["verified"] is not True or not check["source"].strip()
+                or type(check["available"]) is not bool or (key, observed) in seen
+                or not at <= observed <= now or observed >= timestamp(row["expires"])
+                or not row["active"] or row["price"] is None
+                or (row["line"], row["price"]) != (check["line"], check["price"])):
+            raise ValueError(f"unverified, duplicate, late or changed quote for {key}")
+        seen.add((key, observed))
+        checked.add(key)
+        if check["available"]:
+            available.add(key)
+    for key, row in singles.items():
+        row["availability"] = "UNKNOWN"
+        if key in checked:
+            row["availability"] = "OBSERVED" if key in available else "UNAVAILABLE_AT_CHECK"
+
+
+def compare(old, current):
+    first = {r["game_id"]: r for r in old.values() if r["rank"] is not None}
+    later = {r["game_id"]: r for r in current.values() if r["rank"] is not None}
+    changes = []
+    for game in sorted(first.keys() & later.keys()):
+        a, b = first[game], later[game]
+        if a["teams"] != b["teams"] or timestamp(a["kickoff"]) != timestamp(b["kickoff"]):
+            raise ValueError(f"previous game binding changed for {game}")
+        switch = (a["market"], a["side"]) != (b["market"], b["side"])
+        priced = a["net_cents"] is not None and b["net_cents"] is not None
+        changes.append(dict(game_id=game, switched=switch, before=a, after=b,
+                            delta_cents=b["net_cents"] - a["net_cents"] if priced else None,
+                            effects=compare_graded_pair(a, b) if priced and not switch else None))
+    return dict(added=sorted(later.keys() - first.keys()), removed=sorted(first.keys() - later.keys()),
+                pairs=changes)
+
+
+def grade(card, finals, previous=None, checks=()):
+    now = datetime.now(timezone.utc)
+    singles, parlays = replay(card, finals, now)
+    at = timestamp(card["as_of"])
+    availability(singles, checks, at, now)
+    rows = list(singles.values())
+    ranked = [row for row in rows if row["rank"] is not None]
+    holds = [row for row in rows if row["status"] in HOLDS]
+    groups = {name: summary([r for r in ranked if low <= r["rank"] <= high])
+              for name, low, high in (("top3", 1, 3), ("top5", 1, 5), ("top10", 1, 10),
+                                      ("reserve", 11, 20))}
+    groups["holds"] = summary(holds)
+    possible_misses = [r for r in holds if r["availability"] == "OBSERVED"]
+    groups["available_holds"] = summary(possible_misses)
+    result = dict(scope=card["scope"], as_of=card["as_of"], singles=rows, groups=groups,
+                  by_market=grouped(rows, "market"), by_status=grouped(rows, "status"),
+                  by_availability=grouped(rows, "availability"), parlays=parlays,
+                  possible_missed_ids=[row["id"] for row in possible_misses],
+                  parlay_by_group=grouped(parlays, "group"),
+                  parlay_by_legs=grouped(parlays, "length"), parlay_by_status=grouped(parlays, "status"),
+                  parlay_game_counts=dict(Counter(game for p in parlays for game in p["games"])),
+                  basis="Hypothetical $5 per priced final. Groups overlap. Available holds are possible misses. Placement unassessed.")
+    if previous is not None:
+        if previous["scope"] != card["scope"] or timestamp(previous["as_of"]) >= at:
+            raise ValueError("previous card must precede current card in the same scope")
+        old, _ = replay(previous, finals, now)
+        result["comparison"] = compare(old, singles)
+    return result
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("card", type=Path)
+    parser.add_argument("finals", type=Path)
+    parser.add_argument("--previous", type=Path)
+    parser.add_argument("--checks", type=Path)
+    args = parser.parse_args()
+
+    def load(path):
+        return json.loads(path.read_text(encoding="utf-8"), object_pairs_hook=unique)
+
+    result = grade(load(args.card), load(args.finals),
+                   load(args.previous) if args.previous else None,
+                   load(args.checks) if args.checks else [])
+    print(json.dumps(result, indent=2, allow_nan=False))
+
+
+if __name__ == "__main__":
+    main()
