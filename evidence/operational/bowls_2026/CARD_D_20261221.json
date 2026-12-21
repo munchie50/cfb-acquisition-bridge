@@ -1,0 +1,332 @@
+{
+  "scope": "D",
+  "title": "Trip D",
+  "subtitle": "Five bowls on Saturday, Dec 26",
+  "trip": "2026-12-23",
+  "notice": "Analyst review. All five official decisions pending. Recheck Dec 22 and before departure.",
+  "as_of": "2026-12-21T19:17:40.472Z",
+  "source": {
+    "input": "evidence/operational/CFB_MARKET_MONITOR_20261221T190000Z_SLOT_REVIEW_INPUT.json",
+    "input_blob": "e40bf33efaccae6aff49f5ac862f97386413e404",
+    "worker": "evidence/operational/CFB_MARKET_MONITOR_20261221T190000Z_SLOT_WORKER_SOURCE.json",
+    "worker_blob": "53e96e7053cdf066b5a53b8ca040a6d50303b22a",
+    "capture": "5ae22e6eeb7e8a2928458a7e4bb7aac4e0ed8c31",
+    "analysis": "evidence/audits/CFB_WEEK16_DECISION_FOLLOW_THROUGH_TRIP_D_20261221.md",
+    "analysis_commit": "458ff921d5bb23887d64f0890ed0e9013fa2dceb",
+    "limits": "b45ca352839c5ce3e03e2526701925eba28f47dc",
+    "ratings": "https://sagarin.com/sports/cfsend.htm",
+    "ratings_through": "2026-12-19",
+    "reprice_request": {
+      "path": "evidence/run_receipts/CFB_MARKET_MONITOR_20261221T190000Z_SLOT_PUBLICATION_REQUEST_3.json",
+      "blob": "369ec84aadfd041cb993195178c320a3c4dfd5e9"
+    },
+    "reprice_run": 50877491962,
+    "reprice_attempt": 1,
+    "review": "evidence/operational/CFB_MARKET_MONITOR_20261221T190000Z_SLOT_REVIEW_4.md",
+    "basis": "Latest checked prices override earlier quotes. All five matchups reviewed across six markets. No verified derivatives or same-book combined offer. Keep existing price floors. New research targets do not authorize a line or a price.",
+    "accepted": {
+      "path": "evidence/run_receipts/CFB_MARKET_MONITOR_20261221T190000Z_SLOT_PUBLICATION_REQUEST_4.json",
+      "blob": "ee6b6781000ef6661d209d09fc102367e8f20cc4"
+    },
+    "companion": {
+      "path": "evidence/operational/CFB_MARKET_MONITOR_20261221T190000Z_SLOT_BOWL_CARD_4.md",
+      "blob": "5c18ea423b0cf5aaaca73ad8218b3994681488b5"
+    },
+    "publication": "evidence/run_receipts/CFB_MARKET_MONITOR_20261221T190000Z_SLOT_PUBLICATION.json"
+  },
+  "schema": "cfb-card-v1",
+  "deadline": "2026-12-23T19:00:00+00:00",
+  "singles": [
+    {
+      "id": "ucf",
+      "game_id": "401874422",
+      "teams": [
+        "Minnesota",
+        "UCF"
+      ],
+      "market": "spread",
+      "side": "home",
+      "pick": "UCF -2.5",
+      "line": -2.5,
+      "price": -120,
+      "window": "-2.5 or better at -115 or better",
+      "limit": -2.5,
+      "floor": -115,
+      "terms_met": false,
+      "official": "INCONCLUSIVE",
+      "risk": "Need -115 or better. Verify quarterback and Derry’s status.",
+      "status": "WATCH",
+      "kickoff": "2026-12-27T00:30:00+00:00",
+      "quoted": "2026-12-21T19:11:47.560382+00:00",
+      "expires": "2026-12-21T19:26:47.560382+00:00",
+      "deadline": "2026-12-23T19:00:00+00:00",
+      "book": null,
+      "book_source": null,
+      "rank": 1,
+      "role": "primary"
+    },
+    {
+      "id": "nw",
+      "game_id": "401874417",
+      "teams": [
+        "Virginia",
+        "Northwestern"
+      ],
+      "market": "over",
+      "side": "over",
+      "pick": "Over 42.5",
+      "line": 42.5,
+      "price": -115,
+      "window": "42.5 or lower at -115 or better",
+      "limit": 42.5,
+      "floor": -115,
+      "terms_met": true,
+      "official": "INCONCLUSIVE",
+      "risk": "Check starting quarterback and Bronx wind. Hold above 42.5.",
+      "status": "WATCH",
+      "kickoff": "2026-12-26T17:00:00+00:00",
+      "quoted": "2026-12-21T19:11:47.560382+00:00",
+      "expires": "2026-12-21T19:26:47.560382+00:00",
+      "deadline": "2026-12-23T19:00:00+00:00",
+      "book": null,
+      "book_source": null,
+      "rank": 2,
+      "role": "primary"
+    },
+    {
+      "id": "cmu",
+      "game_id": "401874420",
+      "teams": [
+        "Marshall",
+        "Central Michigan"
+      ],
+      "market": "spread",
+      "side": "home",
+      "pick": "Central Michigan +3.5",
+      "line": 3.5,
+      "price": -105,
+      "window": "+3.5 or better at -110 or better",
+      "limit": 3.5,
+      "floor": -110,
+      "terms_met": true,
+      "official": "INCONCLUSIVE",
+      "risk": "Both ratings favor CMU. New quarterback and left tackle add risk.",
+      "status": "WATCH",
+      "kickoff": "2026-12-26T22:30:00+00:00",
+      "quoted": "2026-12-21T19:11:47.560382+00:00",
+      "expires": "2026-12-21T19:26:47.560382+00:00",
+      "deadline": "2026-12-23T19:00:00+00:00",
+      "book": null,
+      "book_source": null,
+      "rank": 3,
+      "role": "primary"
+    },
+    {
+      "id": "pitt",
+      "game_id": "401874418",
+      "teams": [
+        "James Madison",
+        "Pittsburgh"
+      ],
+      "market": "spread",
+      "side": "home",
+      "pick": "Pittsburgh +5",
+      "line": 5,
+      "price": -111,
+      "window": "+5.5 or better",
+      "limit": 5.5,
+      "floor": null,
+      "terms_met": false,
+      "official": "INCONCLUSIVE",
+      "risk": "Changed from JMU to Pitt points. Check the backup QB and run support.",
+      "status": "WATCH",
+      "kickoff": "2026-12-26T19:00:00+00:00",
+      "quoted": "2026-12-21T19:11:47.560382+00:00",
+      "expires": "2026-12-21T19:26:47.560382+00:00",
+      "deadline": "2026-12-23T19:00:00+00:00",
+      "book": null,
+      "book_source": null,
+      "rank": 4,
+      "role": "primary"
+    },
+    {
+      "id": "unc",
+      "game_id": "401874419",
+      "teams": [
+        "Illinois",
+        "North Carolina"
+      ],
+      "market": "spread",
+      "side": "home",
+      "pick": "North Carolina -6.5",
+      "line": -6.5,
+      "price": -110,
+      "window": "-6.5 or better",
+      "limit": -6.5,
+      "floor": null,
+      "terms_met": false,
+      "official": "INCONCLUSIVE",
+      "risk": "Flip from Illinois after QB and receiver exits. Ratings disagree.",
+      "status": "WATCH",
+      "kickoff": "2026-12-26T20:30:00+00:00",
+      "quoted": "2026-12-21T19:11:47.560382+00:00",
+      "expires": "2026-12-21T19:26:47.560382+00:00",
+      "deadline": "2026-12-23T19:00:00+00:00",
+      "book": null,
+      "book_source": null,
+      "rank": 5,
+      "role": "primary"
+    },
+    {
+      "id": "min",
+      "game_id": "401874422",
+      "teams": [
+        "Minnesota",
+        "UCF"
+      ],
+      "market": "over",
+      "side": "over",
+      "pick": "Over 41.5",
+      "line": 41.5,
+      "price": -112,
+      "window": "No limit yet",
+      "limit": null,
+      "floor": null,
+      "terms_met": false,
+      "official": "INCONCLUSIVE",
+      "risk": "Both totals exceed 41.5. Minnesota’s replacement QB could slow scoring.",
+      "status": "WATCH",
+      "kickoff": "2026-12-27T00:30:00+00:00",
+      "quoted": "2026-12-21T19:11:47.560382+00:00",
+      "expires": "2026-12-21T19:26:47.560382+00:00",
+      "deadline": "2026-12-23T19:00:00+00:00",
+      "book": null,
+      "book_source": null,
+      "rank": null,
+      "role": "alternate"
+    },
+    {
+      "id": "ill",
+      "game_id": "401874419",
+      "teams": [
+        "Illinois",
+        "North Carolina"
+      ],
+      "market": "spread",
+      "side": "away",
+      "pick": "Illinois +6.5",
+      "line": 6.5,
+      "price": -108,
+      "window": "+7 or better at -110 or better",
+      "limit": 7,
+      "floor": -110,
+      "terms_met": false,
+      "official": "INCONCLUSIVE",
+      "risk": "Prior lean. Keep seven if the replacement offense looks sound.",
+      "status": "WATCH",
+      "kickoff": "2026-12-26T20:30:00+00:00",
+      "quoted": "2026-12-21T19:11:47.560382+00:00",
+      "expires": "2026-12-21T19:26:47.560382+00:00",
+      "deadline": "2026-12-23T19:00:00+00:00",
+      "book": null,
+      "book_source": null,
+      "rank": null,
+      "role": "alternate"
+    },
+    {
+      "id": "jmu",
+      "game_id": "401874418",
+      "teams": [
+        "James Madison",
+        "Pittsburgh"
+      ],
+      "market": "ml",
+      "side": "away",
+      "pick": "James Madison ML",
+      "line": null,
+      "price": -198,
+      "window": "-180 or better",
+      "limit": null,
+      "floor": -180,
+      "terms_met": false,
+      "official": "INCONCLUSIVE",
+      "risk": "Above the cost limit. Prefer Pittsburgh with enough points.",
+      "status": "WATCH",
+      "kickoff": "2026-12-26T19:00:00+00:00",
+      "quoted": "2026-12-21T19:11:47.560382+00:00",
+      "expires": "2026-12-21T19:26:47.560382+00:00",
+      "deadline": "2026-12-23T19:00:00+00:00",
+      "book": null,
+      "book_source": null,
+      "rank": null,
+      "role": "alternate"
+    }
+  ],
+  "parlays": [
+    {
+      "id": "A",
+      "legs": [
+        "ucf",
+        "nw"
+      ],
+      "price": null,
+      "floor": null,
+      "price_kind": "UNQUOTED",
+      "book": null,
+      "source": null,
+      "expires": "2026-12-21T19:26:47.560382+00:00",
+      "group": "2 legs",
+      "note": "First pair to review. Check UCF’s price and the wind in New York.",
+      "status": "WATCH"
+    },
+    {
+      "id": "B",
+      "legs": [
+        "ucf",
+        "cmu"
+      ],
+      "price": null,
+      "floor": null,
+      "price_kind": "UNQUOTED",
+      "book": null,
+      "source": null,
+      "expires": "2026-12-21T19:26:47.560382+00:00",
+      "group": "2 legs",
+      "note": "Repeats UCF. Confirm both quarterback situations.",
+      "status": "WATCH"
+    },
+    {
+      "id": "C",
+      "legs": [
+        "ucf",
+        "nw",
+        "pitt"
+      ],
+      "price": null,
+      "floor": null,
+      "price_kind": "UNQUOTED",
+      "book": null,
+      "source": null,
+      "expires": "2026-12-21T19:26:47.560382+00:00",
+      "group": "3 legs",
+      "note": "Higher risk. Repeats the first pair. Pitt needs +5.5 or better.",
+      "status": "WATCH"
+    }
+  ],
+  "screened": [
+    "401874417",
+    "401874418",
+    "401874419",
+    "401874420",
+    "401874422"
+  ],
+  "omitted": {},
+  "verified_publication": {
+    "run": "CFB_MARKET_MONITOR_20261221T190000Z_SLOT",
+    "request": {
+      "path": "evidence/run_receipts/CFB_MARKET_MONITOR_20261221T190000Z_SLOT_PUBLICATION_REQUEST_4.json",
+      "blob": "ee6b6781000ef6661d209d09fc102367e8f20cc4"
+    },
+    "at": "2026-12-21T19:14:44.541694+00:00"
+  }
+}
