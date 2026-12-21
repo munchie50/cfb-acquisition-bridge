@@ -1,0 +1,1050 @@
+{
+  "as_of": "2026-12-21T15:01:30Z",
+  "quoted": "2026-12-21T14:57:04Z",
+  "refresh_by": "2026-12-21T15:12:04Z or earlier on news",
+  "scope": "Independent Dec 21 first Trip D review. Dec 22 recovery. Dec 23 trip 09-15 CT. Apply earlier departure, cutoff or adverse news. Decide by Dec 23 13 CT for all linked tickets. Official Dec 24 reconciliation cannot extend the trip. No authority, stakes, execution, ticket or scheduler change.",
+  "bindings": [
+    {
+      "blob": "2f898b64d952b7d477b7ff47e281a986f2b321c2",
+      "path": "evidence/CFB_ENGINE_CURRENT_RECOVERY_INDEX_v1_358.md"
+    },
+    {
+      "blob": "1b587e30c2919537dfeae97b9b2a8e7827963f10",
+      "path": "evidence/operational/CFB_WEEK16_HOT_SHEET_2026-12-21_0710CT.md"
+    },
+    {
+      "blob": "72621bb4cb430ed53c9f261305d9aff9ae046729",
+      "path": "evidence/operational/CFB_MARKET_MONITOR_20261221T130000Z_SLOT_BOWL_CARD_3.md"
+    },
+    {
+      "blob": "9477ba771821cac72f9d863008d0dbced9b57fc0",
+      "path": "evidence/operational/CFB_MARKET_MONITOR_20261221T130000Z_SLOT_CBS_CAPTURE.md"
+    },
+    {
+      "blob": "115b42a9a4290a655f05c3118f1f26e690c39ff1",
+      "path": "evidence/operational/CFB_MARKET_MONITOR_20261221T130000Z_SLOT_REVIEW_3.md"
+    },
+    {
+      "path": "evidence/audits/CFB_WEEK16_POSTSEASON_BINDINGS_20261214.json",
+      "blob": "1adc81113a37d548e9eb782fc28a073c9021ce7d"
+    },
+    {
+      "path": "evidence/operational/bowls_2026/TRIP_C_20261220_0905CT_WINDOWS.json",
+      "blob": "28882a15f5389f2be9a1d34def23478414b8de89"
+    },
+    {
+      "path": "evidence/operational/bowls_2026/OPENING_SCREEN.md",
+      "blob": "bfbf966f22e9a4b062d6f35cf8edf4af20482e6c"
+    }
+  ],
+  "audit": {
+    "monitor": "6ae766e788d881919726d0eeb44450dd",
+    "run": "CFB_MARKET_MONITOR_20261221T130000Z_SLOT",
+    "status": "RUN_PASS",
+    "audit": {
+      "attempt": 1,
+      "basis": "Independent saved publication audit and reader pointer readback",
+      "head": "f5a74d978952bb3f353dc3db0c7e1aab0a548a0e",
+      "run": 50807708497,
+      "status": "success"
+    },
+    "selected": "v1.358, Dec21 0710CT sheet and companion 3 matched closure blobs. Five D INCONCLUSIVE. C expired, no carryover.",
+    "health": "6ae76df2ece4819197f91fb10076dea7 Dec20 RUN_INCOMPLETE, findings verified",
+    "healthSource": {
+      "blob": "80e1e885031d43e5448828016e5c1f67469f532b",
+      "path": "evidence/operational/CFB_HEALTH_20261220_1630CT_FINDINGS.json"
+    },
+    "weekly": {
+      "blob": "d392b40c2c1985c7dda5594e587dd113f87d3d5d",
+      "path": "evidence/operational/CFB_WEEKLY_QA_20261220_0900CT_WORKER_WEEKLY_FINDINGS.json"
+    },
+    "qa": "Weekly matched nine previous results. No Dec20 games or unresolved scores. Retain prior QA gaps separately including admission and execution-binding reconciliation. No duplicate outcome rows."
+  },
+  "source": [
+    {
+      "url": "https://www.cbssports.com/college-football/odds/FBS/2026/postseason/bowls-17/",
+      "by": "2026-12-21 14:57:04 UTC"
+    },
+    {
+      "url": "https://www.cbssports.com/college-football/odds/FBS/2026/postseason/bowls-18/",
+      "by": "2026-12-21 14:57:05 UTC"
+    },
+    {
+      "url": "https://www.actionnetwork.com/ncaaf/2026-college-football-bowl-news-tracker-opt-outs-transfer-portal-injuries-coaching-changes-updates",
+      "by": "2026-12-21 14:57:04 UTC"
+    },
+    {
+      "url": "https://site.api.espn.com/apis/site/v2/sports/football/college-football/summary?event=401874417",
+      "by": "2026-12-21 14:57:03 UTC"
+    },
+    {
+      "url": "https://site.api.espn.com/apis/site/v2/sports/football/college-football/summary?event=401874418",
+      "by": "2026-12-21 14:57:02 UTC"
+    },
+    {
+      "url": "https://site.api.espn.com/apis/site/v2/sports/football/college-football/summary?event=401874419",
+      "by": "2026-12-21 14:57:02 UTC"
+    },
+    {
+      "url": "https://site.api.espn.com/apis/site/v2/sports/football/college-football/summary?event=401874420",
+      "by": "2026-12-21 14:57:02 UTC"
+    },
+    {
+      "url": "https://site.api.espn.com/apis/site/v2/sports/football/college-football/summary?event=401874422",
+      "by": "2026-12-21 14:57:02 UTC"
+    },
+    {
+      "url": "https://site.api.espn.com/apis/site/v2/sports/football/college-football/summary?event=401874424",
+      "by": "2026-12-21 15:00:33 UTC"
+    },
+    {
+      "url": "https://site.api.espn.com/apis/site/v2/sports/football/college-football/summary?event=401874429",
+      "by": "2026-12-21 15:00:33 UTC"
+    }
+  ],
+  "format": "CBS rows away/home [team,spread price,ML,over or under price]. Mixed books, quote update time unknown. Matched by kickoff and both teams. DK via ESPN event [id,provider,away,home] each [line,price,ML,total,price]. No verified additional derivative or single-book combined quote. S0 frozen for original pairings. No calibrated totals, cover, push or joint estimates.",
+  "games": [
+    {
+      "game_id": "401874417",
+      "cbs_id": "50052509",
+      "teams": [
+        "Virginia",
+        "Northwestern"
+      ],
+      "site": "Pinstripe Bowl, Yankee Stadium, Bronx, NY",
+      "kickoff": "2026-12-26T17:00:00+00:00",
+      "batch": "D",
+      "source": 0,
+      "quotes": [
+        [
+          "UVA",
+          "+2.5 -110",
+          "+120",
+          "o42.5 -115"
+        ],
+        [
+          "NWEST",
+          "-2.5 -110",
+          "-137",
+          "u43.5 -114"
+        ]
+      ],
+      "ml_s0": [
+        0.438548,
+        0.561452
+      ],
+      "ml_be": [
+        0.454545,
+        0.578059
+      ],
+      "spread_room": [
+        -0.920223,
+        0.920223
+      ],
+      "ou_room": [
+        7.817649,
+        -6.817649
+      ],
+      "s0_score": [
+        23.448713,
+        26.868936
+      ]
+    },
+    {
+      "game_id": "401874418",
+      "cbs_id": "50052518",
+      "teams": [
+        "James Madison",
+        "Pittsburgh"
+      ],
+      "site": "Fenway Bowl, Fenway Park, Boston, MA",
+      "kickoff": "2026-12-26T19:00:00+00:00",
+      "batch": "D",
+      "source": 0,
+      "quotes": [
+        [
+          "JMAD",
+          "-4.5 -112",
+          "-200",
+          "o51.5 -108"
+        ],
+        [
+          "PITT",
+          "+5.5 -112",
+          "+170",
+          "u51.5 -110"
+        ]
+      ],
+      "ml_s0": [
+        0.643053,
+        0.356947
+      ],
+      "ml_be": [
+        0.666667,
+        0.37037
+      ],
+      "spread_room": [
+        -0.634765,
+        1.634765
+      ],
+      "ou_room": [
+        2.820395,
+        -2.820395
+      ],
+      "s0_score": [
+        29.092815,
+        25.22758
+      ]
+    },
+    {
+      "game_id": "401874419",
+      "cbs_id": "50052510",
+      "teams": [
+        "Illinois",
+        "North Carolina"
+      ],
+      "site": "Duke's Mayo Bowl, Bank of America Stadium, Charlotte, NC",
+      "kickoff": "2026-12-26T20:30:00+00:00",
+      "batch": "D",
+      "source": 0,
+      "quotes": [
+        [
+          "ILL",
+          "+6.5 -108",
+          "+195",
+          "o47.5 -110"
+        ],
+        [
+          "UNC",
+          "-6.5 -110",
+          "-235",
+          "u47.5 -105"
+        ]
+      ],
+      "ml_s0": [
+        0.442945,
+        0.557055
+      ],
+      "ml_be": [
+        0.338983,
+        0.701493
+      ],
+      "spread_room": [
+        2.438831,
+        -2.438831
+      ],
+      "ou_room": [
+        6.746907,
+        -6.746907
+      ],
+      "s0_score": [
+        25.092869,
+        29.154038
+      ]
+    },
+    {
+      "game_id": "401874420",
+      "cbs_id": "50052523",
+      "teams": [
+        "Marshall",
+        "Central Michigan"
+      ],
+      "site": "68 Ventures Bowl, Hancock Whitney Stadium, Mobile, AL",
+      "kickoff": "2026-12-26T22:30:00+00:00",
+      "batch": "D",
+      "source": 0,
+      "quotes": [
+        [
+          "MRSHL",
+          "-3.5 -110",
+          "-172",
+          "o47.5 -108"
+        ],
+        [
+          "CMICH",
+          "+3.5 -105",
+          "+145",
+          "u47.5 -110"
+        ]
+      ],
+      "ml_s0": [
+        0.473821,
+        0.526179
+      ],
+      "ml_be": [
+        0.632353,
+        0.408163
+      ],
+      "spread_room": [
+        -5.89253,
+        5.89253
+      ],
+      "ou_room": [
+        0.043069,
+        -0.043069
+      ],
+      "s0_score": [
+        22.575269,
+        24.967799
+      ]
+    },
+    {
+      "game_id": "401874422",
+      "cbs_id": "50052511",
+      "teams": [
+        "Minnesota",
+        "UCF"
+      ],
+      "site": "Cactus Bowl, Mountain America Stadium, Tempe, AZ",
+      "kickoff": "2026-12-27T00:30:00+00:00",
+      "batch": "D",
+      "source": 0,
+      "quotes": [
+        [
+          "MINN",
+          "+3 -108",
+          "+136",
+          "o41.5 -112"
+        ],
+        [
+          "UCF",
+          "-2.5 -120",
+          "-154",
+          "u41.5 -105"
+        ]
+      ],
+      "ml_s0": [
+        0.417927,
+        0.582073
+      ],
+      "ml_be": [
+        0.423729,
+        0.606299
+      ],
+      "spread_room": [
+        -3.054135,
+        3.554135
+      ],
+      "ou_room": [
+        7.224034,
+        -7.224034
+      ],
+      "s0_score": [
+        21.33495,
+        27.389085
+      ]
+    }
+  ],
+  "later_legs": [
+    {
+      "game_id": "401874424",
+      "cbs_id": "50052524",
+      "teams": [
+        "East Carolina",
+        "South Carolina"
+      ],
+      "site": "Birmingham Bowl, Protective Stadium, Birmingham, Alabama",
+      "kickoff": "2026-12-29T19:00:00+00:00",
+      "batch": "E",
+      "source": 1,
+      "quotes": [
+        [
+          "ECU",
+          "+14.5 -108",
+          "+475",
+          "o46.5 -110"
+        ],
+        [
+          "SC",
+          "-14.5 -106",
+          "-625",
+          "u46.5 -105"
+        ]
+      ],
+      "ml_s0": [
+        0.42253,
+        0.57747
+      ],
+      "ml_be": [
+        0.173913,
+        0.862069
+      ],
+      "spread_room": [
+        9.542275,
+        -9.542275
+      ],
+      "ou_room": [
+        3.375277,
+        -3.375277
+      ],
+      "s0_score": [
+        22.458776,
+        27.416501
+      ]
+    },
+    {
+      "game_id": "401874429",
+      "cbs_id": "50052500",
+      "teams": [
+        "Florida",
+        "Nebraska"
+      ],
+      "site": "ReliaQuest Bowl, Raymond James Stadium, Tampa, FL",
+      "kickoff": "2026-12-31T17:00:00+00:00",
+      "batch": "F",
+      "source": 1,
+      "quotes": [
+        [
+          "FLA",
+          "-2.5 -118",
+          "-142",
+          "o47.5 -105"
+        ],
+        [
+          "NEB",
+          "+3 -115",
+          "+122",
+          "u47.5 -114"
+        ]
+      ],
+      "ml_s0": [
+        0.417249,
+        0.582751
+      ],
+      "ml_be": [
+        0.586777,
+        0.45045
+      ],
+      "spread_room": [
+        -8.142735,
+        8.642735
+      ],
+      "ou_room": [
+        3.308882,
+        -3.308882
+      ],
+      "s0_score": [
+        22.583073,
+        28.225808
+      ]
+    }
+  ],
+  "remaining": "Other E/F games screened versus 07:06 CBS by team and kickoff. Unchanged, reuse source and previous screens. Avoid Oklahoma State with Mestemaker unavailable, Penn State OL attrition, Baylor/Missouri QB changes and Wisconsin short of +4. No inherited Q forecasts.",
+  "changes": [
+    [
+      [
+        "ILL",
+        "+6.5 -108",
+        "+195",
+        "o47.5 -110",
+        "Sat Dec 26, 3:30pm"
+      ],
+      [
+        "ILL",
+        "+6.5 -108",
+        "+205",
+        "o47.5 -110",
+        "Sat Dec 26, 3:30pm"
+      ]
+    ]
+  ],
+  "draftkings": [
+    [
+      "401874417",
+      "DraftKings",
+      [
+        "+2.5",
+        "-110",
+        "+120",
+        "o42.5",
+        "-115"
+      ],
+      [
+        "-2.5",
+        "-110",
+        "-142",
+        "u42.5",
+        "-105"
+      ]
+    ],
+    [
+      "401874418",
+      "DraftKings",
+      [
+        "-5.5",
+        "-108",
+        "-205",
+        "o51.5",
+        "-108"
+      ],
+      [
+        "+5.5",
+        "-112",
+        "+170",
+        "u51.5",
+        "-112"
+      ]
+    ],
+    [
+      "401874419",
+      "DraftKings",
+      [
+        "+6.5",
+        "-110",
+        "+195",
+        "o47.5",
+        "-115"
+      ],
+      [
+        "-6.5",
+        "-110",
+        "-238",
+        "u47.5",
+        "-105"
+      ]
+    ],
+    [
+      "401874420",
+      "DraftKings",
+      [
+        "-3.5",
+        "-115",
+        "-175",
+        "o47.5",
+        "-108"
+      ],
+      [
+        "+3.5",
+        "-105",
+        "+145",
+        "u47.5",
+        "-112"
+      ]
+    ],
+    [
+      "401874422",
+      "DraftKings",
+      [
+        "+3",
+        "-108",
+        "+136",
+        "o41.5",
+        "-112"
+      ],
+      [
+        "-3",
+        "-112",
+        "-162",
+        "u41.5",
+        "-108"
+      ]
+    ],
+    [
+      "401874424",
+      "DraftKings",
+      [
+        "+14.5",
+        "-108",
+        "+470",
+        "o46.5",
+        "-112"
+      ],
+      [
+        "-14.5",
+        "-112",
+        "-650",
+        "u46.5",
+        "-108"
+      ]
+    ],
+    [
+      "401874429",
+      "DraftKings",
+      [
+        "-2.5",
+        "-118",
+        "-142",
+        "o47.5",
+        "-105"
+      ],
+      [
+        "+2.5",
+        "-102",
+        "+120",
+        "u47.5",
+        "-115"
+      ]
+    ]
+  ],
+  "rows": [
+    {
+      "game_id": "401874420",
+      "pick": "Central Michigan",
+      "market": "spread",
+      "line": 3.5,
+      "price": -105,
+      "limit": 3.5,
+      "reference": -110,
+      "hard_floor": -110,
+      "analyst": "STAGE",
+      "reason": "Bowl guide Beamon and Pierre. Keep a field goal plus hook. Limited snaps and replacement LT vs intact Marshall.",
+      "kickoff": "2026-12-26T22:30:00+00:00",
+      "quoted": "2026-12-21T14:57:04Z",
+      "deadline": "2026-12-23T13:00:00-06:00",
+      "cleared": false,
+      "blocked": false,
+      "comparison": {
+        "in_range": true,
+        "extra_break_even_pp": -1.161,
+        "old": "RECHECK",
+        "pilot": "RECHECK",
+        "flags": [
+          "review"
+        ],
+        "price_only": false
+      }
+    },
+    {
+      "game_id": "401874422",
+      "pick": "UCF",
+      "market": "spread",
+      "line": -2.5,
+      "price": -120,
+      "limit": -2.5,
+      "reference": -110,
+      "hard_floor": -115,
+      "analyst": "PRICE",
+      "reason": "Barnett expected. Short Minnesota QB room. Rotation possible. Three must win, not push.",
+      "kickoff": "2026-12-27T00:30:00+00:00",
+      "quoted": "2026-12-21T14:57:04Z",
+      "deadline": "2026-12-23T13:00:00-06:00",
+      "cleared": false,
+      "blocked": false,
+      "comparison": {
+        "in_range": true,
+        "extra_break_even_pp": 2.165,
+        "old": "PASS",
+        "pilot": "PASS",
+        "flags": [
+          "review",
+          "hard price"
+        ],
+        "price_only": false
+      }
+    },
+    {
+      "game_id": "401874417",
+      "pick": "Virginia / Northwestern",
+      "market": "over",
+      "line": 42.5,
+      "price": -115,
+      "limit": 42.5,
+      "reference": -110,
+      "hard_floor": -115,
+      "analyst": "WAIT",
+      "reason": "50.32 projection. Need clear QB plan and manageable Bronx wind. Pass if unsettled.",
+      "kickoff": "2026-12-26T17:00:00+00:00",
+      "quoted": "2026-12-21T14:57:04Z",
+      "deadline": "2026-12-23T13:00:00-06:00",
+      "cleared": false,
+      "blocked": false,
+      "comparison": {
+        "in_range": true,
+        "extra_break_even_pp": 1.107,
+        "old": "RECHECK",
+        "pilot": "RECHECK",
+        "flags": [
+          "review"
+        ],
+        "price_only": false
+      }
+    },
+    {
+      "game_id": "401874419",
+      "pick": "Illinois",
+      "market": "spread",
+      "line": 6.5,
+      "price": -108,
+      "limit": 7,
+      "reference": -110,
+      "hard_floor": -110,
+      "analyst": "PASS",
+      "reason": "Houser out. Preserve seven for a push. Backup and line must stabilize.",
+      "kickoff": "2026-12-26T20:30:00+00:00",
+      "quoted": "2026-12-21T14:57:04Z",
+      "deadline": "2026-12-23T13:00:00-06:00",
+      "cleared": false,
+      "blocked": false,
+      "comparison": {
+        "in_range": false,
+        "extra_break_even_pp": -0.458,
+        "old": "PASS",
+        "pilot": "PASS",
+        "flags": [
+          "review",
+          "points"
+        ],
+        "price_only": false
+      }
+    },
+    {
+      "game_id": "401874418",
+      "pick": "James Madison",
+      "market": "ml",
+      "line": null,
+      "price": -200,
+      "limit": null,
+      "reference": -180,
+      "hard_floor": -180,
+      "analyst": "PRICE",
+      "reason": "Season-ending Pitt QB injury but JMU LT loss. ML protects narrow win. -180 near 64.31% S0 fair.",
+      "kickoff": "2026-12-26T19:00:00+00:00",
+      "quoted": "2026-12-21T14:57:04Z",
+      "deadline": "2026-12-23T13:00:00-06:00",
+      "cleared": false,
+      "blocked": false,
+      "comparison": {
+        "in_range": null,
+        "extra_break_even_pp": 2.381,
+        "old": "PASS",
+        "pilot": "PASS",
+        "flags": [
+          "review",
+          "hard price"
+        ],
+        "price_only": false
+      }
+    },
+    {
+      "game_id": "401874424",
+      "pick": "East Carolina",
+      "market": "spread",
+      "line": 14.5,
+      "price": -108,
+      "limit": 14.5,
+      "reference": -110,
+      "hard_floor": -110,
+      "analyst": "EARLY E",
+      "reason": "Protect 14. South Carolina absences. Recheck ECU defense and new play callers.",
+      "kickoff": "2026-12-29T19:00:00+00:00",
+      "quoted": "2026-12-21T14:57:05Z",
+      "deadline": "2026-12-23T13:00:00-06:00",
+      "cleared": false,
+      "blocked": false,
+      "comparison": {
+        "in_range": true,
+        "extra_break_even_pp": -0.458,
+        "old": "RECHECK",
+        "pilot": "RECHECK",
+        "flags": [
+          "review"
+        ],
+        "price_only": false
+      }
+    },
+    {
+      "game_id": "401874429",
+      "pick": "Nebraska",
+      "market": "spread",
+      "line": 3,
+      "price": -115,
+      "limit": 3,
+      "reference": -115,
+      "hard_floor": -115,
+      "analyst": "EARLY F",
+      "reason": "Protect a three-point loss. Verify Nebraska line and play caller.",
+      "kickoff": "2026-12-31T17:00:00+00:00",
+      "quoted": "2026-12-21T14:57:05Z",
+      "deadline": "2026-12-23T13:00:00-06:00",
+      "cleared": false,
+      "blocked": false,
+      "comparison": {
+        "in_range": true,
+        "extra_break_even_pp": 0,
+        "old": "RECHECK",
+        "pilot": "RECHECK",
+        "flags": [
+          "review"
+        ],
+        "price_only": false
+      }
+    },
+    {
+      "game_id": "401874420",
+      "pick": "Central Michigan",
+      "market": "ml",
+      "line": null,
+      "price": 145,
+      "limit": null,
+      "reference": 130,
+      "hard_floor": 130,
+      "analyst": "ALT ONLY",
+      "reason": "Prefer +3.5. Thin QB experience makes the outright volatile.",
+      "kickoff": "2026-12-26T22:30:00+00:00",
+      "quoted": "2026-12-21T14:57:04Z",
+      "deadline": "2026-12-23T13:00:00-06:00",
+      "cleared": false,
+      "blocked": false,
+      "comparison": {
+        "in_range": null,
+        "extra_break_even_pp": -2.662,
+        "old": "RECHECK",
+        "pilot": "RECHECK",
+        "flags": [
+          "review"
+        ],
+        "price_only": false
+      }
+    },
+    {
+      "game_id": "401874422",
+      "pick": "UCF",
+      "market": "ml",
+      "line": null,
+      "price": -154,
+      "limit": null,
+      "reference": -139,
+      "hard_floor": -139,
+      "analyst": "PASS",
+      "reason": "S0 58.21% below price. Prefer -2.5 at improved price.",
+      "kickoff": "2026-12-27T00:30:00+00:00",
+      "quoted": "2026-12-21T14:57:04Z",
+      "deadline": "2026-12-23T13:00:00-06:00",
+      "cleared": false,
+      "blocked": false,
+      "comparison": {
+        "in_range": null,
+        "extra_break_even_pp": 2.471,
+        "old": "PASS",
+        "pilot": "PASS",
+        "flags": [
+          "review",
+          "hard price"
+        ],
+        "price_only": false
+      }
+    }
+  ],
+  "rule": "1-4 ranked D looks qualitatively by chance of cashing, uncertain order. 5 JMU ML outside price, 6-7 early linked candidates, 8-9 ML alternatives. New analyst limits. Require positive points or under at least limit, over at most limit, quoted prices or better than floor. Hold if triggers unresolved by trip decision. Counter terms unverified, cleared false. Comparison run Dec21 15:00Z using scripts/cfb_bowl_windows.py.",
+  "news": {
+    "checked": "2026-12-21T14:59:47Z",
+    "sources": [
+      "https://media.bowlseason.com/schedule/game-notes/2026-central-michigan-bowl-guide.pdf",
+      "https://www.rotowire.com/cfootball/headlines/marcus-beamon-news-will-start-bowl-game-243051",
+      "https://www.on3.com/sites/ucf-sports/news/scott-frost-talks-cactus-bowl-preparation-roster-retention-and-more/",
+      "https://www.minnesotasportsfan.com/gophers-football/max-shikenjanski-return-2027-announcement/",
+      "https://cookcountychronicle.com/article/13-tds-10-rushing-scores-chiles-announces-return-to-northwestern/",
+      "https://pittsburghpanthers.com/news/2026/12/18/football-quarterback-mason-heintschel-to-return-for-2027-season",
+      "https://sports.yahoo.com/college-football/articles/bret-bielema-discusses-quarterback-defensive-212113371.html",
+      "https://www.sportsbookreview.com/picks/college-football/opt-out-tracker-injuries-transfers-coaching-changes-bowl-games-2026-27/",
+      "https://www.actionnetwork.com/content/2026-college-football-bowl-news-tracker-opt-outs-transfer-portal-injuries-coaching-changes-updates/embed",
+      "https://www.on3.com/teams/kentucky-wildcats/news/penn-state-opt-out-music-city-bowl-kentucky/",
+      "https://accsports.com/news/drew-mestemaker-skip-pop-tarts-bowl-clemson/"
+    ],
+    "findings": "CMU team bowl guide vs Marshall names Marcus Beamon QB, Triston Pierre LT. Use official date Dec26 over secondary typo. Barnett expected, possible rotation. MN starter uncertain. Chiles not expected, Marchiol likely. Houser out. Heintschel season ending, JMU missing Fox. ECU coaching changes, South Carolina Stewart and Harbor absences. Recheck Nebraska line. No assumed opt-out from portal alone."
+  },
+  "weather": [
+    [
+      "Bronx, Bronx County, ",
+      [
+        "12:00 PM: Mostly sunny, 44°F (7°C)",
+        "01:00 PM: Mostly sunny, 45°F (7°C)"
+      ]
+    ],
+    [
+      "Boston, Suffolk County, ",
+      [
+        "02:00 PM: Mostly sunny, 44°F (7°C)",
+        "03:00 PM: Mostly sunny, 45°F (7°C)"
+      ]
+    ],
+    [
+      "Charlotte, Mecklenburg County, ",
+      [
+        "03:00 PM: Mostly sunny, 52°F (11°C)",
+        "04:00 PM: Mostly sunny, 49°F (10°C)"
+      ]
+    ],
+    [
+      "Mobile, Mobile County, ",
+      [
+        "04:00 PM: Mostly sunny, 56°F (13°C)",
+        "05:00 PM: Mostly clear, 54°F (12°C)"
+      ]
+    ],
+    [
+      "Tempe, Maricopa County, ",
+      [
+        "05:00 PM: Sunny, 66°F (19°C)",
+        "06:00 PM: Clear, 62°F (17°C)"
+      ]
+    ]
+  ],
+  "later_weather": "Birmingham Dec29 13 CT sunny 50F early outlook. Tampa kickoff not yet in hourly feed. Recheck winds for Bronx, earlier 24 mph gust indication unverified in fresh hourly.",
+  "parlays": [
+    {
+      "legs": [
+        1,
+        2
+      ],
+      "floor": 257,
+      "one_book_quote": null
+    },
+    {
+      "legs": [
+        1,
+        3
+      ],
+      "floor": 257,
+      "one_book_quote": null
+    },
+    {
+      "legs": [
+        1,
+        2,
+        3
+      ],
+      "floor": 568,
+      "one_book_quote": null
+    },
+    {
+      "legs": [
+        1,
+        6
+      ],
+      "floor": 265,
+      "one_book_quote": null
+    },
+    {
+      "legs": [
+        2,
+        7
+      ],
+      "floor": 250,
+      "one_book_quote": null
+    },
+    {
+      "legs": [
+        1,
+        6,
+        7
+      ],
+      "floor": 582,
+      "one_book_quote": null
+    },
+    {
+      "legs": [
+        1,
+        2,
+        6,
+        7
+      ],
+      "floor": 1174,
+      "one_book_quote": null
+    }
+  ],
+  "rules": "1-based leg IDs. D conditional pair, alternative, triple, cross pairs, season 3 and 4. Entertainment from three up. Filters rounded upward using analyst floors. Require every leg at same book. DK has CMU and ECU points but UCF -3 and Nebraska +2.5 fail. No new clearance. Repeated JMU B13 and Nebraska B11 B13 C12. No exposure penalty.",
+  "q": [
+    {
+      "source": "Prior verified bracket evidence/operational/bowls_2026/TRIP_C_20261220_0905CT_WINDOWS.json",
+      "trip": "Dec27 only",
+      "match": [
+        "MIAMI",
+        "UTAH"
+      ],
+      "kickoff": "2026-12-30T18:30:00-06:00",
+      "site": "Fiesta Bowl, State Farm Stadium, Glendale, AZ",
+      "market": [
+        [
+          "MIAMI",
+          "-1 -111",
+          "-115",
+          "o59.5 -111"
+        ],
+        [
+          "UTAH",
+          "+1 -108",
+          "-102",
+          "u59.5 -108"
+        ]
+      ],
+      "market_source": 1
+    },
+    {
+      "source": "Prior verified bracket evidence/operational/bowls_2026/TRIP_C_20261220_0905CT_WINDOWS.json",
+      "trip": "Dec27 only",
+      "match": [
+        "IOWA",
+        "ND"
+      ],
+      "kickoff": "2027-01-01T11:00:00-06:00",
+      "site": "Cotton Bowl, AT&T Stadium, Arlington, TX",
+      "market": [
+        [
+          "IOWA",
+          "+9.5 -111",
+          "+300",
+          "o43.5 -108"
+        ],
+        [
+          "ND",
+          "-9.5 -111",
+          "-370",
+          "u43.5 -111"
+        ]
+      ],
+      "market_source": 1
+    },
+    {
+      "source": "Prior verified bracket evidence/operational/bowls_2026/TRIP_C_20261220_0905CT_WINDOWS.json",
+      "trip": "Dec27 only",
+      "match": [
+        "BYU",
+        "UGA"
+      ],
+      "kickoff": "2027-01-01T15:00:00-06:00",
+      "site": "Peach Bowl, Mercedes-Benz Stadium, Atlanta, GA",
+      "market": [
+        [
+          "BYU",
+          "+17 -108",
+          "+650",
+          "o49.5 -111"
+        ],
+        [
+          "UGA",
+          "-17 -111",
+          "-909",
+          "u49.5 -108"
+        ]
+      ],
+      "market_source": 1
+    },
+    {
+      "source": "Prior verified bracket evidence/operational/bowls_2026/TRIP_C_20261220_0905CT_WINDOWS.json",
+      "trip": "Dec27 only",
+      "match": [
+        "TEXAS",
+        "WAKE"
+      ],
+      "kickoff": "2027-01-01T19:00:00-06:00",
+      "site": "Rose Bowl, Rose Bowl, Pasadena, CA",
+      "market": [
+        [
+          "TEXAS",
+          "-3 -112",
+          "-166",
+          "o50.5 -114"
+        ],
+        [
+          "WAKE",
+          "+3.5 -115",
+          "+140",
+          "u51.5 -115"
+        ]
+      ],
+      "market_source": 1
+    }
+  ],
+  "pdf": "CFB_Trip_D_2026-12-21_AM.pdf"
+}
