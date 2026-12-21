@@ -8,7 +8,7 @@ on:
       timezone: America/Chicago
   workflow_dispatch:
   push:
-    branches: [main]
+    branches: [qa/monitor-reprice-20261221]
     paths:
       - 'evidence/run_receipts/CFB_MARKET_MONITOR_*RUN_STARTED.*'
       - 'evidence/run_receipts/CFB_WEEKLY_QA_*RUN_STARTED.json'
@@ -122,7 +122,15 @@ jobs:
                   request_path, = requests
                   request = json.loads(Path(request_path).read_text())
                   if request['capture_blob'] != gate.blob(capture):
-                      raise ValueError('CBS offers changed after review; inspect the new collection before resubmitting')
+                      # A changed capture can request reassessment only. Never compile stale
+                      # proposed rows or reuse expired conditionals as an actionable draft.
+                      from cfb_reviewed_monitor_publication import reprice_input
+                      previous = reprice_input(request_path, request, capture, manifest)
+                      if previous['decision_rows'] != rows:
+                          raise ValueError('Accepted decisions advanced since review')
+                      (proof / 'reprice.json').write_text(json.dumps(previous))
+                      print('CFB_REVIEW_INPUT=' + json.dumps(previous))
+                      raise SystemExit(0)
                   rows = request['decision_rows']
                   using_review = True
           if profile.name == 'WEEK11':
@@ -158,7 +166,11 @@ jobs:
           (proof/'review_input.json').write_text(json.dumps(review_input))
           print("CFB_REVIEW_INPUT="+json.dumps(review_input))
           PY
-          echo 'Read-only preflight draft compiled and audited with retained decisions' >> "$GITHUB_STEP_SUMMARY"
+          if [[ -f "$RUNNER_TEMP/proof/reprice.json" ]]; then
+            echo 'Verified source changed. Reassessment only, no draft.' >> "$GITHUB_STEP_SUMMARY"
+          else
+            echo 'Read-only preflight draft compiled and audited' >> "$GITHUB_STEP_SUMMARY"
+          fi
       - uses: actions/upload-artifact@v4
         id: preflight_upload
         if: steps.preflight_compile.outcome == 'success'

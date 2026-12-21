@@ -50,6 +50,25 @@ def create(path, content):
     return path
 
 
+def reprice_input(request_path, req, capture, manifest):
+    """Bind changed prices to the invocation's accepted rows. Never a draft."""
+    name = req["run"]
+    if not re.fullmatch(r"CFB_MARKET_MONITOR_[A-Za-z0-9_]+", name):
+        raise ValueError("Invalid reprice invocation")
+    packet = json.loads((OPS / (name + "_REVIEW_INPUT.json")).read_text(), object_pairs_hook=gate.unique)
+    prior = packet["review_input"]
+    if (packet["run"] != name or packet["role"] != "MARKET_MONITOR"
+            or prior["profile"] != manifest["profile"]
+            or any(packet[k] != req[k] for k in ("startup", "index", "market", "decision", "evening"))
+            or gate.blob(capture) == req["capture_blob"]):
+        raise ValueError("Invalid changed-price evidence")
+    return dict(request=binding(Path(request_path)), capture=capture,
+                capture_blob=gate.blob(capture), source=manifest["recovered_by"],
+                run=manifest["run_id"], attempt=manifest["run_attempt"],
+                head=manifest["producer_head"], profile=manifest["profile"],
+                decision_rows=prior["decision_rows"])
+
+
 def publish(request_path):
     req = json.loads(request_path.read_text())
     run = req["run"]
@@ -91,17 +110,28 @@ def publish(request_path):
     collection = tmp / "collection"
     proof = tmp / "preflight"
     manifest = json.loads((collection/"manifest.json").read_text())
-    receipt = json.loads((proof/"receipt.json").read_text())
-    draft = (proof/"draft.md").read_bytes()
-    if (receipt["run_id"],receipt["attempt"],receipt["head"],receipt["status"],receipt["draft_sha256"]) != (int(os.environ["GITHUB_RUN_ID"]),int(os.environ["GITHUB_RUN_ATTEMPT"]),os.environ["GITHUB_SHA"],"READ_ONLY_PREFLIGHT_VERIFIED",hashlib.sha256(draft).hexdigest()):
-        raise ValueError("Preflight belongs to another collection or draft")
+    retry = proof / "reprice.json"
+    if retry.exists():
+        if (proof / "draft.md").exists() or (proof / "receipt.json").exists():
+            raise ValueError("Ambiguous changed-price evidence")
+    else:
+        receipt = json.loads((proof/"receipt.json").read_text())
+        draft = (proof/"draft.md").read_bytes()
+        if (receipt["run_id"],receipt["attempt"],receipt["head"],receipt["status"],receipt["draft_sha256"]) != (int(os.environ["GITHUB_RUN_ID"]),int(os.environ["GITHUB_RUN_ATTEMPT"]),os.environ["GITHUB_SHA"],"READ_ONLY_PREFLIGHT_VERIFIED",hashlib.sha256(draft).hexdigest()):
+            raise ValueError("Preflight belongs to another collection or draft")
     archive = tmp / "recheck.zip"
     with zipfile.ZipFile(archive,"w") as z:
         for member in collection.iterdir():
             z.write(member, member.name)
     verified = tmp / "publication-source"
-    verify(archive, verified, receipt["run_id"], receipt["attempt"], receipt["head"], "push")
+    verify(archive, verified, int(os.environ["GITHUB_RUN_ID"]), int(os.environ["GITHUB_RUN_ATTEMPT"]),
+           os.environ["GITHUB_SHA"], "push")
     capture = (verified/"capture.md").read_text()
+    if retry.exists():
+        payload = json.loads(retry.read_text(), object_pairs_hook=gate.unique)
+        if payload != reprice_input(request_path, req, capture, manifest):
+            raise ValueError("Changed-price packet does not match verified evidence")
+        raise ValueError("CBS offers changed after review; inspect the new artifact before resubmitting")
     if gate.blob(capture) != req["capture_blob"]:
         raise ValueError("CBS offers changed after review; inspect the new artifact before resubmitting")
     profile = active_profile(now)
