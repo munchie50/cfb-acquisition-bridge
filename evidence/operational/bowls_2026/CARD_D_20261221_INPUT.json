@@ -1,0 +1,393 @@
+{
+  "scope": "D",
+  "title": "Trip D",
+  "subtitle": "Five bowls on Saturday, Dec 26",
+  "trip": "2026-12-23",
+  "as_of": "2026-12-21T19:17:40.472Z",
+  "deadline": "2026-12-23T19:00:00Z",
+  "quoted": "2026-12-21T19:11:47.560382+00:00",
+  "notice": "Analyst review. All five official decisions pending. Recheck Dec 22 and before departure.",
+  "source": {
+    "input": "evidence/operational/CFB_MARKET_MONITOR_20261221T190000Z_SLOT_REVIEW_INPUT.json",
+    "input_blob": "e40bf33efaccae6aff49f5ac862f97386413e404",
+    "worker": "evidence/operational/CFB_MARKET_MONITOR_20261221T190000Z_SLOT_WORKER_SOURCE.json",
+    "worker_blob": "53e96e7053cdf066b5a53b8ca040a6d50303b22a",
+    "capture": "5ae22e6eeb7e8a2928458a7e4bb7aac4e0ed8c31",
+    "analysis": "evidence/audits/CFB_WEEK16_DECISION_FOLLOW_THROUGH_TRIP_D_20261221.md",
+    "analysis_commit": "458ff921d5bb23887d64f0890ed0e9013fa2dceb",
+    "limits": "b45ca352839c5ce3e03e2526701925eba28f47dc",
+    "ratings": "https://sagarin.com/sports/cfsend.htm",
+    "ratings_through": "2026-12-19",
+    "reprice_request": {
+      "path": "evidence/run_receipts/CFB_MARKET_MONITOR_20261221T190000Z_SLOT_PUBLICATION_REQUEST_3.json",
+      "blob": "369ec84aadfd041cb993195178c320a3c4dfd5e9"
+    },
+    "reprice_run": 50877491962,
+    "reprice_attempt": 1,
+    "review": "evidence/operational/CFB_MARKET_MONITOR_20261221T190000Z_SLOT_REVIEW_4.md",
+    "basis": "Latest checked prices override earlier quotes. All five matchups reviewed across six markets. No verified derivatives or same-book combined offer. Keep existing price floors. New research targets do not authorize a line or a price.",
+    "accepted": {
+      "path": "evidence/run_receipts/CFB_MARKET_MONITOR_20261221T190000Z_SLOT_PUBLICATION_REQUEST_4.json",
+      "blob": "ee6b6781000ef6661d209d09fc102367e8f20cc4"
+    },
+    "companion": {
+      "path": "evidence/operational/CFB_MARKET_MONITOR_20261221T190000Z_SLOT_BOWL_CARD_4.md",
+      "blob": "5c18ea423b0cf5aaaca73ad8218b3994681488b5"
+    },
+    "publication": "evidence/run_receipts/CFB_MARKET_MONITOR_20261221T190000Z_SLOT_PUBLICATION.json"
+  },
+  "games": [
+    {
+      "game_id": "401874417",
+      "teams": [
+        "Virginia",
+        "Northwestern"
+      ],
+      "kickoff": "2026-12-26T17:00:00+00:00",
+      "screen": [
+        {
+          "side": "away_spread",
+          "line": 2.5,
+          "price": -110
+        },
+        {
+          "side": "away_ml",
+          "line": null,
+          "price": 120
+        },
+        {
+          "side": "over",
+          "line": 42.5,
+          "price": -115
+        },
+        {
+          "side": "home_spread",
+          "line": -2.5,
+          "price": -110
+        },
+        {
+          "side": "home_ml",
+          "line": null,
+          "price": -134
+        },
+        {
+          "side": "under",
+          "line": 43.5,
+          "price": -114
+        }
+      ],
+      "decision": {
+        "acceptable_number": null,
+        "cutoff_authority": "UNVERIFIED",
+        "execution_window": null,
+        "game_id": "401874417",
+        "planning_cutoff_utc": null,
+        "reason": "Full v5.3 opportunity screening pending",
+        "reconciliation_utc": "2026-12-24T19:00:00Z",
+        "review_ref": null,
+        "state": "INCONCLUSIVE"
+      }
+    },
+    {
+      "game_id": "401874418",
+      "teams": [
+        "James Madison",
+        "Pittsburgh"
+      ],
+      "kickoff": "2026-12-26T19:00:00+00:00",
+      "screen": [
+        {
+          "side": "away_spread",
+          "line": -4.5,
+          "price": -112
+        },
+        {
+          "side": "away_ml",
+          "line": null,
+          "price": -198
+        },
+        {
+          "side": "over",
+          "line": 51.5,
+          "price": -108
+        },
+        {
+          "side": "home_spread",
+          "line": 5,
+          "price": -111
+        },
+        {
+          "side": "home_ml",
+          "line": null,
+          "price": 165
+        },
+        {
+          "side": "under",
+          "line": 51.5,
+          "price": -110
+        }
+      ],
+      "decision": {
+        "acceptable_number": null,
+        "cutoff_authority": "UNVERIFIED",
+        "execution_window": null,
+        "game_id": "401874418",
+        "planning_cutoff_utc": null,
+        "reason": "Full v5.3 opportunity screening pending",
+        "reconciliation_utc": "2026-12-24T19:00:00Z",
+        "review_ref": null,
+        "state": "INCONCLUSIVE"
+      }
+    },
+    {
+      "game_id": "401874419",
+      "teams": [
+        "Illinois",
+        "North Carolina"
+      ],
+      "kickoff": "2026-12-26T20:30:00+00:00",
+      "screen": [
+        {
+          "side": "away_spread",
+          "line": 6.5,
+          "price": -108
+        },
+        {
+          "side": "away_ml",
+          "line": null,
+          "price": 195
+        },
+        {
+          "side": "over",
+          "line": 47.5,
+          "price": -110
+        },
+        {
+          "side": "home_spread",
+          "line": -6.5,
+          "price": -110
+        },
+        {
+          "side": "home_ml",
+          "line": null,
+          "price": -235
+        },
+        {
+          "side": "under",
+          "line": 47.5,
+          "price": -105
+        }
+      ],
+      "decision": {
+        "acceptable_number": null,
+        "cutoff_authority": "UNVERIFIED",
+        "execution_window": null,
+        "game_id": "401874419",
+        "planning_cutoff_utc": null,
+        "reason": "Full v5.3 opportunity screening pending",
+        "reconciliation_utc": "2026-12-24T19:00:00Z",
+        "review_ref": null,
+        "state": "INCONCLUSIVE"
+      }
+    },
+    {
+      "game_id": "401874420",
+      "teams": [
+        "Marshall",
+        "Central Michigan"
+      ],
+      "kickoff": "2026-12-26T22:30:00+00:00",
+      "screen": [
+        {
+          "side": "away_spread",
+          "line": -3.5,
+          "price": -110
+        },
+        {
+          "side": "away_ml",
+          "line": null,
+          "price": -166
+        },
+        {
+          "side": "over",
+          "line": 46.5,
+          "price": -110
+        },
+        {
+          "side": "home_spread",
+          "line": 3.5,
+          "price": -105
+        },
+        {
+          "side": "home_ml",
+          "line": null,
+          "price": 145
+        },
+        {
+          "side": "under",
+          "line": 46.5,
+          "price": -102
+        }
+      ],
+      "decision": {
+        "acceptable_number": null,
+        "cutoff_authority": "UNVERIFIED",
+        "execution_window": null,
+        "game_id": "401874420",
+        "planning_cutoff_utc": null,
+        "reason": "Full v5.3 opportunity screening pending",
+        "reconciliation_utc": "2026-12-24T19:00:00Z",
+        "review_ref": null,
+        "state": "INCONCLUSIVE"
+      }
+    },
+    {
+      "game_id": "401874422",
+      "teams": [
+        "Minnesota",
+        "UCF"
+      ],
+      "kickoff": "2026-12-27T00:30:00+00:00",
+      "screen": [
+        {
+          "side": "away_spread",
+          "line": 3,
+          "price": -108
+        },
+        {
+          "side": "away_ml",
+          "line": null,
+          "price": 136
+        },
+        {
+          "side": "over",
+          "line": 41.5,
+          "price": -112
+        },
+        {
+          "side": "home_spread",
+          "line": -2.5,
+          "price": -120
+        },
+        {
+          "side": "home_ml",
+          "line": null,
+          "price": -154
+        },
+        {
+          "side": "under",
+          "line": 41.5,
+          "price": -105
+        }
+      ],
+      "decision": {
+        "acceptable_number": null,
+        "cutoff_authority": "UNVERIFIED",
+        "execution_window": null,
+        "game_id": "401874422",
+        "planning_cutoff_utc": null,
+        "reason": "Full v5.3 opportunity screening pending",
+        "reconciliation_utc": "2026-12-24T19:00:00Z",
+        "review_ref": null,
+        "state": "INCONCLUSIVE"
+      }
+    }
+  ],
+  "picks": [
+    {
+      "id": "ucf",
+      "game_id": "401874422",
+      "market": "home_spread",
+      "limit": -2.5,
+      "floor": -115,
+      "risk": "Need -115 or better. Verify quarterback and Derry’s status."
+    },
+    {
+      "id": "nw",
+      "game_id": "401874417",
+      "market": "over",
+      "limit": 42.5,
+      "floor": -115,
+      "risk": "Check starting quarterback and Bronx wind. Hold above 42.5."
+    },
+    {
+      "id": "cmu",
+      "game_id": "401874420",
+      "market": "home_spread",
+      "limit": 3.5,
+      "floor": -110,
+      "risk": "Both ratings favor CMU. New quarterback and left tackle add risk."
+    },
+    {
+      "id": "pitt",
+      "game_id": "401874418",
+      "market": "home_spread",
+      "limit": 5.5,
+      "floor": null,
+      "risk": "Changed from JMU to Pitt points. Check the backup QB and run support."
+    },
+    {
+      "id": "unc",
+      "game_id": "401874419",
+      "market": "home_spread",
+      "limit": -6.5,
+      "floor": null,
+      "risk": "Flip from Illinois after QB and receiver exits. Ratings disagree."
+    },
+    {
+      "id": "min",
+      "game_id": "401874422",
+      "market": "over",
+      "limit": null,
+      "floor": null,
+      "risk": "Both totals exceed 41.5. Minnesota’s replacement QB could slow scoring."
+    },
+    {
+      "id": "ill",
+      "game_id": "401874419",
+      "market": "away_spread",
+      "limit": 7,
+      "floor": -110,
+      "risk": "Prior lean. Keep seven if the replacement offense looks sound."
+    },
+    {
+      "id": "jmu",
+      "game_id": "401874418",
+      "market": "away_ml",
+      "limit": null,
+      "floor": -180,
+      "risk": "Above the cost limit. Prefer Pittsburgh with enough points."
+    }
+  ],
+  "parlays": [
+    {
+      "id": "A",
+      "legs": [
+        "ucf",
+        "nw"
+      ],
+      "note": "First pair to review. Check UCF’s price and the wind in New York."
+    },
+    {
+      "id": "B",
+      "legs": [
+        "ucf",
+        "cmu"
+      ],
+      "note": "Repeats UCF. Confirm both quarterback situations."
+    },
+    {
+      "id": "C",
+      "legs": [
+        "ucf",
+        "nw",
+        "pitt"
+      ],
+      "note": "Higher risk. Repeats the first pair. Pitt needs +5.5 or better."
+    }
+  ],
+  "changes": [
+    "UCF spread leads the accepted 1 PM review. The over remains a secondary question given quarterback changes.",
+    "Pitt replaces JMU ML at sufficient points. Illinois availability flips the matchup to a cautious UNC watch, opposite the unadjusted ratings."
+  ]
+}
