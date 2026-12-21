@@ -1,0 +1,1614 @@
+{
+  "run": "CFB_MARKET_MONITOR_20261221T132938Z_ISOLATED",
+  "startup": "60e654fbf306938b994adbfbcd585daf244791e1",
+  "commit": "287631a46cd8669e0d6bb00bf58cc2f5ae7297b3",
+  "review": {
+    "capture": "373685f9620b616acd3822dcd197b995a840f178",
+    "previousRequest": "d4c8956641551de417b25b4ca3ee9f4c13c171eb",
+    "reconciliation": "Isolated QA, CFB_MARKET_MONITOR_20261221T132938Z_ISOLATED. Reconciled e146fcd47785d9279a630857d8df03e157ddafac (2026-12-21T12:55:57.973909+00:00) to 373685f9620b616acd3822dcd197b995a840f178 (2026-12-21T13:31:33.477027+00:00) from the fresh collector. The initial isolated test request deliberately carried the older genuine morning capture; this is a test fixture, not a naturally occurring repeat of that drift during this QA run. Reviewed all 40 fixture identities and six-way CBS displays for the 16 C/D games (96 offers).\n401874407: App State O49.5 (-114, CBS icon 34) → App State O50.5 (-110, CBS icon 30); raw cushion +3.93 pts\n401874407: Middle Tennessee U50.5 (-110, CBS icon 35) → Middle Tennessee U50.5 (-108, CBS icon 34); raw cushion -3.93 pts\n401874408: Western Michigan O55.5 (-116, CBS icon 35) → Western Michigan O56.5 (-110, CBS icon 35); raw cushion +0.52 pts\n401874408: Texas State U57.5 (-115, CBS icon 30) → Texas State U56.5 (-105, CBS icon 30); raw cushion -0.52 pts\n401874411: Arizona State O49.5 (-111, CBS icon 34) → Arizona State O49.5 (-108, CBS icon 34); raw cushion +3.04 pts\n401874414: Liberty O43.5 (-118, CBS icon 34) → Liberty O44.5 (-102, CBS icon 30); raw cushion +3.23 pts\n401874419: Illinois ML (+205, CBS icon 30) → Illinois ML (+195, CBS icon 30); break-even 33.90%, frozen outright probability 44.29%",
+    "checked": [
+      "401874407",
+      "401874408",
+      "401874409",
+      "401874410",
+      "401874411",
+      "401874412",
+      "401874413",
+      "401915245",
+      "401874414",
+      "401874415",
+      "401874416",
+      "401874417",
+      "401874418",
+      "401874419",
+      "401874420",
+      "401874422"
+    ],
+    "changes": [],
+    "gaps": [],
+    "summary": "Isolated QA reprice reviewed. All eleven C rows retain PASS for fresh execution. Five D rows remain pending research. Pregame observations remain separately measurable through kickoff. No changed decision or placement.",
+    "reasoning": "Isolated QA, CFB_MARKET_MONITOR_20261221T132938Z_ISOLATED. Reconciled e146fcd47785d9279a630857d8df03e157ddafac (2026-12-21T12:55:57.973909+00:00) to 373685f9620b616acd3822dcd197b995a840f178 (2026-12-21T13:31:33.477027+00:00) from the fresh collector. The initial isolated test request deliberately carried the older genuine morning capture; this is a test fixture, not a naturally occurring repeat of that drift during this QA run. Reviewed all 40 fixture identities and six-way CBS displays for the 16 C/D games (96 offers).\n401874407: App State O49.5 (-114, CBS icon 34) → App State O50.5 (-110, CBS icon 30); raw cushion +3.93 pts\n401874407: Middle Tennessee U50.5 (-110, CBS icon 35) → Middle Tennessee U50.5 (-108, CBS icon 34); raw cushion -3.93 pts\n401874408: Western Michigan O55.5 (-116, CBS icon 35) → Western Michigan O56.5 (-110, CBS icon 35); raw cushion +0.52 pts\n401874408: Texas State U57.5 (-115, CBS icon 30) → Texas State U56.5 (-105, CBS icon 30); raw cushion -0.52 pts\n401874411: Arizona State O49.5 (-111, CBS icon 34) → Arizona State O49.5 (-108, CBS icon 34); raw cushion +3.04 pts\n401874414: Liberty O43.5 (-118, CBS icon 34) → Liberty O44.5 (-102, CBS icon 30); raw cushion +3.23 pts\n401874419: Illinois ML (+205, CBS icon 30) → Illinois ML (+195, CBS icon 30); break-even 33.90%, frozen outright probability 44.29%\n\n401874407 App State – Middle Tennessee (Trip C, PASS). Middle Tennessee QB absence and App State receiving/line losses complicate the frozen scoring projection.\nApp State -6.5 (-122, CBS icon 35); raw cushion -3.85 pts | App State ML (-256, CBS icon 34); break-even 71.91%, frozen outright probability 61.53% | App State O50.5 (-110, CBS icon 30); raw cushion +3.93 pts | Middle Tennessee +7 (-110, CBS icon 30); raw cushion +4.35 pts | Middle Tennessee ML (+210, CBS icon 30); break-even 32.26%, frozen outright probability 38.47% | Middle Tennessee U50.5 (-108, CBS icon 34); raw cushion -3.93 pts\n\nCompared with published 7 a.m. review: App State O49.5 (-115, CBS icon 30) → App State O50.5 (-110, CBS icon 30); Middle Tennessee U50.5 (-110, CBS icon 35) → Middle Tennessee U50.5 (-108, CBS icon 34).\n\n401874408 Western Michigan – Texas State (Trip C, PASS). WMU coaching and secondary turnover and Texas State line/receiver departures limit translating the raw cushions into win estimates.\nWestern Michigan +14 (-112, CBS icon 30); raw cushion +9.13 pts | Western Michigan ML (+400, CBS icon 30); break-even 20.00%, frozen outright probability 39.54% | Western Michigan O56.5 (-110, CBS icon 35); raw cushion +0.52 pts | Texas State -13.5 (-114, CBS icon 35); raw cushion -8.63 pts | Texas State ML (-526, CBS icon 34); break-even 84.03%, frozen outright probability 60.46% | Texas State U56.5 (-105, CBS icon 30); raw cushion -0.52 pts\n\nCompared with published 7 a.m. review: Western Michigan O55.5 (-116, CBS icon 35) → Western Michigan O56.5 (-110, CBS icon 35); Texas State -13.5 (-111, CBS icon 34) → Texas State -13.5 (-114, CBS icon 35).\n\n401874409 Delaware – Miami (OH) (Trip C, PASS). Miami center/defensive attrition and Delaware linebacker availability affect the spread comparison.\nDelaware -2.5 (-112, CBS icon 30); raw cushion -4.15 pts | Delaware ML (-138, CBS icon 35); break-even 57.98%, frozen outright probability 52.56% | Delaware O55.5 (-110, CBS icon 35); raw cushion -1.28 pts | Miami (OH) +2.5 (-104, CBS icon 35); raw cushion +4.15 pts | Miami (OH) ML (+120, CBS icon 30); break-even 45.45%, frozen outright probability 47.44% | Miami (OH) U55.5 (-108, CBS icon 30); raw cushion +1.28 pts\n\n401874410 Toledo – Georgia Southern (Trip C, PASS). Toledo QB replacement and offensive-line availability affect both the dog spread and under.\nToledo +10.5 (-108, CBS icon 30); raw cushion +5.94 pts | Toledo ML (+330, CBS icon 30); break-even 23.26%, frozen outright probability 42.41% | Toledo O53.5 (-110, CBS icon 30); raw cushion -2.97 pts | Georgia Southern -10.5 (-110, CBS icon 35); raw cushion -5.94 pts | Georgia Southern ML (-417, CBS icon 34); break-even 80.66%, frozen outright probability 57.59% | Georgia Southern U53.5 (-108, CBS icon 34); raw cushion +2.97 pts\n\n401874411 Arizona State – Washington (Trip C, PASS). Arizona State receiving losses and the weather assessment weigh on the raw total.\nArizona State +9.5 (-111, CBS icon 34); raw cushion +4.47 pts | Arizona State ML (+275, CBS icon 34); break-even 26.67%, frozen outright probability 42.64% | Arizona State O49.5 (-108, CBS icon 34); raw cushion +3.04 pts | Washington -8.5 (-114, CBS icon 35); raw cushion -3.47 pts | Washington ML (-325, CBS icon 30); break-even 76.47%, frozen outright probability 57.36% | Washington U50.5 (-115, CBS icon 35); raw cushion -2.04 pts\n\nCompared with published 7 a.m. review: Arizona State O49.5 (-111, CBS icon 34) → Arizona State O49.5 (-108, CBS icon 34).\n\n401874412 Louisiana – Jacksonville State (Trip C, PASS). Jacksonville State QB transition and right-tackle injury limit the raw spread and moneyline cases.\nLouisiana -2.5 (-122, CBS icon 35); raw cushion -7.88 pts | Louisiana ML (-144, CBS icon 35); break-even 59.02%, frozen outright probability 38.16% | Louisiana O48.5 (-111, CBS icon 34); raw cushion +4.14 pts | Jacksonville State +3 (-111, CBS icon 34); raw cushion +8.38 pts | Jacksonville State ML (+130, CBS icon 30); break-even 43.48%, frozen outright probability 61.84% | Jacksonville State U48.5 (-105, CBS icon 30); raw cushion -4.14 pts\n\n401874413 UTSA – Air Force (Trip C, PASS). Air Force option tempo and UTSA coaching and line changes support monitoring the under but allow short-field risk.\nUTSA +10 (-112, CBS icon 30); raw cushion +5.42 pts | UTSA ML (+290, CBS icon 34); break-even 25.64%, frozen outright probability 41.50% | UTSA O54.5 (-111, CBS icon 34); raw cushion -5.31 pts | Air Force -9.5 (-111, CBS icon 34); raw cushion -4.92 pts | Air Force ML (-350, CBS icon 35); break-even 77.78%, frozen outright probability 58.50% | Air Force U54.5 (-108, CBS icon 30); raw cushion +5.31 pts\n\n401915245 Stanford – Oregon State (Trip C, PASS). Oregon State player-role uncertainty and Stanford defensive staff change limit the adjusted win case.\nStanford +1.5 (-108, CBS icon 30); raw cushion -12.27 pts | Stanford ML (+105, CBS icon 30); break-even 48.78%, frozen outright probability 22.77% | Stanford O64.5 (-108, CBS icon 34); raw cushion -2.71 pts | Oregon State -1.5 (-110, CBS icon 35); raw cushion +12.27 pts | Oregon State ML (-122, CBS icon 35); break-even 54.95%, frozen outright probability 77.23% | Oregon State U64.5 (-110, CBS icon 30); raw cushion +2.71 pts\n\n401874414 Liberty – New Mexico (Trip C, PASS). New Mexico staff turnover and center/edge uncertainty leave tempo particularly sensitive.\nLiberty -3 (-118, CBS icon 30); raw cushion -2.30 pts | Liberty ML (-160, CBS icon 35); break-even 61.54%, frozen outright probability 53.81% | Liberty O44.5 (-102, CBS icon 30); raw cushion +3.23 pts | New Mexico +3.5 (-120, CBS icon 35); raw cushion +2.80 pts | New Mexico ML (+136, CBS icon 30); break-even 42.37%, frozen outright probability 46.19% | New Mexico U44.5 (-116, CBS icon 35); raw cushion -3.23 pts\n\nCompared with published 7 a.m. review: Liberty O43.5 (-118, CBS icon 34) → Liberty O44.5 (-102, CBS icon 30).\n\n401874415 Wyoming – Tulane (Trip C, PASS). Wyoming practice reports did not settle Hughes’ game-day grip strength. Line turnover remains relevant.\nWyoming -1.5 (-115, CBS icon 30); raw cushion +0.88 pts | Wyoming ML (-125, CBS icon 30); break-even 55.56%, frozen outright probability 60.74% | Wyoming O45.5 (-104, CBS icon 35); raw cushion +5.20 pts | Tulane +2.5 (-114, CBS icon 35); raw cushion +0.12 pts | Tulane ML (+108, CBS icon 35); break-even 48.08%, frozen outright probability 39.26% | Tulane U45.5 (-111, CBS icon 34); raw cushion -5.20 pts\n\n401874416 San Diego State – UNLV (Trip C, PASS). Prior reporting on UNLV skill-position availability and losses on both sides still leaves game-day availability unresolved.\nSan Diego State +2.5 (-110, CBS icon 35); raw cushion -3.24 pts | San Diego State ML (+110, CBS icon 30); break-even 47.62%, frozen outright probability 40.61% | San Diego State O50.5 (-115, CBS icon 35); raw cushion +1.94 pts | UNLV -2.5 (-108, CBS icon 30); raw cushion +3.24 pts | UNLV ML (-128, CBS icon 35); break-even 56.14%, frozen outright probability 59.39% | UNLV U51.5 (-120, CBS icon 30); raw cushion -0.94 pts\n\n401874417 Virginia – Northwestern (Trip D, INCONCLUSIVE). Northwestern QB/OC uncertainty and the prior wind outlook keep the total on the research list.\nVirginia +2.5 (-110, CBS icon 30); raw cushion -0.92 pts | Virginia ML (+120, CBS icon 30); break-even 45.45%, frozen outright probability 43.85% | Virginia O42.5 (-115, CBS icon 30); raw cushion +7.82 pts | Northwestern -2.5 (-110, CBS icon 30); raw cushion +0.92 pts | Northwestern ML (-137, CBS icon 35); break-even 57.81%, frozen outright probability 56.15% | Northwestern U43.5 (-114, CBS icon 35); raw cushion -6.82 pts\n\n401874418 James Madison – Pittsburgh (Trip D, INCONCLUSIVE). Pitt QB replacement and interior line turnover complicate the margin and moneyline interpretation.\nJames Madison -4.5 (-112, CBS icon 35); raw cushion -0.63 pts | James Madison ML (-200, CBS icon 35); break-even 66.67%, frozen outright probability 64.31% | James Madison O51.5 (-108, CBS icon 30); raw cushion +2.82 pts | Pittsburgh +5.5 (-112, CBS icon 30); raw cushion +1.63 pts | Pittsburgh ML (+170, CBS icon 30); break-even 37.04%, frozen outright probability 35.69% | Pittsburgh U51.5 (-110, CBS icon 35); raw cushion -2.82 pts\n\n401874419 Illinois – North Carolina (Trip D, INCONCLUSIVE). Illinois QB/line attrition and North Carolina staff/QB uncertainty favor treating the spread as a watch rather than translating the raw moneyline edge into authorization.\nIllinois +6.5 (-108, CBS icon 34); raw cushion +2.44 pts | Illinois ML (+195, CBS icon 30); break-even 33.90%, frozen outright probability 44.29% | Illinois O47.5 (-110, CBS icon 35); raw cushion +6.75 pts | North Carolina -6.5 (-110, CBS icon 30); raw cushion -2.44 pts | North Carolina ML (-235, CBS icon 35); break-even 70.15%, frozen outright probability 55.71% | North Carolina U47.5 (-105, CBS icon 30); raw cushion -6.75 pts\n\nCompared with published 7 a.m. review: Illinois ML (+205, CBS icon 30) → Illinois ML (+195, CBS icon 30).\n\n401874420 Marshall – Central Michigan (Trip D, INCONCLUSIVE). Central Michigan QB/tackle turnover limits reliance on the frozen underdog edge.\nMarshall -3.5 (-110, CBS icon 35); raw cushion -5.89 pts | Marshall ML (-172, CBS icon 35); break-even 63.24%, frozen outright probability 47.38% | Marshall O47.5 (-108, CBS icon 30); raw cushion +0.04 pts | Central Michigan +3.5 (-105, CBS icon 30); raw cushion +5.89 pts | Central Michigan ML (+145, CBS icon 30); break-even 40.82%, frozen outright probability 52.62% | Central Michigan U47.5 (-110, CBS icon 35); raw cushion -0.04 pts\n\n401874422 Minnesota – UCF (Trip D, INCONCLUSIVE). Minnesota QB turnover and UCF starter uncertainty are relevant to both spread and total.\nMinnesota +3 (-108, CBS icon 30); raw cushion -3.05 pts | Minnesota ML (+136, CBS icon 30); break-even 42.37%, frozen outright probability 41.79% | Minnesota O41.5 (-112, CBS icon 30); raw cushion +7.22 pts | UCF -2.5 (-120, CBS icon 35); raw cushion +3.55 pts | UCF ML (-154, CBS icon 34); break-even 60.63%, frozen outright probability 58.21% | UCF U41.5 (-105, CBS icon 34); raw cushion -7.22 pts\n\nRaw point cushions use the frozen home-margin and total. ML comparison uses the recorded outright probability and current break-even. No calibrated spread/total probability is available. Prior personnel facts are cited at their original observation times. No live personnel, venue or weather confirmation inferred. This isolated test does not authorize new wagers.",
+    "card": "Isolated release-test card · CBS 2026-12-21T13:31:33.477027+00:00 · 373685f9620b616acd3822dcd197b995a840f178. Information-only across eleven C games and five D games. C placement cutoffs remain historical; none of these games had kicked off at the capture. D watch order from the morning research: UCF spread, Virginia–Northwestern total, Illinois spread, Central Michigan spread, James Madison ML. Priorities subject to fresh confirmation before a real trip. No eligible leg or confirmed same-book parlay. Nine earlier completed/started games, later E/F, and separate quarterfinal watch outside this card.\n\n401874407 App State – Middle Tennessee (Trip C, PASS). Middle Tennessee QB absence and App State receiving/line losses complicate the frozen scoring projection.\nApp State -6.5 (-122, CBS icon 35) | App State ML (-256, CBS icon 34) | App State O50.5 (-110, CBS icon 30) | Middle Tennessee +7 (-110, CBS icon 30) | Middle Tennessee ML (+210, CBS icon 30) | Middle Tennessee U50.5 (-108, CBS icon 34)\n\n401874408 Western Michigan – Texas State (Trip C, PASS). WMU coaching and secondary turnover and Texas State line/receiver departures limit translating the raw cushions into win estimates.\nWestern Michigan +14 (-112, CBS icon 30) | Western Michigan ML (+400, CBS icon 30) | Western Michigan O56.5 (-110, CBS icon 35) | Texas State -13.5 (-114, CBS icon 35) | Texas State ML (-526, CBS icon 34) | Texas State U56.5 (-105, CBS icon 30)\n\n401874409 Delaware – Miami (OH) (Trip C, PASS). Miami center/defensive attrition and Delaware linebacker availability affect the spread comparison.\nDelaware -2.5 (-112, CBS icon 30) | Delaware ML (-138, CBS icon 35) | Delaware O55.5 (-110, CBS icon 35) | Miami (OH) +2.5 (-104, CBS icon 35) | Miami (OH) ML (+120, CBS icon 30) | Miami (OH) U55.5 (-108, CBS icon 30)\n\n401874410 Toledo – Georgia Southern (Trip C, PASS). Toledo QB replacement and offensive-line availability affect both the dog spread and under.\nToledo +10.5 (-108, CBS icon 30) | Toledo ML (+330, CBS icon 30) | Toledo O53.5 (-110, CBS icon 30) | Georgia Southern -10.5 (-110, CBS icon 35) | Georgia Southern ML (-417, CBS icon 34) | Georgia Southern U53.5 (-108, CBS icon 34)\n\n401874411 Arizona State – Washington (Trip C, PASS). Arizona State receiving losses and the weather assessment weigh on the raw total.\nArizona State +9.5 (-111, CBS icon 34) | Arizona State ML (+275, CBS icon 34) | Arizona State O49.5 (-108, CBS icon 34) | Washington -8.5 (-114, CBS icon 35) | Washington ML (-325, CBS icon 30) | Washington U50.5 (-115, CBS icon 35)\n\n401874412 Louisiana – Jacksonville State (Trip C, PASS). Jacksonville State QB transition and right-tackle injury limit the raw spread and moneyline cases.\nLouisiana -2.5 (-122, CBS icon 35) | Louisiana ML (-144, CBS icon 35) | Louisiana O48.5 (-111, CBS icon 34) | Jacksonville State +3 (-111, CBS icon 34) | Jacksonville State ML (+130, CBS icon 30) | Jacksonville State U48.5 (-105, CBS icon 30)\n\n401874413 UTSA – Air Force (Trip C, PASS). Air Force option tempo and UTSA coaching and line changes support monitoring the under but allow short-field risk.\nUTSA +10 (-112, CBS icon 30) | UTSA ML (+290, CBS icon 34) | UTSA O54.5 (-111, CBS icon 34) | Air Force -9.5 (-111, CBS icon 34) | Air Force ML (-350, CBS icon 35) | Air Force U54.5 (-108, CBS icon 30)\n\n401915245 Stanford – Oregon State (Trip C, PASS). Oregon State player-role uncertainty and Stanford defensive staff change limit the adjusted win case.\nStanford +1.5 (-108, CBS icon 30) | Stanford ML (+105, CBS icon 30) | Stanford O64.5 (-108, CBS icon 34) | Oregon State -1.5 (-110, CBS icon 35) | Oregon State ML (-122, CBS icon 35) | Oregon State U64.5 (-110, CBS icon 30)\n\n401874414 Liberty – New Mexico (Trip C, PASS). New Mexico staff turnover and center/edge uncertainty leave tempo particularly sensitive.\nLiberty -3 (-118, CBS icon 30) | Liberty ML (-160, CBS icon 35) | Liberty O44.5 (-102, CBS icon 30) | New Mexico +3.5 (-120, CBS icon 35) | New Mexico ML (+136, CBS icon 30) | New Mexico U44.5 (-116, CBS icon 35)\n\n401874415 Wyoming – Tulane (Trip C, PASS). Wyoming practice reports did not settle Hughes’ game-day grip strength. Line turnover remains relevant.\nWyoming -1.5 (-115, CBS icon 30) | Wyoming ML (-125, CBS icon 30) | Wyoming O45.5 (-104, CBS icon 35) | Tulane +2.5 (-114, CBS icon 35) | Tulane ML (+108, CBS icon 35) | Tulane U45.5 (-111, CBS icon 34)\n\n401874416 San Diego State – UNLV (Trip C, PASS). Prior reporting on UNLV skill-position availability and losses on both sides still leaves game-day availability unresolved.\nSan Diego State +2.5 (-110, CBS icon 35) | San Diego State ML (+110, CBS icon 30) | San Diego State O50.5 (-115, CBS icon 35) | UNLV -2.5 (-108, CBS icon 30) | UNLV ML (-128, CBS icon 35) | UNLV U51.5 (-120, CBS icon 30)\n\n401874417 Virginia – Northwestern (Trip D, INCONCLUSIVE). Northwestern QB/OC uncertainty and the prior wind outlook keep the total on the research list.\nVirginia +2.5 (-110, CBS icon 30) | Virginia ML (+120, CBS icon 30) | Virginia O42.5 (-115, CBS icon 30) | Northwestern -2.5 (-110, CBS icon 30) | Northwestern ML (-137, CBS icon 35) | Northwestern U43.5 (-114, CBS icon 35)\n\n401874418 James Madison – Pittsburgh (Trip D, INCONCLUSIVE). Pitt QB replacement and interior line turnover complicate the margin and moneyline interpretation.\nJames Madison -4.5 (-112, CBS icon 35) | James Madison ML (-200, CBS icon 35) | James Madison O51.5 (-108, CBS icon 30) | Pittsburgh +5.5 (-112, CBS icon 30) | Pittsburgh ML (+170, CBS icon 30) | Pittsburgh U51.5 (-110, CBS icon 35)\n\n401874419 Illinois – North Carolina (Trip D, INCONCLUSIVE). Illinois QB/line attrition and North Carolina staff/QB uncertainty favor treating the spread as a watch rather than translating the raw moneyline edge into authorization.\nIllinois +6.5 (-108, CBS icon 34) | Illinois ML (+195, CBS icon 30) | Illinois O47.5 (-110, CBS icon 35) | North Carolina -6.5 (-110, CBS icon 30) | North Carolina ML (-235, CBS icon 35) | North Carolina U47.5 (-105, CBS icon 30)\n\n401874420 Marshall – Central Michigan (Trip D, INCONCLUSIVE). Central Michigan QB/tackle turnover limits reliance on the frozen underdog edge.\nMarshall -3.5 (-110, CBS icon 35) | Marshall ML (-172, CBS icon 35) | Marshall O47.5 (-108, CBS icon 30) | Central Michigan +3.5 (-105, CBS icon 30) | Central Michigan ML (+145, CBS icon 30) | Central Michigan U47.5 (-110, CBS icon 35)\n\n401874422 Minnesota – UCF (Trip D, INCONCLUSIVE). Minnesota QB turnover and UCF starter uncertainty are relevant to both spread and total.\nMinnesota +3 (-108, CBS icon 30) | Minnesota ML (+136, CBS icon 30) | Minnesota O41.5 (-112, CBS icon 30) | UCF -2.5 (-120, CBS icon 35) | UCF ML (-154, CBS icon 34) | UCF U41.5 (-105, CBS icon 34)",
+    "sources": [
+      {
+        "url": "https://www.covers.com/ncaaf/app-state-vs-middle-tennessee-prediction-picks-odds-dec-21-2026",
+        "at": "2026-12-21T12:59:38.633Z",
+        "findings": "Dec19 report: Gagliano out; App WR and OL losses, lower scoring case and MTSU +7 external comparison."
+      },
+      {
+        "url": "https://www.covers.com/ncaaf/western-michigan-vs-texas-state-prediction-picks-odds-dec-21-2026",
+        "at": "2026-12-21T12:59:38.633Z",
+        "findings": "Dec21 preview: TXST -13.5 and 56.5 total; roster depletion, both offenses considered."
+      },
+      {
+        "url": "https://www.actionnetwork.com/ncaaf/2026-college-football-bowl-news-tracker-opt-outs-transfer-portal-injuries-coaching-changes-updates/embed",
+        "at": "2026-12-21T12:59:38.633Z",
+        "findings": "Readable alternate: WMU secondary, TXST OL/WR, Miami center, Toledo QB, ASU receivers, JSU QB, UTSA OL, OSU QB uncertainty, UNM staff, Wyoming OL and UNLV participation uncertainty; D QB and OL questions for all five. Specific applications in review."
+      },
+      {
+        "url": "https://vsin.com/college-football/toledo-vs-georgia-southern-prediction-cure-bowl-december-22-2026/",
+        "at": "2026-12-21T12:59:38.633Z",
+        "findings": "Dec20 game-specific analysis for Cure Bowl; cross-check fixture."
+      },
+      {
+        "url": "https://gowyo.com/news/2026/12/16/football-pokes-insider-resilient-tyler-hughes-ready-for-one-more-ride",
+        "at": "2026-12-21T12:59:38.633Z",
+        "findings": "School reports Hughes practiced and intends to return; does not establish unrestricted clearance."
+      },
+      {
+        "url": "https://7220sports.com/wyoming-football-tulane-bowl-preview-news/",
+        "at": "2026-12-21T12:59:38.633Z",
+        "findings": "Dec18 local report confirms grip strength recovery and starting plan."
+      },
+      {
+        "url": "https://www.ncaa.com/news/football/article/2026-12-19/2026-27-college-football-bowl-game-schedule-scores-tv-channels-times",
+        "at": "2026-12-21T12:59:38.633Z",
+        "findings": "C/D fixture and kickoff verification."
+      },
+      {
+        "url": "https://www.ncaa.com/news/football/article/2026-12-19/college-football-playoff-bracket-schedule-scores-rankings",
+        "at": "2026-12-21T12:59:38.633Z",
+        "findings": "Dec20 completed first round, four confirmed quarterfinal assignments."
+      },
+      {
+        "at": "2026-12-21T13:31:33.477027+00:00",
+        "url": "https://www.cbssports.com/college-football/odds/FBS/2026/postseason/bowls-16/",
+        "findings": "Current mixed-book capture 373685f9620b616acd3822dcd197b995a840f178 with field-level source icons, compared with the prior isolated request. Aliases and game identity fixed by Week 16 lineage."
+      }
+    ],
+    "stages": {
+      "six_market_review": "7 changed offers among 96 Trip C/D observations versus the initial isolated request. Recomputed raw point cushions and moneyline break-even by current line and identified cross-book changes.",
+      "personnel_review": "Retained game-specific QB, line, staff and availability evidence from this morning’s published review with original observation times. Unconfirmed roles remain unconfirmed; no new source claims.",
+      "venue_price_review": "Fresh CBS mixed-book quotes rechecked for each side including icon IDs. No direct venue or jointly executable multi-leg book quote asserted.",
+      "opportunity_screen": "Both spread sides, totals and moneylines re-evaluated using the frozen model and current quotes. No change to authorized rows. Historical Trip C positions and pending D single priorities retained; no executable combination or fresh derivative.",
+      "postseason_review": "Trip C placements closed, pregame monitoring continues. D remains preliminary pending later review. Nine past/started games retained, E/F and separate quarterfinal watch deferred under the existing plan."
+    }
+  },
+  "worker": {
+    "as_of": "2026-12-21T13:31:01.923001+00:00",
+    "bowl_markets": {
+      "401874407": {
+        "away": "App State",
+        "cbs_id": "50052515",
+        "deadline": "2026-12-21T13:00:00Z",
+        "home": "Middle Tennessee",
+        "markets": [
+          {
+            "line": -6.5,
+            "point_cushion": -3.85,
+            "price": -122,
+            "side": "away_spread"
+          },
+          {
+            "breakeven": 0.7191,
+            "model_probability": 0.61528,
+            "price": -256,
+            "side": "away_ml"
+          },
+          {
+            "line": 7,
+            "point_cushion": 4.35,
+            "price": -110,
+            "side": "home_spread"
+          },
+          {
+            "breakeven": 0.32258,
+            "model_probability": 0.38472,
+            "price": 210,
+            "side": "home_ml"
+          },
+          {
+            "line": 50.5,
+            "point_cushion": 3.93,
+            "price": -110,
+            "side": "over"
+          },
+          {
+            "line": 50.5,
+            "point_cushion": -3.93,
+            "price": -108,
+            "side": "under"
+          }
+        ],
+        "recovered_by": "2026-12-21T13:30:11.410794+00:00",
+        "url": "https://www.cbssports.com/college-football/odds/FBS/2026/postseason/bowls-16/"
+      },
+      "401874408": {
+        "away": "Western Michigan",
+        "cbs_id": "50052495",
+        "deadline": "2026-12-21T13:00:00Z",
+        "home": "Texas State",
+        "markets": [
+          {
+            "line": 14,
+            "point_cushion": 9.13,
+            "price": -112,
+            "side": "away_spread"
+          },
+          {
+            "breakeven": 0.2,
+            "model_probability": 0.39536,
+            "price": 400,
+            "side": "away_ml"
+          },
+          {
+            "line": -13.5,
+            "point_cushion": -8.63,
+            "price": -114,
+            "side": "home_spread"
+          },
+          {
+            "breakeven": 0.84026,
+            "model_probability": 0.60464,
+            "price": -526,
+            "side": "home_ml"
+          },
+          {
+            "line": 56.5,
+            "point_cushion": 0.52,
+            "price": -110,
+            "side": "over"
+          },
+          {
+            "line": 56.5,
+            "point_cushion": -0.52,
+            "price": -105,
+            "side": "under"
+          }
+        ],
+        "recovered_by": "2026-12-21T13:30:11.410794+00:00",
+        "url": "https://www.cbssports.com/college-football/odds/FBS/2026/postseason/bowls-16/"
+      },
+      "401874409": {
+        "away": "Delaware",
+        "cbs_id": "50052402",
+        "deadline": "2026-12-21T13:00:00Z",
+        "home": "Miami (OH)",
+        "markets": [
+          {
+            "line": -2.5,
+            "point_cushion": -4.15,
+            "price": -112,
+            "side": "away_spread"
+          },
+          {
+            "breakeven": 0.57983,
+            "model_probability": 0.52557,
+            "price": -138,
+            "side": "away_ml"
+          },
+          {
+            "line": 2.5,
+            "point_cushion": 4.15,
+            "price": -104,
+            "side": "home_spread"
+          },
+          {
+            "breakeven": 0.45455,
+            "model_probability": 0.47443,
+            "price": 120,
+            "side": "home_ml"
+          },
+          {
+            "line": 55.5,
+            "point_cushion": -1.28,
+            "price": -110,
+            "side": "over"
+          },
+          {
+            "line": 55.5,
+            "point_cushion": 1.28,
+            "price": -108,
+            "side": "under"
+          }
+        ],
+        "recovered_by": "2026-12-21T13:30:11.410794+00:00",
+        "url": "https://www.cbssports.com/college-football/odds/FBS/2026/postseason/bowls-17/"
+      },
+      "401874410": {
+        "away": "Toledo",
+        "cbs_id": "50052505",
+        "deadline": "2026-12-21T13:00:00Z",
+        "home": "Georgia Southern",
+        "markets": [
+          {
+            "line": 10.5,
+            "point_cushion": 5.94,
+            "price": -108,
+            "side": "away_spread"
+          },
+          {
+            "breakeven": 0.23256,
+            "model_probability": 0.42411,
+            "price": 330,
+            "side": "away_ml"
+          },
+          {
+            "line": -10.5,
+            "point_cushion": -5.94,
+            "price": -110,
+            "side": "home_spread"
+          },
+          {
+            "breakeven": 0.80658,
+            "model_probability": 0.57589,
+            "price": -417,
+            "side": "home_ml"
+          },
+          {
+            "line": 53.5,
+            "point_cushion": -2.97,
+            "price": -110,
+            "side": "over"
+          },
+          {
+            "line": 53.5,
+            "point_cushion": 2.97,
+            "price": -108,
+            "side": "under"
+          }
+        ],
+        "recovered_by": "2026-12-21T13:30:11.410794+00:00",
+        "url": "https://www.cbssports.com/college-football/odds/FBS/2026/postseason/bowls-17/"
+      },
+      "401874411": {
+        "away": "Arizona State",
+        "cbs_id": "50052516",
+        "deadline": "2026-12-21T13:00:00Z",
+        "home": "Washington",
+        "markets": [
+          {
+            "line": 9.5,
+            "point_cushion": 4.47,
+            "price": -111,
+            "side": "away_spread"
+          },
+          {
+            "breakeven": 0.26667,
+            "model_probability": 0.42644,
+            "price": 275,
+            "side": "away_ml"
+          },
+          {
+            "line": -8.5,
+            "point_cushion": -3.47,
+            "price": -114,
+            "side": "home_spread"
+          },
+          {
+            "breakeven": 0.76471,
+            "model_probability": 0.57356,
+            "price": -325,
+            "side": "home_ml"
+          },
+          {
+            "line": 49.5,
+            "point_cushion": 3.04,
+            "price": -108,
+            "side": "over"
+          },
+          {
+            "line": 50.5,
+            "point_cushion": -2.04,
+            "price": -115,
+            "side": "under"
+          }
+        ],
+        "recovered_by": "2026-12-21T13:30:11.410794+00:00",
+        "url": "https://www.cbssports.com/college-football/odds/FBS/2026/postseason/bowls-17/"
+      },
+      "401874412": {
+        "away": "Louisiana",
+        "cbs_id": "50052506",
+        "deadline": "2026-12-21T13:00:00Z",
+        "home": "Jacksonville State",
+        "markets": [
+          {
+            "line": -2.5,
+            "point_cushion": -7.88,
+            "price": -122,
+            "side": "away_spread"
+          },
+          {
+            "breakeven": 0.59016,
+            "model_probability": 0.3816,
+            "price": -144,
+            "side": "away_ml"
+          },
+          {
+            "line": 3,
+            "point_cushion": 8.38,
+            "price": -111,
+            "side": "home_spread"
+          },
+          {
+            "breakeven": 0.43478,
+            "model_probability": 0.6184,
+            "price": 130,
+            "side": "home_ml"
+          },
+          {
+            "line": 48.5,
+            "point_cushion": 4.14,
+            "price": -111,
+            "side": "over"
+          },
+          {
+            "line": 48.5,
+            "point_cushion": -4.14,
+            "price": -105,
+            "side": "under"
+          }
+        ],
+        "recovered_by": "2026-12-21T13:30:11.410794+00:00",
+        "url": "https://www.cbssports.com/college-football/odds/FBS/2026/postseason/bowls-17/"
+      },
+      "401874413": {
+        "away": "UTSA",
+        "cbs_id": "50052507",
+        "deadline": "2026-12-21T13:00:00Z",
+        "home": "Air Force",
+        "markets": [
+          {
+            "line": 10,
+            "point_cushion": 5.42,
+            "price": -112,
+            "side": "away_spread"
+          },
+          {
+            "breakeven": 0.25641,
+            "model_probability": 0.415,
+            "price": 290,
+            "side": "away_ml"
+          },
+          {
+            "line": -9.5,
+            "point_cushion": -4.92,
+            "price": -111,
+            "side": "home_spread"
+          },
+          {
+            "breakeven": 0.77778,
+            "model_probability": 0.585,
+            "price": -350,
+            "side": "home_ml"
+          },
+          {
+            "line": 54.5,
+            "point_cushion": -5.31,
+            "price": -111,
+            "side": "over"
+          },
+          {
+            "line": 54.5,
+            "point_cushion": 5.31,
+            "price": -108,
+            "side": "under"
+          }
+        ],
+        "recovered_by": "2026-12-21T13:30:11.410794+00:00",
+        "url": "https://www.cbssports.com/college-football/odds/FBS/2026/postseason/bowls-17/"
+      },
+      "401874414": {
+        "away": "Liberty",
+        "cbs_id": "50052517",
+        "deadline": "2026-12-21T13:00:00Z",
+        "home": "New Mexico",
+        "markets": [
+          {
+            "line": -3,
+            "point_cushion": -2.3,
+            "price": -118,
+            "side": "away_spread"
+          },
+          {
+            "breakeven": 0.61538,
+            "model_probability": 0.53814,
+            "price": -160,
+            "side": "away_ml"
+          },
+          {
+            "line": 3.5,
+            "point_cushion": 2.8,
+            "price": -120,
+            "side": "home_spread"
+          },
+          {
+            "breakeven": 0.42373,
+            "model_probability": 0.46186,
+            "price": 136,
+            "side": "home_ml"
+          },
+          {
+            "line": 44.5,
+            "point_cushion": 3.23,
+            "price": -102,
+            "side": "over"
+          },
+          {
+            "line": 44.5,
+            "point_cushion": -3.23,
+            "price": -116,
+            "side": "under"
+          }
+        ],
+        "recovered_by": "2026-12-21T13:30:11.410794+00:00",
+        "url": "https://www.cbssports.com/college-football/odds/FBS/2026/postseason/bowls-17/"
+      },
+      "401874415": {
+        "away": "Wyoming",
+        "cbs_id": "50052522",
+        "deadline": "2026-12-21T13:00:00Z",
+        "home": "Tulane",
+        "markets": [
+          {
+            "line": -1.5,
+            "point_cushion": 0.88,
+            "price": -115,
+            "side": "away_spread"
+          },
+          {
+            "breakeven": 0.55556,
+            "model_probability": 0.60744,
+            "price": -125,
+            "side": "away_ml"
+          },
+          {
+            "line": 2.5,
+            "point_cushion": 0.12,
+            "price": -114,
+            "side": "home_spread"
+          },
+          {
+            "breakeven": 0.48077,
+            "model_probability": 0.39256,
+            "price": 108,
+            "side": "home_ml"
+          },
+          {
+            "line": 45.5,
+            "point_cushion": 5.2,
+            "price": -104,
+            "side": "over"
+          },
+          {
+            "line": 45.5,
+            "point_cushion": -5.2,
+            "price": -111,
+            "side": "under"
+          }
+        ],
+        "recovered_by": "2026-12-21T13:30:11.410794+00:00",
+        "url": "https://www.cbssports.com/college-football/odds/FBS/2026/postseason/bowls-17/"
+      },
+      "401874416": {
+        "away": "San Diego State",
+        "cbs_id": "50052508",
+        "deadline": "2026-12-21T13:00:00Z",
+        "home": "UNLV",
+        "markets": [
+          {
+            "line": 2.5,
+            "point_cushion": -3.24,
+            "price": -110,
+            "side": "away_spread"
+          },
+          {
+            "breakeven": 0.47619,
+            "model_probability": 0.40609,
+            "price": 110,
+            "side": "away_ml"
+          },
+          {
+            "line": -2.5,
+            "point_cushion": 3.24,
+            "price": -108,
+            "side": "home_spread"
+          },
+          {
+            "breakeven": 0.5614,
+            "model_probability": 0.59391,
+            "price": -128,
+            "side": "home_ml"
+          },
+          {
+            "line": 50.5,
+            "point_cushion": 1.94,
+            "price": -115,
+            "side": "over"
+          },
+          {
+            "line": 51.5,
+            "point_cushion": -0.94,
+            "price": -120,
+            "side": "under"
+          }
+        ],
+        "recovered_by": "2026-12-21T13:30:11.410794+00:00",
+        "url": "https://www.cbssports.com/college-football/odds/FBS/2026/postseason/bowls-17/"
+      },
+      "401874417": {
+        "away": "Virginia",
+        "cbs_id": "50052509",
+        "deadline": "2026-12-24T19:00:00Z",
+        "home": "Northwestern",
+        "markets": [
+          {
+            "line": 2.5,
+            "point_cushion": -0.92,
+            "price": -110,
+            "side": "away_spread"
+          },
+          {
+            "breakeven": 0.45455,
+            "model_probability": 0.43855,
+            "price": 120,
+            "side": "away_ml"
+          },
+          {
+            "line": -2.5,
+            "point_cushion": 0.92,
+            "price": -110,
+            "side": "home_spread"
+          },
+          {
+            "breakeven": 0.57806,
+            "model_probability": 0.56145,
+            "price": -137,
+            "side": "home_ml"
+          },
+          {
+            "line": 42.5,
+            "point_cushion": 7.82,
+            "price": -115,
+            "side": "over"
+          },
+          {
+            "line": 43.5,
+            "point_cushion": -6.82,
+            "price": -114,
+            "side": "under"
+          }
+        ],
+        "recovered_by": "2026-12-21T13:30:11.410794+00:00",
+        "url": "https://www.cbssports.com/college-football/odds/FBS/2026/postseason/bowls-17/"
+      },
+      "401874418": {
+        "away": "James Madison",
+        "cbs_id": "50052518",
+        "deadline": "2026-12-24T19:00:00Z",
+        "home": "Pittsburgh",
+        "markets": [
+          {
+            "line": -4.5,
+            "point_cushion": -0.63,
+            "price": -112,
+            "side": "away_spread"
+          },
+          {
+            "breakeven": 0.66667,
+            "model_probability": 0.64305,
+            "price": -200,
+            "side": "away_ml"
+          },
+          {
+            "line": 5.5,
+            "point_cushion": 1.63,
+            "price": -112,
+            "side": "home_spread"
+          },
+          {
+            "breakeven": 0.37037,
+            "model_probability": 0.35695,
+            "price": 170,
+            "side": "home_ml"
+          },
+          {
+            "line": 51.5,
+            "point_cushion": 2.82,
+            "price": -108,
+            "side": "over"
+          },
+          {
+            "line": 51.5,
+            "point_cushion": -2.82,
+            "price": -110,
+            "side": "under"
+          }
+        ],
+        "recovered_by": "2026-12-21T13:30:11.410794+00:00",
+        "url": "https://www.cbssports.com/college-football/odds/FBS/2026/postseason/bowls-17/"
+      },
+      "401874419": {
+        "away": "Illinois",
+        "cbs_id": "50052510",
+        "deadline": "2026-12-24T19:00:00Z",
+        "home": "North Carolina",
+        "markets": [
+          {
+            "line": 6.5,
+            "point_cushion": 2.44,
+            "price": -108,
+            "side": "away_spread"
+          },
+          {
+            "breakeven": 0.33898,
+            "model_probability": 0.44295,
+            "price": 195,
+            "side": "away_ml"
+          },
+          {
+            "line": -6.5,
+            "point_cushion": -2.44,
+            "price": -110,
+            "side": "home_spread"
+          },
+          {
+            "breakeven": 0.70149,
+            "model_probability": 0.55705,
+            "price": -235,
+            "side": "home_ml"
+          },
+          {
+            "line": 47.5,
+            "point_cushion": 6.75,
+            "price": -110,
+            "side": "over"
+          },
+          {
+            "line": 47.5,
+            "point_cushion": -6.75,
+            "price": -105,
+            "side": "under"
+          }
+        ],
+        "recovered_by": "2026-12-21T13:30:11.410794+00:00",
+        "url": "https://www.cbssports.com/college-football/odds/FBS/2026/postseason/bowls-17/"
+      },
+      "401874420": {
+        "away": "Marshall",
+        "cbs_id": "50052523",
+        "deadline": "2026-12-24T19:00:00Z",
+        "home": "Central Michigan",
+        "markets": [
+          {
+            "line": -3.5,
+            "point_cushion": -5.89,
+            "price": -110,
+            "side": "away_spread"
+          },
+          {
+            "breakeven": 0.63235,
+            "model_probability": 0.47382,
+            "price": -172,
+            "side": "away_ml"
+          },
+          {
+            "line": 3.5,
+            "point_cushion": 5.89,
+            "price": -105,
+            "side": "home_spread"
+          },
+          {
+            "breakeven": 0.40816,
+            "model_probability": 0.52618,
+            "price": 145,
+            "side": "home_ml"
+          },
+          {
+            "line": 47.5,
+            "point_cushion": 0.04,
+            "price": -108,
+            "side": "over"
+          },
+          {
+            "line": 47.5,
+            "point_cushion": -0.04,
+            "price": -110,
+            "side": "under"
+          }
+        ],
+        "recovered_by": "2026-12-21T13:30:11.410794+00:00",
+        "url": "https://www.cbssports.com/college-football/odds/FBS/2026/postseason/bowls-17/"
+      },
+      "401874422": {
+        "away": "Minnesota",
+        "cbs_id": "50052511",
+        "deadline": "2026-12-24T19:00:00Z",
+        "home": "UCF",
+        "markets": [
+          {
+            "line": 3,
+            "point_cushion": -3.05,
+            "price": -108,
+            "side": "away_spread"
+          },
+          {
+            "breakeven": 0.42373,
+            "model_probability": 0.41793,
+            "price": 136,
+            "side": "away_ml"
+          },
+          {
+            "line": -2.5,
+            "point_cushion": 3.55,
+            "price": -120,
+            "side": "home_spread"
+          },
+          {
+            "breakeven": 0.6063,
+            "model_probability": 0.58207,
+            "price": -154,
+            "side": "home_ml"
+          },
+          {
+            "line": 41.5,
+            "point_cushion": 7.22,
+            "price": -112,
+            "side": "over"
+          },
+          {
+            "line": 41.5,
+            "point_cushion": -7.22,
+            "price": -105,
+            "side": "under"
+          }
+        ],
+        "recovered_by": "2026-12-21T13:30:11.410794+00:00",
+        "url": "https://www.cbssports.com/college-football/odds/FBS/2026/postseason/bowls-17/"
+      },
+      "401915245": {
+        "away": "Stanford",
+        "cbs_id": "50052526",
+        "deadline": "2026-12-21T13:00:00Z",
+        "home": "Oregon State",
+        "markets": [
+          {
+            "line": 1.5,
+            "point_cushion": -12.27,
+            "price": -108,
+            "side": "away_spread"
+          },
+          {
+            "breakeven": 0.4878,
+            "model_probability": 0.22765,
+            "price": 105,
+            "side": "away_ml"
+          },
+          {
+            "line": -1.5,
+            "point_cushion": 12.27,
+            "price": -110,
+            "side": "home_spread"
+          },
+          {
+            "breakeven": 0.54955,
+            "model_probability": 0.77235,
+            "price": -122,
+            "side": "home_ml"
+          },
+          {
+            "line": 64.5,
+            "point_cushion": -2.71,
+            "price": -108,
+            "side": "over"
+          },
+          {
+            "line": 64.5,
+            "point_cushion": 2.71,
+            "price": -110,
+            "side": "under"
+          }
+        ],
+        "recovered_by": "2026-12-21T13:30:11.410794+00:00",
+        "url": "https://www.cbssports.com/college-football/odds/FBS/2026/postseason/bowls-17/"
+      }
+    },
+    "collection": {
+      "run": 50811745266,
+      "head": "ad1ea8d46ab7fe67ab821c8eb0397ae76402af7c",
+      "attempt": 1,
+      "capture": "373685f9620b616acd3822dcd197b995a840f178",
+      "recovered_by": "2026-12-21T13:31:33.477027+00:00"
+    },
+    "companion": {
+      "blob": "72621bb4cb430ed53c9f261305d9aff9ae046729",
+      "path": "evidence/operational/CFB_MARKET_MONITOR_20261221T130000Z_SLOT_BOWL_CARD_3.md"
+    },
+    "fixtures": [
+      {
+        "game_id": "401874403",
+        "teams": [
+          "Kennesaw State",
+          "Tulsa"
+        ]
+      },
+      {
+        "game_id": "401874404",
+        "teams": [
+          "North Texas",
+          "Buffalo"
+        ]
+      },
+      {
+        "game_id": "401932016",
+        "teams": [
+          "South Alabama",
+          "Fresno State"
+        ]
+      },
+      {
+        "game_id": "401874405",
+        "teams": [
+          "UConn",
+          "Florida Atlantic"
+        ]
+      },
+      {
+        "game_id": "401874406",
+        "teams": [
+          "Cincinnati",
+          "Alabama"
+        ]
+      },
+      {
+        "game_id": "401874295",
+        "teams": [
+          "Indiana",
+          "BYU"
+        ]
+      },
+      {
+        "game_id": "401874296",
+        "teams": [
+          "Iowa",
+          "Tennessee"
+        ]
+      },
+      {
+        "game_id": "401874297",
+        "teams": [
+          "Boise State",
+          "Texas"
+        ]
+      },
+      {
+        "game_id": "401874298",
+        "teams": [
+          "Texas Tech",
+          "Miami"
+        ]
+      },
+      {
+        "game_id": "401874407",
+        "teams": [
+          "App State",
+          "Middle Tennessee"
+        ]
+      },
+      {
+        "game_id": "401874408",
+        "teams": [
+          "Western Michigan",
+          "Texas State"
+        ]
+      },
+      {
+        "game_id": "401874409",
+        "teams": [
+          "Delaware",
+          "Miami (OH)"
+        ]
+      },
+      {
+        "game_id": "401874410",
+        "teams": [
+          "Toledo",
+          "Georgia Southern"
+        ]
+      },
+      {
+        "game_id": "401874411",
+        "teams": [
+          "Arizona State",
+          "Washington"
+        ]
+      },
+      {
+        "game_id": "401874412",
+        "teams": [
+          "Louisiana",
+          "Jacksonville State"
+        ]
+      },
+      {
+        "game_id": "401874413",
+        "teams": [
+          "UTSA",
+          "Air Force"
+        ]
+      },
+      {
+        "game_id": "401915245",
+        "teams": [
+          "Stanford",
+          "Oregon State"
+        ]
+      },
+      {
+        "game_id": "401874414",
+        "teams": [
+          "Liberty",
+          "New Mexico"
+        ]
+      },
+      {
+        "game_id": "401874415",
+        "teams": [
+          "Wyoming",
+          "Tulane"
+        ]
+      },
+      {
+        "game_id": "401874416",
+        "teams": [
+          "San Diego State",
+          "UNLV"
+        ]
+      },
+      {
+        "game_id": "401874417",
+        "teams": [
+          "Virginia",
+          "Northwestern"
+        ]
+      },
+      {
+        "game_id": "401874418",
+        "teams": [
+          "James Madison",
+          "Pittsburgh"
+        ]
+      },
+      {
+        "game_id": "401874419",
+        "teams": [
+          "Illinois",
+          "North Carolina"
+        ]
+      },
+      {
+        "game_id": "401874420",
+        "teams": [
+          "Marshall",
+          "Central Michigan"
+        ]
+      },
+      {
+        "game_id": "401874422",
+        "teams": [
+          "Minnesota",
+          "UCF"
+        ]
+      },
+      {
+        "game_id": "401874423",
+        "teams": [
+          "Army",
+          "Virginia Tech"
+        ]
+      },
+      {
+        "game_id": "401915453",
+        "teams": [
+          "Duke",
+          "Arizona"
+        ]
+      },
+      {
+        "game_id": "401874424",
+        "teams": [
+          "East Carolina",
+          "South Carolina"
+        ]
+      },
+      {
+        "game_id": "401874425",
+        "teams": [
+          "Oklahoma State",
+          "Clemson"
+        ]
+      },
+      {
+        "game_id": "401874426",
+        "teams": [
+          "Houston",
+          "Oregon"
+        ]
+      },
+      {
+        "game_id": "401874427",
+        "teams": [
+          "Louisville",
+          "Auburn"
+        ]
+      },
+      {
+        "game_id": "401874428",
+        "teams": [
+          "Penn State",
+          "Kentucky"
+        ]
+      },
+      {
+        "game_id": "401874429",
+        "teams": [
+          "Florida",
+          "Nebraska"
+        ]
+      },
+      {
+        "game_id": "401874396",
+        "teams": [
+          "SMU",
+          "UCLA"
+        ]
+      },
+      {
+        "game_id": "401874430",
+        "teams": [
+          "USC",
+          "Ole Miss"
+        ]
+      },
+      {
+        "game_id": "401874431",
+        "teams": [
+          "Baylor",
+          "Missouri"
+        ]
+      },
+      {
+        "game_id": "401874432",
+        "teams": [
+          "Oklahoma",
+          "Wisconsin"
+        ]
+      },
+      {
+        "game_id": "401874433",
+        "teams": [
+          "Memphis",
+          "Louisiana Tech"
+        ]
+      },
+      {
+        "game_id": "401923399",
+        "teams": [
+          "Ohio",
+          "North Dakota State"
+        ]
+      },
+      {
+        "game_id": "401874395",
+        "teams": [
+          "Iowa State",
+          "LSU"
+        ]
+      }
+    ],
+    "gaps": [
+      {
+        "error": "Fixture opponents not both identifiable on source page",
+        "observed_at": "2026-12-21T13:30:57.673428+00:00",
+        "teams": [
+          "UTSA",
+          "Air Force"
+        ],
+        "url": "https://www.actionnetwork.com/ncaaf/2026-college-football-bowl-news-tracker-opt-outs-transfer-portal-injuries-coaching-changes-updates"
+      },
+      {
+        "error": "Fixture opponents not both identifiable on source page",
+        "observed_at": "2026-12-21T13:30:57.816534+00:00",
+        "teams": [
+          "North Carolina",
+          "Illinois"
+        ],
+        "url": "https://www.actionnetwork.com/ncaaf/2026-college-football-bowl-news-tracker-opt-outs-transfer-portal-injuries-coaching-changes-updates"
+      },
+      {
+        "error": "Fixture opponents not both identifiable on source page",
+        "observed_at": "2026-12-21T13:30:59.041538+00:00",
+        "teams": [
+          "App State",
+          "Middle Tennessee"
+        ],
+        "url": "https://www.cbssports.com/college-football/gametracker/preview/NCAAF_20261221_APLST%40MTSU/"
+      },
+      {
+        "error": "Fixture opponents not both identifiable on source page",
+        "observed_at": "2026-12-21T13:31:00.192969+00:00",
+        "teams": [
+          "Delaware",
+          "Miami (OH)"
+        ],
+        "url": "https://www.cbssports.com/college-football/gametracker/preview/NCAAF_20261222_DE%40MIAOH/"
+      },
+      {
+        "error": "Fixture opponents not both identifiable on source page",
+        "observed_at": "2026-12-21T13:31:00.108390+00:00",
+        "teams": [
+          "Toledo",
+          "Georgia Southern"
+        ],
+        "url": "https://www.cbssports.com/college-football/gametracker/preview/NCAAF_20261222_TOLEDO%40GAS/"
+      },
+      {
+        "error": "Fixture opponents not both identifiable on source page",
+        "observed_at": "2026-12-21T13:31:00.157370+00:00",
+        "teams": [
+          "Arizona State",
+          "Washington"
+        ],
+        "url": "https://www.cbssports.com/college-football/gametracker/preview/NCAAF_20261222_ARIZST%40WASH/"
+      },
+      {
+        "error": "Fixture opponents not both identifiable on source page",
+        "observed_at": "2026-12-21T13:31:00.142017+00:00",
+        "teams": [
+          "Louisiana",
+          "Jacksonville State"
+        ],
+        "url": "https://www.cbssports.com/college-football/gametracker/preview/NCAAF_20261223_UL%40JAXST/"
+      },
+      {
+        "error": "Fixture opponents not both identifiable on source page",
+        "observed_at": "2026-12-21T13:31:00.175448+00:00",
+        "teams": [
+          "UTSA",
+          "Air Force"
+        ],
+        "url": "https://www.cbssports.com/college-football/gametracker/preview/NCAAF_20261223_TXSA%40AF/"
+      },
+      {
+        "error": "Fixture opponents not both identifiable on source page",
+        "observed_at": "2026-12-21T13:31:00.123921+00:00",
+        "teams": [
+          "Stanford",
+          "Oregon State"
+        ],
+        "url": "https://www.cbssports.com/college-football/gametracker/preview/NCAAF_20261223_STNFRD%40OREGST/"
+      },
+      {
+        "error": "Fixture opponents not both identifiable on source page",
+        "observed_at": "2026-12-21T13:31:00.508869+00:00",
+        "teams": [
+          "Liberty",
+          "New Mexico"
+        ],
+        "url": "https://www.cbssports.com/college-football/gametracker/preview/NCAAF_20261223_LIB%40NMEX/"
+      },
+      {
+        "error": "Fixture opponents not both identifiable on source page",
+        "observed_at": "2026-12-21T13:31:00.493482+00:00",
+        "teams": [
+          "Wyoming",
+          "Tulane"
+        ],
+        "url": "https://www.cbssports.com/college-football/gametracker/preview/NCAAF_20261224_WYO%40TULANE/"
+      },
+      {
+        "error": "Fixture opponents not both identifiable on source page",
+        "observed_at": "2026-12-21T13:31:00.711124+00:00",
+        "teams": [
+          "San Diego State",
+          "UNLV"
+        ],
+        "url": "https://www.cbssports.com/college-football/gametracker/preview/NCAAF_20261224_SDGST%40UNLV/"
+      },
+      {
+        "error": "Fixture opponents not both identifiable on source page",
+        "observed_at": "2026-12-21T13:31:00.547825+00:00",
+        "teams": [
+          "Virginia",
+          "Northwestern"
+        ],
+        "url": "https://www.cbssports.com/college-football/gametracker/preview/NCAAF_20261226_UVA%40NWEST/"
+      },
+      {
+        "error": "Fixture opponents not both identifiable on source page",
+        "observed_at": "2026-12-21T13:31:00.761154+00:00",
+        "teams": [
+          "James Madison",
+          "Pittsburgh"
+        ],
+        "url": "https://www.cbssports.com/college-football/gametracker/preview/NCAAF_20261226_JMAD%40PITT/"
+      },
+      {
+        "error": "Fixture opponents not both identifiable on source page",
+        "observed_at": "2026-12-21T13:31:00.577553+00:00",
+        "teams": [
+          "Illinois",
+          "North Carolina"
+        ],
+        "url": "https://www.cbssports.com/college-football/gametracker/preview/NCAAF_20261226_ILL%40UNC/"
+      },
+      {
+        "error": "Fixture opponents not both identifiable on source page",
+        "observed_at": "2026-12-21T13:31:00.957836+00:00",
+        "teams": [
+          "Marshall",
+          "Central Michigan"
+        ],
+        "url": "https://www.cbssports.com/college-football/gametracker/preview/NCAAF_20261226_MRSHL%40CMICH/"
+      },
+      {
+        "error": "Fixture opponents not both identifiable on source page",
+        "observed_at": "2026-12-21T13:31:00.942649+00:00",
+        "teams": [
+          "Minnesota",
+          "UCF"
+        ],
+        "url": "https://www.cbssports.com/college-football/gametracker/preview/NCAAF_20261226_MINN%40UCF/"
+      },
+      {
+        "error": "Fixture opponents not both identifiable on source page",
+        "observed_at": "2026-12-21T13:31:00.857139+00:00",
+        "teams": [
+          "Army",
+          "Virginia Tech"
+        ],
+        "url": "https://www.cbssports.com/college-football/gametracker/preview/NCAAF_20261228_ARMY%40VATECH/"
+      },
+      {
+        "error": "Fixture opponents not both identifiable on source page",
+        "observed_at": "2026-12-21T13:31:00.892468+00:00",
+        "teams": [
+          "Duke",
+          "Arizona"
+        ],
+        "url": "https://www.cbssports.com/college-football/gametracker/preview/NCAAF_20261228_DUKE%40ARIZ/"
+      },
+      {
+        "error": "Fixture opponents not both identifiable on source page",
+        "observed_at": "2026-12-21T13:31:01.126321+00:00",
+        "teams": [
+          "East Carolina",
+          "South Carolina"
+        ],
+        "url": "https://www.cbssports.com/college-football/gametracker/preview/NCAAF_20261229_ECU%40SC/"
+      },
+      {
+        "error": "Fixture opponents not both identifiable on source page",
+        "observed_at": "2026-12-21T13:31:01.154003+00:00",
+        "teams": [
+          "Oklahoma State",
+          "Clemson"
+        ],
+        "url": "https://www.cbssports.com/college-football/gametracker/preview/NCAAF_20261229_OKLAST%40CLEM/"
+      },
+      {
+        "error": "No team-attributed football evidence in readable source",
+        "observed_at": "2026-12-21T13:31:01.208858+00:00",
+        "teams": [
+          "Houston",
+          "Oregon"
+        ],
+        "url": "https://www.cbssports.com/college-football/gametracker/preview/NCAAF_20261229_HOU%40OREG/"
+      },
+      {
+        "error": "Fixture opponents not both identifiable on source page",
+        "observed_at": "2026-12-21T13:31:01.310928+00:00",
+        "teams": [
+          "Louisville",
+          "Auburn"
+        ],
+        "url": "https://www.cbssports.com/college-football/gametracker/preview/NCAAF_20261230_LVILLE%40AUBURN/"
+      },
+      {
+        "error": "Fixture opponents not both identifiable on source page",
+        "observed_at": "2026-12-21T13:31:01.334273+00:00",
+        "teams": [
+          "Penn State",
+          "Kentucky"
+        ],
+        "url": "https://www.cbssports.com/college-football/gametracker/preview/NCAAF_20261230_PSU%40UK/"
+      },
+      {
+        "error": "Fixture opponents not both identifiable on source page",
+        "observed_at": "2026-12-21T13:31:01.294326+00:00",
+        "teams": [
+          "Florida",
+          "Nebraska"
+        ],
+        "url": "https://www.cbssports.com/college-football/gametracker/preview/NCAAF_20261231_FLA%40NEB/"
+      },
+      {
+        "error": "Fixture opponents not both identifiable on source page",
+        "observed_at": "2026-12-21T13:31:01.499887+00:00",
+        "teams": [
+          "SMU",
+          "UCLA"
+        ],
+        "url": "https://www.cbssports.com/college-football/gametracker/preview/NCAAF_20261231_SMU%40UCLA/"
+      },
+      {
+        "error": "No team-attributed football evidence in readable source",
+        "observed_at": "2026-12-21T13:31:01.554819+00:00",
+        "teams": [
+          "USC",
+          "Ole Miss"
+        ],
+        "url": "https://www.cbssports.com/college-football/gametracker/preview/NCAAF_20261231_USC%40MISS/"
+      },
+      {
+        "error": "Fixture opponents not both identifiable on source page",
+        "observed_at": "2026-12-21T13:31:01.607894+00:00",
+        "teams": [
+          "Baylor",
+          "Missouri"
+        ],
+        "url": "https://www.cbssports.com/college-football/gametracker/preview/NCAAF_20261231_BAYLOR%40MIZZOU/"
+      },
+      {
+        "error": "Fixture opponents not both identifiable on source page",
+        "observed_at": "2026-12-21T13:31:01.676281+00:00",
+        "teams": [
+          "Oklahoma",
+          "Wisconsin"
+        ],
+        "url": "https://www.cbssports.com/college-football/gametracker/preview/NCAAF_20270102_OKLA%40WISC/"
+      },
+      {
+        "error": "Fixture opponents not both identifiable on source page",
+        "observed_at": "2026-12-21T13:31:01.794446+00:00",
+        "teams": [
+          "Memphis",
+          "Louisiana Tech"
+        ],
+        "url": "https://www.cbssports.com/college-football/gametracker/preview/NCAAF_20270102_MEMP%40LATECH/"
+      },
+      {
+        "error": "Fixture opponents not both identifiable on source page",
+        "observed_at": "2026-12-21T13:31:01.691337+00:00",
+        "teams": [
+          "Ohio",
+          "North Dakota State"
+        ],
+        "url": "https://www.cbssports.com/college-football/gametracker/preview/NCAAF_20270102_OHIO%40NDST/"
+      },
+      {
+        "error": "Fixture opponents not both identifiable on source page",
+        "observed_at": "2026-12-21T13:31:01.921842+00:00",
+        "teams": [
+          "Iowa State",
+          "LSU"
+        ],
+        "url": "https://www.cbssports.com/college-football/gametracker/preview/NCAAF_20270102_IOWAST%40LSU/"
+      }
+    ],
+    "groups": [
+      {
+        "observations": [
+          "Western Michigan Transfer Portal — Starting EDGE Austin Alexander (510 snaps)",
+          "Western Michigan Transfer Portal — Starting NB Josh Franklin (713 snaps; two-time All-MAC)",
+          "Western Michigan Transfer Portal — Starting S Joey Pope (680 snaps)",
+          "Western Michigan Transfer Portal — Starting S Daeh McCullough (423 snaps)",
+          "Texas State Transfer Portal — QB Brad Jackson"
+        ],
+        "page_sha256": "703deb33cd21cf3b01a4562b5a624d33698310eb3d929b51070d6db5b5e1b226",
+        "retrieved_utc": "2026-12-21T13:30:57.699261+00:00",
+        "teams": [
+          "Western Michigan",
+          "Texas State"
+        ],
+        "url": "https://www.actionnetwork.com/ncaaf/2026-college-football-bowl-news-tracker-opt-outs-transfer-portal-injuries-coaching-changes-updates"
+      },
+      {
+        "observations": [
+          "Toledo Coaching Changes — OC and QB coach Cris Reisert took the same position at Georgia Tech.",
+          "Toledo Coaching Changes — Assistant QB coach Kyle Ohradzansky will call plays.",
+          "Toledo Transfer Portal — Starting QB John Allen Richter (first-team All-MAC)",
+          "Toledo Injuries — LT Ibrahim Traore (458 snaps) missed the conference title game",
+          "Georgia Southern Injuries — RT Colin Alexander (413 snaps) hasn't played since Week 7"
+        ],
+        "page_sha256": "703deb33cd21cf3b01a4562b5a624d33698310eb3d929b51070d6db5b5e1b226",
+        "retrieved_utc": "2026-12-21T13:30:57.744525+00:00",
+        "teams": [
+          "Toledo",
+          "Georgia Southern"
+        ],
+        "url": "https://www.actionnetwork.com/ncaaf/2026-college-football-bowl-news-tracker-opt-outs-transfer-portal-injuries-coaching-changes-updates"
+      },
+      {
+        "observations": [
+          "Arizona State Transfer Portal — Backup QB Cutter Boley"
+        ],
+        "page_sha256": "703deb33cd21cf3b01a4562b5a624d33698310eb3d929b51070d6db5b5e1b226",
+        "retrieved_utc": "2026-12-21T13:30:57.663608+00:00",
+        "teams": [
+          "Arizona State",
+          "Washington"
+        ],
+        "url": "https://www.actionnetwork.com/ncaaf/2026-college-football-bowl-news-tracker-opt-outs-transfer-portal-injuries-coaching-changes-updates"
+      },
+      {
+        "observations": [
+          "Louisiana Injuries — S Lake Bates (309 snaps) missed the finale",
+          "Jacksonville State Transfer Portal — Starting QB Caden Creel",
+          "Jacksonville State Injuries — CB Tre'Quon Fagans (607 snaps) missed the conference title game",
+          "Jacksonville State Injuries — RT Cam Stancil (503 snaps) missed the past two games"
+        ],
+        "page_sha256": "703deb33cd21cf3b01a4562b5a624d33698310eb3d929b51070d6db5b5e1b226",
+        "retrieved_utc": "2026-12-21T13:30:57.728327+00:00",
+        "teams": [
+          "Jacksonville State",
+          "Louisiana"
+        ],
+        "url": "https://www.actionnetwork.com/ncaaf/2026-college-football-bowl-news-tracker-opt-outs-transfer-portal-injuries-coaching-changes-updates"
+      },
+      {
+        "observations": [
+          "Oregon State Transfer Portal — Starting QB Braden Atkinson",
+          "Oregon State Injuries — WR Aaron Butler (372 snaps) missed the final two games",
+          "Oregon State Injuries — LB Dylan Lane (396 snaps) missed the finale",
+          "Stanford Potential Opt-Outs — QB Davis Warren will return to the Farm next season.",
+          "Stanford Injuries — RG Simione Pale (missed finale; 505 snaps)"
+        ],
+        "page_sha256": "703deb33cd21cf3b01a4562b5a624d33698310eb3d929b51070d6db5b5e1b226",
+        "retrieved_utc": "2026-12-21T13:30:57.711808+00:00",
+        "teams": [
+          "Stanford",
+          "Oregon State"
+        ],
+        "url": "https://www.actionnetwork.com/ncaaf/2026-college-football-bowl-news-tracker-opt-outs-transfer-portal-injuries-coaching-changes-updates"
+      },
+      {
+        "observations": [
+          "New Mexico Transfer Portal — QB Toa Fa'avae (lost job late in season)",
+          "New Mexico Injuries — EDGE Darren Agu (486 snaps; conference DPOY) missed the conference title game",
+          "New Mexico Injuries — LB Jaxton Eck (170 snaps) hasn't played since Week 5"
+        ],
+        "page_sha256": "703deb33cd21cf3b01a4562b5a624d33698310eb3d929b51070d6db5b5e1b226",
+        "retrieved_utc": "2026-12-21T13:30:57.759032+00:00",
+        "teams": [
+          "Liberty",
+          "New Mexico"
+        ],
+        "url": "https://www.actionnetwork.com/ncaaf/2026-college-football-bowl-news-tracker-opt-outs-transfer-portal-injuries-coaching-changes-updates"
+      },
+      {
+        "observations": [
+          "Wyoming Transfer Portal — S Brooklyn Cheek (411 snaps; hasn't played since W7 due to injury)",
+          "Wyoming Injuries — Starting QB Tyler Hughes (496 snaps) missed the final three games but reportedly will be ready for bowl",
+          "Wyoming Injuries — LG Kalvin Janssen (447 snaps) missed the finale",
+          "Tulane Injuries — Starting safeties Kevin Adams and Jack Tchienchou dealt with injuries down the stretch"
+        ],
+        "page_sha256": "703deb33cd21cf3b01a4562b5a624d33698310eb3d929b51070d6db5b5e1b226",
+        "retrieved_utc": "2026-12-21T13:30:57.773464+00:00",
+        "teams": [
+          "Wyoming",
+          "Tulane"
+        ],
+        "url": "https://www.actionnetwork.com/ncaaf/2026-college-football-bowl-news-tracker-opt-outs-transfer-portal-injuries-coaching-changes-updates"
+      },
+      {
+        "observations": [
+          "UNLV Potential Portal — QB Jackson Arnold",
+          "UNLV Injuries — S Tre Fulton (406 snaps) hasn't played since Week 7",
+          "UNLV Injuries — WR DeAngelo Irvin (92 snaps) hasn't played since Week 2"
+        ],
+        "page_sha256": "703deb33cd21cf3b01a4562b5a624d33698310eb3d929b51070d6db5b5e1b226",
+        "retrieved_utc": "2026-12-21T13:30:57.788774+00:00",
+        "teams": [
+          "UNLV",
+          "San Diego State"
+        ],
+        "url": "https://www.actionnetwork.com/ncaaf/2026-college-football-bowl-news-tracker-opt-outs-transfer-portal-injuries-coaching-changes-updates"
+      },
+      {
+        "observations": [
+          "Northwestern Coaching Changes — QB coach Jerry Neuheisel was promoted to new OC",
+          "Northwestern Potential Portal — QB Aidan Chiles (returning in 2027)",
+          "Northwestern Injuries — QB Aidan Chiles hasn't played since Week 9; Nico Marchiol took his place"
+        ],
+        "page_sha256": "703deb33cd21cf3b01a4562b5a624d33698310eb3d929b51070d6db5b5e1b226",
+        "retrieved_utc": "2026-12-21T13:30:57.804381+00:00",
+        "teams": [
+          "Virginia",
+          "Northwestern"
+        ],
+        "url": "https://www.actionnetwork.com/ncaaf/2026-college-football-bowl-news-tracker-opt-outs-transfer-portal-injuries-coaching-changes-updates"
+      },
+      {
+        "observations": [
+          "Central Michigan Transfer Portal — Starting QB Jadyn Glasser (took over as starter after Flores injury; probably see Marcus Beamon now)",
+          "Central Michigan Injuries — QB Angel Flores (325 snaps) was lost for the year in Week 7"
+        ],
+        "page_sha256": "703deb33cd21cf3b01a4562b5a624d33698310eb3d929b51070d6db5b5e1b226",
+        "retrieved_utc": "2026-12-21T13:30:57.835087+00:00",
+        "teams": [
+          "Marshall",
+          "Central Michigan"
+        ],
+        "url": "https://www.actionnetwork.com/ncaaf/2026-college-football-bowl-news-tracker-opt-outs-transfer-portal-injuries-coaching-changes-updates"
+      },
+      {
+        "observations": [
+          "Minnesota Transfer Portal — Starting QB Drake Lindsey",
+          "UCF Potential Opt-Outs — Head coach Scott Frost wouldn't confirm who would start at QB, so we could see either Barnett or Keyone Jenkins or even freshman Rocco Marriott. All three saw action in the finale.",
+          "UCF Injuries — LB Tackett Curtis (missed finale; leading tackler; 609 snaps)",
+          "UCF Injuries — Original starting C Jacob Maiava dealt with injuries all season. He did see some action late in the year."
+        ],
+        "page_sha256": "703deb33cd21cf3b01a4562b5a624d33698310eb3d929b51070d6db5b5e1b226",
+        "retrieved_utc": "2026-12-21T13:30:57.853018+00:00",
+        "teams": [
+          "Minnesota",
+          "UCF"
+        ],
+        "url": "https://www.actionnetwork.com/ncaaf/2026-college-football-bowl-news-tracker-opt-outs-transfer-portal-injuries-coaching-changes-updates"
+      },
+      {
+        "observations": [
+          "Western Michigan has been led offensively by quarterback Broc Lowry (157 of 249 passing, 1,766 yards, 13 touchdowns) and running back Jalen Buckley (1,098 rushing yards and 14 touchdowns on 206 carries).On the other side, there wa",
+          "7, Texas State head coach GJ Kinne parted ways with defensive coordinator Will Windham after just one season on the job.At his pre-bowl press conference on Tuesday, Kinne said he was looking \"at a bunch of different people\" for th",
+          "Western Michigan Broncos and Texas State Bobcats certainly have been through completely different preparations entering their matchup in the Famous Idaho Potato Bowl in Boise on Monday afternoon.For Western Michigan, it's been cha",
+          "Not expected to play are defensive backs Josh Franklin, Joey Pope, Daeh McCullough and Micah Davis, as well as edge rusher Austin Alexander.",
+          "\"We can make the noise that we are elite and not have to apologize for it all over the country.\"Before Kelly officially takes over, the Broncos will be coached in the bowl game by interim coach Walt Bell, the team's offensive coor",
+          "has rushed for 1,428 yards and seven touchdowns on 212 carries to lead the offense for Texas State.The big issue for the Bobcats has been on defense, where they are allowing 30.3 points per game.",
+          "\"You've got to look at a bunch of different candidates and a bunch of different people and kind of see what that looks like.\"Texas State hasn't had the transfer portal attrition Western Michigan has experienced, but did lose a cou",
+          "(59 catches, 704 yards) and offensive lineman Sully Burns."
+        ],
+        "page_sha256": "8e7b3fcbf6123230a1f124578c4ededbca7a9b80cb36c75369a148df27ff57e5",
+        "retrieved_utc": "2026-12-21T13:30:59.280306+00:00",
+        "teams": [
+          "Western Michigan",
+          "Texas State"
+        ],
+        "url": "https://www.cbssports.com/college-football/gametracker/preview/NCAAF_20261221_WMICH%40TXSTSM/"
+      }
+    ],
+    "index": {
+      "blob": "2f898b64d952b7d477b7ff47e281a986f2b321c2",
+      "path": "evidence/CFB_ENGINE_CURRENT_RECOVERY_INDEX_v1_358.md"
+    },
+    "role": "MARKET_MONITOR",
+    "run": "CFB_MARKET_MONITOR_20261221T132938Z_ISOLATED",
+    "sheet": {
+      "blob": "1b587e30c2919537dfeae97b9b2a8e7827963f10",
+      "path": "evidence/operational/CFB_WEEK16_HOT_SHEET_2026-12-21_0710CT.md"
+    },
+    "startup": {
+      "blob": "60e654fbf306938b994adbfbcd585daf244791e1",
+      "commit": "287631a46cd8669e0d6bb00bf58cc2f5ae7297b3",
+      "path": "evidence/run_receipts/CFB_MARKET_MONITOR_20261221T132938Z_ISOLATED_RUN_STARTED.json"
+    },
+    "weekly_markets": {
+      "capture": "| Mon Dec 21, 11:00am Mon 11:00am | Final | Open | Spread | MLMoneyline | Total |\n| [App State](https://www.cbssports.com/college-football/teams/APLST/appalachian-state-mountaineers/) | 0 | o52.5 -105 | -6.5 -122 Remove ![book](https://sports.cbsimg.net/fly/images/books-icons/35.svg) | -256 Remove ![book](https://sports.cbsimg.net/fly/images/books-icons/34.svg) | o50.5 -110 Remove ![book](https://sports.cbsimg.net/fly/images/books-icons/30.svg) |\n| [Middle Tennessee](https://www.cbssports.com/college-football/teams/MTSU/middle-tenn-blue-raiders/) | 0 | +3.5 -110 | +7 -110 Remove ![book](https://sports.cbsimg.net/fly/images/books-icons/30.svg) | +210 Remove ![book](https://sports.cbsimg.net/fly/images/books-icons/30.svg) | u50.5 -108 Remove ![book](https://sports.cbsimg.net/fly/images/books-icons/34.svg) |\n| Mon Dec 21, 2:30pm Mon 2:30pm | Final | Open | Spread | MLMoneyline | Total |\n| [Western Michigan](https://www.cbssports.com/college-football/teams/WMICH/western-michigan-broncos/) | 0 | o55.5 -110 | +14 -112 Remove ![book](https://sports.cbsimg.net/fly/images/books-icons/30.svg) | +400 Remove ![book](https://sports.cbsimg.net/fly/images/books-icons/30.svg) | o56.5 -110 Remove ![book](https://sports.cbsimg.net/fly/images/books-icons/35.svg) |\n| [Texas State](https://www.cbssports.com/college-football/teams/TXSTSM/texas-state-bobcats/) | 0 | -6.5 -141 | -13.5 -114 Remove ![book](https://sports.cbsimg.net/fly/images/books-icons/35.svg) | -526 Remove ![book](https://sports.cbsimg.net/fly/images/books-icons/34.svg) | u56.5 -105 Remove ![book](https://sports.cbsimg.net/fly/images/books-icons/30.svg) |\n| Sat Dec 19 | Final | Open | Spread | MLMoneyline | Total |\n| [Texas Tech](https://www.cbssports.com/college-football/teams/TXTECH/texas-tech-red-raiders/) | 33 | o64.5 -115 | +8.5 -108 | +260 | o61.5 -105 |\n| [Miami](https://www.cbssports.com/college-football/teams/MIAMI/miami-fla-hurricanes/) | 35 | -6.5 -119 | -7.5 -114 | -305 | u61.5 -110 |\n| Sat Dec 19 | Final | Open | Spread | MLMoneyline | Total |\n| [Boise State](https://www.cbssports.com/college-football/teams/BOISE/boise-state-broncos/) | 18 | o51.5 -110 | +19.5 -110 | +740 | o51.5 -108 |\n| [Texas](https://www.cbssports.com/college-football/teams/TEXAS/texas-longhorns/) | 44 | -20.5 -122 | -19 -111 | -1000 | u51.5 -108 |\n| Sat Dec 19 | Final | Open | Spread | MLMoneyline | Total |\n| [Iowa](https://www.cbssports.com/college-football/teams/IOWA/iowa-hawkeyes/) | 25 | o37.5 -110 | +3.5 -110 | +155 | o37.5 -108 |\n| [Tennessee](https://www.cbssports.com/college-football/teams/TENN/tennessee-volunteers/) | 24 | -5.5 -110 | -3.5 -108 | -175 | u37.5 -108 |\n| Fri Dec 18 | Final | Open | Spread | MLMoneyline | Total |\n| [Indiana](https://www.cbssports.com/college-football/teams/IND/indiana-hoosiers/) | 21 | o43.5 -110 | +1.5 -112 | +100 | o43.5 -110 |\n| [BYU](https://www.cbssports.com/college-football/teams/BYU/byu-cougars/) | 31 | +1.5 -105 | -1 -111 | -115 | u43.5 -105 |\n| Fri Dec 18 | Final | Open | Spread | MLMoneyline | Total |\n| [Cincinnati](https://www.cbssports.com/college-football/teams/CINCY/cincinnati-bearcats/) | 27 | o55.5 -105 | +14.5 -122 | +425 | o56.5 -104 |\n| [Alabama](https://www.cbssports.com/college-football/teams/BAMA/alabama-crimson-tide/) | 37 | -15.5 -110 | -14 -110 | -529 | u56.5 -112 |\n| Fri Dec 18 | Final | Open | Spread | MLMoneyline | Total |\n| [UConn](https://www.cbssports.com/college-football/teams/UCONN/connecticut-huskies/) | 42 | o65.5 -105 | +1.5 -116 | -110 | o69.5 -108 |\n| [Florida Atlantic](https://www.cbssports.com/college-football/teams/FAU/florida-atlantic-owls/) | 17 | +6.5 -110 | +1.5 -115 | -102 | u69.5 -110 |\n| Wed Dec 16 | Final | Open | Spread | MLMoneyline | Total |\n| [South Alabama](https://www.cbssports.com/college-football/teams/SALA/south-alabama-jaguars/) | 7 | o55.5 -112 | +2.5 -105 | +115 | o56.5 -105 |\n| [Fresno State](https://www.cbssports.com/college-football/teams/FRESNO/fresno-state-bulldogs/) | 38 | -6 -110 | -2.5 -112 | -134 | u56.5 -105 |\n| Tue Dec 15 | Final | Open | Spread | MLMoneyline | Total |\n| [North Texas](https://www.cbssports.com/college-football/teams/NTEXAS/north-texas-mean-green/) | 44 | -11.5 -114 | -13.5 -112 | -441 | o56.5 -108 |\n| [Buffalo](https://www.cbssports.com/college-football/teams/BUFF/buffalo-bulls/) | 35 | o57.5 -115 | +14 -114 | +420 | u56.5 -110 |\n| Tue Dec 15 | Final | Open | Spread | MLMoneyline | Total |\n| [Kennesaw State](https://www.cbssports.com/college-football/teams/KENSAW/kennesaw-state-owls/) | 23 | o54.5 -110 | +3.5 -114 | +150 | o55.5 -118 |\n| [Tulsa](https://www.cbssports.com/college-football/teams/TULSA/tulsa-golden-hurricane/) | 29 | -7.5 -110 | -3.5 +100 | -164 | u56.5 -112 |\n| Tue Dec 22, 1:30pm Tue 1:30pm | Final | Open | Spread | MLMoneyline | Total |\n| [Delaware](https://www.cbssports.com/college-football/teams/DE/delaware-fightin-blue-hens/) | 0 | o52.5 -110 | -2.5 -112 Remove ![book](https://sports.cbsimg.net/fly/images/books-icons/30.svg) | -138 Remove ![book](https://sports.cbsimg.net/fly/images/books-icons/35.svg) | o55.5 -110 Remove ![book](https://sports.cbsimg.net/fly/images/books-icons/35.svg) |\n| [Miami (OH)](https://www.cbssports.com/college-football/teams/MIAOH/miami-oh-redhawks/) | 0 | -2.5 -110 | +2.5 -104 Remove ![book](https://sports.cbsimg.net/fly/images/books-icons/35.svg) | +120 Remove ![book](https://sports.cbsimg.net/fly/images/books-icons/30.svg) | u55.5 -108 Remove ![book](https://sports.cbsimg.net/fly/images/books-icons/30.svg) |\n| Tue Dec 22, 5:00pm Tue 5:00pm | Final | Open | Spread | MLMoneyline | Total |\n| [Toledo](https://www.cbssports.com/college-football/teams/TOLEDO/toledo-rockets/) | 0 | o51.5 -110 | +10.5 -108 Remove ![book](https://sports.cbsimg.net/fly/images/books-icons/30.svg) | +330 Remove ![book](https://sports.cbsimg.net/fly/images/books-icons/30.svg) | o53.5 -110 Remove ![book](https://sports.cbsimg.net/fly/images/books-icons/30.svg) |\n| [Georgia Southern](https://www.cbssports.com/college-football/teams/GAS/georgia-southern-eagles/) | 0 | -7.5 -114 | -10.5 -110 Remove ![book](https://sports.cbsimg.net/fly/images/books-icons/35.svg) | -417 Remove ![book](https://sports.cbsimg.net/fly/images/books-icons/34.svg) | u53.5 -108 Remove ![book](https://sports.cbsimg.net/fly/images/books-icons/34.svg) |\n| Tue Dec 22, 8:30pm Tue 8:30pm | Final | Open | Spread | MLMoneyline | Total |\n| [Arizona State](https://www.cbssports.com/college-football/teams/ARIZST/arizona-state-sun-devils/) | 0 | o46.5 -114 | +9.5 -111 Remove ![book](https://sports.cbsimg.net/fly/images/books-icons/34.svg) | +275 Remove ![book](https://sports.cbsimg.net/fly/images/books-icons/34.svg) | o49.5 -108 Remove ![book](https://sports.cbsimg.net/fly/images/books-icons/34.svg) |\n| [Washington](https://www.cbssports.com/college-football/teams/WASH/washington-huskies/) | 0 | -3.5 -112 | -8.5 -114 Remove ![book](https://sports.cbsimg.net/fly/images/books-icons/35.svg) | -325 Remove ![book](https://sports.cbsimg.net/fly/images/books-icons/30.svg) | u50.5 -115 Remove ![book](https://sports.cbsimg.net/fly/images/books-icons/35.svg) |\n| Wed Dec 23, 2:00pm Wed 2:00pm | Final | Open | Spread | MLMoneyline | Total |\n| [Louisiana](https://www.cbssports.com/college-football/teams/UL/louisiana-ragin-cajuns/) | 0 | o54.5 -110 | -2.5 -122 Remove ![book](https://sports.cbsimg.net/fly/images/books-icons/35.svg) | -144 Remove ![book](https://sports.cbsimg.net/fly/images/books-icons/35.svg) | o48.5 -111 Remove ![book](https://sports.cbsimg.net/fly/images/books-icons/34.svg) |\n| [Jacksonville State](https://www.cbssports.com/college-football/teams/JAXST/jacksonville-state-gamecocks/) | 0 | +1.5 -110 | +3 -111 Remove ![book](https://sports.cbsimg.net/fly/images/books-icons/34.svg) | +130 Remove ![book](https://sports.cbsimg.net/fly/images/books-icons/30.svg) | u48.5 -105 Remove ![book](https://sports.cbsimg.net/fly/images/books-icons/30.svg) |\n| Wed Dec 23, 5:30pm Wed 5:30pm | Final | Open | Spread | MLMoneyline | Total |\n| [UTSA](https://www.cbssports.com/college-football/teams/TXSA/utsa-roadrunners/) | 0 | o51.5 -110 | +10 -112 Remove ![book](https://sports.cbsimg.net/fly/images/books-icons/30.svg) | +290 Remove ![book](https://sports.cbsimg.net/fly/images/books-icons/34.svg) | o54.5 -111 Remove ![book](https://sports.cbsimg.net/fly/images/books-icons/34.svg) |\n| [Air Force](https://www.cbssports.com/college-football/teams/AF/air-force-falcons/) | 0 | -7.5 -110 | -9.5 -111 Remove ![book](https://sports.cbsimg.net/fly/images/books-icons/34.svg) | -350 Remove ![book](https://sports.cbsimg.net/fly/images/books-icons/35.svg) | u54.5 -108 Remove ![book](https://sports.cbsimg.net/fly/images/books-icons/30.svg) |\n| Wed Dec 23, 7:30pm Wed 7:30pm | Final | Open | Spread | MLMoneyline | Total |\n| [Stanford](https://www.cbssports.com/college-football/teams/STNFRD/stanford-cardinal/) | 0 | o60.5 -110 | +1.5 -108 Remove ![book](https://sports.cbsimg.net/fly/images/books-icons/30.svg) | +105 Remove ![book](https://sports.cbsimg.net/fly/images/books-icons/30.svg) | o64.5 -108 Remove ![book](https://sports.cbsimg.net/fly/images/books-icons/34.svg) |\n| [Oregon State](https://www.cbssports.com/college-football/teams/OREGST/oregon-state-beavers/) | 0 | -1.5 -106 | -1.5 -110 Remove ![book](https://sports.cbsimg.net/fly/images/books-icons/35.svg) | -122 Remove ![book](https://sports.cbsimg.net/fly/images/books-icons/35.svg) | u64.5 -110 Remove ![book](https://sports.cbsimg.net/fly/images/books-icons/30.svg) |\n| Wed Dec 23, 9:00pm Wed 9:00pm | Final | Open | Spread | MLMoneyline | Total |\n| [Liberty](https://www.cbssports.com/college-football/teams/LIB/liberty-flames/) | 0 | o40.5 -110 | -3 -118 Remove ![book](https://sports.cbsimg.net/fly/images/books-icons/30.svg) | -160 Remove ![book](https://sports.cbsimg.net/fly/images/books-icons/35.svg) | o44.5 -102 Remove ![book](https://sports.cbsimg.net/fly/images/books-icons/30.svg) |\n| [New Mexico](https://www.cbssports.com/college-football/teams/NMEX/new-mexico-lobos/) | 0 | +3.5 -106 | +3.5 -120 Remove ![book](https://sports.cbsimg.net/fly/images/books-icons/35.svg) | +136 Remove ![book](https://sports.cbsimg.net/fly/images/books-icons/30.svg) | u44.5 -116 Remove ![book](https://sports.cbsimg.net/fly/images/books-icons/35.svg) |\n| Thu Dec 24, 2:30pm Thu 2:30pm | Final | Open | Spread | MLMoneyline | Total |\n| [Wyoming](https://www.cbssports.com/college-football/teams/WYO/wyoming-cowboys/) | 0 | o44.5 -110 | -1.5 -115 Remove ![book](https://sports.cbsimg.net/fly/images/books-icons/30.svg) | -125 Remove ![book](https://sports.cbsimg.net/fly/images/books-icons/30.svg) | o45.5 -104 Remove ![book](https://sports.cbsimg.net/fly/images/books-icons/35.svg) |\n| [Tulane](https://www.cbssports.com/college-football/teams/TULANE/tulane-green-wave/) | 0 | +3.5 +100 | +2.5 -114 Remove ![book](https://sports.cbsimg.net/fly/images/books-icons/35.svg) | +108 Remove ![book](https://sports.cbsimg.net/fly/images/books-icons/35.svg) | u45.5 -111 Remove ![book](https://sports.cbsimg.net/fly/images/books-icons/34.svg) |\n| Thu Dec 24, 7:00pm Thu 7:00pm | Final | Open | Spread | MLMoneyline | Total |\n| [San Diego State](https://www.cbssports.com/college-football/teams/SDGST/san-diego-state-aztecs/) | 0 | o52.5 -104 | +2.5 -110 Remove ![book](https://sports.cbsimg.net/fly/images/books-icons/35.svg) | +110 Remove ![book](https://sports.cbsimg.net/fly/images/books-icons/30.svg) | o50.5 -115 Remove ![book](https://sports.cbsimg.net/fly/images/books-icons/35.svg) |\n| [UNLV](https://www.cbssports.com/college-football/teams/UNLV/unlv-rebels/) | 0 | -2.5 -110 | -2.5 -108 Remove ![book](https://sports.cbsimg.net/fly/images/books-icons/30.svg) | -128 Remove ![book](https://sports.cbsimg.net/fly/images/books-icons/35.svg) | u51.5 -120 Remove ![book](https://sports.cbsimg.net/fly/images/books-icons/30.svg) |\n| Sat Dec 26, 12:00pm Sat 12:00pm | Final | Open | Spread | MLMoneyline | Total |\n| [Virginia](https://www.cbssports.com/college-football/teams/UVA/virginia-cavaliers/) | 0 | o41.5 -110 | +2.5 -110 Remove ![book](https://sports.cbsimg.net/fly/images/books-icons/30.svg) | +120 Remove ![book](https://sports.cbsimg.net/fly/images/books-icons/30.svg) | o42.5 -115 Remove ![book](https://sports.cbsimg.net/fly/images/books-icons/30.svg) |\n| [Northwestern](https://www.cbssports.com/college-football/teams/NWEST/northwestern-wildcats/) | 0 | +1.5 -115 | -2.5 -110 Remove ![book](https://sports.cbsimg.net/fly/images/books-icons/30.svg) | -137 Remove ![book](https://sports.cbsimg.net/fly/images/books-icons/35.svg) | u43.5 -114 Remove ![book](https://sports.cbsimg.net/fly/images/books-icons/35.svg) |\n| Sat Dec 26, 2:00pm Sat 2:00pm | Final | Open | Spread | MLMoneyline | Total |\n| [James Madison](https://www.cbssports.com/college-football/teams/JMAD/james-madison-dukes/) | 0 | o53.5 -110 | -4.5 -112 Remove ![book](https://sports.cbsimg.net/fly/images/books-icons/35.svg) | -200 Remove ![book](https://sports.cbsimg.net/fly/images/books-icons/35.svg) | o51.5 -108 Remove ![book](https://sports.cbsimg.net/fly/images/books-icons/30.svg) |\n| [Pittsburgh](https://www.cbssports.com/college-football/teams/PITT/pittsburgh-panthers/) | 0 | +3.5 -116 | +5.5 -112 Remove ![book](https://sports.cbsimg.net/fly/images/books-icons/30.svg) | +170 Remove ![book](https://sports.cbsimg.net/fly/images/books-icons/30.svg) | u51.5 -110 Remove ![book](https://sports.cbsimg.net/fly/images/books-icons/35.svg) |\n| Sat Dec 26, 3:30pm Sat 3:30pm | Final | Open | Spread | MLMoneyline | Total |\n| [Illinois](https://www.cbssports.com/college-football/teams/ILL/illinois-fighting-illini/) | 0 | o49.5 -110 | +6.5 -108 Remove ![book](https://sports.cbsimg.net/fly/images/books-icons/34.svg) | +195 Remove ![book](https://sports.cbsimg.net/fly/images/books-icons/30.svg) | o47.5 -110 Remove ![book](https://sports.cbsimg.net/fly/images/books-icons/35.svg) |\n| [North Carolina](https://www.cbssports.com/college-football/teams/UNC/north-carolina-tar-heels/) | 0 | -2.5 -105 | -6.5 -110 Remove ![book](https://sports.cbsimg.net/fly/images/books-icons/30.svg) | -235 Remove ![book](https://sports.cbsimg.net/fly/images/books-icons/35.svg) | u47.5 -105 Remove ![book](https://sports.cbsimg.net/fly/images/books-icons/30.svg) |\n| Sat Dec 26, 5:30pm Sat 5:30pm | Final | Open | Spread | MLMoneyline | Total |\n| [Marshall](https://www.cbssports.com/college-football/teams/MRSHL/marshall-thundering-herd/) | 0 | o50.5 -110 | -3.5 -110 Remove ![book](https://sports.cbsimg.net/fly/images/books-icons/35.svg) | -172 Remove ![book](https://sports.cbsimg.net/fly/images/books-icons/35.svg) | o47.5 -108 Remove ![book](https://sports.cbsimg.net/fly/images/books-icons/30.svg) |\n| [Central Michigan](https://www.cbssports.com/college-football/teams/CMICH/central-michigan-chippewas/) | 0 | +2.5 -105 | +3.5 -105 Remove ![book](https://sports.cbsimg.net/fly/images/books-icons/30.svg) | +145 Remove ![book](https://sports.cbsimg.net/fly/images/books-icons/30.svg) | u47.5 -110 Remove ![book](https://sports.cbsimg.net/fly/images/books-icons/35.svg) |\n| Sat Dec 26, 7:30pm Sat 7:30pm | Final | Open | Spread | MLMoneyline | Total |\n| [Minnesota](https://www.cbssports.com/college-football/teams/MINN/minnesota-golden-gophers/) | 0 | o42.5 -114 | +3 -108 Remove ![book](https://sports.cbsimg.net/fly/images/books-icons/30.svg) | +136 Remove ![book](https://sports.cbsimg.net/fly/images/books-icons/30.svg) | o41.5 -112 Remove ![book](https://sports.cbsimg.net/fly/images/books-icons/30.svg) |\n| [UCF](https://www.cbssports.com/college-football/teams/UCF/ucf-knights/) | 0 | -1.5 +100 | -2.5 -120 Remove ![book](https://sports.cbsimg.net/fly/images/books-icons/35.svg) | -154 Remove ![book](https://sports.cbsimg.net/fly/images/books-icons/34.svg) | u41.5 -105 Remove ![book](https://sports.cbsimg.net/fly/images/books-icons/34.svg) |\n| Mon Dec 28, 2:00pm Dec 28, 2:00pm | Final | Open | Spread | MLMoneyline | Total |\n| [Army](https://www.cbssports.com/college-football/teams/ARMY/army-west-point-black-knights/) | 0 | o50.5 -110 | +2.5 -108 Remove ![book](https://sports.cbsimg.net/fly/images/books-icons/35.svg) | +116 Remove ![book](https://sports.cbsimg.net/fly/images/books-icons/35.svg) | o49.5 -110 Remove ![book](https://sports.cbsimg.net/fly/images/books-icons/30.svg) |\n| [Virginia Tech](https://www.cbssports.com/college-football/teams/VATECH/virginia-tech-hokies/) | 0 | -2.5 -120 | -2 -111 Remove ![book](https://sports.cbsimg.net/fly/images/books-icons/34.svg) | -130 Remove ![book](https://sports.cbsimg.net/fly/images/books-icons/30.svg) | u49.5 -108 Remove ![book](https://sports.cbsimg.net/fly/images/books-icons/34.svg) |\n| Mon Dec 28, 5:00pm Dec 28, 5:00pm | Final | Open | Spread | MLMoneyline | Total |\n| [Duke](https://www.cbssports.com/college-football/teams/DUKE/duke-blue-devils/) | 0 | o50.5 -110 | +5.5 -110 Remove ![book](https://sports.cbsimg.net/fly/images/books-icons/35.svg) | +180 Remove ![book](https://sports.cbsimg.net/fly/images/books-icons/30.svg) | o51.5 -105 Remove ![book](https://sports.cbsimg.net/fly/images/books-icons/35.svg) |\n| [Arizona](https://www.cbssports.com/college-football/teams/ARIZ/arizona-wildcats/) | 0 | -6.5 +100 | -5 -111 Remove ![book](https://sports.cbsimg.net/fly/images/books-icons/34.svg) | -200 Remove ![book](https://sports.cbsimg.net/fly/images/books-icons/35.svg) | u51.5 -111 Remove ![book](https://sports.cbsimg.net/fly/images/books-icons/34.svg) |\n| Tue Dec 29, 2:00pm Dec 29, 2:00pm | Final | Open | Spread | MLMoneyline | Total |\n| [East Carolina](https://www.cbssports.com/college-football/teams/ECU/east-carolina-pirates/) | 0 | o44.5 -105 | +14.5 -108 Remove ![book](https://sports.cbsimg.net/fly/images/books-icons/30.svg) | +475 Remove ![book](https://sports.cbsimg.net/fly/images/books-icons/34.svg) | o46.5 -110 Remove ![book](https://sports.cbsimg.net/fly/images/books-icons/35.svg) |\n| [South Carolina](https://www.cbssports.com/college-football/teams/SC/south-carolina-gamecocks/) | 0 | -12.5 -110 | -14.5 -106 Remove ![book](https://sports.cbsimg.net/fly/images/books-icons/35.svg) | -625 Remove ![book](https://sports.cbsimg.net/fly/images/books-icons/34.svg) | u46.5 -105 Remove ![book](https://sports.cbsimg.net/fly/images/books-icons/34.svg) |\n| Tue Dec 29, 5:30pm Dec 29, 5:30pm | Final | Open | Spread | MLMoneyline | Total |\n| [Oklahoma State](https://www.cbssports.com/college-football/teams/OKLAST/oklahoma-state-cowboys/) | 0 | o49.5 -110 | +2.5 -110 Remove ![book](https://sports.cbsimg.net/fly/images/books-icons/35.svg) | +112 Remove ![book](https://sports.cbsimg.net/fly/images/books-icons/35.svg) | o51.5 -105 Remove ![book](https://sports.cbsimg.net/fly/images/books-icons/35.svg) |\n| [Clemson](https://www.cbssports.com/college-football/teams/CLEM/clemson-tigers/) | 0 | +1.5 -116 | -2.5 -108 Remove ![book](https://sports.cbsimg.net/fly/images/books-icons/30.svg) | -130 Remove ![book](https://sports.cbsimg.net/fly/images/books-icons/30.svg) | u51.5 -108 Remove ![book](https://sports.cbsimg.net/fly/images/books-icons/34.svg) |\n| Tue Dec 29, 9:00pm Dec 29, 9:00pm | Final | Open | Spread | MLMoneyline | Total |\n| [Houston](https://www.cbssports.com/college-football/teams/HOU/houston-cougars/) | 0 | o55.5 -108 | +3.5 -120 Remove ![book](https://sports.cbsimg.net/fly/images/books-icons/35.svg) | +140 Remove ![book](https://sports.cbsimg.net/fly/images/books-icons/30.svg) | o56.5 -110 Remove ![book](https://sports.cbsimg.net/fly/images/books-icons/35.svg) |\n| [Oregon](https://www.cbssports.com/college-football/teams/OREG/oregon-ducks/) | 0 | -3.5 -106 | -3 -115 Remove ![book](https://sports.cbsimg.net/fly/images/books-icons/34.svg) | -156 Remove ![book](https://sports.cbsimg.net/fly/images/books-icons/35.svg) | u56.5 -105 Remove ![book](https://sports.cbsimg.net/fly/images/books-icons/30.svg) |\n| Wed Dec 30, 11:30am Dec 30, 11:30am | Final | Open | Spread | MLMoneyline | Total |\n| [Louisville](https://www.cbssports.com/college-football/teams/LVILLE/louisville-cardinals/) | 0 | o53.5 -110 | +7.5 -114 Remove ![book](https://sports.cbsimg.net/fly/images/books-icons/34.svg) | +230 Remove ![book](https://sports.cbsimg.net/fly/images/books-icons/35.svg) | o49.5 -110 Remove ![book](https://sports.cbsimg.net/fly/images/books-icons/35.svg) |\n| [Auburn](https://www.cbssports.com/college-football/teams/AUBURN/auburn-tigers/) | 0 | -1.5 -115 | -7.5 -105 Remove ![book](https://sports.cbsimg.net/fly/images/books-icons/30.svg) | -270 Remove ![book](https://sports.cbsimg.net/fly/images/books-icons/30.svg) | u50.5 -114 Remove ![book](https://sports.cbsimg.net/fly/images/books-icons/34.svg) |\n| Wed Dec 30, 3:00pm Dec 30, 3:00pm | Final | Open | Spread | MLMoneyline | Total |\n| [Penn State](https://www.cbssports.com/college-football/teams/PSU/penn-state-nittany-lions/) | 0 | o46.5 -112 | +3 -115 Remove ![book](https://sports.cbsimg.net/fly/images/books-icons/30.svg) | +124 Remove ![book](https://sports.cbsimg.net/fly/images/books-icons/30.svg) | o44.5 -115 Remove ![book](https://sports.cbsimg.net/fly/images/books-icons/35.svg) |\n| [Kentucky](https://www.cbssports.com/college-football/teams/UK/kentucky-wildcats/) | 0 | -2.5 -122 | -2.5 -116 Remove ![book](https://sports.cbsimg.net/fly/images/books-icons/35.svg) | -143 Remove ![book](https://sports.cbsimg.net/fly/images/books-icons/34.svg) | u45.5 -118 Remove ![book](https://sports.cbsimg.net/fly/images/books-icons/30.svg) |\n| Thu Dec 31, 12:00pm Dec 31, 12:00pm | Final | Open | Spread | MLMoneyline | Total |\n| [Florida](https://www.cbssports.com/college-football/teams/FLA/florida-gators/) | 0 | o46.5 -110 | -2.5 -118 Remove ![book](https://sports.cbsimg.net/fly/images/books-icons/30.svg) | -142 Remove ![book](https://sports.cbsimg.net/fly/images/books-icons/30.svg) | o47.5 -105 Remove ![book](https://sports.cbsimg.net/fly/images/books-icons/30.svg) |\n| [Nebraska](https://www.cbssports.com/college-football/teams/NEB/nebraska-cornhuskers/) | 0 | +2.5 +100 | +3 -115 Remove ![book](https://sports.cbsimg.net/fly/images/books-icons/34.svg) | +122 Remove ![book](https://sports.cbsimg.net/fly/images/books-icons/35.svg) | u47.5 -114 Remove ![book](https://sports.cbsimg.net/fly/images/books-icons/34.svg) |\n| Thu Dec 31, 2:00pm Dec 31, 2:00pm | Final | Open | Spread | MLMoneyline | Total |\n| [SMU](https://www.cbssports.com/college-football/teams/SMU/smu-mustangs/) | 0 | o50.5 -105 | +4.5 -110 Remove ![book](https://sports.cbsimg.net/fly/images/books-icons/30.svg) | +165 Remove ![book](https://sports.cbsimg.net/fly/images/books-icons/34.svg) | o48.5 -114 Remove ![book](https://sports.cbsimg.net/fly/images/books-icons/35.svg) |\n| [UCLA](https://www.cbssports.com/college-football/teams/UCLA/ucla-bruins/) | 0 | -4.5 -110 | -4.5 -110 Remove ![book](https://sports.cbsimg.net/fly/images/books-icons/30.svg) | -194 Remove ![book](https://sports.cbsimg.net/fly/images/books-icons/35.svg) | u49.5 -114 Remove ![book](https://sports.cbsimg.net/fly/images/books-icons/34.svg) |\n| Thu Dec 31, 3:45pm Dec 31, 3:45pm | Final | Open | Spread | MLMoneyline | Total |\n| [USC](https://www.cbssports.com/college-football/teams/USC/usc-trojans/) | 0 | o57.5 -110 | -1 -111 Remove ![book](https://sports.cbsimg.net/fly/images/books-icons/34.svg) | -118 Remove ![book](https://sports.cbsimg.net/fly/images/books-icons/30.svg) | o61.5 -112 Remove ![book](https://sports.cbsimg.net/fly/images/books-icons/35.svg) |\n| [Ole Miss](https://www.cbssports.com/college-football/teams/MISS/ole-miss-rebels/) | 0 | +2.5 -110 | +1.5 -110 Remove ![book](https://sports.cbsimg.net/fly/images/books-icons/35.svg) | -102 Remove ![book](https://sports.cbsimg.net/fly/images/books-icons/30.svg) | u61.5 -105 Remove ![book](https://sports.cbsimg.net/fly/images/books-icons/30.svg) |\n| Thu Dec 31, 7:30pm Dec 31, 7:30pm | Final | Open | Spread | MLMoneyline | Total |\n| [Baylor](https://www.cbssports.com/college-football/teams/BAYLOR/baylor-bears/) | 0 | o45.5 -110 | +3 -114 Remove ![book](https://sports.cbsimg.net/fly/images/books-icons/34.svg) | +125 Remove ![book](https://sports.cbsimg.net/fly/images/books-icons/35.svg) | o41.5 -110 Remove ![book](https://sports.cbsimg.net/fly/images/books-icons/35.svg) |\n| [Missouri](https://www.cbssports.com/college-football/teams/MIZZOU/missouri-tigers/) | 0 | -7.5 -115 | -2.5 -120 Remove ![book](https://sports.cbsimg.net/fly/images/books-icons/35.svg) | -147 Remove ![book](https://sports.cbsimg.net/fly/images/books-icons/34.svg) | u41.5 -108 Remove ![book](https://sports.cbsimg.net/fly/images/books-icons/30.svg) |\n| Sat Jan 2, 12:00pm Jan 2, 12:00pm | Final | Open | Spread | MLMoneyline | Total |\n| [Oklahoma](https://www.cbssports.com/college-football/teams/OKLA/oklahoma-sooners/) | 0 | o36.5 -110 | -3 -102 Remove ![book](https://sports.cbsimg.net/fly/images/books-icons/34.svg) | -143 Remove ![book](https://sports.cbsimg.net/fly/images/books-icons/34.svg) | o37.5 -108 Remove ![book](https://sports.cbsimg.net/fly/images/books-icons/34.svg) |\n| [Wisconsin](https://www.cbssports.com/college-football/teams/WISC/wisconsin-badgers/) | 0 | +5.5 -110 | +3.5 -130 Remove ![book](https://sports.cbsimg.net/fly/images/books-icons/35.svg) | +136 Remove ![book](https://sports.cbsimg.net/fly/images/books-icons/30.svg) | u37.5 -110 Remove ![book](https://sports.cbsimg.net/fly/images/books-icons/30.svg) |\n| Sat Jan 2, 3:30pm Jan 2, 3:30pm | Final | Open | Spread | MLMoneyline | Total |\n| [Memphis](https://www.cbssports.com/college-football/teams/MEMP/memphis-tigers/) | 0 | o58.5 -110 | -7.5 -110 Remove ![book](https://sports.cbsimg.net/fly/images/books-icons/30.svg) | -298 Remove ![book](https://sports.cbsimg.net/fly/images/books-icons/30.svg) | o55.5 -108 Remove ![book](https://sports.cbsimg.net/fly/images/books-icons/35.svg) |\n| [Louisiana Tech](https://www.cbssports.com/college-football/teams/LATECH/louisiana-tech-bulldogs/) | 0 | -3.5 -110 | +7.5 -105 Remove ![book](https://sports.cbsimg.net/fly/images/books-icons/34.svg) | +260 Remove ![book](https://sports.cbsimg.net/fly/images/books-icons/34.svg) | u55.5 -108 Remove ![book](https://sports.cbsimg.net/fly/images/books-icons/30.svg) |\n| Sat Jan 2, 4:30pm Jan 2, 4:30pm | Final | Open | Spread | MLMoneyline | Total |\n| [Ohio](https://www.cbssports.com/college-football/teams/OHIO/ohio-bobcats/) | 0 | o43.5 -110 | +10.5 -114 Remove ![book](https://sports.cbsimg.net/fly/images/books-icons/34.svg) | +320 Remove ![book](https://sports.cbsimg.net/fly/images/books-icons/34.svg) | o44.5 -110 Remove ![book](https://sports.cbsimg.net/fly/images/books-icons/30.svg) |\n| [North Dakota State](https://www.cbssports.com/college-football/teams/NDST/north-dakota-state-bison/) | 0 | -10.5 -110 | -10.5 +100 Remove ![book](https://sports.cbsimg.net/fly/images/books-icons/35.svg) | -385 Remove ![book](https://sports.cbsimg.net/fly/images/books-icons/35.svg) | u44.5 -110 Remove ![book](https://sports.cbsimg.net/fly/images/books-icons/30.svg) |\n| Sat Jan 2, 7:30pm Jan 2, 7:30pm | Final | Open | Spread | MLMoneyline | Total |\n| [Iowa State](https://www.cbssports.com/college-football/teams/IOWAST/iowa-state-cyclones/) | 0 | o51.5 -104 | +7 -105 Remove ![book](https://sports.cbsimg.net/fly/images/books-icons/30.svg) | +225 Remove ![book](https://sports.cbsimg.net/fly/images/books-icons/30.svg) | o52.5 -102 Remove ![book](https://sports.cbsimg.net/fly/images/books-icons/34.svg) |\n| [LSU](https://www.cbssports.com/college-football/teams/LSU/lsu-tigers/) | 0 | -6.5 -110 | -6.5 -124 Remove ![book](https://sports.cbsimg.net/fly/images/books-icons/35.svg) | -265 Remove ![book](https://sports.cbsimg.net/fly/images/books-icons/35.svg) | u52.5 -112 Remove ![book](https://sports.cbsimg.net/fly/images/books-icons/30.svg) |\n",
+      "previous_request": {
+        "path": "evidence/run_receipts/CFB_MARKET_MONITOR_20261221T132938Z_ISOLATED_PUBLICATION_REQUEST.json",
+        "blob": "d4c8956641551de417b25b4ca3ee9f4c13c171eb"
+      }
+    }
+  }
+}
