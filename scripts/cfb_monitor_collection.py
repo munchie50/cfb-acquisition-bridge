@@ -6,6 +6,8 @@ from datetime import datetime, timezone
 import hashlib
 import json
 from pathlib import Path
+import re
+import sys
 from zoneinfo import ZoneInfo
 import subprocess
 from urllib.parse import urljoin
@@ -32,11 +34,47 @@ OLE_MISS_OKLAHOMA_ORIGINAL = ("50028715", "NCAAF_20261114_MISS@OKLA")
 OLE_MISS_OKLAHOMA_RESCHEDULED = ("50051570", "NCAAF_20261115_MISS@OKLA")
 
 
-# CBS changed this abbreviation while retaining the same event ID and teams.
-WEEK13_EVENT_ALIASES = {
-    ("50028947", "NCAAF_20261128_WASH@OREGON"):
-        ("50028947", "NCAAF_20261128_WASH@OREG"),
-}
+GAME_LABEL = re.compile(r"NCAAF_([0-9]{8})_([A-Z0-9-]+)@([A-Z0-9-]+)")
+
+
+class FixtureIndex:
+    """Find a candidate by event and date. The caller must verify the ordered CBS rows."""
+
+    def __init__(self, expected_teams):
+        self.by_id = {}
+        self.teams_by_code = {}
+        self.expected_teams = expected_teams
+        for identity, teams in expected_teams.items():
+            event, label = identity
+            if event in self.by_id or not event or not event.isascii() or not event.isdigit():
+                raise ValueError(f"invalid or ambiguous retained CBS event ID {event}")
+            match = GAME_LABEL.fullmatch(label)
+            if not match or len(teams) != 2:
+                raise ValueError(f"invalid retained CBS fixture {identity}")
+            self.by_id[event] = identity
+            for code, team in zip(match.groups()[1:], teams):
+                for spelling in (code, team.upper()):
+                    self.teams_by_code.setdefault(spelling, set()).add(team)
+
+    def candidate(self, observed):
+        event, label = observed
+        canonical = self.by_id.get(event)
+        if observed == canonical:
+            return canonical
+        match = GAME_LABEL.fullmatch(label or "")
+        if canonical and match and canonical[1].startswith(f"NCAAF_{match[1]}_"):
+            for code, team in zip(match.groups()[1:], self.expected_teams[canonical]):
+                known = self.teams_by_code.get(code)
+                if code == "TBD" or (known and team not in known):
+                    raise ValueError(f"CBS game label conflicts with retained teams: {observed}")
+            return canonical
+        raise ValueError(f"unrecognized CBS event or date: {observed}")
+
+
+def report_spelling(observed, canonical):
+    if observed != canonical:
+        print(f"CBS event {observed[0]}: verified {observed[1]} as {canonical[1]} "
+              "against both ordered team rows", file=sys.stderr)
 
 
 @dataclass(frozen=True)
@@ -124,9 +162,11 @@ def board_projection(payload, expected_events=None):
 
     output = []
     tables = html.fromstring(payload).xpath("//table")
-    events = [event(table) for table in tables]
+    observed = [event(table) for table in tables]
+    events = observed
     if expected_events is not None:
-        events = [WEEK13_EVENT_ALIASES.get(identity, identity) for identity in events]
+        fixtures = FixtureIndex(expected_events)
+        events = [fixtures.candidate(identity) for identity in observed]
     if expected_events is not None and (
         len(events) != len(expected_events) or set(events) != expected_events.keys()
     ):
@@ -144,7 +184,7 @@ def board_projection(payload, expected_events=None):
         events.count(OLE_MISS_OKLAHOMA_ORIGINAL) == 1
         and events.count(OLE_MISS_OKLAHOMA_RESCHEDULED) == 1
     )
-    for table, identity in zip(tables, events):
+    for table, raw_identity, identity in zip(tables, observed, events):
         if has_reschedule_pair and identity == OLE_MISS_OKLAHOMA_ORIGINAL:
             continue
         rows = table.xpath(".//tr")
@@ -168,8 +208,10 @@ def board_projection(payload, expected_events=None):
                 icons = [url for url in cell.xpath(".//img/@src") if "/books-icons/" in url]
                 offers.append(" ".join([text(cell)] + [f"![book]({url})" for url in icons]))
             output.append("| " + " | ".join([team, text(cells[1]), text(cells[2]), *offers]) + " |")
-        if expected_events is not None and teams != expected_events[identity]:
-            raise ValueError("CBS event teams differ from the approved directed pair")
+        if expected_events is not None:
+            if teams != expected_events[identity]:
+                raise ValueError("CBS event teams differ from the approved directed pair")
+            report_spelling(raw_identity, identity)
     return "\n".join(output) + "\n"
 
 
