@@ -1,0 +1,20 @@
+{
+  "run": "CFB_MARKET_MONITOR_20261222T190000Z_SLOT",
+  "role": "MARKET_MONITOR",
+  "startup": {
+    "path": "evidence/run_receipts/CFB_MARKET_MONITOR_20261222T190000Z_SLOT_RUN_STARTED.json",
+    "blob": "af013058aa7cfaa20baa04cba94b671c3adc04aa"
+  },
+  "classification": "RUN_INCOMPLETE",
+  "outputs": {
+    "review": {
+      "path": "evidence/operational/CFB_MARKET_MONITOR_20261222T190000Z_SLOT_GAP_REVIEW.md",
+      "blob": "1f209885129250e31ccfa4dbf0f7cb67a4400295"
+    }
+  },
+  "gaps": [
+    "CBS collect job 157941924169 failed: ValueError: unrecognized CBS bowl identity ('50052516', 'NCAAF_20261222_ARIST@WASH')",
+    "No bound fresh capture or REVIEW_INPUT after failed collection; cannot verify six-market review or compile a publication request",
+    "Current Hot Sheet and bowl card publication and independent reader checks not executed; publish-reviewed and verify-reviewed skipped"
+  ]
+}
