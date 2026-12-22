@@ -162,3 +162,35 @@ On the isolated QA branch, a deliberately old genuine capture exercised the live
 **Next scheduled proof.** Start at December 21, 1 p.m. CT. Use the existing Health checkpoint for the next two ordinary Monitor runs under this configuration. Record first-request acceptance, justified repricing, manual recoveries and time to independently verified delivery. Inspect the actual handoff on the next natural price change, including preservation of decision cutoffs. A stale request rejected with complete handoff and successful subsequent delivery is a recovered change. Routine reliability still requires two consecutive unattended deliveries. Work-credit savings remain unmeasured.
 
 [Release-triggered collection](https://github.com/munchie50/cfb-acquisition-bridge/actions/runs/50812430205) verified the production preflight. A code-only push includes no publication request. [Repository static checks for the release](https://github.com/munchie50/cfb-acquisition-bridge/actions/runs/50812430030) are tracked on the release commit.
+
+## December 22 · Decision delivery and work saved
+
+**Health and Weekly QA.** The original [Monday audit](../../operational/CFB_HEALTH_20261221_1630CT_FINDINGS.json) had 20 due-unverified. Replaying it with only the nine [Sunday reconciled decisions](../../operational/CFB_WEEKLY_QA_20261220_0900CT_MANUAL_RECONCILIATION.md) produced six timely manual, three late and 11 unverified. The [dated timing baseline](../../operational/CFB_HEALTH_WEEKLY_QA_20261222_DECISION_TIMELINESS.json) adds those 11 using the [Trip C deadline set before Sunday](https://github.com/munchie50/cfb-acquisition-bridge/blob/c832cfa040c918136b67c1dcb257e56e8b2b6c6f/evidence/operational/bowls_2026/TRIP_PLAN.md). The [10:40 a.m. manual publication](../../run_receipts/CFB_MARKET_MONITOR_20261220T163326Z_MANUAL_PUBLICATION.json) delivered seven PASS and three CONDITIONAL decisions. UNLV’s first PASS came in the [1:20 p.m. manual recovery](../../run_receipts/CFB_MARKET_MONITOR_20261220T190000Z_SLOT_PUBLICATION.json), after the 1 p.m. trip cutoff and before Monday’s 7 a.m. engine deadline. Actual departure and venue receipt times are unknown.
+
+At Monday’s original observation clock the combined result is **16 timely manual, four late, none due-unverified and 20 future games**. The four late decisions have manual reconciliations. The selected baseline preserves Weeks 14 and 15. The original Monday findings, Sunday observation, two historical audit gaps and natural delivery records retain their original status.
+
+Seven distinct regression tests exercised the Health reader and timing counter, including altered source bindings, a future delivery at the Sunday morning clock, and both cutoff rules. The selected index matched all 614 referenced files. The publication, decision ledger, money and weekly-review reader checks passed.
+
+**Monitor and recovery.** The three December 21 afternoon reprices repeated exactly 3,283 UTF-8 bytes of quote-comparison text already present in their saved reviews. The scheduled handoff now asks for one comparison per reprice and a fresh assessment of each due game. [Final reprice](../../operational/CFB_MARKET_MONITOR_20261221T190000Z_SLOT_REVIEW_4.md). For status and catch-up, pair the original closure with the latest verified same-run reconciliation before resuming. Sunday's supplement binds its incomplete closure. Tuesday's [verified Monitor](../../run_receipts/CFB_MARKET_MONITOR_20261222T130000Z_SLOT_RUN_CLOSURE.json) resumed from its saved assessment after a tool-call interruption. Allowance savings are unmeasured.
+
+**Decision check.** Replaying the two Trip B looks at their terms and Western Michigan’s +13.5 to +14 change preserved the official dispositions. Trip C’s three authorized conditionals were tracked by exact side and market and expired at cutoff. [B/C follow-through audit](../../audits/CFB_WEEK16_DECISION_FOLLOW_THROUGH_TRIP_D_20261221.md)
+
+### Five Trip D watches through the December 22 morning review
+
+Publications use CT. At 7:03 a.m. the official sheet had five INCONCLUSIVE decisions. The independent 8:56 check matched all 30 morning quotes. Its 8:59 frozen card retained five lead watches. The following terms are historical independent research observations.
+
+| Lead | Change since the previous afternoon | Question for the next existing review |
+|---|---|---|
+| UCF spread, #1 | −2.5 at −120 held. Barnett confirmed as starter. | Review rotation and Derry. Price was below the independent −115 floor. |
+| Virginia–Northwestern over, #2 | 42.5 at −115 held. Forecast gusts eased to 17 mph. | Recheck Chiles and wind. Observed terms met the independent target. |
+| Central Michigan spread, #3 | +3.5 at −105 held. Alternative total fell one point. | Recheck QB and left tackle, and whether +3.5 survives. |
+| North Carolina spread, #5 to #4 | −6.5 at −110 held. Pitt lost a half-point. | Weigh Illinois’ losses against UNC’s play-caller change. Independent price floor unresolved. |
+| Pittsburgh spread, #4 to #5 | +5 at −111 moved to +4.5 at −105. | Reassess on +5.5 or material QB/line news. Independent price floor unresolved. |
+
+The independent card retained the UCF/over and UCF/CMU pairs, added CMU/UNC and replaced the Pitt triple with UCF/CMU/over. All were watches. [Previous card](../../operational/bowls_2026/CARD_D_20261221T200059Z.json) · [Official companion](../../operational/CFB_MARKET_MONITOR_20261222T130000Z_SLOT_BOWL_CARD.md) · [Frozen desk card](../../operational/bowls_2026/CARD_D_20261222T145933Z.json)
+
+**Next proof.** Use the existing Monitor and December 23 9 a.m. trip review to record the first material change and first exact answer by game, market and side. Unresolved at the earlier of departure, binding expiry or 1 p.m. means pass for that trip. Reconciliation on December 24 cannot extend it. Compare first and last timely card versions when qualified finals arrive. Use the next ordinary Health run to check the selected baseline at its own clock. Measure timely answers, user interventions, repeated work and lost coverage in existing receipts.
+
+**Offseason.** Reused the [eight Week 14 traces](../../operational/CFB_HEALTH_WEEKLY_QA_20261207_DECISION_TIMELINESS.json) and [pregame evidence](../../audits/CFB_WEEK14_PREGAME_WAIT_REVIEW_20261207.md). Each had a named open question on the December 1 board, then no verified answer and publication before the cutoff. Two exclusions are separate. Use the eight traces for the season-close normal/interrupted replay. Retain unknown evidence-arrival and departure clocks.
+
+**Rollback.** Baseline commit `7ca43f4cb574eee85835dff6cb0463aa585cf7d7`. Restore the previous timing path and blob `9c5ef2e6862a163d1910841fe1b70e8669d92746` in a forward index preserving subsequent pointers. Reverse only this release’s wording in the handoff and trip plan after checking for intervening edits. Preserve historical decisions and evidence.
