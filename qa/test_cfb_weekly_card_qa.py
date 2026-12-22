@@ -87,6 +87,85 @@ class WeeklyCardTest(unittest.TestCase):
         with self.assertRaises(ValueError):
             grade(self.card, self.finals)
 
+    def test_verified_departure_reads_only_current_exact_observations(self):
+        self.rows[0]["status"] = "WATCH"
+        departure = dict(at="2020-12-01T11:30Z", verified=True, source="actual departure")
+        def check(key, at, available, **extra):
+            return dict(id=key, line=-2.5, price=-110, at="2020-12-01T" + at + "Z",
+                        source="book A", available=available, verified=True, **extra)
+        checks = [
+            check("1", "11:31", True), check("1", "11:30", False),
+            check("1", "11:00", True, valid_until="2020-12-01T12:00Z"),
+            check("2", "11:00", True),
+            check("3", "11:00", True, valid_until="2020-12-01T11:31Z"),
+            check("4", "11:00", True, valid_until="2020-12-01T11:30Z"),
+        ]
+        legacy = grade(self.card, self.finals, checks=checks)
+        report = grade(self.card, self.finals, checks=checks, departure=departure)
+        cutoff = report.pop("availability_at_departure")
+        self.assertEqual(report, legacy)
+        rows = cutoff["rows"]
+        self.assertEqual(rows["1"]["availability"], "UNAVAILABLE_AT_CHECK")
+        self.assertEqual(rows["1"]["previous_different_observation"]["at"], "2020-12-01T11:00Z")
+        self.assertEqual(rows["2"]["availability"], "UNKNOWN")
+        self.assertEqual(rows["3"]["availability"], "OBSERVED")
+        self.assertEqual(rows["4"]["availability"], "UNKNOWN")
+        self.assertEqual(rows["5"], dict(availability="UNKNOWN", window="OPEN"))
+        self.assertNotIn("previous_different_observation", rows["2"])
+
+    def test_departure_clips_source_validity_and_rejects_unusable_clock(self):
+        self.card["deadline"] = "2020-12-01T12:00Z"
+        self.rows[0]["expires"] = "2020-12-01T11:30Z"
+        self.rows[1]["deadline"] = "2020-12-01T11:30Z"
+        checks = [dict(id=str(i), line=-2.5, price=-110, at="2020-12-01T11:15Z", verified=True,
+                       available=True, source="book A", valid_until="2020-12-02T00:00Z") for i in (1,2,3)]
+        departure = dict(at="2020-12-01T11:30Z", verified=True, source="record")
+        rows = grade(self.card, {}, checks=checks, departure=departure)["availability_at_departure"]["rows"]
+        for key in ("1", "2"):
+            self.assertEqual((rows[key]["window"], rows[key]["availability"]), ("EXPIRED", "UNKNOWN"))
+        self.assertEqual(rows["3"]["availability"], "OBSERVED")
+        departure["at"] = self.card["deadline"]
+        expired = grade(self.card, {}, checks=checks, departure=departure)["availability_at_departure"]
+        self.assertEqual(expired["counts"], {"UNKNOWN": 11})
+        for bad in (dict(verified=False), dict(source=""), dict(at="2020-11-30T12:00Z"),
+                    dict(at="2099-12-31T00:00Z")):
+            with self.assertRaises(ValueError):
+                grade(self.card, {}, departure=dict(departure, **bad))
+
+    def test_conflicting_sources_at_departure_keep_source_evidence(self):
+        departure = dict(at="2020-12-01T11:30Z", verified=True, source="actual departure")
+        yes = dict(id="1", line=-2.5, price=-110, at="2020-12-01T11:00Z", verified=True,
+                   available=True, source="book A", valid_until="2020-12-01T11:31Z")
+        no = dict(yes, source="book B", available=False)
+        checks = [no, yes]
+        with self.assertRaisesRegex(ValueError, "duplicate"):
+            grade(self.card, {}, checks=[yes, dict(yes)], departure=departure)
+        row = grade(self.card, {}, checks=checks, departure=departure)["availability_at_departure"]["rows"]["1"]
+        self.assertEqual(row["availability"], "UNKNOWN")
+        self.assertEqual(row["by_source"]["book A"]["availability"], "OBSERVED")
+        self.assertEqual(row["by_source"]["book B"]["availability"], "UNAVAILABLE_AT_CHECK")
+        self.assertNotIn("previous_different_observation", row["by_source"]["book B"])
+        self.assertEqual(grade(self.card, {}, checks=checks)["singles"][0]["availability"], "OBSERVED")
+        with self.assertRaisesRegex(ValueError, "invalid recheck validity"):
+            grade(self.card, {}, checks=[dict(yes, valid_until=yes["at"]), no], departure=departure)
+
+    def test_market_pairs_use_the_same_priced_finals_on_both_boards(self):
+        prior = deepcopy(self.card)
+        prior["as_of"] = "2020-11-29T18:00Z"
+        self.rows[0].update(market="under", side="under", line=26)
+        self.rows[1].update(price=None)
+        self.rows[2].update(rank=None)
+        report = grade(self.card, self.finals, previous=prior)["comparison"]
+        self.assertEqual(report["removed"], ["3"])
+        markets = {(r["first_market"], r["last_market"]): r for r in report["by_market_pair"]}
+        self.assertEqual(markets["spread", "total"]["priced_pairs"], 1)
+        same = markets["spread", "spread"]
+        self.assertEqual((same["matched_games"], same["priced_pairs"]), (9, 8))
+        self.assertEqual((same["first_net_cents"], same["last_net_cents"]), (8 * 455, 8 * 455))
+        pending = grade(self.card, {}, previous=prior)["comparison"]["by_market_pair"]
+        self.assertTrue(all(r["priced_pairs"] == 0 and r["first_net_cents"] is None
+                            and r["last_net_cents"] is None for r in pending))
+
 
 if __name__ == "__main__":
     unittest.main()

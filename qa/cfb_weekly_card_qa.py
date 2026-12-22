@@ -1,12 +1,14 @@
 """Offline research replay of one immutable cfb-card-v1 board. From repo root:
 
-PYTHONPATH=scripts python3 qa/cfb_weekly_card_qa.py CARD FINALS [--previous PRIOR] [--checks CHECKS]
+PYTHONPATH=scripts python3 qa/cfb_weekly_card_qa.py CARD FINALS [--previous PRIOR] [--checks CHECKS] [--departure DEPARTURE]
 
 Use the published pregame snapshots and independently qualified outcomes. FINALS
 is a JSON object keyed by game_id. Each QUALIFIED_FINAL has source, kickoff,
 retrieved, integer away and home scores, and teams [away, home] matching the card.
 Missing outcomes stay pending. CHECKS is an optional array of exact quote rechecks
 {id, verified:true, source, at, available:bool, line, price} for this card.
+DEPARTURE is a verified actual departure record {at, verified:true, source}.
+A recheck is a point observation unless its source supplies valid_until.
 All clocks require offsets. Combined prices require price_kind BOOK_OFFER, book
 and source. Inputs exclude slips. Results are hypothetical at $5 per priced row.
 """
@@ -155,26 +157,75 @@ def replay(card, finals, now):
 
 def availability(singles, checks, at, now):
     seen, available, checked = set(), set(), set()
+    observations = {}
     for check in checks:
         key = check["id"]
         if key not in singles:
             raise ValueError(f"unknown recheck row {key}")
         row = singles[key]
         observed = timestamp(check["at"])
+        check_key = (key, observed, check["source"].strip())
         if (check["verified"] is not True or not check["source"].strip()
-                or type(check["available"]) is not bool or (key, observed) in seen
+                or type(check["available"]) is not bool or check_key in seen
                 or not at <= observed <= now or observed >= timestamp(row["expires"])
                 or not row["active"] or row["price"] is None
                 or (row["line"], row["price"]) != (check["line"], check["price"])):
             raise ValueError(f"unverified, duplicate, late or changed quote for {key}")
-        seen.add((key, observed))
+        seen.add(check_key)
         checked.add(key)
+        observations.setdefault(key, []).append((observed, check))
         if check["available"]:
             available.add(key)
     for key, row in singles.items():
         row["availability"] = "UNKNOWN"
         if key in checked:
             row["availability"] = "OBSERVED" if key in available else "UNAVAILABLE_AT_CHECK"
+    return observations
+
+
+def at_departure(card, singles, observations, departure, at, now):
+    if (not isinstance(departure, dict) or departure.get("verified") is not True
+            or not isinstance(departure.get("source"), str) or not departure["source"].strip()):
+        raise ValueError("verified actual departure and source required")
+    clock = timestamp(departure["at"])
+    if not at <= clock <= now:
+        raise ValueError("departure precedes this card or is in the future")
+    rows = {}
+    for key, row in singles.items():
+        cutoff = min(timestamp(value) for value in (
+            row["expires"], row["kickoff"], row.get("deadline"), card.get("deadline")) if value)
+        open_window = row["status"] != "EXPIRED" and clock < cutoff
+        checks = [(when, check) for when, check in observations.get(key, [])
+                  if when <= clock and when < cutoff]
+        checks.sort(key=lambda observation: observation[0])
+        item = dict(availability="UNKNOWN", window="OPEN" if open_window else "EXPIRED")
+        by_source = {}
+        for when, check in checks:
+            bound = timestamp(check["valid_until"]) if check.get("valid_until") else None
+            if bound is not None and bound <= when:
+                raise ValueError(f"invalid recheck validity for {key}")
+            source = check["source"].strip()
+            observation = {k: check[k] for k in ("at", "source", "available")}
+            if bound is not None:
+                observation["valid_until"] = check["valid_until"]
+            vendor = by_source.setdefault(source, {})
+            prior = vendor.get("last_check")
+            if prior is not None and prior["available"] != check["available"]:
+                vendor["previous_different_observation"] = prior
+            vendor["last_check"] = observation
+            vendor["availability"] = "UNKNOWN"
+            if open_window and (when == clock or (bound is not None and clock < bound)):
+                vendor["availability"] = "OBSERVED" if check["available"] else "UNAVAILABLE_AT_CHECK"
+        if len(by_source) == 1:
+            item.update(next(iter(by_source.values())))
+        elif by_source:
+            states = {record["availability"] for record in by_source.values()}
+            item["by_source"] = by_source
+            if len(states) == 1:
+                item["availability"] = states.pop()
+        rows[key] = item
+    return dict(at=departure["at"], source=departure["source"], rows=rows,
+                counts=dict(Counter(r["availability"] for r in rows.values())))
 
 
 def compare(old, current):
@@ -190,15 +241,32 @@ def compare(old, current):
         changes.append(dict(game_id=game, switched=switch, before=a, after=b,
                             delta_cents=b["net_cents"] - a["net_cents"] if priced else None,
                             effects=compare_graded_pair(a, b) if priced and not switch else None))
+    # Group by both markets so switching from a spread to a total remains visible.
+    # Only matched, priced finals contribute to the hypothetical return comparison.
+    market_pairs = {}
+    for pair in changes:
+        before, after = pair["before"], pair["after"]
+        market_path = tuple("total" if row["market"] in ("over", "under") else row["market"]
+                            for row in (before, after))
+        batch = market_pairs.setdefault(market_path, [])
+        batch.append(pair)
+
+    results = []
+    for (first_market, last_market), batch in sorted(market_pairs.items()):
+        priced = [pair for pair in batch if pair["delta_cents"] is not None]
+        results.append(dict(first_market=first_market, last_market=last_market,
+                            matched_games=len(batch), priced_pairs=len(priced),
+                            first_net_cents=sum(p["before"]["net_cents"] for p in priced) if priced else None,
+                            last_net_cents=sum(p["after"]["net_cents"] for p in priced) if priced else None))
     return dict(added=sorted(later.keys() - first.keys()), removed=sorted(first.keys() - later.keys()),
-                pairs=changes)
+                pairs=changes, by_market_pair=results)
 
 
-def grade(card, finals, previous=None, checks=()):
+def grade(card, finals, previous=None, checks=(), departure=None):
     now = datetime.now(timezone.utc)
     singles, parlays = replay(card, finals, now)
     at = timestamp(card["as_of"])
-    availability(singles, checks, at, now)
+    observations = availability(singles, checks, at, now)
     rows = list(singles.values())
     ranked = [row for row in rows if row["rank"] is not None]
     holds = [row for row in rows if row["status"] in HOLDS]
@@ -216,6 +284,8 @@ def grade(card, finals, previous=None, checks=()):
                   parlay_by_legs=grouped(parlays, "length"), parlay_by_status=grouped(parlays, "status"),
                   parlay_game_counts=dict(Counter(game for p in parlays for game in p["games"])),
                   basis="Hypothetical $5 per priced final. Groups overlap. Available holds are possible misses. Placement unassessed.")
+    if departure is not None:
+        result["availability_at_departure"] = at_departure(card, singles, observations, departure, at, now)
     if previous is not None:
         if previous["scope"] != card["scope"] or timestamp(previous["as_of"]) >= at:
             raise ValueError("previous card must precede current card in the same scope")
@@ -230,6 +300,7 @@ def main():
     parser.add_argument("finals", type=Path)
     parser.add_argument("--previous", type=Path)
     parser.add_argument("--checks", type=Path)
+    parser.add_argument("--departure", type=Path, help="verified actual departure record")
     args = parser.parse_args()
 
     def load(path):
@@ -237,7 +308,8 @@ def main():
 
     result = grade(load(args.card), load(args.finals),
                    load(args.previous) if args.previous else None,
-                   load(args.checks) if args.checks else [])
+                   load(args.checks) if args.checks else [],
+                   load(args.departure) if args.departure else None)
     print(json.dumps(result, indent=2, allow_nan=False))
 
 
