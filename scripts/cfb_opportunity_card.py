@@ -321,6 +321,17 @@ def describe(row):
     return name
 
 
+def shared_selections(card):
+    """Count exact selections, including their line, on the first five builds."""
+    from collections import Counter
+    preferred = card["parlays"][:5]
+    lookup = {row["id"]: row for row in card["singles"]}
+    counts = Counter((lookup[key]["game_id"], describe(lookup[key]))
+                     for ticket in preferred for key in ticket["legs"])
+    return [f"{label} on {count} of {len(preferred)}"
+            for (_, label), count in counts.most_common() if count > 1]
+
+
 def markdown(card):
     def ct(t):
         return clock(t).astimezone(CT).strftime("%b %d %H:%M")
@@ -340,6 +351,9 @@ def markdown(card):
         out.append(f"{rank} | {ct(r['kickoff'])} | {describe(r)} | {price} | {r['window']} | "
                    f"{r['status']} ({r['official']}) | {ct(r['expires'])} | {r['risk']}")
     out += ["", "## Parlays", ""]
+    shared = shared_selections(card)
+    if shared:
+        out.append("Shared selections in the leading parlays: " + "; ".join(shared) + ".")
     for p in card["parlays"]:
         price = f'{p["price"]:+}' if p["price"] is not None else "no combined quote"
         legs = " / ".join(describe(lookup[k]) for k in p["legs"])

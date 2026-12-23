@@ -3,7 +3,7 @@ from copy import deepcopy
 from pathlib import Path
 import unittest
 
-from cfb_opportunity_card import build, calendar_scope, clock, markdown, read
+from cfb_opportunity_card import build, calendar_scope, clock, markdown, read, shared_selections
 from cfb_weekly_card_qa import grade
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -38,6 +38,17 @@ class CardTest(unittest.TestCase):
 
     def publish(self):
         return build(self.d, receipt=C, root=ROOT)
+
+    def test_preferred_parlays_count_exact_selection(self):
+        card = build(self.d)
+        card["singles"].append(dict(card["singles"][2], id="wash", side="home",
+                                    pick="Washington -7.5", line=-7.5))
+        card["parlays"] = [{"legs": legs} for legs in
+                           (["413", "415"], ["413", "411"], ["415", "411"],
+                            ["413", "415", "411"], ["415", "wash"], ["413", "wash"])]
+        labels = shared_selections(card)
+        self.assertIn(card["singles"][2]["pick"] + " on 3 of 5", labels)
+        self.assertFalse(shared_selections(dict(card, parlays=[])))
 
     def test_verified_then_cutoff(self):
         card = self.publish()

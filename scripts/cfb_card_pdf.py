@@ -10,6 +10,8 @@ from datetime import date, datetime
 from pathlib import Path
 from zoneinfo import ZoneInfo
 
+from cfb_opportunity_card import shared_selections
+
 from reportlab.lib.colors import HexColor
 from reportlab.pdfbase import pdfmetrics
 from reportlab.pdfbase.ttfonts import TTFont
@@ -265,6 +267,8 @@ def parlays_page(card, by_id, alternates):
     if tickets:
         for letter, item in zip("ABCDE", tickets):
             y = parlay(p, y, item, by_id, card, repeated, letter)
+        for label in shared_selections(card):
+            y = p.para(L, y+4, label, 10.8, QUIET)
         if repeated:
             y = p.para(L, y+8, "* Shared game across combinations.", 10.8, QUIET)
     else:
