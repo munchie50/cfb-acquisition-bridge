@@ -260,3 +260,7 @@ Harrah's Columbus kiosk 6 issued a $40.60 voucher at 15:07 on December 20 (suffi
 ## December 23 CT • New Orleans Bowl final
 
 [Execution grades](CFB_EXECUTION_LEDGER.md) blob 28f9d68661d4c6002f304719f2fda6693050428e. Replace the $20.00 Louisiana −3 stake with its $38.35 printed return. Estimated pot $388.75 + $18.35 = $407.10. Cross-check: $156.45 outside wagers before score returns + $115.65 unconfirmed gross returns + $135.00 open at cost = $407.10. Eight tickets open. Turnover $840.65 on 129 tickets. No cash collection or new funding posted. Do not credit the return again on collection.
+
+## December 23 CT • Trip C winning tickets cashed
+
+[Execution ledger](CFB_EXECUTION_LEDGER.md) blob 2062ff7537956e4b5b063a97ccffd0165979d123. User confirmed redemption of four Trip C winners. Printed returns total $115.65, already recognized when graded. Additional bankroll credit $0.00. Awaiting collection $0.00. Estimated funds outside open stakes $272.10 ($156.45 + $115.65). Eight open stakes $135.00, estimated total $407.10. No independent cash count supplied.

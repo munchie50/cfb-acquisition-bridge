@@ -769,3 +769,7 @@ Four tickets closed as losses by score. Trip C through December 22: 3 wins and 6
 [ESPN scoreboard](https://site.api.espn.com/apis/site/v2/sports/football/college-football/scoreboard?dates=20261223) event 401874412, STATUS_FINAL. Louisiana 31, Jacksonville State 25. CFB_DEC20-10 (5859), Louisiana −3 at −109: WIN by three against the spread. $20.00 stake, $38.35 printed gross, +$18.35 net. Collection and book settlement unconfirmed.
 
 Trip C now 4–6 on $110.00 graded, $115.65 gross, +$5.65 net. Trip C 02, 04, 07, 08, 12 and 13 remain open for $120.00. Trip B 11 and 13 remain open for $15.00. Eight outstanding, $135.00 at cost. Next Trip C intake 17.
+
+## December 23 CT • Trip C winning tickets cashed
+
+User confirmed all outstanding winning tickets cashed through the New Orleans Bowl. Printed gross by ticket: CFB_DEC20-03 $39.60, CFB_DEC20-05 $18.95, CFB_DEC20-11 $18.75, CFB_DEC20-10 $38.35. Total $115.65 collected on four tickets. No graded winner awaits collection at this cutoff. Eight open tickets carry $135.00 at cost.
