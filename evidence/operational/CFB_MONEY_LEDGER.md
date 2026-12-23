@@ -256,3 +256,7 @@ Harrah's Columbus kiosk 6 issued a $40.60 voucher at 15:07 on December 20 (suffi
 ## December 22 CT • Independence Bowl final
 
 [Execution grades](CFB_EXECUTION_LEDGER.md) blob 8ef4c5f3fbb46027409c7bdb6ccc45b1872fd4c9. Four losses remove $40.00 from open stake at cost, with $0.00 gross return. Estimated pot $428.75 − $40.00 = $388.75. Cross-check: $156.45 estimated outside wagers before score returns + $77.30 in earlier unconfirmed returns + $155.00 on nine open tickets = $388.75. Trip B $15.00 open and Trip C $140.00 open. Turnover $840.65 on 129 tickets. No new funding or collection posted. Actual holdings unreconciled.
+
+## December 23 CT • New Orleans Bowl final
+
+[Execution grades](CFB_EXECUTION_LEDGER.md) blob 28f9d68661d4c6002f304719f2fda6693050428e. Replace the $20.00 Louisiana −3 stake with its $38.35 printed return. Estimated pot $388.75 + $18.35 = $407.10. Cross-check: $156.45 outside wagers before score returns + $115.65 unconfirmed gross returns + $135.00 open at cost = $407.10. Eight tickets open. Turnover $840.65 on 129 tickets. No cash collection or new funding posted. Do not credit the return again on collection.

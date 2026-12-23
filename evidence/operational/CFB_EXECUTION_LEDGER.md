@@ -763,3 +763,9 @@ Five closed by score, 3–2 on $50.00, $77.30 printed gross and +$27.30 net. Tri
 | CFB_DEC20-16 | Arizona State +9, five-leg parlay | $5.00 | $0.00 | −$5.00 |
 
 Four tickets closed as losses by score. Trip C through December 22: 3 wins and 6 losses, $90.00 graded, $77.30 gross, −$12.70 net. Seven Trip C tickets (02, 04, 07, 08, 10, 12, 13) remain open for $140.00. Two Trip B tickets (11, 13) remain open for $15.00. Next Trip C intake 17.
+
+## December 23 CT • New Orleans Bowl final
+
+[ESPN scoreboard](https://site.api.espn.com/apis/site/v2/sports/football/college-football/scoreboard?dates=20261223) event 401874412, STATUS_FINAL. Louisiana 31, Jacksonville State 25. CFB_DEC20-10 (5859), Louisiana −3 at −109: WIN by three against the spread. $20.00 stake, $38.35 printed gross, +$18.35 net. Collection and book settlement unconfirmed.
+
+Trip C now 4–6 on $110.00 graded, $115.65 gross, +$5.65 net. Trip C 02, 04, 07, 08, 12 and 13 remain open for $120.00. Trip B 11 and 13 remain open for $15.00. Eight outstanding, $135.00 at cost. Next Trip C intake 17.
