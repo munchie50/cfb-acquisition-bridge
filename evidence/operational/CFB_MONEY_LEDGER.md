@@ -248,3 +248,7 @@ Harrah's Columbus kiosk 6 issued a $40.60 voucher at 15:07 on December 20 (suffi
 ## CFB_DEC20_C02 • December 20 Trip C • Seven additional open tickets
 
 [Execution ledger](CFB_EXECUTION_LEDGER.md) blob 8814b83269c5c65c4335f21a693682af525dfdfd. Two singles ($50.00) and five parlays ($35.00) add $85.00 at cost. Cumulative turnover $755.65 + $85.00 = $840.65 across 129 tickets. Trip C now carries $190.00 on ten singles and $40.00 on six parlays. Trip B carries $15.00 on two open parlays. Total open $245.00 on 18 tickets. Estimated funds outside open wagers $241.45 − $85.00 = $156.45. Carrying open tickets at cost gives $156.45 + $245.00 = $401.45. No new funding, voucher redemption, returns or realized profit recorded. Actual holdings NOT_RECONCILED.
+
+## December 22 CT • Five Trip C tickets graded by score
+
+[Execution grades](CFB_EXECUTION_LEDGER.md) blob 6a86c22016e8067b48bf559fb6dc6b19c5e88e7d. Replace $50.00 of open stake with $77.30 printed gross on three wins and two losses. Estimated pot $401.45 + $27.30 = $428.75. Independent check: $156.45 outside wagers + $77.30 score returns + $195.00 remaining stake = $428.75. Thirteen tickets open, two Trip B for $15 and eleven Trip C for $180. The $233.75 outside open stakes includes $77.30 awaiting settlement and collection confirmation. Actual holdings unreconciled. Do not credit the returns again on collection. Turnover remains $840.65 on 129 tickets. No new funding recorded.

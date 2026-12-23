@@ -734,3 +734,19 @@ CFB_DEC20_C02. Seven real-money pregame tickets OPEN and ungraded. Upload order.
 | CFB_DEC20-16 | 8492 | 15:01 | Dec 23 16:40 UTSA–Air Force Over 54.5 (-110) / Dec 24 13:40 Wyoming ML (-130) at Tulane / Dec 22 19:40 Arizona State +9 (-110) at Washington / Dec 22 16:10 Toledo–Georgia Southern Under 52.5 (-112) / Dec 22 12:40 Miami (OH) +2.5 (-102) vs Delaware | +2317 | $5.00 | $115.85 | $120.85 |
 
 Two singles $50 and five parlays $35, total $85.00. Ticket 16 takes Over 54.5 in UTSA–Air Force. Tickets 08, 13 and 14 take Under 54.5 in that game. Their printed payouts cannot all be collected. Trip C now carries $230 on 16 open tickets. Trip B tickets 11 and 13 carry $15 with three and five remaining legs respectively. Next Trip C intake 17.
+
+## December 22, 2026 CT • Trip B and C score reconciliation
+
+Verified ESPN final scoreboards for [December 21](https://site.api.espn.com/apis/site/v2/sports/football/college-football/scoreboard?dates=20261221) and [December 22](https://site.api.espn.com/apis/site/v2/sports/football/college-football/scoreboard?dates=20261222). Game 401874408 Texas State 65–17 Western Michigan. Game 401874409 Miami (OH) 28–9 Delaware. Game 401874410 Georgia Southern 21–13 Toledo, 34 total. Game 401874407 App State 45–10 Middle Tennessee had no open ticket. Arizona State–Washington (401874411) was in progress.
+
+| Ticket | Printed selection | Grade by score | Stake | Gross | Net |
+|---|---|---|---:|---:|---:|
+| CFB_DEC20-01 | Western Michigan +13.5 | LOSS | $10.00 | $0.00 | −$10.00 |
+| CFB_DEC20-09 | Five-leg parlay, Western Michigan +13.5 lost | LOSS | $5.00 | $0.00 | −$5.00 |
+| CFB_DEC20-03 | Miami (OH) +2.5 | WIN | $20.00 | $39.60 | +$19.60 |
+| CFB_DEC20-05 | Toledo–Georgia Southern Under 52.5 | WIN | $10.00 | $18.95 | +$8.95 |
+| CFB_DEC20-11 | Miami (OH) +2.5 and Toledo–Georgia Southern Under 52.5 | WIN | $5.00 | $18.75 | +$13.75 |
+
+CFB_DEC17-13 won its Georgia Southern ML leg. UNLV ML, LSU ML, James Madison ML and Nebraska +3 remain. CFB_DEC20-16 won Miami (OH) +2.5 and the Cure Bowl under. Arizona State +9, UTSA–Air Force Over 54.5 and Wyoming ML remain. No additional stake or partial payout for those legs.
+
+Five closed by score, 3–2 on $50.00, $77.30 printed gross and +$27.30 net. Trip B has two open ($15). Trip C has eleven open ($180). Book settlement and collection unconfirmed for the new winners. Ticket evidence is execution-only.
