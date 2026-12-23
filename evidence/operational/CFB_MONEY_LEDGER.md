@@ -252,3 +252,7 @@ Harrah's Columbus kiosk 6 issued a $40.60 voucher at 15:07 on December 20 (suffi
 ## December 22 CT • Five Trip C tickets graded by score
 
 [Execution grades](CFB_EXECUTION_LEDGER.md) blob 6a86c22016e8067b48bf559fb6dc6b19c5e88e7d. Replace $50.00 of open stake with $77.30 printed gross on three wins and two losses. Estimated pot $401.45 + $27.30 = $428.75. Independent check: $156.45 outside wagers + $77.30 score returns + $195.00 remaining stake = $428.75. Thirteen tickets open, two Trip B for $15 and eleven Trip C for $180. The $233.75 outside open stakes includes $77.30 awaiting settlement and collection confirmation. Actual holdings unreconciled. Do not credit the returns again on collection. Turnover remains $840.65 on 129 tickets. No new funding recorded.
+
+## December 22 CT • Independence Bowl final
+
+[Execution grades](CFB_EXECUTION_LEDGER.md) blob 8ef4c5f3fbb46027409c7bdb6ccc45b1872fd4c9. Four losses remove $40.00 from open stake at cost, with $0.00 gross return. Estimated pot $428.75 − $40.00 = $388.75. Cross-check: $156.45 estimated outside wagers before score returns + $77.30 in earlier unconfirmed returns + $155.00 on nine open tickets = $388.75. Trip B $15.00 open and Trip C $140.00 open. Turnover $840.65 on 129 tickets. No new funding or collection posted. Actual holdings unreconciled.

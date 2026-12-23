@@ -750,3 +750,16 @@ Verified ESPN final scoreboards for [December 21](https://site.api.espn.com/apis
 CFB_DEC17-13 won its Georgia Southern ML leg. UNLV ML, LSU ML, James Madison ML and Nebraska +3 remain. CFB_DEC20-16 won Miami (OH) +2.5 and the Cure Bowl under. Arizona State +9, UTSA–Air Force Over 54.5 and Wyoming ML remain. No additional stake or partial payout for those legs.
 
 Five closed by score, 3–2 on $50.00, $77.30 printed gross and +$27.30 net. Trip B has two open ($15). Trip C has eleven open ($180). Book settlement and collection unconfirmed for the new winners. Ticket evidence is execution-only.
+
+## December 22 CT • Independence Bowl final
+
+[ESPN scoreboard](https://site.api.espn.com/apis/site/v2/sports/football/college-football/scoreboard?dates=20261222) event 401874411, STATUS_FINAL. Washington 41, Arizona State 23. Arizona State +9 missed by nine.
+
+| Ticket | Selection lost | Stake | Gross | Net |
+|---|---|---:|---:|---:|
+| CFB_DEC20-06 | Arizona State +9 single | $20.00 | $0.00 | −$20.00 |
+| CFB_DEC20-14 | Arizona State +9, three-leg parlay | $10.00 | $0.00 | −$10.00 |
+| CFB_DEC20-15 | Arizona State +9, two-leg parlay | $5.00 | $0.00 | −$5.00 |
+| CFB_DEC20-16 | Arizona State +9, five-leg parlay | $5.00 | $0.00 | −$5.00 |
+
+Four tickets closed as losses by score. Trip C through December 22: 3 wins and 6 losses, $90.00 graded, $77.30 gross, −$12.70 net. Seven Trip C tickets (02, 04, 07, 08, 10, 12, 13) remain open for $140.00. Two Trip B tickets (11, 13) remain open for $15.00. Next Trip C intake 17.
