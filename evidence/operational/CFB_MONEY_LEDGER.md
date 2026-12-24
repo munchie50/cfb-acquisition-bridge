@@ -272,3 +272,7 @@ Harrah's Columbus kiosk 6 issued a $40.60 voucher at 15:07 on December 20 (suffi
 ## December 23 CT • Poinsettia and Frisco Bowl finals
 
 [Execution grades](CFB_EXECUTION_LEDGER.md) blob ba33058d6df9f1bf1e6b2d529c34ddfa24057669. Replace $50.00 at cost with $38.50 gross on the New Mexico +3 win and zero returns on the two Oregon State losses. Estimated bankroll $425.30 − $11.50 = $413.80. Cross-check: $272.10 outside wagers before outstanding returns + $76.70 awaiting collection ($38.20 Armed Forces under and $38.50 New Mexico +3) + $65.00 open at cost = $413.80. Prior $115.65 collection already recorded. Turnover $840.65 on 129 tickets.
+
+## December 24 CT • Wyoming–Tulane final
+
+[Execution grades](CFB_EXECUTION_LEDGER.md) blob 2c74bcb84d0c73357bbf015c8073ecb7f5f9ead1. Replace $30.00 open at cost with $69.20 printed gross. Estimated bankroll $413.80 + $39.20 = $453.00. Cross-check: $272.10 outside wagers before outstanding returns + $145.90 awaiting collection ($76.70 prior plus $69.20 new) + $35.00 open on two tickets = $453.00. Turnover $840.65 on 129 tickets. Collection unconfirmed for these winners.

@@ -791,3 +791,7 @@ CFB_DEC20-13 (3540) won its Under 54.5 leg. Wyoming ML at Tulane remains on the 
 | CFB_DEC20-02 | New Mexico +3 | WIN | $20.00 | $38.50 | +$18.50 |
 
 Three tickets closed by score, $50.00 graded, $38.50 gross, −$11.50 net. Trip C now 6–7, $170.00 graded, $192.35 gross, +$22.35 net. Trip C 07, 12 and 13 carry $60.00. Trip B 13 carries $5.00. Four open tickets, $65.00 at cost. Next Trip C intake 17.
+
+## December 24 CT • Wyoming–Tulane final
+
+[ESPN scoreboard](https://site.api.espn.com/apis/site/v2/sports/football/college-football/scoreboard?dates=20261224) event 401874415, FINAL. Wyoming 34, Tulane 26. CFB_DEC20-07 Wyoming ML won: $20.00 stake, $35.40 gross, +$15.40. CFB_DEC20-13 won both UTSA–Air Force Under 54.5 and Wyoming ML: $10.00 stake, $33.80 gross, +$23.80. Two wins, $69.20 gross and +$39.20 net. Trip C 8–7, $200.00 graded, $261.55 gross, +$61.55 net. CFB_DEC20-12 Nebraska +3 ($30) and CFB_DEC17-13 ($5 parlay with UNLV ML, LSU ML, James Madison ML and Nebraska +3 remaining) are open. Next Trip C intake 17.
