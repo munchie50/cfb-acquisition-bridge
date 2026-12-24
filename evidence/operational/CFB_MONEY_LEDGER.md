@@ -268,3 +268,7 @@ Harrah's Columbus kiosk 6 issued a $40.60 voucher at 15:07 on December 20 (suffi
 ## December 23 CT • Armed Forces Bowl final
 
 [Execution grades](CFB_EXECUTION_LEDGER.md) blob 2a7c4ef71e653def3813838e41462dbde1edff9f. Replace the $20.00 stake on ticket 08 with its $38.20 printed gross. Estimated bankroll $407.10 + $18.20 = $425.30. Cross-check: $272.10 estimated outside wagers before this return + $38.20 awaiting collection + $115.00 open at cost = $425.30. Seven open tickets. Ticket 13 carries its original $10.00. The prior $115.65 redemption was already accounted for. Turnover $840.65 across 129 tickets.
+
+## December 23 CT • Poinsettia and Frisco Bowl finals
+
+[Execution grades](CFB_EXECUTION_LEDGER.md) blob ba33058d6df9f1bf1e6b2d529c34ddfa24057669. Replace $50.00 at cost with $38.50 gross on the New Mexico +3 win and zero returns on the two Oregon State losses. Estimated bankroll $425.30 − $11.50 = $413.80. Cross-check: $272.10 outside wagers before outstanding returns + $76.70 awaiting collection ($38.20 Armed Forces under and $38.50 New Mexico +3) + $65.00 open at cost = $413.80. Prior $115.65 collection already recorded. Turnover $840.65 on 129 tickets.

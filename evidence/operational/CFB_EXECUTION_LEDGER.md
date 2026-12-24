@@ -779,3 +779,15 @@ User confirmed all outstanding winning tickets cashed through the New Orleans Bo
 [ESPN scoreboard](https://site.api.espn.com/apis/site/v2/sports/football/college-football/scoreboard?dates=20261223) event 401874413, STATUS_FINAL. Air Force 31, UTSA 7, total 38. CFB_DEC20-08 (9515), Under 54.5 at −110: WIN. $20.00 stake, $38.20 printed gross, +$18.20 net. Collection unconfirmed.
 
 CFB_DEC20-13 (3540) won its Under 54.5 leg. Wyoming ML at Tulane remains on the $10.00 two-leg parlay ($33.80 printed gross if it wins). No partial return. Previously closed parlays retain their grades. Trip C now 5–6 on $130.00 graded, $153.85 gross and +$23.85 net. Five Trip C tickets (02, 04, 07, 12, 13) carry $100.00 and two Trip B tickets (11, 13) carry $15.00. Next Trip C intake 17.
+
+## December 23 CT • Poinsettia and Frisco Bowl finals
+
+[ESPN final scoreboard](https://site.api.espn.com/apis/site/v2/sports/football/college-football/scoreboard?dates=20261223). Stanford 50, Oregon State 35 (401915245). New Mexico 34, Liberty 20 (401874414).
+
+| Ticket | Selection | Grade | Stake | Printed gross return | Net |
+|---|---|---|---:|---:|---:|
+| CFB_DEC20-04 | Oregon State ML | LOSS | $20.00 | $0.00 | −$20.00 |
+| CFB_DEC17-11 | Five-leg parlay with Oregon State ML | LOSS | $10.00 | $0.00 | −$10.00 |
+| CFB_DEC20-02 | New Mexico +3 | WIN | $20.00 | $38.50 | +$18.50 |
+
+Three tickets closed by score, $50.00 graded, $38.50 gross, −$11.50 net. Trip C now 6–7, $170.00 graded, $192.35 gross, +$22.35 net. Trip C 07, 12 and 13 carry $60.00. Trip B 13 carries $5.00. Four open tickets, $65.00 at cost. Next Trip C intake 17.
