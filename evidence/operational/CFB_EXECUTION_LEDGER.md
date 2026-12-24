@@ -773,3 +773,9 @@ Trip C now 4–6 on $110.00 graded, $115.65 gross, +$5.65 net. Trip C 02, 04, 07
 ## December 23 CT • Trip C winning tickets cashed
 
 User confirmed all outstanding winning tickets cashed through the New Orleans Bowl. Printed gross by ticket: CFB_DEC20-03 $39.60, CFB_DEC20-05 $18.95, CFB_DEC20-11 $18.75, CFB_DEC20-10 $38.35. Total $115.65 collected on four tickets. No graded winner awaits collection at this cutoff. Eight open tickets carry $135.00 at cost.
+
+## December 23 CT • Armed Forces Bowl final
+
+[ESPN scoreboard](https://site.api.espn.com/apis/site/v2/sports/football/college-football/scoreboard?dates=20261223) event 401874413, STATUS_FINAL. Air Force 31, UTSA 7, total 38. CFB_DEC20-08 (9515), Under 54.5 at −110: WIN. $20.00 stake, $38.20 printed gross, +$18.20 net. Collection unconfirmed.
+
+CFB_DEC20-13 (3540) won its Under 54.5 leg. Wyoming ML at Tulane remains on the $10.00 two-leg parlay ($33.80 printed gross if it wins). No partial return. Previously closed parlays retain their grades. Trip C now 5–6 on $130.00 graded, $153.85 gross and +$23.85 net. Five Trip C tickets (02, 04, 07, 12, 13) carry $100.00 and two Trip B tickets (11, 13) carry $15.00. Next Trip C intake 17.

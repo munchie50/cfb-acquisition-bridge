@@ -264,3 +264,7 @@ Harrah's Columbus kiosk 6 issued a $40.60 voucher at 15:07 on December 20 (suffi
 ## December 23 CT • Trip C winning tickets cashed
 
 [Execution ledger](CFB_EXECUTION_LEDGER.md) blob 2062ff7537956e4b5b063a97ccffd0165979d123. User confirmed redemption of four Trip C winners. Printed returns total $115.65, already recognized when graded. Additional bankroll credit $0.00. Awaiting collection $0.00. Estimated funds outside open stakes $272.10 ($156.45 + $115.65). Eight open stakes $135.00, estimated total $407.10. No independent cash count supplied.
+
+## December 23 CT • Armed Forces Bowl final
+
+[Execution grades](CFB_EXECUTION_LEDGER.md) blob 2a7c4ef71e653def3813838e41462dbde1edff9f. Replace the $20.00 stake on ticket 08 with its $38.20 printed gross. Estimated bankroll $407.10 + $18.20 = $425.30. Cross-check: $272.10 estimated outside wagers before this return + $38.20 awaiting collection + $115.00 open at cost = $425.30. Seven open tickets. Ticket 13 carries its original $10.00. The prior $115.65 redemption was already accounted for. Turnover $840.65 across 129 tickets.
