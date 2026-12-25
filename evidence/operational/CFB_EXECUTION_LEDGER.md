@@ -795,3 +795,7 @@ Three tickets closed by score, $50.00 graded, $38.50 gross, −$11.50 net. Trip 
 ## December 24 CT • Wyoming–Tulane final
 
 [ESPN scoreboard](https://site.api.espn.com/apis/site/v2/sports/football/college-football/scoreboard?dates=20261224) event 401874415, FINAL. Wyoming 34, Tulane 26. CFB_DEC20-07 Wyoming ML won: $20.00 stake, $35.40 gross, +$15.40. CFB_DEC20-13 won both UTSA–Air Force Under 54.5 and Wyoming ML: $10.00 stake, $33.80 gross, +$23.80. Two wins, $69.20 gross and +$39.20 net. Trip C 8–7, $200.00 graded, $261.55 gross, +$61.55 net. CFB_DEC20-12 Nebraska +3 ($30) and CFB_DEC17-13 ($5 parlay with UNLV ML, LSU ML, James Madison ML and Nebraska +3 remaining) are open. Next Trip C intake 17.
+
+## December 24 CT • Trip C winning tickets cashed after the Wyoming final
+
+The user confirmed all winning tickets cashed. The four Trip C winners awaiting collection were CFB_DEC20-08 (UTSA–Air Force Under 54.5, $38.20), CFB_DEC20-02 (New Mexico +3, $38.50), CFB_DEC20-07 (Wyoming moneyline, $35.40) and CFB_DEC20-13 (Under 54.5 / Wyoming moneyline parlay, $33.80). Their printed returns total $145.90. Together with the $115.65 collected December 23, all eight settled Trip C winners have now paid $261.55. Outstanding winning returns: $0.00. Open stakes: $30.00 on CFB_DEC20-12 and $5.00 on CFB_DEC17-13.

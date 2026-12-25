@@ -276,3 +276,7 @@ Harrah's Columbus kiosk 6 issued a $40.60 voucher at 15:07 on December 20 (suffi
 ## December 24 CT • Wyoming–Tulane final
 
 [Execution grades](CFB_EXECUTION_LEDGER.md) blob 2c74bcb84d0c73357bbf015c8073ecb7f5f9ead1. Replace $30.00 open at cost with $69.20 printed gross. Estimated bankroll $413.80 + $39.20 = $453.00. Cross-check: $272.10 outside wagers before outstanding returns + $145.90 awaiting collection ($76.70 prior plus $69.20 new) + $35.00 open on two tickets = $453.00. Turnover $840.65 on 129 tickets. Collection unconfirmed for these winners.
+
+## December 24 CT • Trip C winning tickets cashed after the Wyoming final
+
+[Execution ledger](CFB_EXECUTION_LEDGER.md) blob 47e85ee28f6010a9944017069e79758fa97b50de. The user confirmed collection of the four outstanding winning tickets. Their printed returns total $145.90, already recognized when graded. Additional bankroll credit $0.00. Estimated funds outside open wagers are $418.00 ($272.10 + $145.90 collected). Awaiting collection $0.00. Two open tickets carry $35.00 at cost, for an estimated bankroll of $453.00. Turnover remains $840.65 across 129 tickets.
