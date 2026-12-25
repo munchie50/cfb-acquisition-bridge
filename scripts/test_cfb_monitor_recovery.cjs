@@ -9,6 +9,14 @@ const manual="CFB_MARKET_MONITOR_20261215T224408Z_MANUAL";
 const packet=json(ops+old+"_REVIEW_INPUT.json"), x=packet.review_input;
 const startup=json(receipts+old+"_RUN_STARTED.json");
 const sha=content=>crypto.createHash("sha1").update("blob "+Buffer.byteLength(content)+"\0"+content).digest("hex");
+const release=json("evidence/scheduler_qa/20261215_recovery/dec25_monitor_repair.json");
+const candidate=process.argv[2]?read(process.argv[2]):release.candidate_prompt;
+assert(candidate.includes(sha(code)),"candidate must load the actual installed controller");
+// Only historical callers get the new pin in memory. The deployed prompt is tested verbatim.
+function legacy(p){
+  assert(p.includes(release.prior_controller));
+  return p.replace(release.prior_controller,sha(code));
+}
 const store=new Map(),calls=[],active={...startup,recorded_status:"in_progress"};
 let delay=0,crash="",denied=false,missing=false;
 const contentFor=p=>store.has(p)?store.get(p):fs.existsSync(p)?read(p):undefined;
@@ -59,7 +67,7 @@ async function main(){
   }
   global.setTimeout=f=>f(); Date.now=()=>Date.parse(x.source)+30000;
   const orig={...packet.startup,run:old,commit:x.head};
-  const prompt=json("evidence/scheduler_qa/20261215_recovery/dec17_monitor_repair.json").candidate_prompt;
+  const prompt=legacy(json("evidence/scheduler_qa/20261215_recovery/dec17_monitor_repair.json").candidate_prompt);
   const block=prompt.split(/^\/\/ @exec:.*\r?\n/m)[1].split("// END_EXEC")[0];
   const live=mock(0),AsyncFunction=Object.getPrototypeOf(async function(){}).constructor;
   live.mcp__codex_apps__github_fetch_blob=async({blob_sha})=>{
@@ -121,7 +129,7 @@ async function main(){
   const count=store.size;assert.equal((await run(1,"resume")).state,"CHECK_ACTIONS");assert.equal(store.size,count);
   // An actual changed-price rejection is different from a failed collection or a pending job.
   const first=store.get(target), rejected=createId(target), priorReceipt=JSON.parse(first);
-  const draft={...x,head:rejected,attempt:1,run:41,capture:"updated test prices",capture_blob:sha("updated test prices")};
+  const draft={...x,decision_rows:x.decision_rows.map(v=>Object.fromEntries(Object.entries(v).reverse())),head:rejected,attempt:1,run:41,capture:"updated test prices",capture_blob:sha("updated test prices")};
   let pending=false, changed=false, other=false;
   const mockRetry=async(step,judgment)=>{
     const t=mock(0), key="mcp__codex_apps__github_", fetch=t[key+"fetch"], file=t[key+"fetch_file"];
@@ -202,8 +210,7 @@ async function main(){
 // The Dec 19 producer lost the cache at REVIEW. Only the virtual repository survives each call.
 async function coldReview(){
   const folder="evidence/scheduler_qa/20261215_recovery/";
-  const before=json(folder+"dec18_heartbeat_trial.json").tasks.find(t=>t.id===startup.task_id).candidate;
-  const candidate=process.argv[2]?read(process.argv[2]):json(folder+"dec19_monitor_repair.json").candidate_prompt;
+  const before=legacy(json(folder+"dec18_heartbeat_trial.json").tasks.find(t=>t.id===startup.task_id).candidate);
   const block=p=>p.split(/^\/\/ @exec:.*\r?\n/m)[1].split("// END_EXEC")[0];
   const AsyncFunction=Object.getPrototypeOf(async function(){}).constructor;
   const run="CFB_MARKET_MONITOR_20261219T190000Z_SLOT",base=receipts+run,op=ops+run;
@@ -272,7 +279,9 @@ async function coldReview(){
   await assert.rejects(cell(board.submit,{...a,capture:"stale"}),/Explicit current review/);
   await assert.rejects(cell(board.submit,{...a,checked:[]}),/Missing due/);
   await assert.rejects(cell(board.submit,{...a,sources:[]}),/Explicit current review/);
-  Date.now=()=>stamp+901000;await assert.rejects(cell(board.submit),/Capture expired/);Date.now=()=>stamp;
+  Date.now=()=>stamp+901000;
+  await assert.rejects(loadController()(mock(0),"submit",{...input.startup,run,commit:draft.head},a),/Capture expired/);
+  Date.now=()=>stamp;
   assert.equal(writes.length,0);
   const note=await cell(progress,undefined,1);
   assert.equal(note.path,op+"_PROGRESS.json");
@@ -302,4 +311,119 @@ async function coldReview(){
   assert.equal(writes.length,6);
   console.log("PASS Dec 18/19 incomplete history preserved, Dec 19 cache failure reproduced, 40 rows unchanged, empty cache at progress, refresh, submit, retry and both reader checks");
 }
-main().then(coldReview).catch(e=>{console.error(e);process.exitCode=1});
+// Replay the Dec 25 mismatched clock using its real slot, quote packet and scheduler row.
+// All subsequent files, Actions responses and clock advances live only in memory.
+async function restart(){
+  store.clear();
+  const row=release.evidence,actor={id:row.id,scheduled_for:row.scheduled_for,started_at:row.started_at,recorded_status:"in_progress"};
+  const start=json(row.original_receipt),run=start.run,op=ops+run,base=receipts+run;
+  const input=op+"_REVIEW_INPUT.json",original=json(input),x=original.review_input;
+  const marker=base+"_MARKET_REFRESH.json",replacement=op+"_REFRESH_INPUT.json";
+  const request=base+"_PUBLICATION_REQUEST.json",observation=op+"_START_OBSERVATION.json";
+  const instant=Date.parse(row.started_at),at=n=>new Date(instant+n).toISOString();
+  let clock=instant,drift=false,duplicate=false,changed=false,extra=false,invalidParent=false;
+  Date.now=()=>clock;
+  assert.equal(start.id,actor.id);assert.equal(x.head,row.original_commit);
+  assert.equal(sha(read(row.original_receipt)),original.startup.blob);
+  const wf={id:110,path:".github/workflows/cfb_monitor_collection.yml",head_sha:sha(marker),event:"push",
+    head_branch:"main",status:"in_progress",run_attempt:1,conclusion:null};
+  const jobs=["collect","research-role"].map(name=>({name,run_id:wf.id,head_sha:wf.head_sha,run_attempt:1,conclusion:"success"}));
+  const writes=[],key="mcp__codex_apps__",wrap=structuredContent=>({structuredContent});
+  const files=()=>[...Object.values(original).filter(b=>b?.path&&b.blob).map(b=>({type:"blob",path:b.path,
+    sha:changed&&b===original.decision?"changed":b.blob})),{type:"blob",path:input,sha:sha(read(input))},
+    ...[...store.entries()].map(([path,s])=>({type:"blob",path,sha:sha(s)}))];
+  const tools=mock(0),gh=key+"github_",create=tools[gh+"create_file"];
+  tools[key+"automations_peek"]=async()=>wrap({automations:[{id:start.task_id,run_details:{last_run:actor,
+    run_history:{runs:[{...actor,...(drift?{started_at:start.started_at}:{})},...(extra?[{...actor,id:"second"}]:[])]}}}]});
+  tools[gh+"fetch_blob"]=async({blob_sha})=>{assert.equal(blob_sha,sha(code));return wrap({content:code})};
+  tools[gh+"create_file"]=async a=>{writes.push(a.path);return create(a)};
+  tools[gh+"fetch"]=async({url})=>{
+    const u=new URL(url),path=u.searchParams.get("path");
+    let data;
+    if(path){
+      const first=path===row.original_receipt;
+      const entry={sha:first?x.head:sha(path),parents:[{sha:invalidParent?"other":start.pinned_main}],
+        commit:{committer:{date:first?"2026-12-25T18:56:35Z":at(0)}}};
+      data=duplicate?[entry,entry]:[entry];
+    }else if(u.pathname.includes("/git/trees/"))data={truncated:false,tree:files()};
+    else if(u.pathname.endsWith("/jobs"))data={jobs};
+    else data={workflow_runs:[wf]};
+    return wrap({content:JSON.stringify(data)});
+  };
+  const invoke=async(prog,a)=>{
+    const out=[],Fn=Object.getPrototypeOf(async function(){}).constructor;
+    await new Fn("tools","ALL_TOOLS","text","a",prog)(tools,[],v=>out.push(v),a);
+    return out[0];
+  };
+  const block=candidate.split(/^\/\/ @exec:.*\r?\n/m)[1].split("// END_EXEC")[0];
+  const resume=()=>invoke(block);
+  for(const [k,v,re] of [["id","other",/owned/],["started_at",at(6000),/Unverified/],
+    ["started_at","2026-12-25T18:55:00Z",/Unverified/],["recorded_status","completed",/unique active/]]){
+    const value=actor[k];actor[k]=v;await assert.rejects(resume(),re);actor[k]=value;
+  }
+  drift=true;await assert.rejects(resume(),/Conflicting active/);drift=false;
+  invalidParent=true;await assert.rejects(resume(),/Unverified/);invalidParent=false;
+  duplicate=true;await assert.rejects(resume(),/Ambiguous/);duplicate=false;
+  extra=true;await assert.rejects(resume(),/unique active/);extra=false;
+  assert.equal(writes.length,0);
+  actor.started_at=start.started_at;clock=Date.parse(x.source)+30000;
+  const stale=await resume();assert.equal(stale.state,"REVIEW");
+  actor.started_at=row.started_at;clock=instant;
+  const waiting=await invoke(stale.submit,{});
+  assert.equal(waiting.state,"CHECK_ACTIONS");assert.equal(waiting.workflow.sha,sha(marker));
+  const recorded=JSON.parse(store.get(observation)),m=JSON.parse(store.get(marker));
+  assert.equal(recorded.original_start,start.started_at);assert.equal(recorded.observed_start,row.started_at);
+  assert.deepEqual(m.startup,original.startup);assert.equal(m.input.blob,sha(read(input)));
+  assert.equal(m.expired_capture,x.capture_blob);
+  assert.equal((await resume()).state,"CHECK_ACTIONS");
+  assert.deepEqual(writes,[observation,marker]);
+  wf.status="completed";wf.conclusion="success";clock+=60000;
+  await assert.rejects(resume(),/missing/);
+  const second=structuredClone(original),fresh=second.review_input;
+  second.refresh={path:marker,blob:sha(store.get(marker))};
+  Object.assign(fresh,{run:wf.id,attempt:1,head:wf.head_sha,source:at(45000)});
+  fresh.decision_rows=fresh.decision_rows.map(v=>Object.fromEntries(Object.entries(v).reverse()));
+  const put=()=>store.set(replacement,JSON.stringify(second));put();
+  changed=true;await assert.rejects(resume(),/Changed refresh authority/);changed=false;
+  jobs[0].conclusion="failure";await assert.rejects(resume(),/Unverified refresh workflow/);jobs[0].conclusion="success";
+  for(const [obj,k,v] of [[fresh,"source",at(90000)],[fresh,"source",x.source],[fresh,"head",x.head],
+    [fresh,"attempt",2],[fresh,"run",111],[fresh.decision_rows[0],"state","CHANGED"],[second.refresh,"blob","wrong"]]){
+    const keep=obj[k];obj[k]=v;put();await assert.rejects(resume(),/refresh input/);obj[k]=keep;put();
+  }
+  const ready=await resume();assert.equal(ready.state,"REVIEW");assert.equal(ready.games.length,40);
+  assert.equal(ready.capture,stale.capture);assert.equal(ready.observed,at(45000));
+  assert.equal(ready.refreshInput,sha(store.get(replacement)));
+  assert.equal((await resume()).refreshInput,ready.refreshInput);
+  const sample=json(receipts+"CFB_MARKET_MONITOR_20261219T205614Z_MANUAL_PUBLICATION_REQUEST.json");
+  const a={checked:fresh.decision_rows.map(g=>g.game_id),summary:"offline test",card:"isolated refreshed card",
+    reasoning:"isolated refreshed review",sources:[{url:"https://example.invalid",at:at(49000),findings:"test only"}],
+    changes:[],gaps:[],stages:Object.fromEntries(Object.keys(sample.research_completion.stages).map(k=>[k,"test"]))};
+  await assert.rejects(invoke(ready.submit,a),/Reassess/);
+  a.reconciliation="Checked refreshed numbers";
+  await assert.rejects(invoke(ready.submit,{...a,refreshInput:"other"}),/Wrong refreshed/);
+  await assert.rejects(invoke(ready.submit,{...a,sources:[{...a.sources[0],at:x.source}]}),/Reassess/);
+  await assert.rejects(invoke(ready.submit,{...a,checked:[]}),/Missing due/);
+  clock+=901000;await assert.rejects(resume(),/expired refresh/);clock-=901000;
+  assert.deepEqual(writes,[observation,marker]);
+  const initial=new Map(store);
+  // The original attempt was interrupted after assessment but before first request.
+  const oldAssessment=JSON.stringify({run,startup:original.startup.blob,commit:x.head,review:{capture:x.capture_blob}});
+  store.set(op+"_ASSESSMENT.json",oldAssessment);
+  const recovered=await resume();assert.equal(recovered.state,"REVIEW");
+  assert.equal((await invoke(recovered.submit,a)).state,"CHECK_ACTIONS");
+  assert.equal(store.get(op+"_ASSESSMENT.json"),oldAssessment);
+  assert.equal(JSON.parse(store.get(request)).review.path,op+"_REVIEW_REFRESH.md");
+  store.clear();for(const item of initial)store.set(...item);writes.length=2;
+  crash="_ASSESSMENT.json";await assert.rejects(invoke(ready.submit,a),/session lost/);
+  await resume();await resume();
+  assert.equal(writes.filter(p=>p===request).length,1);
+  assert.equal(writes.filter(p=>p===marker).length,1);
+  assert.equal(writes.filter(p=>p.endsWith("_RUN_STARTED.json")).length,0);
+  const sent=JSON.parse(store.get(request));
+  assert.deepEqual(sent.startup,original.startup);assert.deepEqual(sent.decision_rows,x.decision_rows);
+  assert.equal(sent.capture_blob,fresh.capture_blob);assert(store.get(sent.review.path).includes(a.reconciliation));
+  const source=JSON.parse(store.get(op+"_SOURCE_REVIEW.json"));
+  assert.equal(source.collection.input.blob,ready.refreshInput);assert.equal(source.collection.recovered_by,fresh.source);
+  console.log("PASS Dec 25 original receipt and later observation, stale submit, single refresh, same-price reassessment, conflicts, expiry, interrupted writes and first request");
+}
+main().then(coldReview).then(restart).catch(e=>{console.error(e);process.exitCode=1});

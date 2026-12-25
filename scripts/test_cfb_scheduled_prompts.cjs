@@ -3,7 +3,7 @@ const sha=c=>require('crypto').createHash('sha1').update('blob '+Buffer.byteLeng
 const AsyncFunction=Object.getPrototypeOf(async function(){}).constructor;
 // Startup only. Pass a local live Monitor prompt to check it against the controller.
 const prompts=JSON.parse(read('evidence/scheduler_qa/20261215_recovery/prompts.json'));
-const raw=read(process.argv[2]||'evidence/scheduler_qa/20261215_recovery/dec17_monitor_repair.json');
+const raw=read(process.argv[2]||'evidence/scheduler_qa/20261215_recovery/dec25_monitor_repair.json');
 prompts[0]=raw.trimStart().startsWith("{")?JSON.parse(raw).candidate_prompt:raw;
 const controller="scripts/cfb_monitor_task.js",pin=sha(read(controller));
 global.setTimeout=f=>f();

@@ -29,12 +29,13 @@ async function monitor(native,step="resume",receipt,review,branch="main",catalog
     };
   }
   const api=async(op,args)=>(await tools["mcp__codex_apps__github_"+op](args)).structuredContent;
-  const history=async path=>{
+  const creation=async path=>{
     const url="https://api.github.com/repos/"+repo+"/commits?sha="+branch+"&path="+path+"&per_page=2";
     const rows=JSON.parse((await api("fetch",{url})).content);
     if(rows.length!==1||!rows[0].sha)throw Error("Ambiguous creation "+path);
-    return rows[0].sha;
+    return rows[0];
   };
+  const history=async path=>(await creation(path)).sha;
   const get=(path,ref=branch)=>api("fetch_file",{repository_full_name:repo,path,ref});
   const head=async()=> (await api("fetch_commit",{repo_full_name:repo,commit_sha:branch})).commit.sha;
   const read=async b=>{
@@ -45,6 +46,10 @@ async function monitor(native,step="resume",receipt,review,branch="main",catalog
     return v.content;
   };
   const json=value=>JSON.stringify(value,null,2)+"\n";
+  // Python saves sorted keys. Do not treat key order as a change in a decision.
+  const canonical=v=>JSON.stringify(v,(_,x)=>x&&typeof x==="object"&&!Array.isArray(x)?
+    Object.fromEntries(Object.keys(x).sort().map(k=>[k,x[k]])):x);
+  const usable=stamp=>Number.isFinite(Date.parse(stamp))&&Date.parse(stamp)<=Date.now()&&Date.now()-Date.parse(stamp)<=900000;
   async function save(path,content){
     let ref;
     try{ref=(await api("create_file",{repository_full_name:repo,branch,path,content,message:"Record "+path.split("/").pop()})).commit_sha}
@@ -60,10 +65,14 @@ async function monitor(native,step="resume",receipt,review,branch="main",catalog
       if(branch!=="main")throw Error("Scheduled startup on main only");
       const data=(await tools.mcp__codex_apps__automations_peek({jawbone_id:task,include_recent_runs:true})).structuredContent;
       const d=data.automations.find(t=>t.id===task)?.run_details;
-      const active=new Map([d?.last_run,...(d?.run_history?.runs||[])].filter(x=>x?.recorded_status==="in_progress").map(x=>[x.id,x]));
+      const records=[d?.last_run,...(d?.run_history?.runs||[])].filter(Boolean);
+      const active=new Map(records.filter(x=>x.recorded_status==="in_progress").map(x=>[x.id,x]));
       if(active.size!==1)throw Error("No unique active Monitor invocation, count "+active.size);
       const current=[...active.values()][0];
       if(!current.id||!current.started_at||!current.scheduled_for)throw Error("Missing scheduler identity");
+      if(records.some(x=>x.id===current.id&&(x.recorded_status!=="in_progress"||x.completed_at||
+         x.scheduled_for!==current.scheduled_for||x.started_at!==current.started_at)))
+        throw Error("Conflicting active invocation");
       const slot=new Date(current.scheduled_for).toISOString().slice(0,19).replace(/[-:]/g,"")+"Z";
       const run="CFB_MARKET_MONITOR_"+slot+"_SLOT",path="evidence/run_receipts/"+run+"_RUN_STARTED.json";
       stage="slot lookup";
@@ -77,12 +86,24 @@ async function monitor(native,step="resume",receipt,review,branch="main",catalog
         catch(e){if(!/409|422|already exists|conflict/i.test(String(e)))throw e}
       }
       stage="startup readback";
-      commit=commit||await history(path);
+      const first=commit?null:await creation(path);
+      commit=commit||first.sha;
       const original=await get(path,commit),prior=JSON.parse(original.content);
-      if((saved&&saved.sha!==original.sha)||prior.run!==run||prior.role!==role||prior.trigger!=="scheduled"||
-         prior.id!==current.id||prior.task_id!==task||prior.scheduled_for!==current.scheduled_for||prior.started_at!==current.started_at)
+      if((saved&&saved.sha!==original.sha)||prior.schema!=="CFB_ROLE_HANDOFF_V1"||prior.run!==run||prior.role!==role||prior.trigger!=="scheduled"||
+         prior.id!==current.id||prior.task_id!==task||prior.scheduled_for!==current.scheduled_for)
         throw Error("Slot already owned or altered "+run);
       receipt={run,role,path,blob:original.sha,commit};
+      if(prior.started_at!==current.started_at){
+        // A later attempt can resume only the one unchanged original, never claim a new slot.
+        const originalAt=Date.parse(prior.started_at),created=Date.parse(first?.commit?.committer?.date);
+        const observed=Date.parse(current.started_at);
+        if(!saved||!first||first.parents?.length!==1||first.parents[0].sha!==prior.pinned_main||
+           !/^[0-9a-f]{40}$/.test(prior.pinned_main)||!/^[0-9a-f]{8}-(?:[0-9a-f]{4}-){3}[0-9a-f]{12}$/.test(current.id)||
+           !(originalAt<observed&&observed<=Date.now()&&Math.floor(originalAt/1000)*1000<=created&&created<=observed))
+          throw Error("Unverified scheduler start change "+run);
+        receipt.observation={run,role,task_id:task,id:current.id,scheduled_for:current.scheduled_for,
+          startup:{path,blob:original.sha,commit},original_start:prior.started_at,observed_start:current.started_at};
+      }
       if(step==="start")return receipt;
       if(step==="resume"&&fresh)step="prepare";
     }catch(err){throw Error(stage+" failed: "+String(err).slice(0,350))}
@@ -92,6 +113,11 @@ async function monitor(native,step="resume",receipt,review,branch="main",catalog
       (branch!=="main"&&!run.endsWith("_ISOLATED"))||!commit)throw Error("Invalid receipt");
   const ops="evidence/operational/"+run,base="evidence/run_receipts/"+run;
   const parse=async path=>{const a=await get(path);return a?JSON.parse(a.content):null};
+  if(receipt.observation){
+    const location=ops+"_START_OBSERVATION.json",existing=await parse(location);
+    if(!existing)await save(location,json(receipt.observation));
+    else if(canonical(existing)!==canonical(receipt.observation))throw Error("Conflicting restart observation");
+  }
   const wait=async(path,delays)=>{
     for(const delay of delays){
       if(delay)await pause(delay*1000);
@@ -99,13 +125,22 @@ async function monitor(native,step="resume",receipt,review,branch="main",catalog
     }
     return null;
   };
-  async function status(sha) {
+  async function status(sha,refresh=false) {
     const fetch=async p=>JSON.parse((await api("fetch",{url:"https://api.github.com/repos/"+repo+"/actions/"+p})).content);
     const runs=await fetch("runs?head_sha="+sha);
-    const wf=runs.workflow_runs.find(x=>x.head_sha===sha&&x.path===".github/workflows/cfb_monitor_collection.yml"&&x.event==="push");
+    const matches=runs.workflow_runs.filter(x=>x.head_sha===sha&&x.path===".github/workflows/cfb_monitor_collection.yml"&&x.event==="push");
+    if(matches.length>1)throw Error("Ambiguous collection workflow");
+    const wf=matches[0];
     if(!wf)return {pending:true,sha};
     const jobs=(await fetch("runs/"+wf.id+"/jobs")).jobs;
     const result={id:wf.id,sha,pending:wf.status!=="completed",jobs:jobs.map(j=>[j.name,j.conclusion||j.status])};
+    if(refresh){
+      if(!result.pending&&(wf.conclusion!=="success"||wf.head_branch!=="main"||
+         !["collect","research-role"].every(name=>jobs.filter(j=>j.name===name&&j.run_id===wf.id&&j.head_sha===sha&&
+           j.run_attempt===wf.run_attempt&&j.conclusion==="success").length===1)))
+        throw Error("Unverified refresh workflow "+wf.id);
+      return {...result,attempt:wf.run_attempt};
+    }
     for(const j of jobs.filter(j=>j.conclusion==="failure")){
       const log=(await api("fetch_workflow_job_logs",{repo_full_name:repo,job_id:j.id})).content;
       if(wf.status==="completed"&&wf.conclusion==="failure"&&j.name==="publish-reviewed"&&
@@ -118,7 +153,7 @@ async function monitor(native,step="resume",receipt,review,branch="main",catalog
     }
     return result;
   }
-  let suffix="",retry=null,checkpoint=ops+"_ASSESSMENT.json";
+  let suffix="",retry=null,checkpoint=ops+"_ASSESSMENT.json",partial=null;
   if(["resume","submit","gap","progress"].includes(step)){
     const delivery=await parse(base+"_PUBLICATION.json");
     let target=delivery?.request?.path||base+"_PUBLICATION_REQUEST.json";
@@ -166,9 +201,9 @@ async function monitor(native,step="resume",receipt,review,branch="main",catalog
       const prior=await parse(checkpoint);
       if(prior){
         if(prior.run!==run||prior.startup!==blob||prior.commit!==commit)throw Error("Other assessment");
-        if(step==="submit"&&json(prior.review)!==json(review))throw Error("Conflicting assessment");
-        review=prior.review;step="submit";
-      }else if(step==="resume")step="prepare";
+        partial=prior;
+      }
+      if(step==="resume")step="prepare";
     }
   }
   if(step==="verify"){
@@ -220,9 +255,77 @@ async function monitor(native,step="resume",receipt,review,branch="main",catalog
       fixtures:Object.entries(packet.weekly_markets).map(([game_id,v])=>({game_id,teams:[v.away,v.home]})),
       weekly_markets:packet.weekly_markets,collection:{run:x.run,head:commit,attempt:x.attempt,capture:x.capture_blob,recovered_by:x.source}};
   }
+  // A first request cannot use the publisher's reprice route. Request one new
+  // collection for this slot only. Never move the original startup or evidence.
+  let refreshInput,progressPath=ops+"_PROGRESS.json";
+  if(!retry&&!usable(x.source)){
+    if(!Number.isFinite(Date.parse(x.source))||Date.parse(x.source)>Date.now())throw Error("Invalid capture clock");
+    if((step==="submit"||step==="progress")&&!review?.refreshInput)throw Error("Capture expired; resume for new quotes");
+    if(branch!=="main"||!/^CFB_MARKET_MONITOR_\d{8}T\d{6}Z_SLOT$/.test(run))throw Error("Capture expired outside scheduled Monitor");
+    const inputPath=ops+"_REVIEW_INPUT.json",markerPath=base+"_MARKET_REFRESH.json",freshPath=ops+"_REFRESH_INPUT.json";
+    const original=await get(inputPath);
+    if(!original?.sha||canonical(JSON.parse(original.content))!==canonical(packet))throw Error("Original review changed");
+    const input={path:inputPath,blob:original.sha};
+    const expected={schema:"CFB_MONITOR_REFRESH_V1",run,role,startup:packet.startup,input,expired_capture:x.capture_blob};
+    const authority=["index","market","decision","evening","lineage","sheet","prior","screen"];
+    const checkTree=async extra=>{
+      const tree=JSON.parse((await api("fetch",{url:"https://api.github.com/repos/"+repo+"/git/trees/"+await head()+"?recursive=1"})).content);
+      if(tree.truncated)throw Error("Incomplete refresh authority tree");
+      const files=new Map(tree.tree.filter(f=>f.type==="blob").map(f=>[f.path,f.sha]));
+      for(const ref of [packet.startup,input,...authority.map(k=>packet[k]),...extra])
+        if(!ref?.blob||files.get(ref.path)!==ref.blob)throw Error("Changed refresh authority "+ref?.path);
+      if([...files.keys()].some(p=>p.startsWith(base+"_")&&/_(PUBLICATION.*|READY|TERMINAL_CANDIDATE|RUN_CLOSURE)\.(json|md)$/.test(p)))
+        throw Error("Refresh conflicts with submission or terminal");
+    };
+    let marker=await get(markerPath);
+    if(!marker){
+      await checkTree([]);
+      await save(markerPath,json(expected));
+      marker=await get(markerPath);
+    }
+    if(!marker?.sha||canonical(JSON.parse(marker.content))!==canonical(expected))throw Error("Conflicting refresh marker");
+    const ref={path:markerPath,blob:marker.sha},event=await creation(markerPath);
+    let freshFile;
+    for(const delay of [0,35,17,15]){
+      if(delay)await pause(delay*1000);
+      freshFile=await get(freshPath);
+      if(freshFile)break;
+    }
+    const flow=await status(event.sha,true);
+    if(flow.pending)return {state:"CHECK_ACTIONS",run,workflow:flow,refresh:ref};
+    if(!freshFile)freshFile=await get(freshPath);
+    if(!freshFile?.sha)throw Error("Verified refresh input missing");
+    const next=JSON.parse(freshFile.content),fresh=next.review_input;
+    if(next.run!==run||next.role!==role||canonical(next.refresh)!==canonical(ref)||
+       ["startup",...authority].some(k=>canonical(next[k])!==canonical(packet[k]))||
+       fresh.head!==event.sha||fresh.run!==flow.id||fresh.attempt!==flow.attempt||
+       !fresh.capture_blob||!fresh.capture||fresh.profile!==x.profile||canonical(fresh.decision_rows)!==canonical(rows)||
+       !usable(fresh.source)||!(Date.parse(fresh.source)>Date.parse(x.source)+900000)||
+       !(Date.parse(fresh.source)>=Date.parse(event.commit.committer.date))||
+       rows.some(r=>!next.weekly_markets?.[r.game_id]))throw Error("Unrelated or expired refresh input");
+    refreshInput=freshFile.sha;
+    const renewed={path:freshPath,blob:refreshInput};
+    await checkTree([ref,renewed]);
+    if((await get(freshPath,await history(freshPath)))?.sha!==refreshInput)throw Error("Altered refresh input");
+    if(partial&&!partial.review.refreshInput){
+      // Interrupted writes stay immutable. Never promote an expired assessment.
+      suffix="_REFRESH";checkpoint=ops+"_ASSESSMENT_REFRESH.json";
+      partial=await parse(checkpoint);
+      if(partial&&(partial.run!==run||partial.startup!==blob||partial.commit!==commit))throw Error("Other refreshed assessment");
+    }
+    progressPath=ops+"_REFRESH_PROGRESS.json";
+    x=fresh;
+    worker={...worker,weekly_markets:next.weekly_markets,collection:{run:x.run,head:x.head,attempt:x.attempt,
+      capture:x.capture_blob,recovered_by:x.source,refresh:ref,input:renewed}};
+  }
+  if(partial){
+    if(step==="submit"&&json(partial.review)!==json(review))throw Error("Conflicting assessment");
+    review=partial.review;step="submit";
+  }
+  if(!retry&&["submit","progress"].includes(step)&&review?.refreshInput!==refreshInput)throw Error("Wrong refreshed observation");
   if(retry){
     const {fresh,req,previous}=retry;
-    if(fresh.profile!==x.profile||json(fresh.decision_rows)!==json(rows)||
+    if(fresh.profile!==x.profile||canonical(fresh.decision_rows)!==canonical(rows)||
        !Number.isFinite(Date.parse(fresh.source))||Date.parse(fresh.source)<Date.parse(x.source)||
        Date.now()<Date.parse(fresh.source)||Date.now()-Date.parse(fresh.source)>900000)
       throw Error("Changed slate or expired price preflight");
@@ -248,10 +351,10 @@ async function monitor(native,step="resume",receipt,review,branch="main",catalog
   }
   if(step==="prepare"){
     if(!worker)return {state:"CHECK_ACTIONS",workflow:await status(commit),input:ops+"_REVIEW_INPUT.json"};
-    const [old,evening,model,progress]=await Promise.all([read(packet.prior),read(packet.evening),read(packet.lineage),parse(ops+"_PROGRESS.json")]);
-    if(progress&&(progress.run!==run||progress.capture!==x.capture_blob))throw Error("Stale review notes");
+    const [old,evening,model,progress]=await Promise.all([read(packet.prior),read(packet.evening),read(packet.lineage),parse(progressPath)]);
+    if(progress&&(progress.run!==run||progress.capture!==x.capture_blob||progress.refreshInput!==refreshInput))throw Error("Stale review notes");
     const models=JSON.parse(model).rows;
-    return {state:"REVIEW",receipt,run,progress,capture:x.capture_blob,observed:x.source,profile:x.profile,
+    return {state:"REVIEW",receipt,run,progress,refreshInput,capture:x.capture_blob,observed:x.source,profile:x.profile,
       prior:old,evening:evening.slice(0,2200),previousReview:await read(packet.screen),sources:worker.groups.map(g=>[g.url,g.retrieved_utc,g.observations?.slice(0,2)]),gaps:worker.gaps.map(g=>[g.url,g.error]),
       games:rows.map(r=>{const m=models.find(t=>t.game_id===r.game_id),w=worker.weekly_markets[r.game_id];
         return [r.game_id,m.batch,m.away_team,m.home_team,m.kickoff_utc,r.state,r.reconciliation_utc,w.exclusion||w.markets.map(q=>[q.line,q.price,q.point_cushion??q.breakeven,q.model_probability])]}),
@@ -259,15 +362,17 @@ async function monitor(native,step="resume",receipt,review,branch="main",catalog
   }
   if(step==="progress"){
     if(!review?.notes?.trim()||review.capture!==x.capture_blob)throw Error("Expected bound review notes");
-    return save(ops+"_PROGRESS.json",json({run,capture:x.capture_blob,notes:review.notes}));
+    return save(progressPath,json({run,capture:x.capture_blob,refreshInput,notes:review.notes}));
   }
   if(!worker)throw Error("Resume prepare before submission");
   if(step!=="submit"||!review||review.capture!==x.capture_blob||!review.summary?.trim()||
      !review.card?.trim()||!review.reasoning?.trim()||!review.sources?.length||
      !review.sources.every(s=>/^https:\/\//.test(s.url)&&s.findings&&Number.isFinite(Date.parse(s.at)))||
      !Array.isArray(review.gaps)||!Array.isArray(review.checked))throw Error("Explicit current review, sources, checked IDs, summary, card and gaps required");
-  const now=Date.now(),models=JSON.parse(await read(packet.lineage)).rows;
-  if(!Number.isFinite(Date.parse(x.source))||now<Date.parse(x.source)||now-Date.parse(x.source)>900000)throw Error("Capture expired; refresh collection");
+  const models=JSON.parse(await read(packet.lineage)).rows,now=Date.now();
+  if(!usable(x.source))throw Error("Capture expired; resume for new quotes");
+  if(refreshInput&&(!review.reconciliation?.trim()||!review.sources.some(s=>Date.parse(s.at)>=Date.parse(x.source)&&Date.parse(s.at)<=now)))
+    throw Error("Reassess refreshed markets with current evidence");
   const ids=new Set(review.checked);
   for(const r of rows){
     const m=models.find(m=>m.game_id===r.game_id);
@@ -296,7 +401,7 @@ async function monitor(native,step="resume",receipt,review,branch="main",catalog
   const source=await save(ops+"_SOURCE_REVIEW"+suffix+".json",json({run,role,startup:{path,blob,commit},index:packet.index,sheet:packet.sheet,fixtures:worker.fixtures,groups:[...worker.groups,...review.sources],gaps:review.gaps,worker_errors:worker.gaps,collection:worker.collection,screen:worker.weekly_markets}));
   const heading=run+" • "+x.source+" • CBS mixed-book observation "+x.capture_blob+"\n\n";
   const companion=await save(ops+"_BOWL_CARD"+suffix+".md","# Market Monitor • current card\n\n"+heading+review.card+"\n");
-  const evidence=await save(ops+"_REVIEW"+suffix+".md","# Market Monitor review\n\n"+heading+(retry?review.reconciliation+"\n\n":"")+review.reasoning+"\n\n"+review.summary+"\n\nChecked "+review.checked.join(", ")+"\n\n"+names.map(k=>review.stages[k]).join("\n\n")+"\n\nSources "+source.path+" "+source.blob+"\nEvening "+packet.evening.path+" "+packet.evening.blob+"\n");
+  const evidence=await save(ops+"_REVIEW"+suffix+".md","# Market Monitor review\n\n"+heading+(retry||refreshInput?review.reconciliation+"\n\n":"")+review.reasoning+"\n\n"+review.summary+"\n\nChecked "+review.checked.join(", ")+"\n\n"+names.map(k=>review.stages[k]).join("\n\n")+"\n\nSources "+source.path+" "+source.blob+"\nEvening "+packet.evening.path+" "+packet.evening.blob+"\n");
   const {startup,index,market,decision,evening}=packet;
   const request={run,startup,index,market,decision,evening,review:evidence,companion,capture_blob:x.capture_blob,decision_rows:rows,summary:review.summary,
     research_completion:{run,review:evidence,companion,classification:review.gaps.length?"RUN_INCOMPLETE":"RUN_PASS",gaps:review.gaps,stages}};
@@ -306,6 +411,7 @@ async function monitor(native,step="resume",receipt,review,branch="main",catalog
     if(latest.id!==x.run||latest.reprice?.attempt!==x.attempt||Date.now()-Date.parse(x.source)>900000)
       throw Error("Recheck rejected attempt and freshness before submitting");
   }
-  const b=await save(base+"_PUBLICATION_REQUEST"+suffix+".json",json(request));
+  if(!usable(x.source))throw Error("Capture expired; resume for new quotes");
+  const b=await save(base+"_PUBLICATION_REQUEST"+(retry?suffix:"")+".json",json(request));
   return {state:"VERIFY",request:b,request_commit:b.commit,source,companion,review:evidence};
 }

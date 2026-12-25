@@ -11,6 +11,7 @@ on:
     branches: [main]
     paths:
       - 'evidence/run_receipts/CFB_MARKET_MONITOR_*RUN_STARTED.*'
+      - 'evidence/run_receipts/CFB_MARKET_MONITOR_*_MARKET_REFRESH.json'
       - 'evidence/run_receipts/CFB_WEEKLY_QA_*RUN_STARTED.json'
       - 'evidence/run_receipts/CFB_EVENING_AVAILABILITY_*RUN_STARTED.*'
       - 'evidence/run_receipts/CFB_MARKET_MONITOR_*_PUBLICATION_REQUEST*.json'
@@ -230,9 +231,16 @@ jobs:
           python - <<'PY'
           import json,os,re,subprocess
           from pathlib import Path
-          names=subprocess.check_output(['git','diff','--diff-filter=A','--name-only',os.environ['BEFORE'],os.environ['GITHUB_SHA'],'--','evidence/run_receipts/*_RUN_STARTED.json'],text=True).splitlines()
+          diff=['git','diff','--name-only',os.environ['BEFORE'],os.environ['GITHUB_SHA']]
+          names=subprocess.check_output(diff+['--diff-filter=A','--','evidence/run_receipts/*_RUN_STARTED.json','evidence/run_receipts/CFB_MARKET_MONITOR_*_MARKET_REFRESH.json'],text=True).splitlines()
           eligible=[]
           for name in names:
+              if name.endswith('_MARKET_REFRESH.json'):
+                  if (not re.fullmatch(r'evidence/run_receipts/CFB_MARKET_MONITOR_\d{8}T\d{6}Z_SLOT_MARKET_REFRESH\.json',name)
+                          or subprocess.check_output(diff,text=True).splitlines()!=[name]):
+                      raise ValueError('Expected a single Market Monitor refresh marker')
+                  eligible.append(name)
+                  continue
               r=json.loads(Path(name).read_text())
               owned=r.get('role') in ('EVENING_AVAILABILITY','WEEKLY_QA') and r.get('continuation_owner')=='CFB_RECEIPT_WORKER_V1'
               monitor=r.get('role')=='MARKET_MONITOR' and r.get('trigger') in ('scheduled','isolated')
@@ -290,6 +298,13 @@ jobs:
                   errors.append({'scope':'CBS verification','error':str(e)})
                   verified=None
           start=Path(os.environ['START'])
+          if start.name.endswith('_MARKET_REFRESH.json'):
+              from cfb_monitor_review_input import retain
+              if not verified:
+                  raise ValueError('Refresh requires verified collection')
+              retain(start.with_name(start.name.removesuffix('_MARKET_REFRESH.json')+'_RUN_STARTED.json'),
+                     verified,tmp/'role-preflight',refresh=start)
+              raise SystemExit(0)
           if start.name.startswith('CFB_MARKET_MONITOR_') and verified:
               from cfb_monitor_review_input import retain
               retain(start,verified,tmp/'role-preflight')
@@ -324,6 +339,7 @@ jobs:
         run: |
           requests=$(git diff --diff-filter=A --name-only "$BEFORE" "$GITHUB_SHA" -- 'evidence/run_receipts/CFB_MARKET_MONITOR_*_PUBLICATION_REQUEST*.json')
           if [[ -n "$requests" ]]; then
+            git diff --quiet "$BEFORE" "$GITHUB_SHA" -- 'evidence/run_receipts/CFB_MARKET_MONITOR_*_MARKET_REFRESH.json'
             [[ $(wc -l <<< "$requests") == 1 ]]
             [[ "$requests" =~ ^evidence/run_receipts/CFB_MARKET_MONITOR_[A-Za-z0-9_]+_PUBLICATION_REQUEST[A-Za-z0-9_]*\.json$ ]]
             echo "path=$requests" >> "$GITHUB_OUTPUT"
