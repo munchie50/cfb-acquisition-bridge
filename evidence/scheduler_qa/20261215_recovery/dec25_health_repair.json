@@ -1,0 +1,166 @@
+{
+  "scope": "Historic ZIP regressions on immutable inputs only. No current publication, natural credit, authority change or replacement predictions.",
+  "incident": {
+    "date_ct": "2026-12-25",
+    "original": "6228467b-3110-832b-83c4-7d63845179da",
+    "receipt": "45b6e6d3778cbfd425fd70047ab78bc6dc7e3c05",
+    "workflow": 51857248545,
+    "job": 160323691689,
+    "dependent_job": 160324030650,
+    "first_failed_step": 32,
+    "errors": [
+      "2026-12-25T22:26:52.1323774Z gh: Not Found (HTTP 404)",
+      "2026-12-25T22:26:53.4009490Z gh: Not Found (HTTP 404)",
+      "2026-12-25T22:26:55.6735276Z gh: Not Found (HTTP 404)"
+    ],
+    "conclusion": "Startup, four histories and closure persisted. The selected audit stopped before Week 16 validation. The verifier rejected the failed audit. The scheduler did complete.",
+    "first_bad": 51720881062,
+    "first_bad_job": 159887031179,
+    "first_bad_errors": [
+      "2026-12-25T03:59:41.4898810Z gh: Not Found (HTTP 404)",
+      "2026-12-25T03:59:42.7198861Z gh: Not Found (HTTP 404)",
+      "2026-12-25T03:59:44.9285350Z gh: Not Found (HTTP 404)"
+    ],
+    "affected_static_runs": [
+      51720881062,
+      51723071609,
+      51725824857,
+      51726480542,
+      51788795841,
+      51789323170,
+      51832673580,
+      51843420533,
+      51857248545
+    ],
+    "origin_run": 36216090860,
+    "upload_utc": "2026-09-26T03:52:12Z",
+    "reason": "Authenticated artifact 10897612260 absent. Nine consecutive step-32 failures. Last good and first 404 straddle day 90, consistent with expiration. No deletion event retained. No byte-exact recovery available. October REFRESH is a separate input and cannot replace September."
+  },
+  "last_good": {
+    "head": "aa538fb191357c31e9b81063226b638dfebb1b66",
+    "workflow_path": ".github/workflows/cfb_qa_hot_sheet_kickoff_section_static_gate.yml",
+    "workflow_blob": "347377ce1e49c2dd31c2ea40434aef8616ea4995",
+    "run": 51719048758,
+    "job": 159881010947,
+    "attempt": 1,
+    "checks": [
+      "2026-12-25T03:44:23.0102078Z /home/runner/work/_temp/cfb_first_frozen.zip: OK",
+      "2026-12-25T03:44:23.7315166Z /home/runner/work/_temp/cfb_accepted_refresh.zip: OK"
+    ],
+    "archive_sha256": {
+      "10897612260": "772b8683365ebf62d35fc3813beb138688b84af4172a0b261fd9218691d5adcf",
+      "11423386216": "674501a82f6eb207b58b30c483910304c881b3ce29ba2506258152455cb6047b"
+    },
+    "suites": [
+      {
+        "pattern": "test_cfb_week8_publication.py",
+        "tests": 51,
+        "finished": "2026-12-25T03:44:37.6977883Z",
+        "result": "OK"
+      },
+      {
+        "pattern": "test_cfb_week8_closed_conditional.py",
+        "tests": 8,
+        "finished": "2026-12-25T03:45:14.5141450Z",
+        "result": "OK"
+      },
+      {
+        "pattern": "test_cfb_week9*.py",
+        "tests": 34,
+        "finished": "2026-12-25T03:46:13.5359901Z",
+        "result": "OK"
+      },
+      {
+        "pattern": "test_cfb_week10*.py",
+        "tests": 47,
+        "finished": "2026-12-25T03:46:47.5311362Z",
+        "result": "OK"
+      },
+      {
+        "pattern": "test_cfb_week11_publication.py",
+        "tests": 3,
+        "finished": "2026-12-25T03:46:48.3261006Z",
+        "result": "OK"
+      },
+      {
+        "pattern": "test_cfb_week7_accepted_s0_ancestry_audit.py",
+        "tests": 12,
+        "finished": "2026-12-25T03:46:48.3989503Z",
+        "result": "OK"
+      },
+      {
+        "pattern": "test_cfb_week7_first_frozen_projection_gate.py",
+        "tests": 23,
+        "finished": "2026-12-25T03:46:50.1973024Z",
+        "result": "OK"
+      },
+      {
+        "pattern": "test_cfb_week7_frozen_field_invariant.py",
+        "tests": 26,
+        "finished": "2026-12-25T03:46:52.0423289Z",
+        "result": "OK"
+      },
+      {
+        "pattern": "test_cfb_accepted_refresh_field_adapter.py",
+        "tests": 24,
+        "finished": "2026-12-25T03:46:53.5890155Z",
+        "result": "OK"
+      },
+      {
+        "pattern": "test_cfb_week7_opening_display_gate.py",
+        "tests": 16,
+        "finished": "2026-12-25T03:46:54.3368662Z",
+        "result": "OK"
+      },
+      {
+        "pattern": "test_cfb_week7_afternoon_display_gate.py",
+        "tests": 22,
+        "finished": "2026-12-25T03:46:56.3006506Z",
+        "result": "OK"
+      },
+      {
+        "pattern": "test_cfb_week6_production_frozen_gate.py",
+        "tests": 7,
+        "finished": "2026-12-25T03:47:13.9550143Z",
+        "result": "OK"
+      }
+    ],
+    "week6": {
+      "path": "evidence/operational/CFB_WEEK6_HOT_SHEET_2026-10-09_1538CT.md",
+      "verdict": "PASS_WEEK6_FROZEN_DISPLAY_VALUES",
+      "matched_rows": 49,
+      "matched_numeric_fields": 147,
+      "matched_favorite_directions": 49,
+      "accepted_archive_sha256": "772b8683365ebf62d35fc3813beb138688b84af4172a0b261fd9218691d5adcf",
+      "sheet_blob": "eaeded90f81dd1190e0ef77fc52a448f73ea5dca",
+      "scope": "accepted FIRST_FROZEN display fidelity only; no current kickoff, market or decision acceptance"
+    },
+    "refresh": {
+      "verdict": "PASS_ACCEPTED_REFRESH_FIELDS_ONLY",
+      "targets": 62,
+      "refresh_predictions": 61,
+      "refresh_exclusions": 1,
+      "numeric_fields": 183,
+      "original_predictions_unchanged": 51,
+      "original_exclusions_unchanged": 11,
+      "later_eligible_original_exclusions": 10,
+      "cutoff_utc": "2026-10-06T15:11:29.838398+00:00",
+      "artifact_zip_sha256": "674501a82f6eb207b58b30c483910304c881b3ce29ba2506258152455cb6047b",
+      "scope": "ACCEPTED_REFRESH_FIELDS_ONLY_NOT_OPERATIONAL_SELECTION",
+      "limitations": [
+        "Historical October6 accepted boundary only; later boundary requires independent qualification.",
+        "Archive target clock is snapshot provenance, not current kickoff/cutoff authority.",
+        "No current HotSheet selection, original overwrite, market, bet, acceptance/pointer promotion or numerical model rerun."
+      ]
+    }
+  },
+  "control": "For Weeks 13–16 only, bind unchanged archive checks to these retained results and run every unrelated check live. Changed dependencies or selection outside that scope require the original full SHA-checked route. No substitution or synthetic pass. Keep original scheduled records immutable. Manual delivery has separate evidence.",
+  "retention": "The October 6 archive expires 2027-01-04T15:11:12Z. An independent rescue copy passed ZIP digest, CRC and all six S0 file hashes. Restore only under the original archive hash. The missing September source remains an open recovery item.",
+  "rollback": {
+    "main": "3ddddf5810a7b62fe85e2c6beafbed032c8f6d63",
+    "restore": ".github/workflows/cfb_qa_hot_sheet_kickoff_section_static_gate.yml",
+    "blob": "347377ce1e49c2dd31c2ea40434aef8616ea4995",
+    "procedure": "Compare the active workflow with the installed delta, then restore only the historical-check edits from the pre-change blob using fresh SHA and independent readback. Preserve unrelated later changes, proof, and receipts. This restores the old dependency and its known failure."
+  },
+  "next": "Verify a separate manual Health receipt to completion. Require a natural 16:30 CT embedded observation, audited ledgers and sheet, matched worker, closure and delivery proof. Treat prior missed deliveries independently."
+}
