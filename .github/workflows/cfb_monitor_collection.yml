@@ -133,6 +133,23 @@ jobs:
                       raise SystemExit(0)
                   rows = request['decision_rows']
                   using_review = True
+          review_input = dict(capture_blob=gate.blob(capture),capture=capture,
+                source=manifest["recovered_by"],run=manifest["run_id"],attempt=manifest["run_attempt"],
+                head=manifest["producer_head"],profile=profile.name,decision_rows=rows)
+
+          def supply_review_input():
+              (proof / 'review_input.json').write_text(json.dumps(review_input))
+              print('CFB_REVIEW_INPUT=' + json.dumps(review_input))
+
+          # A retained unresolved row can be valid at its original publication
+          # and overdue now. Send it to the reviewer before compiling a new cycle.
+          if profile.name == 'WEEK16' and not using_review and any(
+              row['state'] == 'INCONCLUSIVE' and row.get('reconciliation_utc')
+              and gate.clock(row['reconciliation_utc']) <= now for row in rows
+          ):
+              week.bootstrap_check(market, decision, lineage)
+              supply_review_input()
+              raise SystemExit(0)
           if profile.name == 'WEEK11':
               market, decision = week.compile(market, decision, capture, lineage, cycle,
                                               as_of, manifest['recovered_by'], rows)
@@ -160,14 +177,12 @@ jobs:
           }
           (proof / 'receipt.json').write_text(json.dumps(receipt, indent=2) + '\n')
           print(json.dumps(receipt))
-          review_input = dict(capture_blob=gate.blob(capture),capture=capture,
-                source=manifest["recovered_by"],run=manifest["run_id"],attempt=manifest["run_attempt"],
-                head=manifest["producer_head"],profile=profile.name,decision_rows=rows)
-          (proof/'review_input.json').write_text(json.dumps(review_input))
-          print("CFB_REVIEW_INPUT="+json.dumps(review_input))
+          supply_review_input()
           PY
           if [[ -f "$RUNNER_TEMP/proof/reprice.json" ]]; then
             echo 'Verified source changed. Reassessment only, no draft.' >> "$GITHUB_STEP_SUMMARY"
+          elif [[ -f "$RUNNER_TEMP/proof/review_input.json" && ! -f "$RUNNER_TEMP/proof/receipt.json" ]]; then
+            echo 'Retained decisions due for review. Input only, no draft or publication.' >> "$GITHUB_STEP_SUMMARY"
           else
             echo 'Read-only preflight draft compiled and audited' >> "$GITHUB_STEP_SUMMARY"
           fi
