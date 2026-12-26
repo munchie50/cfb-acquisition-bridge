@@ -799,3 +799,26 @@ Three tickets closed by score, $50.00 graded, $38.50 gross, −$11.50 net. Trip 
 ## December 24 CT • Trip C winning tickets cashed after the Wyoming final
 
 The user confirmed all winning tickets cashed. The four Trip C winners awaiting collection were CFB_DEC20-08 (UTSA–Air Force Under 54.5, $38.20), CFB_DEC20-02 (New Mexico +3, $38.50), CFB_DEC20-07 (Wyoming moneyline, $35.40) and CFB_DEC20-13 (Under 54.5 / Wyoming moneyline parlay, $33.80). Their printed returns total $145.90. Together with the $115.65 collected December 23, all eight settled Trip C winners have now paid $261.55. Outstanding winning returns: $0.00. Open stakes: $30.00 on CFB_DEC20-12 and $5.00 on CFB_DEC17-13.
+
+## December 26, 2026 • Caesars Sportsbook, Harrah’s Columbus • Trip D batch 1
+
+CFB_DEC26_D01. Ten real-money tickets from the user’s original photos in upload order. OPEN at intake, ungraded, allocation UNASSIGNED. All issued before the listed games. Times are local as printed, with no timezone on the slips. Ticket 07 appears to read 09:58 but the final minute digit is unclear. Printed payouts include the stake. Only the last four digits of each ticket appear below.
+
+| Execution ID | Suffix | Issued | Selection or legs in printed order | Odds | Stake | Max win | Max payout | Photo SHA-256 |
+|---|---|---|---|---:|---:|---:|---:|---|
+| CFB_DEC26-01 | 9349 | 09:54 | Northwestern -1.5 vs Virginia | -102 | $20.00 | $19.60 | $39.60 | 6535e849898f8ab69481ad530936436a9b2a042514223cae14147a57f7f8b888 |
+| CFB_DEC26-02 | 8100 | 09:54 | Illinois +7.5 at North Carolina | -112 | $20.00 | $17.85 | $37.85 | ef5baf1f5ca2281f073ca65c15654ba1e17bfe2a74369caf2f76c7719feb4d20 |
+| CFB_DEC26-03 | 5015 | 09:55 | Minnesota–UCF Over 41.5 | -110 | $20.00 | $18.20 | $38.20 | 28a544797a15c14c8c366cb12179aea652a03c39a40617f74fe05b0f50ba1619 |
+| CFB_DEC26-04 | 2402 | 09:55 | UCF -3.5 vs Minnesota | -112 | $20.00 | $17.85 | $37.85 | 2932f754227c7fb315c59e7781f6f9adb7c57a771a5806a70df957db411319eb |
+| CFB_DEC26-05 | 1300 | 09:56 | UCF -3.5 (-112) / Marshall ML (-193) / Pittsburgh ML (+260) / North Carolina -7.5 (-108) / Northwestern -1.5 (-102) | +3846 | $5.00 | $192.30 | $197.30 | 9ac6960195681e7930db7d409036f0661d7015925fd9c14d50b561347d6772c1 |
+| CFB_DEC26-06 | 5075 | 09:58 | James Madison–Pittsburgh Over 49.5 | -108 | $20.00 | $18.50 | $38.50 | c26440b8a9cd4f0f7551b4c88d13a75d3e25999f80208a363e8acb3c1f6b251b |
+| CFB_DEC26-07 | 4831 | 09:5? | Marshall–Central Michigan Over 43.5 | -117 | $20.00 | $17.10 | $37.10 | 9f3ae6bb92ca5023b871ce48a62c6d9d5ea2c41045b0761967334067e811082d |
+| CFB_DEC26-08 | 4435 | 09:59 | Illinois +7.5 (-112) / Minnesota–UCF Over 41.5 (-110) | +262 | $10.00 | $26.15 | $36.15 | f8484ae278a6188a2807046851fce478da41f1c1177831d0ebc3e7caf6b17ff7 |
+| CFB_DEC26-09 | 9241 | 10:01 | Super Parlay, 4 legs. Minnesota–UCF same-game pair (+240) [UCF -3.5 and Over 41.5] / Illinois +7.5 (-112) / Northwestern -1.5 (-102) | +1175 | $10.00 | $117.45 | $127.45 | a01d9bb93d59ac2744d6ead1664697e6c2889aa63405cc00fcc7fa3e5166548a |
+| CFB_DEC26-10 | 3355 | 10:04 | Jan 1 11:00 Iowa +10 (-114) at Notre Dame / Dec 28 13:10 Army +2 (-107) at Virginia Tech / Dec 29 20:10 Houston–Oregon Under 57.5 (-109) / Dec 31 14:55 USC–Ole Miss Under 62.5 (-115) / Jan 1 15:15 BYU +17 (-110) at Georgia / Jan 2 11:10 Wisconsin ML (+130) vs Oklahoma | +5616 | $5.00 | $280.80 | $285.80 | a47c8799fbd6b9db6ac84c2170fd24d049ea001e37507f031b28ce5e4e08d18e |
+
+Tickets 01–09 cover Dec 26. The printed event times are Virginia–Northwestern 11:10, James Madison–Pittsburgh 13:10, Illinois–North Carolina 14:40, Marshall–Central Michigan 16:40 and Minnesota–UCF 18:40. Ticket 10 spans Dec 28, 2026 through Jan 2, 2027. Its six legs belong to a single $5.00 Trip D purchase. For ticket 09, +240 is the combined price of the same-game pair. Individual prices for those legs were not printed. Preserve the book’s repricing if a leg is voided.
+
+Six singles ($120.00) and four parlays ($30.00) total $150.00 across 23 selections in 11 games. Tickets 02, 08 and 09 take Illinois +7.5 opposite North Carolina -7.5 on 05. With normal grading and no voids, the batch can return at most $678.50 gross if Illinois covers or $674.35 if North Carolina covers. Ticket 05 also takes Pittsburgh ML opposite the James Madison ML leg of CFB_DEC17-13. Five tickets (03, 04, 05, 08, 09) share Minnesota–UCF, with $65.00 in stakes counted once per ticket.
+
+[Morning Monitor review](CFB_MARKET_MONITOR_20261226T130000Z_SLOT_REVIEW.md), [Trip D research](bowls_2026/CARD_D_20261226T145026Z.json) and [fixture assignments](bowls_2026/CARD_SCOPES_20261224_SATURDAY_D.json) provide pre-event context. The five Saturday PASS decisions and the 09:00 CT visit cutoff stand. No recommendation credit or retroactive decision change. Photos are execution evidence only. No grades, settlement, collection, closing-line comparison or model inputs inferred. Next Trip D intake 11.

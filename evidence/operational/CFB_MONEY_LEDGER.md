@@ -280,3 +280,9 @@ Harrah's Columbus kiosk 6 issued a $40.60 voucher at 15:07 on December 20 (suffi
 ## December 24 CT • Trip C winning tickets cashed after the Wyoming final
 
 [Execution ledger](CFB_EXECUTION_LEDGER.md) blob 47e85ee28f6010a9944017069e79758fa97b50de. The user confirmed collection of the four outstanding winning tickets. Their printed returns total $145.90, already recognized when graded. Additional bankroll credit $0.00. Estimated funds outside open wagers are $418.00 ($272.10 + $145.90 collected). Awaiting collection $0.00. Two open tickets carry $35.00 at cost, for an estimated bankroll of $453.00. Turnover remains $840.65 across 129 tickets.
+
+## CFB_DEC26_D01 • December 26 Trip D • Ten new tickets
+
+[Execution ledger](CFB_EXECUTION_LEDGER.md) blob 740174fa76d20e74078f325e2e69d5344392c0d5. Six singles ($120.00) and four parlays ($30.00) add $150.00 of real-money stakes. Nine tickets totaling $145.00 cover Dec 26 alone. One $5.00 six-leg ticket continues through Jan 2. Each ticket counts once. Cumulative turnover $840.65 + $150.00 = $990.65 across 139 tickets.
+
+Trip B carries $5.00 on CFB_DEC17-13 and Trip C carries $30.00 on CFB_DEC20-12. With Trip D, 12 ungraded tickets carry $185.00 at cost. Estimated funds outside wagers $418.00 − $150.00 = $268.00. Estimated bankroll $268.00 + $185.00 = $453.00. Pending collection from previously graded wins remains $0.00. No funding, voucher, payout, realized gain or loss posted. Actual holdings unreconciled.
