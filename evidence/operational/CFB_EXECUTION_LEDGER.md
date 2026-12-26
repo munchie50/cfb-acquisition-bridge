@@ -822,3 +822,16 @@ Tickets 01–09 cover Dec 26. The printed event times are Virginia–Northwester
 Six singles ($120.00) and four parlays ($30.00) total $150.00 across 23 selections in 11 games. Tickets 02, 08 and 09 take Illinois +7.5 opposite North Carolina -7.5 on 05. With normal grading and no voids, the batch can return at most $678.50 gross if Illinois covers or $674.35 if North Carolina covers. Ticket 05 also takes Pittsburgh ML opposite the James Madison ML leg of CFB_DEC17-13. Five tickets (03, 04, 05, 08, 09) share Minnesota–UCF, with $65.00 in stakes counted once per ticket.
 
 [Morning Monitor review](CFB_MARKET_MONITOR_20261226T130000Z_SLOT_REVIEW.md), [Trip D research](bowls_2026/CARD_D_20261226T145026Z.json) and [fixture assignments](bowls_2026/CARD_SCOPES_20261224_SATURDAY_D.json) provide pre-event context. The five Saturday PASS decisions and the 09:00 CT visit cutoff stand. No recommendation credit or retroactive decision change. Photos are execution evidence only. No grades, settlement, collection, closing-line comparison or model inputs inferred. Next Trip D intake 11.
+
+## December 26, 2026 CT • Pinstripe Bowl final and Hawaiʻi Bowl leg
+
+CFB_DEC26_D_FINALS_01. [CBS postseason scoreboard](https://www.cbssports.com/college-football/scoreboard/FBS/2026/postseason/16/) checked at 14:38 CT. [Northwestern 20, Virginia 14](https://www.cbssports.com/college-football/gametracker/live/NCAAF_20261226_UVA@NWEST/) final (401874417). Northwestern won by six, covering the accepted -1.5 by 4.5. The [Dec 24 official box score](https://unlvrebels.com/sports/football/stats/2026/san-diego-state/boxscore/18244) confirms UNLV 47, San Diego State 25 (401874416). The earlier Trip B leg had still been listed as pending.
+
+| Ticket | Grade by score | Remaining selections or return |
+|---|---|---|
+| CFB_DEC26-01 (9349) | WIN, Northwestern -1.5 at -102 | $20.00 staked, $39.60 printed return, +$19.60 net. Collection unconfirmed. |
+| CFB_DEC26-05 (1300) | Leg 5 won, Northwestern -1.5. OPEN, 1 of 5 won. | UCF -3.5, Marshall ML, Pittsburgh ML and North Carolina -7.5 |
+| CFB_DEC26-09 (9241) | Leg 4 won, Northwestern -1.5. OPEN, 1 of 4 won. | UCF -3.5 and Minnesota–UCF Over 41.5 as the same-game pair, plus Illinois +7.5 |
+| CFB_DEC17-13 (0697) | Leg 3 won, UNLV ML. OPEN, 3 of 6 won including UConn–FAU Under 69.5 and Georgia Southern ML. | James Madison ML, Nebraska +3 and LSU ML |
+
+James Madison–Pittsburgh was in progress. No other pending selection had a verified final. Previously eliminated tickets stay closed. No partial parlay return. Trip D is 1–0 on $20.00 graded, with tickets 02–10 open for $130.00. Together with CFB_DEC17-13 ($5.00) and CFB_DEC20-12 ($30.00), eleven tickets remain open for $165.00. Next Trip D intake 11.

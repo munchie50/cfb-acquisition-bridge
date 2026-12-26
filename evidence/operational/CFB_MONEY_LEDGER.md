@@ -286,3 +286,9 @@ Harrah's Columbus kiosk 6 issued a $40.60 voucher at 15:07 on December 20 (suffi
 [Execution ledger](CFB_EXECUTION_LEDGER.md) blob 740174fa76d20e74078f325e2e69d5344392c0d5. Six singles ($120.00) and four parlays ($30.00) add $150.00 of real-money stakes. Nine tickets totaling $145.00 cover Dec 26 alone. One $5.00 six-leg ticket continues through Jan 2. Each ticket counts once. Cumulative turnover $840.65 + $150.00 = $990.65 across 139 tickets.
 
 Trip B carries $5.00 on CFB_DEC17-13 and Trip C carries $30.00 on CFB_DEC20-12. With Trip D, 12 ungraded tickets carry $185.00 at cost. Estimated funds outside wagers $418.00 − $150.00 = $268.00. Estimated bankroll $268.00 + $185.00 = $453.00. Pending collection from previously graded wins remains $0.00. No funding, voucher, payout, realized gain or loss posted. Actual holdings unreconciled.
+
+## December 26 CT • Pinstripe Bowl winner and three parlay updates
+
+CFB_DEC26_D_FINALS_01. [Execution grades](CFB_EXECUTION_LEDGER.md) blob 79deb56e7c9de3ae6f39ce9227769e2b93272c95. Replace the $20.00 stake on CFB_DEC26-01 with its $39.60 printed return. The estimated bankroll moves from $453.00 to $472.60 (+$19.60). Eleven open tickets carry $165.00 at cost, comprising $5.00 on Trip B, $30.00 on Trip C and $130.00 on Trip D. The three winning parlay legs add no payout.
+
+Cross-check $268.00 estimated outside wagers before this return + $39.60 awaiting collection + $165.00 open = $472.60. Estimated amount outside open stakes including the uncollected winner is $307.60. Sportsbook settlement and collection remain unconfirmed. Do not credit the return again on redemption. Turnover stays $990.65 across 139 tickets. No new funding or wager.
