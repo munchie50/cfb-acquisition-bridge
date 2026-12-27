@@ -17,6 +17,14 @@ Lead every bowl trip card with the football lean. For each game, name the side o
 
 For the Trip D visit, rank specific singles across all five Saturday, December 26 FBS bowls. Cover every game, including an explicit pass and the opposite-side assessment when a lean weakens. On the parlay page show two groups: Saturday-only and remaining bowl season. For the latter, consider Saturday-plus-later tickets and later-only combinations available during the visit, using confirmed matchups and still-open markets across the remaining trip and playoff scopes. Compare 2-, 3-, 4- and 5-leg builds where supported. Identify the strongest short and longer tickets, diversify legs when warranted, and display repeated selections in the preferred tickets. Give a usable point window per leg and use the earliest applicable cutoff. Label a ticket needing a combined counter quote. Only describe a ticket as playable after verifying its precise legs and combined offer at one book. Keep the five-game D snapshot intact; bind later legs to their own current reviews and show the linked combinations alongside the Saturday menu in the same delivery. If none qualify, state why in that group. Use the confirmed Saturday visit window for both parlay groups.
 
+### Repeated legs and changes in rank
+
+Apply the [Trip D review](TRIP_D_20261226_LOSS_REVIEW.md) in the existing checks for this visit and the remaining bowls. Keep every lean visible. Preserve the official decision, time limits and single-only restrictions.
+
+- Before raising a pick or changing the weakest leg, say what changed since the last substantive review. Check unresolved starters against the latest team or local reporting. Show reported and confirmed status separately. Carry outstanding concerns through every affected ticket.
+- For a total that relies on uncertain scoring, show how many points each team needs at a plausible score for its opponent. Test one lower-scoring game script and compare the other side and spread. If the football case still depends on an unresolved assumption, keep the lean visible as research and explain why it can or cannot carry several tickets.
+- Beside each repeated leg, show how many leading combinations lose together if it misses. Count the actual group shown, separating alternatives, restricted examples and other dates. Flag a longer ticket that contains a shorter one. Show the strongest supported alternative without that leg, or say when none qualifies. Repetition alone does not disqualify a pick. Check the same counts and warnings in chat and on the PDF before delivery.
+
 ### Planned Trip E and Q visit · Monday, December 28 at noon Central
 
 The user plans one visit at **noon CT on Monday, December 28**. This replaces the Sunday visit estimate for both cards. Preserve the [prior calendar](CARD_SCOPES_20261224_SATURDAY_D.json) and all earlier decisions and expiries. Use the current scope linked above with `--calendar` for new reviews.
