@@ -1,0 +1,4044 @@
+{
+ "scope": "E",
+ "title": "Trip E",
+ "subtitle": "Dec 28 to 30",
+ "trip": "2026-12-28",
+ "notice": "Staging only. No official approvals or conditional bets.",
+ "as_of": "2026-12-27T15:07:24Z",
+ "source": {
+  "refs": [
+   {
+    "path": "evidence/run_receipts/CFB_WEEKLY_QA_20261227_0900CT_RUN_CLOSURE.json",
+    "blob": "41e5dda0cf623f0d6a756ef09b9073ec9837be09"
+   },
+   {
+    "path": "evidence/run_receipts/CFB_MARKET_MONITOR_20261227T130000Z_SLOT_RUN_CLOSURE.json",
+    "blob": "a0c72f498e4ed30800d3203a66588a961227a2b7"
+   },
+   {
+    "path": "evidence/run_receipts/CFB_HEALTH_20261226_1630CT_RUN_CLOSURE.json",
+    "blob": "b47edd7797e7b5dc9785c6cb1f5c67e10c4d9988"
+   },
+   {
+    "path": "evidence/CFB_ROUTINE_V5_4_WEEKLY_CARDS_20261221.md",
+    "blob": "8594d54b4b34406c38e82a8d1875c89381f16d41"
+   },
+   {
+    "path": "evidence/operational/bowls_2026/CARD_SCOPES_20261226_MONDAY_EQ.json",
+    "blob": "0d0326f2be29599d18282f55c871e44dcf46708e"
+   },
+   {
+    "path": "evidence/audits/CFB_WEEK16_POSTSEASON_BINDINGS_20261214.json",
+    "blob": "1adc81113a37d548e9eb782fc28a073c9021ce7d"
+   },
+   {
+    "path": "evidence/operational/CFB_WEEKLY_QA_20261227_0900CT_WORKER_WEEKLY_FINDINGS.json",
+    "blob": "2d9ee017250129aa63144e27e5b4e54dfd9f32fb"
+   },
+   {
+    "path": "evidence/operational/CFB_HEALTH_20261226_1630CT_FINDINGS.json",
+    "blob": "f5dc151d23bbc9807f04a02d6b4068ac8c291787"
+   },
+   {
+    "path": "evidence/CFB_ENGINE_CURRENT_RECOVERY_INDEX_v1_393.md",
+    "blob": "d55bcc344122669b436781595205bf471af855d6"
+   },
+   {
+    "path": "evidence/operational/CFB_WEEK16_HOT_SHEET_2026-12-27_0703CT.md",
+    "blob": "6dadc74707cafd097b7ed72fd9d17d881a4f1287"
+   },
+   {
+    "path": "evidence/operational/CFB_MARKET_MONITOR_20261227T130000Z_SLOT_BOWL_CARD.md",
+    "blob": "b67b689e0e9697da2e83b1f532442b970c6bee94"
+   },
+   {
+    "path": "evidence/operational/CFB_MARKET_MONITOR_20261227T130000Z_SLOT_REVIEW.md",
+    "blob": "f74ecda855e8ebfad9bc6a2d62421938c13e7f32"
+   },
+   {
+    "path": "evidence/operational/bowls_2026/CARD_E_20261226T200220Z.json",
+    "blob": "13c279738ba4e425236ca07e22a2d0d154643c4e"
+   },
+   {
+    "path": "evidence/operational/bowls_2026/CARD_Q_20261226T200220Z.json",
+    "blob": "4ba8e13fdff61aa0fd2e4a4702a01bd32744301d"
+   },
+   {
+    "path": "evidence/operational/bowls_2026/CARD_D_20261226T145026Z.json",
+    "blob": "ad1c96a1115b49dcfa80e194ed42532a1e9c9f2e"
+   },
+   {
+    "path": "scripts/cfb_opportunity_card.py",
+    "blob": "48d621e68e7e1ba2e87206d33bb40b13d53e610a"
+   },
+   {
+    "path": "scripts/cfb_recovery_navigation_reader.py",
+    "blob": "b6901d80f3535ee8e218755dda830ef13d3c2869"
+   },
+   {
+    "path": "evidence/run_receipts/CFB_HEALTH_20261226_1630CT_DELIVERY_VERIFICATION.json",
+    "blob": "07a6948855fd602c153580877da7d0b526fc27e7"
+   },
+   {
+    "path": "evidence/operational/CFB_EVENING_AVAILABILITY_20261226_1930CT_AVAILABILITY_HANDOFF.json",
+    "blob": "3ff6f220c525d0b15708cc7a70a086f36dc29d33"
+   },
+   {
+    "path": "evidence/operational/bowls_2026/TRIP_PLAN.md",
+    "blob": "39fc46bdd1691fe0d5eb6d12606aadf1694be277"
+   },
+   {
+    "path": "evidence/operational/bowls_2026/TRIP_D_20261226_LOSS_REVIEW.md",
+    "blob": "58b64306ef664f51ef59edf2fc4921c69fb79f05"
+   },
+   {
+    "path": "evidence/operational/bowls_2026/CARD_D_20261223T150615Z.json",
+    "blob": "88b29d45db3df2bd4ee9614c7083d3dd95cf30d8"
+   },
+   {
+    "path": "evidence/operational/bowls_2026/CARD_D_20261225T200226Z.json",
+    "blob": "51304ce46df8a4bdae7426d9c5c8fa3ce6a250e8"
+   },
+   {
+    "path": "qa/cfb_weekly_card_qa.py",
+    "blob": "63131ef94492ee7ca9a0dab7bcfbe89ef8e86510"
+   }
+  ],
+  "weather": {
+   "Nashville, TN": [
+    "2026-12-30",
+    "【turn218560215forecast0】 Weather for Nashville, Davidson County, United States:",
+    "02:00 PM: Intermittent clouds, 50°F (10°C)"
+   ],
+   "Jacksonville, FL": [
+    "2026-12-30",
+    "【turn206994348forecast0】 Weather for Jacksonville, Duval County, United States:",
+    "11:00 AM: Mostly sunny, 51°F (11°C)"
+   ],
+   "San Diego, CA": [
+    "2026-12-28",
+    "【turn779861647forecast0】 Weather for San Diego, San Diego County, United States:",
+    "02:00 PM: Partly sunny, 72°F (22°C)"
+   ],
+   "Orlando, FL": [
+    "2026-12-29",
+    "【turn807497927forecast0】 Weather for Orlando, Orange County, United States:",
+    "05:00 PM: Mostly sunny, 59°F (15°C)"
+   ],
+   "Birmingham, AL": [
+    "2026-12-29",
+    "【turn204620927forecast0】 Weather for Birmingham, Jefferson County, United States:",
+    "01:00 PM: Partly sunny, 51°F (11°C)"
+   ],
+   "Pasadena, CA": [
+    "2027-01-01",
+    "【turn582869303forecast0】 Weather for Pasadena, Los Angeles County, United States:",
+    "05:00 PM: Rain, 56°F (13°C)"
+   ],
+   "Annapolis, MD": [
+    "2026-12-28",
+    "【turn453309297forecast0】 Weather for Annapolis, Anne Arundel County, United States:",
+    "02:00 PM: Rain, 45°F (7°C)"
+   ]
+  },
+  "weather_time": "2026-12-27T15:02:48Z",
+  "monitor_review": "# Market Monitor review\n\nCFB_MARKET_MONITOR_20261227T130000Z_SLOT • 2026-12-27T12:57:05.470996+00:00 • CBS mixed-book observation e419590bff02a2aeb5fc31611c7a3c600d07ec1c\n\nDecember 27 morning. Bound prior afternoon card, full Dec26 Evening, v5.4 and Trip Plan (E/Q separate Monday noon), Saturday loss review reconciled. Capture e419590bff02a2aeb5fc31611c7a3c600d07ec1c unchanged after worker refresh. 25 elapsed A–D rows excluded, no retroactive changes. E all seven assessed, F eight not due. Sunday 13 CT last regular Monitor strictly before E cutoff Monday 07 CT; Monday noon placement must have valid terms, Army kickoff 13 CT.\n\nArmy–VT 401874423: Army +1.5 -112 raw +0.46, VT -1 -108 +0.04 (asymmetric), ML +100/-114 BE50/53.27 vs 48.26/51.74, O45.5 -105 +6.86/U46.5 -120 -5.86. Army lost half point vs prior +2; evening +1.5 -105. Army option vs VT weak rush defense/Copeland absent, changed coordinator, Army OL absences partly seasoned; VT Grunkemeyer and Reynolds could exploit secondary if wind allows. Forecast 17–18 mph, rain chance 46%, low 40s. At VT24 Army needs22 for O45.5; a 21–17 script misses. Under plausible but moved already, no confident total or ML. Army +2 or better still slight lean, current target missed, no same-game pairing. External +2.5 quote not current local offer.\nDuke–AZ 401915453: +7 -114 +1.73, AZ -6.5 -116 -1.23, ML +210/-250 BE32.26/71.43 vs40.47/59.53, O51.5 -105 +0.91/U51.5 -111 -0.91. +7 regained key number from prior and Evening +6.5; Duke defense and Sheppard give cover case, Arizona Fifita/Cole expected and offense improved. Duke Eget/Mahan unresolved; Arizona -6.5 plausible if run stopped, but no stronger evidence to flip. Duke +7 remains low confidence; no adjusted ML or total. San Diego outdoor, prior mild forecast not independently updated at kickoff; recheck.\nECU–SC 401874424: +15.5 -115 +10.54, SC -14.5 -115 -9.54; ML +500/-667 BE16.67/86.96 vs42.25/57.75; O46.5 -118 +3.38/U47.5 -110 -2.38. Prior and Evening +15.5 -112, only juice on dog, favorite moved half point. Sellers says will play but ankle treatment not full health; Griffis starting after injury, Williams left, new ECU playcallers, SC four major losses plus Harbor. SC physical advantage and QB continuity support favorite counter, but two-TD cushion and SC absences support dog; no validated adjusted ML. At SC28 ECU needs19 for O46.5, 28–14 under plausible; don't promote total on model gap. Keep ECU +15.5 or better moderate-low. Birmingham outdoor prior dry forecast not freshly validated.\nOKST–CLEM 401874425: +2.5 -105 +5.5, Clemson -2.5 -108 -5.5, ML +118/-135 BE45.87/57.45 vs62.93/37.07, O51.5 -105 +4/U51.5 -110 -4; unchanged prior/Evening. Fresh punter absence adds field-position risk to Vehrs first start. Pearman more experience, Clemson OL and DL/CB losses, two first-half suspensions, Davidson expected and Green out. Clemson spread counter credible given QB but no confident flip; OKST +3 target missed, no ML confidence despite raw model gap. At Clemson27 OKST needs25 for over, 24–20 script misses. Orlando outdoor weather and period prices not corroborated, no H1 call.\nHOU–ORE 401874426: HOU +3.5 -118 +1.92, ORE -3 -118 -1.42, ML +140/-154 BE41.67/60.63 vs49.72/50.29, O59.5 -114 -3.92/U60.5 -105 +4.92. Prior 57.5, evening 59.5/60.5; fresh morning confirms elevated total and better under juice. Raiola expected, Moore out, Weigman shoulder uncertain but Henderson capable, Houston OL strong, Oregon front stars expected, Houston DL Laufau out. Under preferred at 60.5 or better from higher line plus uncertainty/defensive continuity, not from improved confidence at 57.5; counter over viable with both QBs capable, indoor venue, explosive offense. 31–28 under60.5 but not 57.5; at Oregon35 Houston needs26 to beat60.5. 35–28 defeats under; 31–24 under. Keep HOU+3.5 alternate low confidence, no ML claim. No exact derivatives.\nLOU–AUB 401874427: +7.5 -108 +9.93, Auburn -7.5 -110 -9.93, ML +245/-290 BE28.99/74.36 vs58.61/41.40, O49.5 -110 +6.93/U50.5 -115 -5.93. Dog juice improved only, Auburn ML worse. Louisville eight starters absent including offensive weapons, QB/OL concern, Brown expected Auburn continuity but some LB injuries. Favorite counter strongest football case yet -7.5 large; raw dog edge not trusted; neither confident, preserve hold; 31–17 would miss O49.5, at Auburn31 Louisville needs19 for over, under counter credible but defensive losses. Jacksonville weather unconfirmed.\nPSU–UK 401874428: +3.5 -114 +3.1, UK -3.5 -102 -3.1, ML +136/-156 BE42.37/60.94 vs51.76/48.24, O45.5 -102 +4.36/U45.5 -114 -4.36. Unchanged. Becht confirmed, PSU three OL and Rojas/Collins/Rappleyea absent, Sowell uncertain; Hansen practicing; UK Wood/Gadson out, Patterson injury tracker versus previous recovery report; verify actual availability. PSU points low confidence, UK -3.5 continuity counter plausible, no justified flip/ML. At UK24 PSU needs22 for O45.5; 24–17 misses, OL/tempo concerns; no promoted over. Nashville outdoor forecast unconfirmed.\nDerivatives: searched public alternatives and combined prices, no reliable same-book half/team/prop terms for E with applicable clock; optional source unavailable recorded, not invented. Army 1H trend and Clemson half suspensions not period calibration. Houston total change is market rather than unsupported personnel certainty; avoid repeated total in leading pairs, retain lower scoring and over counter. E current pending no pre-existing compiler authorization proof for change, original cutoffs preserved. No official changes. Q bracket Miami–Utah, Iowa–ND, BYU–Georgia, Texas–Wake; no new official row/no inherited model; separate desk. Prior PASS remain, F pending. Saturday loss review applied, ticket examples independent from actual execution.\n\nAll seven Trip E games rechecked; ECU retains lead, Houston under at newly elevated 60.5 moves up, Duke reaches +7, Army target missed; no official changes or qualified combinations.\n\nChecked 401874423, 401915453, 401874424, 401874425, 401874426, 401874427, 401874428\n\nAll seven six-way quotes, raw cushions and ML break-even comparisons in reasoning; opposite sides and alternative markets reconsidered, prior and Evening compared.\n\nDirect current CBS and local/team coverage across seven; Sellers intent, Duke starter unresolved, Vehrs debut and punter loss, Houston QB and Oregon defensive status, Louisville losses, Becht and PSU OL explicitly checked.\n\nAnnapolis wind/rain checked; San Antonio indoor; remaining outdoor kickoff forecasts not freshly verified after public searches, explicitly marked unknown. Derivative and local combined quote searches did not establish usable terms; all current six-way offers are bound mixed-book evidence.\n\nSeven ranked leads with exact point windows, one per game; two disjoint research pairs and two disjoint three-leg comparisons, missing targets and no qualified four/five, shared counts and countercase documented. No authorization inferred.\n\nTrip E/Q separate Monday noon visit, seven E rows and Q four confirmed matchups; original Monday 07 CT official deadline and Sunday 13 CT next monitor, F later; 25 elapsed rows preserved.\n\nSources evidence/operational/CFB_MARKET_MONITOR_20261227T130000Z_SLOT_SOURCE_REVIEW.json d4b8933e500383180a4e9bd42bfeb1106b8d87ae\nEvening evidence/operational/CFB_EVENING_AVAILABILITY_20261226_1930CT_REVIEWED_AVAILABILITY_HANDOFF.json 0cc2c2608e4d5f74fad2fb2ffd6ff0ec6f17c8ea\n",
+  "runs": [
+   {
+    "id": "cf04cf22-8088-8331-aad4-ac9085f91238",
+    "recorded_status": "completed",
+    "scheduled_for": "2026-12-27T13:00:00Z",
+    "started_at": "2026-12-27T12:56:04.834635Z",
+    "completed_at": "2026-12-27T13:05:16.336111Z",
+    "chat_ref": {
+     "type": "chatgpt",
+     "id": "6ae76939-5964-83ea-bb3c-d67cbe383a22"
+    }
+   },
+   {
+    "id": "a12c7a08-7fac-8331-8f1f-5a36081bab62",
+    "recorded_status": "completed",
+    "scheduled_for": "2026-12-26T22:30:00Z",
+    "started_at": "2026-12-26T22:30:38.431097Z",
+    "completed_at": "2026-12-26T22:37:50.175321Z",
+    "chat_ref": {
+     "type": "chatgpt",
+     "id": "6ae7bdde-38bc-83ea-a16a-5a90c693f1b5"
+    }
+   }
+  ],
+  "status": [
+   "Weekly RUN_INCOMPLETE",
+   "Monitor RUN_PASS",
+   "Health delivery verified, audit RUN_INCOMPLETE"
+  ],
+  "alias": "Weekly QA: Arizona State-Washington CBS exact game ARIST@WASH, not ARIZST. Already dual-confirmed 23-41 in CARD_D_20261223T150615Z.json. No duplicate result or admission. Official numeric CBS alias equivalence still unresolved for Weekly. Descriptive only.",
+  "alias_url": "https://www.cbssports.com/college-football/gametracker/recap/NCAAF_20261222_ARIST%40WASH/",
+  "alias_ncaa": "https://www.ncaa.com/game/6679723",
+  "news": [
+   "https://sportstalksc.com/usc/south-carolina-wont-face-east-carolinas-expected-starting-quarterback-in-the-birmingham-bowl/",
+   "https://www.koogasports.com/college-football/bowl-starting-quarterbacks",
+   "https://www.koogasports.com/college-football/alamo-bowl-opt-outs",
+   "https://www.koogaprops.com/college-football/birmingham-bowl-opt-outs",
+   "https://og.com/learn/cougars-vs-ducks-12-29-26-prediction",
+   "https://www.actionnetwork.com/ncaaf/2026-college-football-bowl-news-tracker-opt-outs-transfer-portal-injuries-coaching-changes-updates",
+   "https://www.deseret.com/sports/2026/12/24/byu-football-cougars-bulldogs-gunner-stockton-kelly-poppinga-injuries/",
+   "https://www.koogasports.com/college-football/cotton-bowl-opt-outs",
+   "https://sports.yahoo.com/college-football/articles/notre-dame-set-two-defensive-104555302.html",
+   "https://www.on3.com/teams/notre-dame-fighting-irish/news/notre-dame-fighting-irish-football-injury-report-cotton-bowl-college-football-playoff-quarterfinal-iowa-hawkeyes/",
+   "https://www.koogasports.com/college-football/byu-bowl-opt-outs",
+   "https://cottonbowl.com/news/2026/12/26/football-matchup-preview-iowa-vs-notre-dame-in-the-2027-cfp-quarterfinal-at-the-91st-goodyear-cotton-bowl-classic",
+   "https://sports.yahoo.com/college-football/articles/mario-cristobal-shares-injured-miami-160045441.html",
+   "https://www.thebiglead.com/miami-mario-cristobal-javian-mallory-mark-fletcher-status-cfp-quarterfinal-utah/",
+   "https://www.sportsbettingdime.com/news/college-football/2026-bowl-opt-out-tracker-players-injuries/",
+   "https://sports.yahoo.com/college-football/articles/no-7-miami-hurricanes-running-231440182.html",
+   "https://sports.yahoo.com/college-football/articles/miami-hurricanes-massive-injury-news-230600417.html",
+   "https://sports.yahoo.com/college-football/articles/miami-running-backs-fletcher-mallory-155857318.html"
+  ],
+  "clock": "Independent staging Sunday. Previous versions end Sunday 13 CT. Monitor Sunday 13 CT last regular slot before Mon 07 CT E official cutoff. Mon 09 CT refresh, 11 CT E planning, noon visit, Army 13 CT. Counter, news and 15 minutes. No 14 CT revival.",
+  "previous": {
+   "path": "evidence/operational/bowls_2026/CARD_E_20261226T200220Z.json",
+   "blob": "13c279738ba4e425236ca07e22a2d0d154643c4e"
+  },
+  "screen": [
+   {
+    "game_id": "401874423",
+    "teams": [
+     "Army",
+     "Virginia Tech"
+    ],
+    "kickoff": "2026-12-28T19:00:00Z",
+    "decision": {
+     "acceptable_number": null,
+     "cutoff_authority": "UNVERIFIED",
+     "execution_window": null,
+     "game_id": "401874423",
+     "planning_cutoff_utc": null,
+     "reason": "Full v5.3 opportunity screening pending",
+     "reconciliation_utc": "2026-12-28T13:00:00Z",
+     "review_ref": null,
+     "state": "INCONCLUSIVE"
+    },
+    "screen": [
+     {
+      "side": "away_ml",
+      "price": 100,
+      "line": null,
+      "quoted": "2026-12-27T15:03:36Z"
+     },
+     {
+      "side": "home_ml",
+      "price": -120,
+      "line": null,
+      "quoted": "2026-12-27T15:03:36Z"
+     },
+     {
+      "side": "away_spread",
+      "price": -110,
+      "line": 1.5,
+      "quoted": "2026-12-27T15:03:36Z"
+     },
+     {
+      "side": "home_spread",
+      "price": -110,
+      "line": -1.5,
+      "quoted": "2026-12-27T15:03:36Z"
+     },
+     {
+      "side": "over",
+      "price": 100,
+      "line": 46.5,
+      "quoted": "2026-12-27T15:03:36Z"
+     },
+     {
+      "side": "under",
+      "price": -120,
+      "line": 46.5,
+      "quoted": "2026-12-27T15:03:36Z"
+     }
+    ]
+   },
+   {
+    "game_id": "401915453",
+    "teams": [
+     "Duke",
+     "Arizona"
+    ],
+    "kickoff": "2026-12-28T22:00:00Z",
+    "decision": {
+     "acceptable_number": null,
+     "cutoff_authority": "UNVERIFIED",
+     "execution_window": null,
+     "game_id": "401915453",
+     "planning_cutoff_utc": null,
+     "reason": "Full v5.3 opportunity screening pending",
+     "reconciliation_utc": "2026-12-28T13:00:00Z",
+     "review_ref": null,
+     "state": "INCONCLUSIVE"
+    },
+    "screen": [
+     {
+      "side": "away_ml",
+      "price": 210,
+      "line": null,
+      "quoted": "2026-12-27T15:03:06Z"
+     },
+     {
+      "side": "home_ml",
+      "price": -250,
+      "line": null,
+      "quoted": "2026-12-27T15:03:06Z"
+     },
+     {
+      "side": "away_spread",
+      "price": -112,
+      "line": 7.0,
+      "quoted": "2026-12-27T15:03:06Z"
+     },
+     {
+      "side": "home_spread",
+      "price": -105,
+      "line": -7.0,
+      "quoted": "2026-12-27T15:03:06Z"
+     },
+     {
+      "side": "over",
+      "price": -108,
+      "line": 51.5,
+      "quoted": "2026-12-27T15:03:06Z"
+     },
+     {
+      "side": "under",
+      "price": -110,
+      "line": 51.5,
+      "quoted": "2026-12-27T15:03:06Z"
+     }
+    ]
+   },
+   {
+    "game_id": "401874424",
+    "teams": [
+     "East Carolina",
+     "South Carolina"
+    ],
+    "kickoff": "2026-12-29T19:00:00Z",
+    "decision": {
+     "acceptable_number": null,
+     "cutoff_authority": "UNVERIFIED",
+     "execution_window": null,
+     "game_id": "401874424",
+     "planning_cutoff_utc": null,
+     "reason": "Full v5.3 opportunity screening pending",
+     "reconciliation_utc": "2026-12-28T13:00:00Z",
+     "review_ref": null,
+     "state": "INCONCLUSIVE"
+    },
+    "screen": [
+     {
+      "side": "away_ml",
+      "price": 475,
+      "line": null,
+      "quoted": "2026-12-27T15:03:51Z"
+     },
+     {
+      "side": "home_ml",
+      "price": -750,
+      "line": null,
+      "quoted": "2026-12-27T15:03:51Z"
+     },
+     {
+      "side": "away_spread",
+      "price": -110,
+      "line": 15.5,
+      "quoted": "2026-12-27T15:03:51Z"
+     },
+     {
+      "side": "home_spread",
+      "price": -110,
+      "line": -15.5,
+      "quoted": "2026-12-27T15:03:51Z"
+     },
+     {
+      "side": "over",
+      "price": -110,
+      "line": 47.5,
+      "quoted": "2026-12-27T15:03:51Z"
+     },
+     {
+      "side": "under",
+      "price": -110,
+      "line": 47.5,
+      "quoted": "2026-12-27T15:03:51Z"
+     }
+    ]
+   },
+   {
+    "game_id": "401874425",
+    "teams": [
+     "Oklahoma State",
+     "Clemson"
+    ],
+    "kickoff": "2026-12-29T22:30:00Z",
+    "decision": {
+     "acceptable_number": null,
+     "cutoff_authority": "UNVERIFIED",
+     "execution_window": null,
+     "game_id": "401874425",
+     "planning_cutoff_utc": null,
+     "reason": "Full v5.3 opportunity screening pending",
+     "reconciliation_utc": "2026-12-28T13:00:00Z",
+     "review_ref": null,
+     "state": "INCONCLUSIVE"
+    },
+    "screen": [
+     {
+      "side": "away_ml",
+      "price": 118,
+      "line": null,
+      "quoted": "2026-12-27T15:02:11Z"
+     },
+     {
+      "side": "home_ml",
+      "price": -135,
+      "line": null,
+      "quoted": "2026-12-27T15:02:11Z"
+     },
+     {
+      "side": "away_spread",
+      "price": -105,
+      "line": 2.5,
+      "quoted": "2026-12-27T15:02:11Z"
+     },
+     {
+      "side": "home_spread",
+      "price": -108,
+      "line": -2.5,
+      "quoted": "2026-12-27T15:02:11Z"
+     },
+     {
+      "side": "over",
+      "price": 100,
+      "line": 51.5,
+      "quoted": "2026-12-27T15:02:11Z"
+     },
+     {
+      "side": "under",
+      "price": -110,
+      "line": 51.5,
+      "quoted": "2026-12-27T15:02:11Z"
+     }
+    ]
+   },
+   {
+    "game_id": "401874426",
+    "teams": [
+     "Houston",
+     "Oregon"
+    ],
+    "kickoff": "2026-12-30T02:00:00Z",
+    "decision": {
+     "acceptable_number": null,
+     "cutoff_authority": "UNVERIFIED",
+     "execution_window": null,
+     "game_id": "401874426",
+     "planning_cutoff_utc": null,
+     "reason": "Full v5.3 opportunity screening pending",
+     "reconciliation_utc": "2026-12-28T13:00:00Z",
+     "review_ref": null,
+     "state": "INCONCLUSIVE"
+    },
+    "screen": [
+     {
+      "side": "away_ml",
+      "price": 138,
+      "line": null,
+      "quoted": "2026-12-27T15:03:53Z"
+     },
+     {
+      "side": "home_ml",
+      "price": -165,
+      "line": null,
+      "quoted": "2026-12-27T15:03:53Z"
+     },
+     {
+      "side": "away_spread",
+      "price": -118,
+      "line": 3.5,
+      "quoted": "2026-12-27T15:03:53Z"
+     },
+     {
+      "side": "home_spread",
+      "price": -102,
+      "line": -3.5,
+      "quoted": "2026-12-27T15:03:53Z"
+     },
+     {
+      "side": "over",
+      "price": -112,
+      "line": 60.5,
+      "quoted": "2026-12-27T15:03:53Z"
+     },
+     {
+      "side": "under",
+      "price": -105,
+      "line": 60.5,
+      "quoted": "2026-12-27T15:03:53Z"
+     }
+    ]
+   },
+   {
+    "game_id": "401874427",
+    "teams": [
+     "Louisville",
+     "Auburn"
+    ],
+    "kickoff": "2026-12-30T16:30:00Z",
+    "decision": {
+     "acceptable_number": null,
+     "cutoff_authority": "UNVERIFIED",
+     "execution_window": null,
+     "game_id": "401874427",
+     "planning_cutoff_utc": null,
+     "reason": "Full v5.3 opportunity screening pending",
+     "reconciliation_utc": "2026-12-28T13:00:00Z",
+     "review_ref": null,
+     "state": "INCONCLUSIVE"
+    },
+    "screen": [
+     {
+      "side": "away_ml",
+      "price": 245,
+      "line": null,
+      "quoted": "2026-12-27T15:02:11Z"
+     },
+     {
+      "side": "home_ml",
+      "price": -290,
+      "line": null,
+      "quoted": "2026-12-27T15:02:11Z"
+     },
+     {
+      "side": "away_spread",
+      "price": -111,
+      "line": 8.0,
+      "quoted": "2026-12-27T15:02:11Z"
+     },
+     {
+      "side": "home_spread",
+      "price": -110,
+      "line": -7.5,
+      "quoted": "2026-12-27T15:02:11Z"
+     },
+     {
+      "side": "over",
+      "price": -110,
+      "line": 49.5,
+      "quoted": "2026-12-27T15:02:11Z"
+     },
+     {
+      "side": "under",
+      "price": -115,
+      "line": 50.5,
+      "quoted": "2026-12-27T15:02:11Z"
+     }
+    ]
+   },
+   {
+    "game_id": "401874428",
+    "teams": [
+     "Penn State",
+     "Kentucky"
+    ],
+    "kickoff": "2026-12-30T20:00:00Z",
+    "decision": {
+     "acceptable_number": null,
+     "cutoff_authority": "UNVERIFIED",
+     "execution_window": null,
+     "game_id": "401874428",
+     "planning_cutoff_utc": null,
+     "reason": "Full v5.3 opportunity screening pending",
+     "reconciliation_utc": "2026-12-28T13:00:00Z",
+     "review_ref": null,
+     "state": "INCONCLUSIVE"
+    },
+    "screen": [
+     {
+      "side": "away_ml",
+      "price": 135,
+      "line": null,
+      "quoted": "2026-12-27T15:03:53Z"
+     },
+     {
+      "side": "home_ml",
+      "price": -160,
+      "line": null,
+      "quoted": "2026-12-27T15:03:53Z"
+     },
+     {
+      "side": "away_spread",
+      "price": -112,
+      "line": 3.5,
+      "quoted": "2026-12-27T15:03:53Z"
+     },
+     {
+      "side": "home_spread",
+      "price": -105,
+      "line": -3.5,
+      "quoted": "2026-12-27T15:03:53Z"
+     },
+     {
+      "side": "over",
+      "price": -105,
+      "line": 45.5,
+      "quoted": "2026-12-27T15:03:53Z"
+     },
+     {
+      "side": "under",
+      "price": -112,
+      "line": 45.5,
+      "quoted": "2026-12-27T15:03:53Z"
+     }
+    ]
+   }
+  ],
+  "markets": {
+   "401874423": {
+    "teams": [
+     "Army",
+     "Virginia Tech"
+    ],
+    "reference_book": "FanDuel",
+    "url": "https://www.tempoodds.com/games/army-black-knights-at-virginia-tech-hokies-2026-12-28",
+    "screen": [
+     {
+      "side": "away_ml",
+      "price": 100,
+      "line": null,
+      "quoted": "2026-12-27T15:03:36Z"
+     },
+     {
+      "side": "home_ml",
+      "price": -120,
+      "line": null,
+      "quoted": "2026-12-27T15:03:36Z"
+     },
+     {
+      "side": "away_spread",
+      "price": -110,
+      "line": 1.5,
+      "quoted": "2026-12-27T15:03:36Z"
+     },
+     {
+      "side": "home_spread",
+      "price": -110,
+      "line": -1.5,
+      "quoted": "2026-12-27T15:03:36Z"
+     },
+     {
+      "side": "over",
+      "price": 100,
+      "line": 46.5,
+      "quoted": "2026-12-27T15:03:36Z"
+     },
+     {
+      "side": "under",
+      "price": -120,
+      "line": 46.5,
+      "quoted": "2026-12-27T15:03:36Z"
+     }
+    ]
+   },
+   "401915453": {
+    "teams": [
+     "Duke",
+     "Arizona"
+    ],
+    "reference_book": "BetMGM",
+    "url": "https://www.tempoodds.com/games/duke-blue-devils-at-arizona-wildcats-2026-12-28",
+    "screen": [
+     {
+      "side": "away_ml",
+      "price": 210,
+      "line": null,
+      "quoted": "2026-12-27T15:03:06Z"
+     },
+     {
+      "side": "home_ml",
+      "price": -250,
+      "line": null,
+      "quoted": "2026-12-27T15:03:06Z"
+     },
+     {
+      "side": "away_spread",
+      "price": -112,
+      "line": 7.0,
+      "quoted": "2026-12-27T15:03:06Z"
+     },
+     {
+      "side": "home_spread",
+      "price": -105,
+      "line": -7.0,
+      "quoted": "2026-12-27T15:03:06Z"
+     },
+     {
+      "side": "over",
+      "price": -108,
+      "line": 51.5,
+      "quoted": "2026-12-27T15:03:06Z"
+     },
+     {
+      "side": "under",
+      "price": -110,
+      "line": 51.5,
+      "quoted": "2026-12-27T15:03:06Z"
+     }
+    ]
+   },
+   "401874424": {
+    "teams": [
+     "East Carolina",
+     "South Carolina"
+    ],
+    "reference_book": "theScore Bet",
+    "url": "https://www.tempoodds.com/games/east-carolina-pirates-at-south-carolina-gamecocks-2026-12-29",
+    "screen": [
+     {
+      "side": "away_ml",
+      "price": 475,
+      "line": null,
+      "quoted": "2026-12-27T15:03:51Z"
+     },
+     {
+      "side": "home_ml",
+      "price": -750,
+      "line": null,
+      "quoted": "2026-12-27T15:03:51Z"
+     },
+     {
+      "side": "away_spread",
+      "price": -110,
+      "line": 15.5,
+      "quoted": "2026-12-27T15:03:51Z"
+     },
+     {
+      "side": "home_spread",
+      "price": -110,
+      "line": -15.5,
+      "quoted": "2026-12-27T15:03:51Z"
+     },
+     {
+      "side": "over",
+      "price": -110,
+      "line": 47.5,
+      "quoted": "2026-12-27T15:03:51Z"
+     },
+     {
+      "side": "under",
+      "price": -110,
+      "line": 47.5,
+      "quoted": "2026-12-27T15:03:51Z"
+     }
+    ]
+   },
+   "401874425": {
+    "teams": [
+     "Oklahoma State",
+     "Clemson"
+    ],
+    "reference_book": "CBS mixed",
+    "url": "https://www.cbssports.com/college-football/odds/FBS/2026/postseason/bowls-18/",
+    "screen": [
+     {
+      "side": "away_ml",
+      "price": 118,
+      "line": null,
+      "quoted": "2026-12-27T15:02:11Z"
+     },
+     {
+      "side": "home_ml",
+      "price": -135,
+      "line": null,
+      "quoted": "2026-12-27T15:02:11Z"
+     },
+     {
+      "side": "away_spread",
+      "price": -105,
+      "line": 2.5,
+      "quoted": "2026-12-27T15:02:11Z"
+     },
+     {
+      "side": "home_spread",
+      "price": -108,
+      "line": -2.5,
+      "quoted": "2026-12-27T15:02:11Z"
+     },
+     {
+      "side": "over",
+      "price": 100,
+      "line": 51.5,
+      "quoted": "2026-12-27T15:02:11Z"
+     },
+     {
+      "side": "under",
+      "price": -110,
+      "line": 51.5,
+      "quoted": "2026-12-27T15:02:11Z"
+     }
+    ]
+   },
+   "401874426": {
+    "teams": [
+     "Houston",
+     "Oregon"
+    ],
+    "reference_book": "BetMGM",
+    "url": "https://www.tempoodds.com/games/houston-cougars-at-oregon-ducks-2026-12-30",
+    "screen": [
+     {
+      "side": "away_ml",
+      "price": 138,
+      "line": null,
+      "quoted": "2026-12-27T15:03:53Z"
+     },
+     {
+      "side": "home_ml",
+      "price": -165,
+      "line": null,
+      "quoted": "2026-12-27T15:03:53Z"
+     },
+     {
+      "side": "away_spread",
+      "price": -118,
+      "line": 3.5,
+      "quoted": "2026-12-27T15:03:53Z"
+     },
+     {
+      "side": "home_spread",
+      "price": -102,
+      "line": -3.5,
+      "quoted": "2026-12-27T15:03:53Z"
+     },
+     {
+      "side": "over",
+      "price": -112,
+      "line": 60.5,
+      "quoted": "2026-12-27T15:03:53Z"
+     },
+     {
+      "side": "under",
+      "price": -105,
+      "line": 60.5,
+      "quoted": "2026-12-27T15:03:53Z"
+     }
+    ]
+   },
+   "401874427": {
+    "teams": [
+     "Louisville",
+     "Auburn"
+    ],
+    "reference_book": "CBS mixed",
+    "url": "https://www.cbssports.com/college-football/odds/FBS/2026/postseason/bowls-18/",
+    "screen": [
+     {
+      "side": "away_ml",
+      "price": 245,
+      "line": null,
+      "quoted": "2026-12-27T15:02:11Z"
+     },
+     {
+      "side": "home_ml",
+      "price": -290,
+      "line": null,
+      "quoted": "2026-12-27T15:02:11Z"
+     },
+     {
+      "side": "away_spread",
+      "price": -111,
+      "line": 8.0,
+      "quoted": "2026-12-27T15:02:11Z"
+     },
+     {
+      "side": "home_spread",
+      "price": -110,
+      "line": -7.5,
+      "quoted": "2026-12-27T15:02:11Z"
+     },
+     {
+      "side": "over",
+      "price": -110,
+      "line": 49.5,
+      "quoted": "2026-12-27T15:02:11Z"
+     },
+     {
+      "side": "under",
+      "price": -115,
+      "line": 50.5,
+      "quoted": "2026-12-27T15:02:11Z"
+     }
+    ]
+   },
+   "401874428": {
+    "teams": [
+     "Penn State",
+     "Kentucky"
+    ],
+    "reference_book": "BetMGM",
+    "url": "https://www.tempoodds.com/games/penn-state-nittany-lions-at-kentucky-wildcats-2026-12-30",
+    "screen": [
+     {
+      "side": "away_ml",
+      "price": 135,
+      "line": null,
+      "quoted": "2026-12-27T15:03:53Z"
+     },
+     {
+      "side": "home_ml",
+      "price": -160,
+      "line": null,
+      "quoted": "2026-12-27T15:03:53Z"
+     },
+     {
+      "side": "away_spread",
+      "price": -112,
+      "line": 3.5,
+      "quoted": "2026-12-27T15:03:53Z"
+     },
+     {
+      "side": "home_spread",
+      "price": -105,
+      "line": -3.5,
+      "quoted": "2026-12-27T15:03:53Z"
+     },
+     {
+      "side": "over",
+      "price": -105,
+      "line": 45.5,
+      "quoted": "2026-12-27T15:03:53Z"
+     },
+     {
+      "side": "under",
+      "price": -112,
+      "line": 45.5,
+      "quoted": "2026-12-27T15:03:53Z"
+     }
+    ]
+   }
+  },
+  "ml": {
+   "401874423": [
+    [
+     "Army",
+     100,
+     0.4826353755434274,
+     0.5,
+     10.0
+    ],
+    [
+     "Virginia Tech",
+     -120,
+     0.5173646244565726,
+     0.5454545454545454,
+     8.33
+    ]
+   ],
+   "401915453": [
+    [
+     "Duke",
+     210,
+     0.40466723123555537,
+     0.3225806451612903,
+     21.0
+    ],
+    [
+     "Arizona",
+     -250,
+     0.5953327687644446,
+     0.7142857142857143,
+     4.0
+    ]
+   ],
+   "401874424": [
+    [
+     "East Carolina",
+     475,
+     0.4225295544459663,
+     0.17391304347826086,
+     47.5
+    ],
+    [
+     "South Carolina",
+     -750,
+     0.5774704455540337,
+     0.8823529411764706,
+     1.33
+    ]
+   ],
+   "401874425": [
+    [
+     "Oklahoma State",
+     118,
+     0.6293251096286429,
+     0.45871559633027525,
+     11.8
+    ],
+    [
+     "Clemson",
+     -135,
+     0.37067489037135715,
+     0.574468085106383,
+     7.41
+    ]
+   ],
+   "401874426": [
+    [
+     "Houston",
+     138,
+     0.49714519127198276,
+     0.42016806722689076,
+     13.8
+    ],
+    [
+     "Oregon",
+     -165,
+     0.5028548087280172,
+     0.6226415094339622,
+     6.06
+    ]
+   ],
+   "401874427": [
+    [
+     "Louisville",
+     245,
+     0.5860532847423872,
+     0.2898550724637681,
+     24.5
+    ],
+    [
+     "Auburn",
+     -290,
+     0.41394671525761284,
+     0.7435897435897436,
+     3.45
+    ]
+   ],
+   "401874428": [
+    [
+     "Penn State",
+     135,
+     0.5176158377163083,
+     0.425531914893617,
+     13.5
+    ],
+    [
+     "Kentucky",
+     -160,
+     0.4823841622836917,
+     0.6153846153846154,
+     6.25
+    ]
+   ]
+  },
+  "directions": {
+   "401874423": "Virginia Tech 51.7% / Virginia Tech by 1.04 / Army +1.5 / 52.36 Over 46.5",
+   "401915453": "Arizona 59.5% / Arizona by 5.27 / Duke +7 / 52.41 Over 51.5",
+   "401874424": "South Carolina 57.7% / South Carolina by 4.96 / East Carolina +15.5 / 49.88 Over 47.5",
+   "401874425": "Oklahoma State 62.9% / Oklahoma State by 3.00 / Oklahoma State +2.5 / 55.50 Over 51.5",
+   "401874426": "Oregon 50.3% / Oregon by 1.58 / Houston +3.5 / 55.58 Under 60.5",
+   "401874427": "Louisville 58.6% / Louisville by 2.43 / Louisville +8 / 56.43 Over 49.5",
+   "401874428": "Penn State 51.8% / Kentucky by 0.40 / Penn State +3.5 / 49.86 Over 45.5"
+  },
+  "s0_home_margin_total_win": {
+   "401874423": [
+    1.035649440437826,
+    52.35856065029168,
+    0.5173646244565726
+   ],
+   "401915453": [
+    5.271097231690719,
+    52.40539578530611,
+    0.5953327687644446
+   ],
+   "401874424": [
+    4.957724966135714,
+    49.87527653993692,
+    0.5774704455540337
+   ],
+   "401874425": [
+    -3.001927597553986,
+    55.50462435936162,
+    0.37067489037135715
+   ],
+   "401874426": [
+    1.57637275541081,
+    55.5784914186132,
+    0.5028548087280172
+   ],
+   "401874427": [
+    -2.430945099658464,
+    56.42921914167532,
+    0.41394671525761284
+   ],
+   "401874428": [
+    0.39897102139161333,
+    49.86093077580215,
+    0.4823841622836917
+   ]
+  },
+  "comparison": [
+   [
+    "ecu",
+    "East Carolina +15.5",
+    -110,
+    "East Carolina +15.5",
+    -110
+   ],
+   [
+    "under",
+    "Under 58.5",
+    -110,
+    "Under 60.5",
+    -105
+   ],
+   [
+    "duke",
+    "Duke +6.5",
+    -106,
+    "Duke +7",
+    -112
+   ],
+   [
+    "army",
+    "Army +2",
+    -110,
+    "Army +1.5",
+    -110
+   ],
+   [
+    "psu",
+    "Penn State +3.5",
+    -112,
+    "Penn State +3.5",
+    -112
+   ],
+   [
+    "osu",
+    "Oklahoma State +2.5",
+    -105,
+    "Oklahoma State +2.5",
+    -105
+   ],
+   [
+    "hou",
+    "Houston +3.5",
+    -115,
+    "Houston +3.5",
+    -118
+   ],
+   [
+    "lou",
+    "Louisville +7.5",
+    -110,
+    "Louisville +8",
+    -111
+   ]
+  ],
+  "book_checks": {
+   "401874423": {
+    "url": "https://www.tempoodds.com/games/army-black-knights-at-virginia-tech-hokies-2026-12-28",
+    "rows": [
+     [
+      "Bally Bet",
+      "+100",
+      "-122",
+      "+1.5 -113",
+      "-1.5 -108",
+      "46.5 -112",
+      "46.5 -109"
+     ],
+     [
+      "BetMGM",
+      "-105",
+      "-112",
+      "+1 -110",
+      "-1 -108",
+      "45.5 -105",
+      "45.5 -112"
+     ],
+     [
+      "betPARX",
+      "+100",
+      "-122",
+      "+1.5 -113",
+      "-1.5 -108",
+      "46.5 -112",
+      "46.5 -109"
+     ],
+     [
+      "BetRivers",
+      "+100",
+      "-122",
+      "+1.5 -114",
+      "-1.5 -109",
+      "46.5 -113",
+      "46.5 -110"
+     ],
+     [
+      "Caesars",
+      "+102",
+      "-120",
+      "+1.5 -114",
+      "-1.5 -106",
+      "45.5 -113",
+      "45.5 -107"
+     ],
+     [
+      "DraftKings",
+      "+100",
+      "-120",
+      "+1.5 -115",
+      "-1.5 -105",
+      "45.5 -108",
+      "45.5 -112"
+     ],
+     [
+      "Fanatics",
+      "+100",
+      "-120",
+      "+1 -110",
+      "-1 -110",
+      "45.5 -110",
+      "45.5 -110"
+     ],
+     [
+      "FanDuel",
+      "+100",
+      "-120",
+      "+1.5 -110",
+      "-1.5 -110",
+      "46.5 +100",
+      "46.5 -120"
+     ],
+     [
+      "Hard Rock Bet",
+      "+100",
+      "-120",
+      "+1.5 -110",
+      "-1.5 -110",
+      "46.5 -110",
+      "46.5 -110"
+     ],
+     [
+      "theScore Bet",
+      "-105",
+      "-115",
+      "+1.5 -115",
+      "-1.5 -105",
+      "45.5 -110",
+      "45.5 -110"
+     ],
+     [
+      "Fliff",
+      "-105",
+      "-120",
+      "+1.5 -120",
+      "-1.5 -110",
+      "45.5 -115",
+      "45.5 -120"
+     ],
+     [
+      "BetOpenly",
+      "+102",
+      "-102",
+      "+1 -101",
+      "-1 +101",
+      "45.5 +103",
+      "45.5 -103"
+     ],
+     [
+      "Kalshi",
+      "+100",
+      "-104",
+      "+1.5 -113",
+      "-1.5 +108",
+      "44.5 -113",
+      "44.5 +108"
+     ],
+     [
+      "Novig",
+      "-102",
+      "-104",
+      "-1.5 +108",
+      "+1.5 -117",
+      "45.5 -102",
+      "45.5 -106"
+     ],
+     [
+      "Polymarket",
+      "+100",
+      "-104",
+      "+0.5 -104",
+      "-0.5 -104",
+      "45.5 -104",
+      "45.5 -104"
+     ],
+     [
+      "Polymarket (US)",
+      "+100",
+      "-102",
+      "–",
+      "–",
+      "–",
+      "–"
+     ],
+     [
+      "ProphetX",
+      "-102",
+      "-102",
+      "+1.5 -114",
+      "-1.5 +109",
+      "46.5 +109",
+      "46.5 -115"
+     ]
+    ],
+    "at": "2026-12-27 15:03:36 UTC"
+   },
+   "401915453": {
+    "url": "https://www.tempoodds.com/games/duke-blue-devils-at-arizona-wildcats-2026-12-28",
+    "rows": [
+     [
+      "Bally Bet",
+      "+180",
+      "-230",
+      "+6.5 -110",
+      "-6.5 -112",
+      "51.5 -113",
+      "51.5 -108"
+     ],
+     [
+      "BetMGM",
+      "+210",
+      "-250",
+      "+7 -112",
+      "-7 -105",
+      "51.5 -108",
+      "51.5 -110"
+     ],
+     [
+      "betPARX",
+      "+180",
+      "-230",
+      "+6.5 -110",
+      "-6.5 -112",
+      "51.5 -113",
+      "51.5 -108"
+     ],
+     [
+      "BetRivers",
+      "+180",
+      "-230",
+      "+6.5 -110",
+      "-6.5 -112",
+      "51.5 -114",
+      "51.5 -109"
+     ],
+     [
+      "Caesars",
+      "+205",
+      "-250",
+      "+7 -113",
+      "-7 -107",
+      "51.5 -106",
+      "51.5 -114"
+     ],
+     [
+      "DraftKings",
+      "+205",
+      "-250",
+      "+7 -115",
+      "-7 -105",
+      "51.5 -108",
+      "51.5 -112"
+     ],
+     [
+      "Fanatics",
+      "+210",
+      "-260",
+      "+7 -115",
+      "-7 -105",
+      "51.5 -110",
+      "51.5 -110"
+     ],
+     [
+      "FanDuel",
+      "+205",
+      "-255",
+      "+6.5 -104",
+      "-6.5 -116",
+      "51.5 -105",
+      "51.5 -115"
+     ],
+     [
+      "Hard Rock Bet",
+      "+180",
+      "-225",
+      "+6.5 -110",
+      "-6.5 -110",
+      "51.5 -110",
+      "51.5 -110"
+     ],
+     [
+      "theScore Bet",
+      "+215",
+      "-260",
+      "+6.5 +100",
+      "-6.5 -120",
+      "51.5 -105",
+      "51.5 -115"
+     ],
+     [
+      "Fliff",
+      "+200",
+      "-255",
+      "+6.5 -110",
+      "-6.5 -125",
+      "51.5 -115",
+      "51.5 -120"
+     ],
+     [
+      "Kalshi",
+      "+233",
+      "-245",
+      "+7.5 -113",
+      "-7.5 +108",
+      "51.5 +100",
+      "51.5 -104"
+     ],
+     [
+      "Novig",
+      "+233",
+      "-239",
+      "+7.5 -115",
+      "-7.5 +111",
+      "51.5 -104",
+      "51.5 +100"
+     ],
+     [
+      "Polymarket",
+      "+233",
+      "-245",
+      "+6.5 +113",
+      "-6.5 -117",
+      "51.5 -104",
+      "51.5 +100"
+     ],
+     [
+      "ProphetX",
+      "+230",
+      "-245",
+      "+6.5 +112",
+      "-6.5 -114",
+      "51.5 -102",
+      "51.5 -101"
+     ]
+    ],
+    "at": "2026-12-27 15:03:06 UTC"
+   },
+   "401874424": {
+    "url": "https://www.tempoodds.com/games/east-carolina-pirates-at-south-carolina-gamecocks-2026-12-29",
+    "rows": [
+     [
+      "Bally Bet",
+      "+540",
+      "-835",
+      "+14.5 -110",
+      "-14.5 -110",
+      "46.5 -113",
+      "46.5 -108"
+     ],
+     [
+      "BetMGM",
+      "+500",
+      "-650",
+      "+15 -108",
+      "-15 -110",
+      "47.5 -105",
+      "47.5 -112"
+     ],
+     [
+      "betPARX",
+      "+540",
+      "-835",
+      "+14.5 -110",
+      "-14.5 -110",
+      "46.5 -113",
+      "46.5 -108"
+     ],
+     [
+      "BetRivers",
+      "+540",
+      "-910",
+      "+14.5 -112",
+      "-14.5 -112",
+      "46.5 -114",
+      "46.5 -109"
+     ],
+     [
+      "Caesars",
+      "+450",
+      "-625",
+      "+15.5 -113",
+      "-15.5 -107",
+      "47.5 -106",
+      "47.5 -114"
+     ],
+     [
+      "DraftKings",
+      "+490",
+      "-675",
+      "+15.5 -112",
+      "-15.5 -108",
+      "46.5 -118",
+      "46.5 -102"
+     ],
+     [
+      "Fanatics",
+      "+475",
+      "-650",
+      "+14.5 -110",
+      "-14.5 -110",
+      "47 -110",
+      "47 -110"
+     ],
+     [
+      "FanDuel",
+      "+480",
+      "-690",
+      "+15.5 -115",
+      "-15.5 -105",
+      "47.5 -110",
+      "47.5 -110"
+     ],
+     [
+      "Hard Rock Bet",
+      "+550",
+      "-850",
+      "+14.5 -110",
+      "-14.5 -110",
+      "46.5 -110",
+      "46.5 -110"
+     ],
+     [
+      "theScore Bet",
+      "+475",
+      "-750",
+      "+15.5 -110",
+      "-15.5 -110",
+      "47.5 -110",
+      "47.5 -110"
+     ],
+     [
+      "Betwhale",
+      "+440",
+      "-714",
+      "+15.5 -120",
+      "-15.5 -115",
+      "46.5 -127",
+      "46.5 -110"
+     ],
+     [
+      "Circa Sports",
+      "+500",
+      "-670",
+      "+15.5 -110",
+      "-15.5 -110",
+      "47 -110",
+      "47 -110"
+     ],
+     [
+      "Courtside",
+      "+508",
+      "-646",
+      "+15.5 -110",
+      "-15.5 -106",
+      "47.5 -106",
+      "47.5 -121"
+     ],
+     [
+      "Fliff",
+      "+480",
+      "-730",
+      "+14.5 -115",
+      "-14.5 -120",
+      "46.5 -120",
+      "46.5 -115"
+     ],
+     [
+      "BetAnything",
+      "+500",
+      "-700",
+      "+15 -110",
+      "-15 -110",
+      "47 -110",
+      "47 -110"
+     ],
+     [
+      "BetOnline.ag",
+      "+479",
+      "-655",
+      "+15.5 -110",
+      "-15.5 -110",
+      "47.5 -110",
+      "47.5 -110"
+     ],
+     [
+      "BetUS",
+      "+480",
+      "-655",
+      "+15.5 -110",
+      "-15.5 -110",
+      "47.5 -110",
+      "47.5 -110"
+     ],
+     [
+      "Bovada",
+      "+475",
+      "-650",
+      "+14.5 -110",
+      "-14.5 -110",
+      "47 -108",
+      "47 -112"
+     ],
+     [
+      "LowVig.ag",
+      "+479",
+      "-655",
+      "+15.5 -106",
+      "-15.5 -106",
+      "47.5 -108",
+      "47.5 -108"
+     ],
+     [
+      "Kalshi",
+      "+525",
+      "-567",
+      "+14.5 +100",
+      "-14.5 -104",
+      "47.5 +100",
+      "47.5 -108"
+     ],
+     [
+      "Novig",
+      "+525",
+      "-567",
+      "+14.5 -104",
+      "-14.5 -104",
+      "47.5 +102",
+      "47.5 -111"
+     ],
+     [
+      "Polymarket",
+      "+525",
+      "-567",
+      "+14.5 -104",
+      "-14.5 -104",
+      "47.5 +100",
+      "47.5 -113"
+     ],
+     [
+      "Polymarket (US)",
+      "+525",
+      "-567",
+      "–",
+      "–",
+      "–",
+      "–"
+     ],
+     [
+      "ProphetX",
+      "+520",
+      "-560",
+      "+15.5 -121",
+      "-15.5 +104",
+      "47.5 +102",
+      "47.5 -112"
+     ]
+    ],
+    "at": "2026-12-27 15:03:51 UTC"
+   },
+   "401874425": {
+    "url": "https://www.tempoodds.com/games/oklahoma-state-cowboys-at-clemson-tigers-2026-12-29",
+    "rows": [
+     [
+      "Bally Bet",
+      "+110",
+      "-137",
+      "+2.5 -117",
+      "-2.5 -105",
+      "51.5 -114",
+      "51.5 -107"
+     ],
+     [
+      "BetMGM",
+      "+115",
+      "-135",
+      "+2.5 -108",
+      "-2.5 -110",
+      "51.5 -108",
+      "51.5 -110"
+     ],
+     [
+      "betPARX",
+      "+110",
+      "-137",
+      "+2.5 -117",
+      "-2.5 -105",
+      "51.5 -114",
+      "51.5 -107"
+     ],
+     [
+      "BetRivers",
+      "+110",
+      "-137",
+      "+2 -109",
+      "-2 -114",
+      "51.5 -115",
+      "51.5 -108"
+     ],
+     [
+      "Caesars",
+      "+112",
+      "-132",
+      "+2.5 -110",
+      "-2.5 -110",
+      "51.5 -110",
+      "51.5 -110"
+     ],
+     [
+      "DraftKings",
+      "+114",
+      "-135",
+      "+2.5 -112",
+      "-2.5 -108",
+      "51.5 -110",
+      "51.5 -110"
+     ],
+     [
+      "Fanatics",
+      "+110",
+      "-130",
+      "+2.5 -110",
+      "-2.5 -110",
+      "51.5 -105",
+      "51.5 -115"
+     ],
+     [
+      "FanDuel",
+      "+118",
+      "-142",
+      "+2.5 -105",
+      "-2.5 -115",
+      "51.5 -105",
+      "51.5 -115"
+     ],
+     [
+      "Hard Rock Bet",
+      "+110",
+      "-135",
+      "+2.5 -115",
+      "-2.5 -105",
+      "51.5 -115",
+      "51.5 -105"
+     ],
+     [
+      "theScore Bet",
+      "+115",
+      "-135",
+      "+2.5 -110",
+      "-2.5 -110",
+      "51.5 -105",
+      "51.5 -115"
+     ],
+     [
+      "Betwhale",
+      "+110",
+      "-141",
+      "+2.5 -120",
+      "-2.5 -115",
+      "51.5 -118",
+      "51.5 -118"
+     ],
+     [
+      "Circa Sports",
+      "+110",
+      "-130",
+      "+2.5 -110",
+      "-2.5 -110",
+      "51 -110",
+      "51 -110"
+     ],
+     [
+      "Courtside",
+      "+116",
+      "-132",
+      "+2.5 -110",
+      "-2.5 -106",
+      "51.5 -108",
+      "51.5 -108"
+     ],
+     [
+      "Fliff",
+      "+110",
+      "-140",
+      "+2.5 -115",
+      "-2.5 -115",
+      "51.5 -120",
+      "51.5 -115"
+     ],
+     [
+      "BetAnything",
+      "+115",
+      "-135",
+      "+2.5 -110",
+      "-2.5 -110",
+      "51.5 -110",
+      "51.5 -110"
+     ],
+     [
+      "BetOnline.ag",
+      "+113",
+      "-133",
+      "+2.5 -105",
+      "-2.5 -115",
+      "51.5 -110",
+      "51.5 -110"
+     ],
+     [
+      "BetUS",
+      "+115",
+      "-135",
+      "+2.5 -105",
+      "-2.5 -115",
+      "51.5 -110",
+      "51.5 -110"
+     ],
+     [
+      "Bovada",
+      "+112",
+      "-132",
+      "+2.5 -112",
+      "-2.5 -108",
+      "51 -112",
+      "51 -108"
+     ],
+     [
+      "LowVig.ag",
+      "+113",
+      "-133",
+      "+2.5 -101",
+      "-2.5 -111",
+      "51.5 -108",
+      "51.5 -108"
+     ],
+     [
+      "Kalshi",
+      "+117",
+      "-127",
+      "+2.5 +100",
+      "-2.5 -108",
+      "51.5 +104",
+      "51.5 -108"
+     ],
+     [
+      "Novig",
+      "+120",
+      "-125",
+      "+2.5 +100",
+      "-2.5 -108",
+      "51.5 +102",
+      "51.5 -108"
+     ],
+     [
+      "Polymarket",
+      "+117",
+      "-122",
+      "+2.5 +100",
+      "-2.5 -108",
+      "51.5 +100",
+      "51.5 -113"
+     ],
+     [
+      "Polymarket (US)",
+      "+120",
+      "-122",
+      "–",
+      "–",
+      "–",
+      "–"
+     ],
+     [
+      "ProphetX",
+      "+119",
+      "-123",
+      "+2.5 -101",
+      "-2.5 -108",
+      "51.5 +106",
+      "51.5 -113"
+     ]
+    ],
+    "at": "2026-12-27 15:04:19 UTC"
+   },
+   "401874426": {
+    "url": "https://www.tempoodds.com/games/houston-cougars-at-oregon-ducks-2026-12-30",
+    "rows": [
+     [
+      "Bally Bet",
+      "+135",
+      "-167",
+      "+3.5 -129",
+      "-3.5 +106",
+      "59.5 -114",
+      "59.5 -107"
+     ],
+     [
+      "BetMGM",
+      "+138",
+      "-165",
+      "+3.5 -118",
+      "-3.5 -102",
+      "60.5 -112",
+      "60.5 -105"
+     ],
+     [
+      "betPARX",
+      "+135",
+      "-167",
+      "+3.5 -129",
+      "-3.5 +106",
+      "59.5 -114",
+      "59.5 -107"
+     ],
+     [
+      "BetRivers",
+      "+135",
+      "-167",
+      "+3 -109",
+      "-3 -113",
+      "59.5 -115",
+      "59.5 -108"
+     ],
+     [
+      "Caesars",
+      "+139",
+      "-164",
+      "+3 -105",
+      "-3 -115",
+      "60.5 -109",
+      "60.5 -110"
+     ],
+     [
+      "DraftKings",
+      "+140",
+      "-166",
+      "+3 -102",
+      "-3 -118",
+      "60.5 -115",
+      "60.5 -105"
+     ],
+     [
+      "Fanatics",
+      "+140",
+      "-170",
+      "+3 -105",
+      "-3 -115",
+      "61 -110",
+      "61 -110"
+     ],
+     [
+      "FanDuel",
+      "+128",
+      "-154",
+      "+3.5 -120",
+      "-3.5 +100",
+      "59.5 -114",
+      "59.5 -106"
+     ],
+     [
+      "Hard Rock Bet",
+      "+135",
+      "-165",
+      "+3.5 -130",
+      "-3.5 +105",
+      "59.5 -115",
+      "59.5 -105"
+     ],
+     [
+      "theScore Bet",
+      "+140",
+      "-165",
+      "+3.5 -120",
+      "-3.5 +100",
+      "60.5 -110",
+      "60.5 -110"
+     ],
+     [
+      "Betwhale",
+      "+134",
+      "-175",
+      "+3 -110",
+      "-3 -127",
+      "60.5 -123",
+      "60.5 -112"
+     ],
+     [
+      "Circa Sports",
+      "+135",
+      "-155",
+      "+3 -105",
+      "-3 -115",
+      "61.5 -110",
+      "61.5 -110"
+     ],
+     [
+      "Courtside",
+      "+143",
+      "-163",
+      "+3.5 -122",
+      "-3.5 -105",
+      "60.5 -113",
+      "60.5 -103"
+     ],
+     [
+      "Fliff",
+      "+135",
+      "-170",
+      "+3.5 -125",
+      "-3.5 -105",
+      "60.5 -120",
+      "60.5 -115"
+     ],
+     [
+      "BetAnything",
+      "+145",
+      "-165",
+      "+3 -110",
+      "-3 -110",
+      "60.5 -110",
+      "60.5 -110"
+     ],
+     [
+      "BetOnline.ag",
+      "+145",
+      "-165",
+      "+3 -105",
+      "-3 -115",
+      "60.5 -115",
+      "60.5 -105"
+     ],
+     [
+      "BetUS",
+      "+142",
+      "-165",
+      "+3 -105",
+      "-3 -115",
+      "60.5 -115",
+      "60.5 -105"
+     ],
+     [
+      "Bovada",
+      "+145",
+      "-170",
+      "+3.5 -117",
+      "-3.5 -103",
+      "60.5 -112",
+      "60.5 -108"
+     ],
+     [
+      "LowVig.ag",
+      "+145",
+      "-165",
+      "+3 -101",
+      "-3 -111",
+      "60.5 -114",
+      "60.5 -103"
+     ],
+     [
+      "BetOpenly",
+      "+149",
+      "-155",
+      "+3 +104",
+      "-3 -104",
+      "61 +100",
+      "61 +100"
+     ],
+     [
+      "Kalshi",
+      "+150",
+      "-163",
+      "+3.5 -113",
+      "-3.5 +108",
+      "60.5 -113",
+      "60.5 +100"
+     ],
+     [
+      "Novig",
+      "+150",
+      "-156",
+      "+3.5 -113",
+      "-3.5 +106",
+      "61.5 +104",
+      "61.5 -111"
+     ],
+     [
+      "Polymarket",
+      "+150",
+      "-156",
+      "+3.5 -113",
+      "-3.5 +108",
+      "61.5 +104",
+      "61.5 -113"
+     ],
+     [
+      "Polymarket (US)",
+      "+150",
+      "-153",
+      "–",
+      "–",
+      "–",
+      "–"
+     ],
+     [
+      "ProphetX",
+      "+148",
+      "-156",
+      "+3.5 -112",
+      "-3.5 +106",
+      "59.5 -119",
+      "59.5 +109"
+     ]
+    ],
+    "at": "2026-12-27 15:03:53 UTC"
+   },
+   "401874427": {
+    "url": "https://www.tempoodds.com/games/louisville-cardinals-at-auburn-tigers-2026-12-30",
+    "rows": [
+     [
+      "Bally Bet",
+      "+215",
+      "-278",
+      "+7.5 -118",
+      "-7.5 -104",
+      "49.5 -110",
+      "49.5 -110"
+     ],
+     [
+      "BetMGM",
+      "+230",
+      "-285",
+      "+7.5 -110",
+      "-7.5 -108",
+      "49.5 -110",
+      "49.5 -108"
+     ],
+     [
+      "betPARX",
+      "+215",
+      "-278",
+      "+7.5 -118",
+      "-7.5 -104",
+      "49.5 -110",
+      "49.5 -110"
+     ],
+     [
+      "BetRivers",
+      "+215",
+      "-278",
+      "+7 -105",
+      "-7 -118",
+      "49.5 -112",
+      "49.5 -112"
+     ],
+     [
+      "Caesars",
+      "+220",
+      "-275",
+      "+7.5 -115",
+      "-7.5 -105",
+      "49.5 -110",
+      "49.5 -110"
+     ],
+     [
+      "DraftKings",
+      "+220",
+      "-270",
+      "+7.5 -115",
+      "-7.5 -105",
+      "50.5 -105",
+      "50.5 -115"
+     ],
+     [
+      "Fanatics",
+      "+225",
+      "-280",
+      "+7.5 -110",
+      "-7.5 -110",
+      "50 -110",
+      "50 -110"
+     ],
+     [
+      "FanDuel",
+      "+245",
+      "-310",
+      "+7.5 -110",
+      "-7.5 -110",
+      "49.5 -110",
+      "49.5 -110"
+     ],
+     [
+      "Hard Rock Bet",
+      "+220",
+      "-275",
+      "+7.5 -120",
+      "-7.5 -105",
+      "49.5 -110",
+      "49.5 -110"
+     ],
+     [
+      "theScore Bet",
+      "+230",
+      "-280",
+      "+7.5 -110",
+      "-7.5 -110",
+      "49.5 -115",
+      "49.5 -105"
+     ],
+     [
+      "Betwhale",
+      "+210",
+      "-286",
+      "+7.5 -123",
+      "-7.5 -112",
+      "50.5 -112",
+      "50.5 -123"
+     ],
+     [
+      "Circa Sports",
+      "+235",
+      "-280",
+      "+7.5 -110",
+      "-7.5 -110",
+      "49.5 -110",
+      "49.5 -110"
+     ],
+     [
+      "Courtside",
+      "+225",
+      "-263",
+      "+7.5 -113",
+      "-7.5 -103",
+      "50.5 -103",
+      "50.5 -113"
+     ],
+     [
+      "Fliff",
+      "+225",
+      "-295",
+      "+7.5 -120",
+      "-7.5 -115",
+      "49.5 -120",
+      "49.5 -115"
+     ],
+     [
+      "BetAnything",
+      "+230",
+      "-275",
+      "+7.5 -110",
+      "-7.5 -110",
+      "50 -110",
+      "50 -110"
+     ],
+     [
+      "BetOnline.ag",
+      "+226",
+      "-275",
+      "+7.5 -110",
+      "-7.5 -110",
+      "50 -115",
+      "50 -105"
+     ],
+     [
+      "BetUS",
+      "+230",
+      "-275",
+      "+7.5 -110",
+      "-7.5 -110",
+      "50 -115",
+      "50 -105"
+     ],
+     [
+      "LowVig.ag",
+      "+226",
+      "-275",
+      "+7.5 -106",
+      "-7.5 -106",
+      "50 -114",
+      "50 -103"
+     ],
+     [
+      "Kalshi",
+      "+270",
+      "-285",
+      "+7.5 +100",
+      "-7.5 -108",
+      "49.5 -108",
+      "49.5 -104"
+     ],
+     [
+      "Novig",
+      "+264",
+      "-285",
+      "–",
+      "–",
+      "50.5 -115",
+      "50.5 -113"
+     ],
+     [
+      "Polymarket (US)",
+      "+277",
+      "-292",
+      "–",
+      "–",
+      "–",
+      "–"
+     ],
+     [
+      "ProphetX",
+      "+265",
+      "-285",
+      "+7.5 +100",
+      "-7.5 -114",
+      "49.5 -120",
+      "49.5 +100"
+     ]
+    ],
+    "at": "2026-12-27 15:04:19 UTC"
+   },
+   "401874428": {
+    "url": "https://www.tempoodds.com/games/penn-state-nittany-lions-at-kentucky-wildcats-2026-12-30",
+    "rows": [
+     [
+      "Bally Bet",
+      "+138",
+      "-175",
+      "+2.5 +110",
+      "-2.5 -134",
+      "44.5 -115",
+      "44.5 -106"
+     ],
+     [
+      "BetMGM",
+      "+135",
+      "-160",
+      "+3.5 -112",
+      "-3.5 -105",
+      "45.5 -105",
+      "45.5 -112"
+     ],
+     [
+      "betPARX",
+      "+138",
+      "-175",
+      "+2.5 +110",
+      "-2.5 -134",
+      "44.5 -115",
+      "44.5 -106"
+     ],
+     [
+      "BetRivers",
+      "+138",
+      "-175",
+      "+2.5 +110",
+      "-2.5 -136",
+      "44.5 -117",
+      "44.5 -107"
+     ],
+     [
+      "Caesars",
+      "+136",
+      "-162",
+      "+3.5 -115",
+      "-3.5 -105",
+      "45 -112",
+      "45 -108"
+     ],
+     [
+      "DraftKings",
+      "+136",
+      "-162",
+      "+3.5 -118",
+      "-3.5 -102",
+      "45.5 -102",
+      "45.5 -118"
+     ],
+     [
+      "Fanatics",
+      "+140",
+      "-170",
+      "+3.5 -115",
+      "-3.5 -105",
+      "45 -110",
+      "45 -110"
+     ],
+     [
+      "FanDuel",
+      "+130",
+      "-156",
+      "+3.5 -116",
+      "-3.5 -104",
+      "45.5 -105",
+      "45.5 -115"
+     ],
+     [
+      "Hard Rock Bet",
+      "+140",
+      "-170",
+      "+2.5 +110",
+      "-2.5 -135",
+      "44.5 -115",
+      "44.5 -105"
+     ],
+     [
+      "theScore Bet",
+      "+140",
+      "-165",
+      "+3.5 -115",
+      "-3.5 -105",
+      "45.5 -105",
+      "45.5 -115"
+     ],
+     [
+      "Betwhale",
+      "+130",
+      "-169",
+      "+3.5 -127",
+      "-3.5 -110",
+      "45.5 -110",
+      "45.5 -127"
+     ],
+     [
+      "Circa Sports",
+      "+145",
+      "-165",
+      "+3.5 -115",
+      "-3.5 -105",
+      "45 -110",
+      "45 -110"
+     ],
+     [
+      "Courtside",
+      "+139",
+      "-159",
+      "+3.5 -116",
+      "-3.5 +100",
+      "45.5 +100",
+      "45.5 -116"
+     ],
+     [
+      "Fliff",
+      "+135",
+      "-170",
+      "+3.5 -125",
+      "-3.5 -110",
+      "45.5 -110",
+      "45.5 -125"
+     ],
+     [
+      "BetAnything",
+      "+145",
+      "-165",
+      "+3.5 -115",
+      "-3.5 -105",
+      "45 -110",
+      "45 -110"
+     ],
+     [
+      "BetOnline.ag",
+      "+145",
+      "-165",
+      "+3.5 -115",
+      "-3.5 -105",
+      "45 -110",
+      "45 -110"
+     ],
+     [
+      "BetUS",
+      "+142",
+      "-165",
+      "+3.5 -115",
+      "-3.5 -105",
+      "45 -110",
+      "45 -110"
+     ],
+     [
+      "Bovada",
+      "+145",
+      "-170",
+      "+3.5 -115",
+      "-3.5 -105",
+      "45 -110",
+      "45 -110"
+     ],
+     [
+      "LowVig.ag",
+      "+145",
+      "-165",
+      "+3.5 -111",
+      "-3.5 -101",
+      "45 -108",
+      "45 -108"
+     ],
+     [
+      "Kalshi",
+      "+150",
+      "-163",
+      "+3.5 -104",
+      "-3.5 +100",
+      "44.5 -113",
+      "44.5 +104"
+     ],
+     [
+      "Novig",
+      "+150",
+      "-160",
+      "+3.5 -104",
+      "-3.5 -102",
+      "44.5 -111",
+      "44.5 +102"
+     ],
+     [
+      "Polymarket",
+      "+150",
+      "-163",
+      "+3.5 -108",
+      "-3.5 +100",
+      "44.5 -113",
+      "44.5 +100"
+     ],
+     [
+      "Polymarket (US)",
+      "+153",
+      "-160",
+      "–",
+      "–",
+      "–",
+      "–"
+     ],
+     [
+      "ProphetX",
+      "+154",
+      "-164",
+      "+3.5 -104",
+      "-3.5 -102",
+      "45.5 +109",
+      "45.5 -120"
+     ]
+    ],
+    "at": "2026-12-27 15:03:53 UTC"
+   }
+  },
+  "cbs": [
+   {
+    "at": "2026-12-27 15:02:11 UTC",
+    "url": "https://www.cbssports.com/college-football/odds/FBS/2026/postseason/bowls-18/",
+    "rows": {
+     "ECU": [
+      "+15.5 -115",
+      "+500",
+      "o46.5 -118"
+     ],
+     "SC": [
+      "-14.5 -115",
+      "-667",
+      "u47.5 -110"
+     ],
+     "OKLAST": [
+      "+2.5 -105",
+      "+118",
+      "o51.5 +100"
+     ],
+     "CLEM": [
+      "-2.5 -108",
+      "-135",
+      "u51.5 -110"
+     ],
+     "HOU": [
+      "+3.5 -118",
+      "+140",
+      "o59.5 -114"
+     ],
+     "OREG": [
+      "-3 -118",
+      "-154",
+      "u60.5 -105"
+     ],
+     "LVILLE": [
+      "+8 -111",
+      "+245",
+      "o49.5 -110"
+     ],
+     "AUBURN": [
+      "-7.5 -110",
+      "-290",
+      "u50.5 -115"
+     ],
+     "PSU": [
+      "+3.5 -114",
+      "+136",
+      "o45.5 -102"
+     ],
+     "UK": [
+      "-3.5 -102",
+      "-156",
+      "u45.5 -114"
+     ]
+    }
+   },
+   {
+    "at": "2026-12-27 15:02:14 UTC",
+    "url": "https://www.cbssports.com/college-football/odds/FBS/2026/postseason/bowls-17/",
+    "rows": {
+     "ARMY": [
+      "-1.5 -110",
+      "-115",
+      "o45.5 -108"
+     ],
+     "VATECH": [
+      "+2 -111",
+      "+100",
+      "u45.5 -110"
+     ],
+     "DUKE": [
+      "+7.5 -120",
+      "+220",
+      "o51.5 -105"
+     ],
+     "ARIZ": [
+      "-7 -105",
+      "-250",
+      "u51.5 -111"
+     ]
+    }
+   }
+  ],
+  "monitor_followup": [
+   {
+    "game_id": "401874424",
+    "market": "spread",
+    "side": "away",
+    "selection": "East Carolina +15.5",
+    "price": -110,
+    "observed": "2026-12-27T15:03:51Z",
+    "expires": "2026-12-27T15:18:51+00:00",
+    "source": "https://www.tempoodds.com/games/east-carolina-pirates-at-south-carolina-gamecocks-2026-12-29",
+    "assessment": "Moderate-low. Griffis health and new play callers limit confidence. SC -15.5 asks too much despite Sellers returning. Prefer points to ML or over.",
+    "official": "INCONCLUSIVE",
+    "deadline": "2026-12-28T13:00:00+00:00",
+    "venue": "unverified"
+   },
+   {
+    "game_id": "401874426",
+    "market": "under",
+    "side": "under",
+    "selection": "Houston–Oregon Under 60.5",
+    "price": -105,
+    "observed": "2026-12-27T15:03:53Z",
+    "expires": "2026-12-27T15:18:53+00:00",
+    "source": "https://www.tempoodds.com/games/houston-cougars-at-oregon-ducks-2026-12-30",
+    "assessment": "Low-moderate. Higher total and QB uncertainty help. 31–28 stays under here but loses at 57.5. Explosive plays indoors are the danger.",
+    "official": "INCONCLUSIVE",
+    "deadline": "2026-12-28T13:00:00+00:00",
+    "venue": "unverified"
+   },
+   {
+    "game_id": "401915453",
+    "market": "spread",
+    "side": "away",
+    "selection": "Duke +7",
+    "price": -112,
+    "observed": "2026-12-27T15:03:06Z",
+    "expires": "2026-12-27T15:18:06+00:00",
+    "source": "https://www.tempoodds.com/games/duke-blue-devils-at-arizona-wildcats-2026-12-28",
+    "assessment": "Low. Still lean the same way. Seven now pushes. Duke QB and Sheppard uncertain. Arizona -7 and the total offer less room.",
+    "official": "INCONCLUSIVE",
+    "deadline": "2026-12-28T13:00:00+00:00",
+    "venue": "unverified"
+   },
+   {
+    "game_id": "401874423",
+    "market": "spread",
+    "side": "away",
+    "selection": "Army +1.5",
+    "price": -110,
+    "observed": "2026-12-27T15:03:36Z",
+    "expires": "2026-12-27T15:18:36+00:00",
+    "source": "https://www.tempoodds.com/games/army-black-knights-at-virginia-tech-hokies-2026-12-28",
+    "assessment": "Low. Still lean Army, but a two-point loss no longer pushes. Rain, wind and option pace threaten the over. VT -1.5 exceeds the projection.",
+    "official": "INCONCLUSIVE",
+    "deadline": "2026-12-28T13:00:00+00:00",
+    "venue": "unverified"
+   },
+   {
+    "game_id": "401874428",
+    "market": "spread",
+    "side": "away",
+    "selection": "Penn State +3.5",
+    "price": -112,
+    "observed": "2026-12-27T15:03:53Z",
+    "expires": "2026-12-27T15:18:53+00:00",
+    "source": "https://www.tempoodds.com/games/penn-state-nittany-lions-at-kentucky-wildcats-2026-12-30",
+    "assessment": "Low. Protect a field-goal loss. Three line absences hurt Penn State. Kentucky -3.5 exceeds the projection. Avoid relying on the over.",
+    "official": "INCONCLUSIVE",
+    "deadline": "2026-12-28T13:00:00+00:00",
+    "venue": "unverified"
+   },
+   {
+    "game_id": "401874425",
+    "market": "spread",
+    "side": "away",
+    "selection": "Oklahoma State +2.5",
+    "price": -105,
+    "observed": "2026-12-27T15:02:11Z",
+    "expires": "2026-12-27T15:17:11+00:00",
+    "source": "https://www.cbssports.com/college-football/odds/FBS/2026/postseason/bowls-18/",
+    "assessment": "Low. QB debut and missing punter offset model edge. Clemson absences argue against -2.5. No confident total or outright pick.",
+    "official": "INCONCLUSIVE",
+    "deadline": "2026-12-28T13:00:00+00:00",
+    "venue": "unverified"
+   },
+   {
+    "game_id": "401874426",
+    "market": "spread",
+    "side": "away",
+    "selection": "Houston +3.5",
+    "price": -118,
+    "observed": "2026-12-27T15:03:53Z",
+    "expires": "2026-12-27T15:18:53+00:00",
+    "source": "https://www.tempoodds.com/games/houston-cougars-at-oregon-ducks-2026-12-30",
+    "assessment": "Low. The hook matters. Oregon -3.5 is beyond the model. Alternative to the under, never on the same ticket.",
+    "official": "INCONCLUSIVE",
+    "deadline": "2026-12-28T13:00:00+00:00",
+    "venue": "unverified"
+   },
+   {
+    "game_id": "401874427",
+    "market": "spread",
+    "side": "away",
+    "selection": "Louisville +8",
+    "price": -111,
+    "observed": "2026-12-27T15:02:11Z",
+    "expires": "2026-12-27T15:17:11+00:00",
+    "source": "https://www.cbssports.com/college-football/odds/FBS/2026/postseason/bowls-18/",
+    "assessment": "Model only. Eight starters lost. Auburn -7.5 is too steep. Offensive losses weaken the over. No confident football pick.",
+    "official": "INCONCLUSIVE",
+    "deadline": "2026-12-28T13:00:00+00:00",
+    "venue": "unverified"
+   }
+  ],
+  "pdf": "CFB_Trip_E_2026-12-27_AM.pdf",
+  "reader": "v1.393 file matched successful 07:03:29 CT receipt and both selected blobs. Heading still v1.392. Public prices are observation timestamps only. No official or combined offer, no supported derivatives.",
+  "prior_limits": "ECU prior +14.5 at -110, now seek +15.5 at -110. Houston under 57.5 prior floor, seek 60.5. Duke +7. Army +2. No earlier authority extended.",
+  "sunday_qa_addendum": {
+   "groups": {
+    "top3": {
+     "rows": 3,
+     "games": 3,
+     "results": {
+      "LOSS": 1,
+      "WIN": 2
+     },
+     "win_rate": 0.6666666666666666,
+     "priced_finals": 3,
+     "stake_cents": 1500,
+     "net_cents": 427,
+     "roi": 0.2846666666666667
+    },
+    "top5": {
+     "rows": 5,
+     "games": 5,
+     "results": {
+      "LOSS": 3,
+      "WIN": 2
+     },
+     "win_rate": 0.4,
+     "priced_finals": 5,
+     "stake_cents": 2500,
+     "net_cents": -573,
+     "roi": -0.2292
+    },
+    "top10": {
+     "rows": 5,
+     "games": 5,
+     "results": {
+      "LOSS": 3,
+      "WIN": 2
+     },
+     "win_rate": 0.4,
+     "priced_finals": 5,
+     "stake_cents": 2500,
+     "net_cents": -573,
+     "roi": -0.2292
+    },
+    "reserve": {
+     "rows": 0,
+     "games": 0,
+     "results": {},
+     "win_rate": null,
+     "priced_finals": 0,
+     "stake_cents": 0,
+     "net_cents": null,
+     "roi": null
+    },
+    "holds": {
+     "rows": 10,
+     "games": 5,
+     "results": {
+      "LOSS": 4,
+      "WIN": 6
+     },
+     "win_rate": 0.6,
+     "priced_finals": 10,
+     "stake_cents": 5000,
+     "net_cents": 1247,
+     "roi": 0.2494
+    },
+    "available_holds": {
+     "rows": 0,
+     "games": 0,
+     "results": {},
+     "win_rate": null,
+     "priced_finals": 0,
+     "stake_cents": 0,
+     "net_cents": null,
+     "roi": null
+    }
+   },
+   "by_market": {
+    "ml": {
+     "rows": 2,
+     "games": 2,
+     "results": {
+      "WIN": 2
+     },
+     "win_rate": 1.0,
+     "priced_finals": 2,
+     "stake_cents": 1000,
+     "net_cents": 1439,
+     "roi": 1.439
+    },
+    "over": {
+     "rows": 3,
+     "games": 3,
+     "results": {
+      "LOSS": 2,
+      "WIN": 1
+     },
+     "win_rate": 0.3333333333333333,
+     "priced_finals": 3,
+     "stake_cents": 1500,
+     "net_cents": -565,
+     "roi": -0.37666666666666665
+    },
+    "spread": {
+     "rows": 5,
+     "games": 5,
+     "results": {
+      "WIN": 3,
+      "LOSS": 2
+     },
+     "win_rate": 0.6,
+     "priced_finals": 5,
+     "stake_cents": 2500,
+     "net_cents": 373,
+     "roi": 0.1492
+    }
+   },
+   "by_status": {
+    "PASS": {
+     "rows": 10,
+     "games": 5,
+     "results": {
+      "LOSS": 4,
+      "WIN": 6
+     },
+     "win_rate": 0.6,
+     "priced_finals": 10,
+     "stake_cents": 5000,
+     "net_cents": 1247,
+     "roi": 0.2494
+    }
+   },
+   "parlay_by_legs": {
+    "2": {
+     "rows": 7,
+     "games": 5,
+     "results": {
+      "LOSS": 5,
+      "WIN": 2
+     },
+     "win_rate": 0.2857142857142857,
+     "priced_finals": 0,
+     "stake_cents": 0,
+     "net_cents": null,
+     "roi": null
+    },
+    "3": {
+     "rows": 5,
+     "games": 5,
+     "results": {
+      "LOSS": 5
+     },
+     "win_rate": 0.0,
+     "priced_finals": 0,
+     "stake_cents": 0,
+     "net_cents": null,
+     "roi": null
+    },
+    "4": {
+     "rows": 5,
+     "games": 5,
+     "results": {
+      "LOSS": 5
+     },
+     "win_rate": 0.0,
+     "priced_finals": 0,
+     "stake_cents": 0,
+     "net_cents": null,
+     "roi": null
+    }
+   },
+   "parlay_game_counts": {
+    "401874419": 13,
+    "401874422": 13,
+    "401874417": 9,
+    "401874418": 7,
+    "401874420": 7
+   },
+   "basis": "Hypothetical $5 per priced final. Groups overlap. Available holds are possible misses. Placement unassessed.",
+   "summary": "Weekly 24 verified plus prior Dec23 alias result. No duplicate scores. Dec26 S0 3/5, absolute margin 14.42282, total 13.41318, Brier .216315. Total overforecast 6.43041. Same five primary directions vs Friday, four point changes, no grade changes. No active bets. All parlay replays hypothetical."
+  },
+  "weekly_addendum": {
+   "path": "evidence/operational/CFB_WEEKLY_QA_20261227_0900CT_CARD_LEARNING_ADDENDUM.md",
+   "blob": "34e266374c4b6fe6725501dab0cb421be46e6df7"
+  },
+  "conflict": "CBS mixed Army -1.5 / VT +2 (model VT +2) vs named FanDuel Army +1.5. Do not average, switch or restore. Duke +7.5 -120 CBS vs named +7 -112. All need counter check.",
+  "exposure_note": "Existing six-leg includes Army +2, Houston–Oregon under 57.5, Iowa +10, BYU +17. Changed lines are shared game exposure, no exact repeat of these terms on preferred research. No slip used for grading or forecast.",
+  "recheck": "No joint quote, derivative or cash model. All lines are comparisons. 2A and 2B disjoint. Across 3A and 3B two games shared. Four and five fail E because no verified common book for the four eligible leads. Q only four games, one four-leg mix. No unsupported fifth.",
+  "preferred_counts": {
+   "ecu": 2,
+   "psu": 3,
+   "under": 3,
+   "duke": 2
+  },
+  "cross_counts": {
+   "ecu": 2,
+   "byu": 2,
+   "duke": 1,
+   "mia": 2,
+   "psu": 1,
+   "under": 1,
+   "wake": 1
+  },
+  "cross_block": [
+   {
+    "id": "S2A",
+    "legs": [
+     "ecu",
+     "byu"
+    ],
+    "note": "BYU weakest on protection.",
+    "expires": "2026-12-27T15:18:36+00:00",
+    "comparison_book": "theScore Bet",
+    "restricted": false,
+    "numbered": [
+     "1. East Carolina +15.5 (-110)",
+     "2. BYU +17.5 (-115)"
+    ]
+   },
+   {
+    "id": "S2B",
+    "legs": [
+     "duke",
+     "mia"
+    ],
+    "note": "Miami weakest on narrow margin.",
+    "expires": "2026-12-27T15:18:06+00:00",
+    "comparison_book": "BetMGM",
+    "restricted": false,
+    "numbered": [
+     "1. Duke +7 (-112)",
+     "2. Miami ML (-115)"
+    ]
+   },
+   {
+    "id": "S3A",
+    "legs": [
+     "ecu",
+     "psu",
+     "mia"
+    ],
+    "note": "Penn State weakest on protection.",
+    "expires": "2026-12-27T15:18:51+00:00",
+    "comparison_book": "theScore Bet",
+    "restricted": false,
+    "numbered": [
+     "1. East Carolina +15.5 (-110)",
+     "2. Penn State +3.5 (-115)",
+     "3. Miami ML (-115)"
+    ]
+   },
+   {
+    "id": "S3B",
+    "legs": [
+     "under",
+     "byu",
+     "wake"
+    ],
+    "note": "Wake weakest on staff and forecast uncertainty.",
+    "expires": "2026-12-27T15:18:36+00:00",
+    "comparison_book": "theScore Bet",
+    "restricted": false,
+    "numbered": [
+     "1. Houston–Oregon Under 60.5 (-110)",
+     "2. BYU +17.5 (-115)",
+     "3. Wake Forest +3.5 (-120)"
+    ]
+   }
+  ],
+  "linked_snapshot": "2026-12-27T15:07:24Z",
+  "linked_scope": "Q",
+  "linked_checks": {
+   "CBS-50052622": {
+    "url": "https://www.tempoodds.com/games/byu-cougars-at-georgia-bulldogs-2027-01-01",
+    "rows": [
+     [
+      "Bally Bet",
+      "+700",
+      "-1250",
+      "+17 -108",
+      "-17 -113",
+      "49.5 -112",
+      "49.5 -109"
+     ],
+     [
+      "BetMGM",
+      "+650",
+      "-900",
+      "+17 -108",
+      "-17 -110",
+      "49.5 -112",
+      "49.5 -105"
+     ],
+     [
+      "betPARX",
+      "+700",
+      "-1250",
+      "+17 -108",
+      "-17 -113",
+      "49.5 -112",
+      "49.5 -109"
+     ],
+     [
+      "BetRivers",
+      "+700",
+      "-1250",
+      "+17 -109",
+      "-17 -114",
+      "49.5 -113",
+      "49.5 -110"
+     ],
+     [
+      "Caesars",
+      "+600",
+      "-950",
+      "+17 -110",
+      "-17 -110",
+      "49.5 -110",
+      "49.5 -110"
+     ],
+     [
+      "DraftKings",
+      "+600",
+      "-900",
+      "+17.5 -115",
+      "-17.5 -105",
+      "49.5 -110",
+      "49.5 -110"
+     ],
+     [
+      "Fanatics",
+      "+650",
+      "-950",
+      "+17 -110",
+      "-17 -110",
+      "50 -110",
+      "50 -110"
+     ],
+     [
+      "FanDuel",
+      "+660",
+      "-1050",
+      "+17.5 -115",
+      "-17.5 -105",
+      "49.5 -120",
+      "49.5 +100"
+     ],
+     [
+      "Hard Rock Bet",
+      "+700",
+      "-1300",
+      "+17.5 -115",
+      "-17.5 -105",
+      "49.5 -110",
+      "49.5 -110"
+     ],
+     [
+      "theScore Bet",
+      "+600",
+      "-1000",
+      "+17.5 -115",
+      "-17.5 -105",
+      "50.5 -115",
+      "50.5 -105"
+     ],
+     [
+      "Fliff",
+      "+625",
+      "-1040",
+      "+17.5 -120",
+      "-17.5 -110",
+      "50.5 -110",
+      "50.5 -125"
+     ],
+     [
+      "BetOpenly",
+      "+800",
+      "-900",
+      "+17 +100",
+      "-17 +100",
+      "50 +100",
+      "50 +100"
+     ],
+     [
+      "Kalshi",
+      "+614",
+      "-669",
+      "+17.5 -113",
+      "-17.5 +108",
+      "50.5 +100",
+      "50.5 -108"
+     ],
+     [
+      "Novig",
+      "+669",
+      "-700",
+      "+17.5 -111",
+      "-17.5 +108",
+      "50.5 -111",
+      "50.5 -106"
+     ],
+     [
+      "Polymarket",
+      "+614",
+      "-733",
+      "+17.5 -113",
+      "-17.5 +108",
+      "49.5 -117",
+      "49.5 +104"
+     ],
+     [
+      "Polymarket (US)",
+      "+641",
+      "-669",
+      "–",
+      "–",
+      "–",
+      "–"
+     ],
+     [
+      "ProphetX",
+      "+640",
+      "-670",
+      "+17.5 -114",
+      "-17.5 -101",
+      "49.5 -119",
+      "49.5 -101"
+     ]
+    ],
+    "at": "2026-12-27 15:03:36 UTC"
+   },
+   "CBS-50052623": {
+    "url": "https://www.tempoodds.com/games/miami-hurricanes-at-utah-utes-2026-12-31",
+    "rows": [
+     [
+      "Bally Bet",
+      "-120",
+      "-103",
+      "-2 +100",
+      "+2 -122",
+      "59.5 -108",
+      "59.5 -113"
+     ],
+     [
+      "BetMGM",
+      "-115",
+      "-102",
+      "-1 -110",
+      "+1 -108",
+      "59.5 -110",
+      "59.5 -110"
+     ],
+     [
+      "betPARX",
+      "-120",
+      "-103",
+      "-2 +100",
+      "+2 -122",
+      "59.5 -108",
+      "59.5 -113"
+     ],
+     [
+      "BetRivers",
+      "-121",
+      "-104",
+      "-1.5 -109",
+      "+1.5 -114",
+      "59.5 -109",
+      "59.5 -114"
+     ],
+     [
+      "Caesars",
+      "-118",
+      "+100",
+      "-1 -110",
+      "+1 -110",
+      "59.5 -110",
+      "59.5 -110"
+     ],
+     [
+      "DraftKings",
+      "-115",
+      "-105",
+      "-1.5 -105",
+      "+1.5 -115",
+      "59.5 -110",
+      "59.5 -110"
+     ],
+     [
+      "Fanatics",
+      "-120",
+      "+100",
+      "-1 -110",
+      "+1 -110",
+      "59.5 -105",
+      "59.5 -115"
+     ],
+     [
+      "FanDuel",
+      "-120",
+      "+100",
+      "-1.5 -110",
+      "+1.5 -110",
+      "59.5 -110",
+      "59.5 -110"
+     ],
+     [
+      "Hard Rock Bet",
+      "-120",
+      "+100",
+      "-1.5 -110",
+      "+1.5 -110",
+      "59.5 -110",
+      "59.5 -110"
+     ],
+     [
+      "theScore Bet",
+      "-115",
+      "-105",
+      "-1.5 +100",
+      "+1.5 -120",
+      "59.5 -110",
+      "59.5 -110"
+     ],
+     [
+      "Betwhale",
+      "-119",
+      "-109",
+      "-1.5 -112",
+      "+1.5 -123",
+      "59.5 -118",
+      "59.5 -118"
+     ],
+     [
+      "Courtside",
+      "-113",
+      "-103",
+      "-1.5 -103",
+      "+1.5 -113",
+      "59.5 -108",
+      "59.5 -108"
+     ],
+     [
+      "Fliff",
+      "-120",
+      "-105",
+      "-1.5 -115",
+      "+1.5 -120",
+      "59.5 -115",
+      "59.5 -120"
+     ],
+     [
+      "BetAnything",
+      "-115",
+      "-105",
+      "-1 -110",
+      "+1 -110",
+      "59.5 -110",
+      "59.5 -110"
+     ],
+     [
+      "BetOnline.ag",
+      "-116",
+      "-104",
+      "-1 -110",
+      "+1 -110",
+      "59.5 -114",
+      "59.5 -106"
+     ],
+     [
+      "BetUS",
+      "-116",
+      "-104",
+      "-1 -110",
+      "+1 -110",
+      "59.5 -110",
+      "59.5 -110"
+     ],
+     [
+      "Bovada",
+      "-120",
+      "+100",
+      "-1 -112",
+      "+1 -108",
+      "59 -112",
+      "59 -108"
+     ],
+     [
+      "BetOpenly",
+      "-110",
+      "+109",
+      "-1.5 +101",
+      "+1.5 -101",
+      "59.5 +102",
+      "59.5 -105"
+     ],
+     [
+      "Kalshi",
+      "-108",
+      "+104",
+      "-1.5 +104",
+      "+1.5 -113",
+      "59.5 +100",
+      "59.5 -104"
+     ],
+     [
+      "Novig",
+      "-108",
+      "+104",
+      "-1.5 +108",
+      "+1.5 -113",
+      "59.5 -104",
+      "59.5 +100"
+     ],
+     [
+      "Polymarket",
+      "-108",
+      "+104",
+      "–",
+      "–",
+      "59.5 -104",
+      "59.5 -108"
+     ],
+     [
+      "Polymarket (US)",
+      "-108",
+      "+106",
+      "–",
+      "–",
+      "–",
+      "–"
+     ],
+     [
+      "ProphetX",
+      "-108",
+      "+107",
+      "-1.5 +105",
+      "+1.5 -107",
+      "59.5 -104",
+      "59.5 -105"
+     ]
+    ],
+    "at": "2026-12-27 15:03:53 UTC"
+   },
+   "CBS-50052619": {
+    "url": "https://www.tempoodds.com/games/texas-longhorns-at-wake-forest-demon-deacons-2027-01-02",
+    "rows": [
+     [
+      "Bally Bet",
+      "-186",
+      "+150",
+      "-4 +100",
+      "+4 -121",
+      "51.5 +104",
+      "51.5 -125"
+     ],
+     [
+      "BetMGM",
+      "-165",
+      "+140",
+      "-3 -118",
+      "+3 +100",
+      "50.5 -110",
+      "50.5 -108"
+     ],
+     [
+      "betPARX",
+      "-186",
+      "+150",
+      "-4 +100",
+      "+4 -121",
+      "51.5 +104",
+      "51.5 -125"
+     ],
+     [
+      "BetRivers",
+      "-186",
+      "+150",
+      "-3.5 -108",
+      "+3.5 -115",
+      "50.5 -115",
+      "50.5 -107"
+     ],
+     [
+      "Caesars",
+      "-170",
+      "+143",
+      "-3 -120",
+      "+3 -102",
+      "50.5 -113",
+      "50.5 -107"
+     ],
+     [
+      "DraftKings",
+      "-166",
+      "+140",
+      "-3 -118",
+      "+3 -102",
+      "50.5 -115",
+      "50.5 -105"
+     ],
+     [
+      "Fanatics",
+      "-170",
+      "+140",
+      "-3.5 +100",
+      "+3.5 -120",
+      "50.5 -110",
+      "50.5 -110"
+     ],
+     [
+      "FanDuel",
+      "-176",
+      "+146",
+      "-3.5 -105",
+      "+3.5 -115",
+      "50.5 -106",
+      "50.5 -114"
+     ],
+     [
+      "Hard Rock Bet",
+      "-185",
+      "+150",
+      "-3.5 -105",
+      "+3.5 -115",
+      "50.5 -115",
+      "50.5 -105"
+     ],
+     [
+      "theScore Bet",
+      "-170",
+      "+145",
+      "-3.5 +100",
+      "+3.5 -120",
+      "50.5 -110",
+      "50.5 -110"
+     ],
+     [
+      "Betwhale",
+      "-175",
+      "+134",
+      "-3 -127",
+      "+3 -110",
+      "50.5 -123",
+      "50.5 -112"
+     ],
+     [
+      "Circa Sports",
+      "-165",
+      "+145",
+      "-3 -115",
+      "+3 -105",
+      "50.5 -110",
+      "50.5 -110"
+     ],
+     [
+      "Courtside",
+      "-163",
+      "+143",
+      "-3 -116",
+      "+3 +100",
+      "50.5 -113",
+      "50.5 -103"
+     ],
+     [
+      "Fliff",
+      "-175",
+      "+140",
+      "-3.5 -110",
+      "+3.5 -125",
+      "50.5 -120",
+      "50.5 -115"
+     ],
+     [
+      "BetAnything",
+      "-165",
+      "+145",
+      "-3 -120",
+      "+3 +100",
+      "50.5 -110",
+      "50.5 -110"
+     ],
+     [
+      "BetOnline.ag",
+      "-162",
+      "+142",
+      "-3 -118",
+      "+3 -102",
+      "50.5 -110",
+      "50.5 -110"
+     ],
+     [
+      "BetUS",
+      "-160",
+      "+138",
+      "-3 -120",
+      "+3 +100",
+      "50.5 -110",
+      "50.5 -110"
+     ],
+     [
+      "Bovada",
+      "-168",
+      "+143",
+      "-3 -117",
+      "+3 -103",
+      "50.5 -108",
+      "50.5 -112"
+     ],
+     [
+      "LowVig.ag",
+      "-162",
+      "+142",
+      "-3 -114",
+      "+3 +102",
+      "50.5 -108",
+      "50.5 -108"
+     ],
+     [
+      "BetOpenly",
+      "-160",
+      "+160",
+      "-3 -109",
+      "+3 +109",
+      "50.5 +100",
+      "50.5 +100"
+     ],
+     [
+      "Kalshi",
+      "-156",
+      "+150",
+      "-3.5 +104",
+      "+3.5 -108",
+      "50.5 +104",
+      "50.5 -108"
+     ],
+     [
+      "Novig",
+      "-156",
+      "+153",
+      "-3.5 +106",
+      "+3.5 -113",
+      "49.5 -113",
+      "49.5 -102"
+     ],
+     [
+      "Polymarket",
+      "-163",
+      "+156",
+      "-3.5 +100",
+      "+3.5 -113",
+      "49.5 -117",
+      "49.5 +100"
+     ],
+     [
+      "Polymarket (US)",
+      "-160",
+      "+156",
+      "–",
+      "–",
+      "–",
+      "–"
+     ],
+     [
+      "ProphetX",
+      "-162",
+      "+152",
+      "-3.5 +101",
+      "+3.5 -119",
+      "50.5 +104",
+      "50.5 -119"
+     ]
+    ],
+    "at": "2026-12-27 15:03:53 UTC"
+   }
+  }
+ },
+ "schema": "cfb-card-v1",
+ "parlay_layout": "pairs-v1",
+ "deadline": "2026-12-28T18:00:00+00:00",
+ "singles": [
+  {
+   "id": "ecu",
+   "game_id": "401874424",
+   "teams": [
+    "East Carolina",
+    "South Carolina"
+   ],
+   "market": "spread",
+   "side": "away",
+   "pick": "East Carolina +15.5",
+   "line": 15.5,
+   "price": -110,
+   "window": "+15.5 or better at -110 or better",
+   "limit": 15.5,
+   "floor": -110,
+   "terms_met": true,
+   "official": "INCONCLUSIVE",
+   "risk": "Moderate-low. Griffis health and new play callers limit confidence. SC -15.5 asks too much despite Sellers returning. Prefer points to ML or over.",
+   "status": "WATCH",
+   "kickoff": "2026-12-29T19:00:00Z",
+   "quoted": "2026-12-27T15:03:51Z",
+   "expires": "2026-12-27T15:18:51+00:00",
+   "deadline": "2026-12-28T13:00:00+00:00",
+   "book": null,
+   "book_source": null,
+   "rank": 1,
+   "role": "primary",
+   "display": "East Carolina +15.5",
+   "desk": "Watch"
+  },
+  {
+   "id": "under",
+   "game_id": "401874426",
+   "teams": [
+    "Houston",
+    "Oregon"
+   ],
+   "market": "under",
+   "side": "under",
+   "pick": "Under 60.5",
+   "line": 60.5,
+   "price": -105,
+   "window": "60.5 or higher",
+   "limit": 60.5,
+   "floor": null,
+   "terms_met": false,
+   "official": "INCONCLUSIVE",
+   "risk": "Low-moderate. Higher total and QB uncertainty help. 31–28 stays under here but loses at 57.5. Explosive plays indoors are the danger.",
+   "status": "WATCH",
+   "kickoff": "2026-12-30T02:00:00Z",
+   "quoted": "2026-12-27T15:03:53Z",
+   "expires": "2026-12-27T15:18:53+00:00",
+   "deadline": "2026-12-28T13:00:00+00:00",
+   "book": null,
+   "book_source": null,
+   "rank": 2,
+   "role": "primary",
+   "display": "Houston–Oregon Under 60.5",
+   "desk": "Watch"
+  },
+  {
+   "id": "duke",
+   "game_id": "401915453",
+   "teams": [
+    "Duke",
+    "Arizona"
+   ],
+   "market": "spread",
+   "side": "away",
+   "pick": "Duke +7",
+   "line": 7.0,
+   "price": -112,
+   "window": "+7 or better",
+   "limit": 7,
+   "floor": null,
+   "terms_met": false,
+   "official": "INCONCLUSIVE",
+   "risk": "Low. Still lean the same way. Seven now pushes. Duke QB and Sheppard uncertain. Arizona -7 and the total offer less room.",
+   "status": "WATCH",
+   "kickoff": "2026-12-28T22:00:00Z",
+   "quoted": "2026-12-27T15:03:06Z",
+   "expires": "2026-12-27T15:18:06+00:00",
+   "deadline": "2026-12-28T13:00:00+00:00",
+   "book": null,
+   "book_source": null,
+   "rank": 3,
+   "role": "primary",
+   "display": "Duke +7",
+   "desk": "Watch"
+  },
+  {
+   "id": "army",
+   "game_id": "401874423",
+   "teams": [
+    "Army",
+    "Virginia Tech"
+   ],
+   "market": "spread",
+   "side": "away",
+   "pick": "Army +1.5",
+   "line": 1.5,
+   "price": -110,
+   "window": "+2 or better",
+   "limit": 2,
+   "floor": null,
+   "terms_met": false,
+   "official": "INCONCLUSIVE",
+   "risk": "Low. Still lean Army, but a two-point loss no longer pushes. Rain, wind and option pace threaten the over. VT -1.5 exceeds the projection.",
+   "status": "WATCH",
+   "kickoff": "2026-12-28T19:00:00Z",
+   "quoted": "2026-12-27T15:03:36Z",
+   "expires": "2026-12-27T15:18:36+00:00",
+   "deadline": "2026-12-28T13:00:00+00:00",
+   "book": null,
+   "book_source": null,
+   "rank": 4,
+   "role": "primary",
+   "display": "Army +1.5",
+   "desk": "Miss"
+  },
+  {
+   "id": "psu",
+   "game_id": "401874428",
+   "teams": [
+    "Penn State",
+    "Kentucky"
+   ],
+   "market": "spread",
+   "side": "away",
+   "pick": "Penn State +3.5",
+   "line": 3.5,
+   "price": -112,
+   "window": "+3.5 or better",
+   "limit": 3.5,
+   "floor": null,
+   "terms_met": false,
+   "official": "INCONCLUSIVE",
+   "risk": "Low. Protect a field-goal loss. Three line absences hurt Penn State. Kentucky -3.5 exceeds the projection. Avoid relying on the over.",
+   "status": "WATCH",
+   "kickoff": "2026-12-30T20:00:00Z",
+   "quoted": "2026-12-27T15:03:53Z",
+   "expires": "2026-12-27T15:18:53+00:00",
+   "deadline": "2026-12-28T13:00:00+00:00",
+   "book": null,
+   "book_source": null,
+   "rank": 5,
+   "role": "primary",
+   "display": "Penn State +3.5",
+   "desk": "Watch"
+  },
+  {
+   "id": "osu",
+   "game_id": "401874425",
+   "teams": [
+    "Oklahoma State",
+    "Clemson"
+   ],
+   "market": "spread",
+   "side": "away",
+   "pick": "Oklahoma State +2.5",
+   "line": 2.5,
+   "price": -105,
+   "window": "+3 or better",
+   "limit": 3,
+   "floor": null,
+   "terms_met": false,
+   "official": "INCONCLUSIVE",
+   "risk": "Low. QB debut and missing punter offset model edge. Clemson absences argue against -2.5. No confident total or outright pick.",
+   "status": "WATCH",
+   "kickoff": "2026-12-29T22:30:00Z",
+   "quoted": "2026-12-27T15:02:11Z",
+   "expires": "2026-12-27T15:17:11+00:00",
+   "deadline": "2026-12-28T13:00:00+00:00",
+   "book": null,
+   "book_source": null,
+   "rank": 6,
+   "role": "primary",
+   "display": "Oklahoma State +2.5",
+   "desk": "Miss"
+  },
+  {
+   "id": "hou",
+   "game_id": "401874426",
+   "teams": [
+    "Houston",
+    "Oregon"
+   ],
+   "market": "spread",
+   "side": "away",
+   "pick": "Houston +3.5",
+   "line": 3.5,
+   "price": -118,
+   "window": "+3.5 or better",
+   "limit": 3.5,
+   "floor": null,
+   "terms_met": false,
+   "official": "INCONCLUSIVE",
+   "risk": "Low. The hook matters. Oregon -3.5 is beyond the model. Alternative to the under, never on the same ticket.",
+   "status": "WATCH",
+   "kickoff": "2026-12-30T02:00:00Z",
+   "quoted": "2026-12-27T15:03:53Z",
+   "expires": "2026-12-27T15:18:53+00:00",
+   "deadline": "2026-12-28T13:00:00+00:00",
+   "book": null,
+   "book_source": null,
+   "rank": null,
+   "role": "alternate",
+   "display": "Houston +3.5",
+   "desk": "Alt"
+  },
+  {
+   "id": "lou",
+   "game_id": "401874427",
+   "teams": [
+    "Louisville",
+    "Auburn"
+   ],
+   "market": "spread",
+   "side": "away",
+   "pick": "Louisville +8",
+   "line": 8.0,
+   "price": -111,
+   "window": "No limit yet",
+   "limit": null,
+   "floor": null,
+   "terms_met": false,
+   "official": "INCONCLUSIVE",
+   "risk": "Model only. Eight starters lost. Auburn -7.5 is too steep. Offensive losses weaken the over. No confident football pick.",
+   "status": "PASS",
+   "kickoff": "2026-12-30T16:30:00Z",
+   "quoted": "2026-12-27T15:02:11Z",
+   "expires": "2026-12-27T15:17:11+00:00",
+   "deadline": "2026-12-28T13:00:00+00:00",
+   "book": null,
+   "book_source": null,
+   "rank": 7,
+   "role": "primary",
+   "display": "Louisville +8",
+   "desk": "Pass"
+  }
+ ],
+ "parlays": [
+  {
+   "id": "2A",
+   "legs": [
+    "ecu",
+    "psu"
+   ],
+   "price": null,
+   "floor": null,
+   "price_kind": "UNQUOTED",
+   "book": null,
+   "source": null,
+   "expires": "2026-12-27T15:18:51+00:00",
+   "group": "2 legs",
+   "note": "Penn State weakest. Three missing linemen.",
+   "status": "WATCH",
+   "comparison_book": "theScore Bet",
+   "restricted": false,
+   "numbered": [
+    "1. East Carolina +15.5 (-110)",
+    "2. Penn State +3.5 (-115)"
+   ]
+  },
+  {
+   "id": "2B",
+   "legs": [
+    "under",
+    "duke"
+   ],
+   "price": null,
+   "floor": null,
+   "price_kind": "UNQUOTED",
+   "book": null,
+   "source": null,
+   "expires": "2026-12-27T15:18:06+00:00",
+   "group": "2 legs",
+   "note": "Duke weakest. Quarterback choice unresolved.",
+   "status": "WATCH",
+   "comparison_book": "BetMGM",
+   "restricted": false,
+   "numbered": [
+    "1. Houston–Oregon Under 60.5 (-105)",
+    "2. Duke +7 (-112)"
+   ]
+  },
+  {
+   "id": "3A",
+   "legs": [
+    "ecu",
+    "under",
+    "psu"
+   ],
+   "price": null,
+   "floor": null,
+   "price_kind": "UNQUOTED",
+   "book": null,
+   "source": null,
+   "expires": "2026-12-27T15:18:51+00:00",
+   "group": "3 legs",
+   "note": "Penn State weakest. Protection risk.",
+   "status": "WATCH",
+   "comparison_book": "theScore Bet",
+   "restricted": false,
+   "numbered": [
+    "1. East Carolina +15.5 (-110)",
+    "2. Houston–Oregon Under 60.5 (-110)",
+    "3. Penn State +3.5 (-115)"
+   ]
+  },
+  {
+   "id": "3B",
+   "legs": [
+    "duke",
+    "under",
+    "psu"
+   ],
+   "price": null,
+   "floor": null,
+   "price_kind": "UNQUOTED",
+   "book": null,
+   "source": null,
+   "expires": "2026-12-27T15:18:06+00:00",
+   "group": "3 legs",
+   "note": "Duke weakest. Quarterback and run game uncertain.",
+   "status": "WATCH",
+   "comparison_book": "BetMGM",
+   "restricted": false,
+   "numbered": [
+    "1. Duke +7 (-112)",
+    "2. Houston–Oregon Under 60.5 (-105)",
+    "3. Penn State +3.5 (-112)"
+   ]
+  },
+  {
+   "id": "R1",
+   "legs": [
+    "ecu",
+    "duke"
+   ],
+   "price": null,
+   "floor": null,
+   "price_kind": "UNQUOTED",
+   "book": null,
+   "source": null,
+   "expires": "2026-12-27T15:18:06+00:00",
+   "group": "2 legs",
+   "note": "Duke weakest on QB. No common verified price at both limits.",
+   "status": "WATCH",
+   "comparison_book": null,
+   "restricted": true,
+   "numbered": [
+    "1. East Carolina +15.5 (-110)",
+    "2. Duke +7 (-112)"
+   ]
+  },
+  {
+   "id": "R2",
+   "legs": [
+    "ecu",
+    "under",
+    "army"
+   ],
+   "price": null,
+   "floor": null,
+   "price_kind": "UNQUOTED",
+   "book": null,
+   "source": null,
+   "expires": "2026-12-27T15:18:36+00:00",
+   "group": "3 legs",
+   "note": "Army weakest. +1.5 misses +2 in rain.",
+   "status": "WATCH",
+   "comparison_book": null,
+   "restricted": true,
+   "numbered": [
+    "1. East Carolina +15.5 (-110)",
+    "2. Houston–Oregon Under 60.5 (-105)",
+    "3. Army +1.5 (-110)"
+   ]
+  },
+  {
+   "id": "R3",
+   "legs": [
+    "duke",
+    "psu",
+    "osu"
+   ],
+   "price": null,
+   "floor": null,
+   "price_kind": "UNQUOTED",
+   "book": null,
+   "source": null,
+   "expires": "2026-12-27T15:17:11+00:00",
+   "group": "3 legs",
+   "note": "Oklahoma State weakest. +2.5 misses +3 with a new QB.",
+   "status": "WATCH",
+   "comparison_book": null,
+   "restricted": true,
+   "numbered": [
+    "1. Duke +7 (-112)",
+    "2. Penn State +3.5 (-112)",
+    "3. Oklahoma State +2.5 (-105)"
+   ]
+  }
+ ],
+ "screened": [
+  "401874423",
+  "401915453",
+  "401874424",
+  "401874425",
+  "401874426",
+  "401874427",
+  "401874428"
+ ],
+ "omitted": {}
+}
