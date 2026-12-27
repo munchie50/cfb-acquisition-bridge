@@ -4,6 +4,7 @@ from pathlib import Path
 import unittest
 
 from cfb_opportunity_card import build, calendar_scope, clock, markdown, read, shared_selections
+from cfb_opportunity_card import parlay_counts, parlay_pairs
 from cfb_weekly_card_qa import grade
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -39,8 +40,59 @@ class CardTest(unittest.TestCase):
     def publish(self):
         return build(self.d, receipt=C, root=ROOT)
 
+    def test_two_per_length_same_game_overlap_and_no_nesting(self):
+        # A seven-game mix with the minimum shared games at every size.
+        c = build(self.d)
+        base = c["singles"][2]
+        c["singles"] = [dict(base, id=k, game_id=k, pick=k + " +9", teams=[k, k+"2"],
+                             status="BET") for k in "ABCDEFG"]
+        def example(keys):
+            return dict(c["parlays"][0], id=keys, legs=list(keys), status="BET",
+                        price=300, floor=250, book="Fixture", price_kind="BOOK_OFFER",
+                        source="test", note="Synthetic layout test")
+        c["parlays"] = [example(s) for s in
+                        ("AF", "BG", "AEG", "BCF", "ACDG", "BDEF", "ABCDE", "CDEFG")]
+        before = deepcopy(c)
+        pairs = parlay_pairs(c)
+        self.assertEqual([len(v) for v in pairs.values()], [2]*4)
+        self.assertEqual([len(set(a["legs"]) & set(b["legs"])) for a, b in pairs.values()],
+                         [0, 0, 1, 3])
+        self.assertEqual(set(parlay_counts(c, pairs)[1].values()), {4})
+        self.assertIn("F +9 on 4 of 8", shared_selections(c))
+        output = markdown(c)
+        self.assertIn("**5B · BET**", output)
+        self.assertNotIn("Shares all games", output)
+        self.assertEqual(c, before)
+
+    def test_mix_changes_games_and_preserves_holds(self):
+        c = build(self.d)
+        row = c["singles"][0]
+        c["singles"] = [dict(row, id=k, game_id=k, teams=[k,k+"2"]) for k in "ABCDE"]
+        c["singles"].append(dict(c["singles"][0], id="X", pick="Over 54.5", market="over"))
+        c["parlays"] = [dict(id=s, legs=list(s), status="BET IF")
+                        for s in ("AB", "XB", "AC", "DE", "BC", "ABC", "CDE")]
+        c["parlays"][-1]["status"] = "WATCH"
+        c["parlays"][-3]["status"] = "PASS"
+        pairs = parlay_pairs(c)
+        self.assertEqual([t["id"] for t in pairs[2]], ["AB", "DE"])
+        self.assertEqual([t["id"] for t in pairs[3]], ["ABC"])
+        self.assertEqual(pairs[5], [])
+        c["parlays"] = c["parlays"][:2]
+        self.assertEqual(len(parlay_pairs(c)[2]), 1)
+        c["parlays"].append(dict(id="AX", legs=["A","X"], status="BET"))
+        with self.assertRaises(ValueError):
+            parlay_pairs(c)
+
+    def test_no_cleared_combination_keeps_research_separate(self):
+        c = build(self.d)
+        self.assertEqual(c["parlay_layout"], "pairs-v1")
+        self.assertFalse(shared_selections(c))
+        self.assertIn("No parlay cleared", markdown(c))
+        self.assertIn("No verified combination", markdown(c))
+
     def test_preferred_parlays_count_exact_selection(self):
         card = build(self.d)
+        card.pop("parlay_layout")  # legacy snapshots used the first five
         card["singles"].append(dict(card["singles"][2], id="wash", side="home",
                                     pick="Washington -7.5", line=-7.5))
         card["parlays"] = [{"legs": legs} for legs in
