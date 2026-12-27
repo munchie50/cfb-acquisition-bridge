@@ -10,7 +10,7 @@ from datetime import date, datetime
 from pathlib import Path
 from zoneinfo import ZoneInfo
 
-from cfb_opportunity_card import parlay_counts, parlay_pairs, shared_selections
+from cfb_opportunity_card import decision_cutoff, assessment, parlay_counts, parlay_pairs, shared_selections, review_sections
 
 from reportlab.lib.colors import HexColor
 from reportlab.pdfbase import pdfmetrics
@@ -122,13 +122,13 @@ def masthead(p, card, page):
     p.rect(L, 16, 4, 11, MINT)
     p.txt(L + 10, 25, "CFB   /   " + title.upper(), 10, MINT, True, room=201)
     p.txt(R, 25, f"AS OF  {stamp(card['as_of'])} CT".upper(), 10, "#FFFFFF", True, True)
-    p.txt(L, 58, "Singles" if page == 1 else "Parlays", 28, "#FFFFFF", True)
+    p.txt(L, 58, "Singles" if page == 1 else ("Review" if page == 3 else "Parlays"), 28, "#FFFFFF", True)
     p.txt(R, 56, card.get("subtitle") or "", 13, "#FFFFFF", True, True, room=235)
     p.rect(L, 70, R-L, .6, "#456266")
     trip = date.fromisoformat(card["trip"]) if card.get("trip") else None
     p.txt(L, 92, ("Trip  " + trip.strftime("%a, %b ") + str(trip.day)) if trip else
           f"{start:%a, %b} {start.day}", 11.5, MINT, True)
-    p.txt(R, 92, "Decision by  " + stamp(card["deadline"]), 11.5, "#FFFFFF", True, True)
+    p.txt(R, 92, "First cutoff  " + stamp(decision_cutoff(card).isoformat()), 11.5, "#FFFFFF", True, True)
     return p.para(L, 116, card.get("notice", ""), 11.5, QUIET) + 10
 
 
@@ -181,8 +181,8 @@ def single(p, top, s, card, alternate=False, compact=False):
     else:
         p.txt(L+4, top+22, f"{rank:02d}", 12, QUIET, True)
     marker(p, R-62, top+8, state)
-    label, missed = target(s)
-    last = ("Seen " + missed + " / " if missed else "") + price(s["price"])
+    label = s["pick"]
+    last = price(s["price"])
     p.txt(R-70, top+22, last, 11, QUIET, True, True)
     end = R-80-width(last, 11, True)
     fit = (end-x) / max(width(label, 1, True), 1)
@@ -194,6 +194,7 @@ def single(p, top, s, card, alternate=False, compact=False):
     detail = ("No playable window yet" if limit == "No limit yet" else
               "Window   /   " + limit.replace(" or better at ", " or better, odds "))
     y = p.para(x, y+2, detail, 11.5, GREEN if state in LIVE else INK, True)
+    y = p.para(x, y+1, assessment(s) + " / " + str(s.get("official", "unverified")), 10.8, QUIET)
     if s.get("risk"):
         y = p.para(x, y+1, s["risk"], 10.8, QUIET)
     if not compact:
@@ -376,7 +377,34 @@ def render(card, destination):
             y = section(front, y+14, "ALTERNATE SINGLES", "Separate options")
             for row in alternates:
                 y = single(front, y, row, card, alternate=True)
-        pages = [(front, y)] + paired_pages(card, by_id)
+        for gid, reason in card.get("omitted", {}).items():
+            y = front.para(L, y+5, f"{gid} / {reason}", 11, QUIET)
+        pages = [(front, y)]
+        pairs = parlay_pairs(card)
+        if any(pairs.values()):
+            pages.extend(paired_pages(card, by_id))
+        else:
+            y = front.para(L, y+10, "No parlay cleared. Research follows separately.", 12, AMBER, True)
+            pages[0] = (front, y)
+        reserves = [s for s in rows if s.get("role") == "reserve"]
+        if reserves:
+            p = Page()
+            y = section(p, masthead(p, card, 1), "RESERVES", "Outside Top 10")
+            for row in reserves:
+                y = single(p, y, row, card)
+            pages.append((p, y))
+        for heading, body in review_sections(card, pairs):
+            if heading in ("Checks / research", "Linked / research only") and pages[-1][1] < 690:
+                p, y = pages.pop()
+                y += 14
+            else:
+                p = Page()
+                y = masthead(p, card, 3)
+            y = section(p, y, heading, "Separate review")
+            for line in body:
+                title = heading.startswith("Research /") and line.startswith("R") and line[3:6] == " / "
+                y = p.para(L, y+8, line, 14 if title else 12, GREEN if title else INK, title)
+            pages.append((p, y))
     else:
         pages = [singles_page(card, main), parlays_page(card, by_id, alternates)]
     c = Canvas(str(destination), pageCompression=1, invariant=True)

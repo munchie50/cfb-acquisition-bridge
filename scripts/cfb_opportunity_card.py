@@ -73,6 +73,135 @@ def terms(key, teams, line, limit, floor, label=None):
     return market, side, pick, window
 
 
+def point_state(market, line, limit):
+    if market == "ml":
+        return "N/A"
+    if not points(limit) or not points(line):
+        return "unset"
+    hit = line <= limit if market == "over" else line >= limit
+    return "met" if hit else "miss"
+
+
+def price_state(price, floor):
+    if not valid_price(price):
+        return "unavailable"
+    if floor is None:
+        return "unset"
+    return "met" if price >= floor else "miss"
+
+
+def assessment(row):
+    """Recompute from frozen fields for older cards. Never infer a football pass."""
+    pts = point_state(row["market"], row["line"], row.get("limit"))
+    odds = price_state(row["price"], row.get("floor"))
+    return f"Points {pts} / odds floor {odds}"
+
+
+def book_rows(card, row):
+    """Named, timestamped, directional observations only. These cannot approve a bet."""
+    src = card.get("source")
+    checks = src.get("book_checks") if isinstance(src, dict) else None
+    if not isinstance(checks, dict):
+        return
+    raw = checks.get(row["game_id"])
+    if (not isinstance(raw, dict) or not raw.get("url") or not raw.get("at")
+            or not isinstance(raw.get("rows"), list)):
+        return
+    key = row["market"]
+    if key in ("ml", "spread"):
+        key = row["side"] + "_" + key
+    if key not in SIDES:
+        return
+    col = ("away_ml", "home_ml", "away_spread", "home_spread", "over", "under").index(key) + 1
+    try:
+        at = clock(raw["at"].replace(" UTC", "+00:00"))
+    except (ValueError, TypeError, AttributeError):
+        return
+    end = min(at + timedelta(minutes=15), earlier(card["deadline"], row["expires"], row["kickoff"]))
+    if not at <= clock(card["as_of"]) < end:
+        return
+    for offer in raw["rows"]:
+        if not isinstance(offer, list) or len(offer) != 7 or not isinstance(offer[0], str) or not offer[0].strip():
+            continue
+        cells = str(offer[col]).split()
+        if len(cells) != (1 if key.endswith("_ml") else 2):
+            continue
+        try:
+            value = None if len(cells) == 1 else float(cells[0])
+            price = int(cells[-1])
+        except ValueError:
+            continue
+        if not valid_price(price) or (value is not None and not points(value)):
+            continue
+        yield offer[0], value, price, end
+
+
+def ct_time(t):
+    return t.astimezone(CT).strftime("%b %d %H:%M:%S")
+
+
+def display_line(row, value):
+    if row["market"] in ("over", "under"):
+        return f"{row['market']} {value:g}"
+    return f"{value:+g}"
+
+
+def point_review(card):
+    """Compare points before price, keeping the preferred quote and its clock intact."""
+    from collections import defaultdict
+    books = defaultdict(dict)
+    notes = []
+    for row in card["singles"]:
+        obs = list(book_rows(card, row))
+        if not obs:
+            continue
+        market, line = row["market"], row["line"]
+        if market != "ml":
+            sign = -1 if market == "over" else 1
+            book, value, price, end = max(obs, key=lambda q: (sign * q[1], q[2]))
+            if sign * (value - line) > 0:
+                notes.append(f"{describe(row)} / better points at {book}: {display_line(row, value)} "
+                             f"({price:+}) until {ct_time(end)} CT")
+            if market == "spread" and min([line] + [q[1] for q in obs]) < 0 < max([line] + [q[1] for q in obs]):
+                notes.append(f"{describe(row)} / books disagree on the favorite. Verify the side.")
+        if valid_price(row.get("floor")):
+            missed = [(b, p) for b, v, p, _ in obs if v == line and p < row["floor"]]
+            if missed:
+                notes.append(f"{describe(row)} / same selection, price below {row['floor']:+}: " +
+                             ", ".join(f"{b} {p:+}" for b,p in missed))
+        if row["status"] not in LIVE | {"WATCH"} or market == "ml" or row.get("limit") is None:
+            continue
+        for book, value, price, end in obs:
+            if point_state(market, value, row["limit"]) == "met":
+                books[book][row["id"]] = (row, value, price, end)
+    # Group identical point sets even when one or more odds floors miss.
+    # Suppress duplicate lists of book rows, never different missed-price patterns.
+    groups = {}
+    for book, matches in books.items():
+        games = frozenset(v[0]["game_id"] for v in matches.values())
+        if len(games) < 2:
+            continue
+        key = tuple((k, v, price_state(p, r.get("floor"))) for k, (r,v,p,_) in matches.items())
+        groups.setdefault(key, []).append((book, matches))
+
+    def coverage(group):
+        return len({v[0]["game_id"] for v in group[0][1].values()})
+
+    for group in sorted(groups.values(), key=coverage, reverse=True):
+        book, hits = group[0]
+        labels = []
+        for row, value, price, end in hits.values():
+            name = ("–".join(row["teams"]) if row["market"] != "spread" else
+                    row["teams"][int(row["side"] == "home")])
+            flag = " (price miss)" if price_state(price, row.get("floor")) == "miss" else ""
+            labels.append(f"{name} {display_line(row, value)} {price:+}{flag}")
+        until = min(x[3] for x in hits.values())
+        others = ", ".join(x[0] for x in group[1:])
+        notes.append(f"{book} / {coverage(group)} games / {ct_time(until)} CT / " + ", ".join(labels) +
+                     (f". Same points, check prices: {others}" if others else ""))
+    return notes
+
+
 def select(data, game, choice, now, cutoff):
     key = choice["market"]
     offers = {v["side"]: v for v in game["screen"]}
@@ -105,9 +234,8 @@ def select(data, game, choice, now, cutoff):
             strict = min if market == "over" else max
             limit = strict(bound, limit) if limit is not None else bound
         window = terms(key, game["teams"], line, limit, floor)[3]
-    within = market == "ml" or (points(limit) and points(line) and
-                                (line <= limit if market == "over" else line >= limit))
-    price_ok = price is not None and floor is not None and price >= floor
+    within = point_state(market, line, limit) in {"met", "N/A"}
+    price_ok = price_state(price, floor) == "met"
     # Mirror a published decision only. Reader ranking is never a source of eligibility.
     direction = "PRICE_ONLY" if market == "ml" else ("AT_MOST" if market == "over" else "AT_LEAST")
     allowed = (same and state == "CONDITIONAL" and dec.get("review_ref") and
@@ -128,6 +256,7 @@ def select(data, game, choice, now, cutoff):
     return dict(id=choice["id"], game_id=game["game_id"], teams=game["teams"],
                 market=market, side=side, pick=pick, line=line, price=price, window=window,
                 limit=limit, floor=floor, terms_met=within and price_ok, official=state,
+                point_state=point_state(market, line, limit), price_state=price_state(price, floor),
                 risk=game.get("gap") or choice["risk"], status=status, kickoff=game["kickoff"],
                 quoted=quote, expires=expires.isoformat(), deadline=stop.isoformat(),
                 book=q.get("verified_book"), book_source=q.get("book_source"))
@@ -153,9 +282,12 @@ def combination(p, lookup, now):
     elif (actual and now < end and p.get("approved_review") and p.get("dependence_checked") is True
           and floor is not None and price >= floor and all(x["status"] in LIVE for x in legs)):
         status = "BET" if all(x["status"] == "BET" for x in legs) else "BET IF"
+    if p.get("restricted") and status in LIVE:
+        status = "WATCH"
     if now >= end:
         status = "EXPIRED"
     return dict(id=p["id"], legs=p["legs"], price=price if actual else None,
+                restricted=bool(p.get("restricted")), comparison_book=p.get("comparison_book"),
                 floor=floor, price_kind="BOOK_OFFER" if actual else "UNQUOTED",
                 book=p.get("book"), source=p.get("source"), expires=end.isoformat(),
                 group=p.get("group", f"{len(legs)} legs"), note=p["note"], status=status)
@@ -310,6 +442,9 @@ def build(data, calendar=None, receipt=None, root=Path(".")):
                 deadline=stop.isoformat(), singles=picks, parlays=combos,
                 screened=list(games), omitted={k:g.get("gap") or g.get("omit") or "no ranked play"
                                                for k,g in games.items() if k not in used})
+    # Retain the directed observations even when no ranked pick survives.
+    card["review_screen"] = [dict(game_id=k, teams=g["teams"], screen=g["screen"])
+                             for k, g in games.items() if now < clock(g["kickoff"])]
     if data.get("verified_publication"):
         card["verified_publication"] = data["verified_publication"]
     return card
@@ -322,7 +457,7 @@ def describe(row):
     return name
 
 
-def parlay_pairs(card):
+def parlay_pairs(card, *, research=False):
     """Pick two distinct game mixes per length from already reviewed offers only.
 
     Card order breaks ties. Keep original ranks, prices and statuses intact.
@@ -333,25 +468,35 @@ def parlay_pairs(card):
     lookup = {s["id"]: s["game_id"] for s in card["singles"]}
     result = {n: [] for n in range(2, 6)}
     pools = {n: {} for n in result}
+    if research:
+        eligible = {r["id"] for r in card["singles"]
+                    if r["status"] in LIVE | {"WATCH"} and
+                    point_state(r["market"], r["line"], r.get("limit")) != "miss" and
+                    clock(card["as_of"]) < earlier(r["expires"], r["kickoff"], card["deadline"])}
     for item in card["parlays"]:
-        if item.get("status") not in LIVE:
+        if research:
+            if (item.get("status") != "WATCH" or item.get("restricted") or
+                    clock(item["expires"]) <= clock(card["as_of"])):
+                continue
+            if any(k not in eligible for k in item["legs"]):
+                continue
+        elif item.get("status") not in LIVE:
             continue
         legs = item["legs"]
         games = frozenset(lookup[k] for k in legs)
         check(len(legs) in pools and len(games) == len(legs), "invalid ticket mix")
         # Swapping a book, side or total within the same games adds no new mix.
         pools[len(legs)].setdefault(games, item)
-    used, earlier = Counter(), []
+    used, prior_mixes = Counter(), []
     for n, pool in pools.items():
         if not pool:
             continue
 
         def cost(pair):
             a, b = pair
-            # Avoid a shared game first, then copying a shorter ticket and
-            # concentrating the rest of the menu on the same few games.
+            # Prefer distinct games, then avoid copying shorter tickets.
             return (len(a & b),
-                    sum(s <= g for g in pair for s in earlier),
+                    sum(s <= g for g in pair for s in prior_mixes),
                     sum(used[k] for g in pair for k in g),
                     sum(pool[g]["status"] == "BET IF" for g in pair))
 
@@ -359,7 +504,28 @@ def parlay_pairs(card):
         for games in choice:
             result[n].append(pool[games])
             used.update(games)
-            earlier.append(games)
+            prior_mixes.append(games)
+    if research:
+        # Earlier choices can concentrate later, less flexible groups. Revisit
+        # each pair against the full menu, retaining the first equal solution.
+        chosen = {n: [frozenset(lookup[k] for k in t["legs"]) for t in group]
+                  for n, group in result.items()}
+        for n, pool in pools.items():
+            if len(pool) <= 2:
+                continue
+            rest = [g for m, group in chosen.items() if m != n for g in group]
+
+            def exposure(pair):
+                a, b = pair
+                counts = Counter(k for g in [*rest, a, b] for k in g)
+                return (len(a & b), max(counts.values()),
+                        sum(g < h or h < g for g in pair for h in rest),
+                        sum(v*v for v in counts.values()))
+
+            candidate = min(combinations(pool, 2), key=exposure)
+            if exposure(candidate) < exposure(chosen[n]):
+                chosen[n] = candidate
+                result[n] = [pool[g] for g in candidate]
     return result
 
 
@@ -427,33 +593,172 @@ def shared_selections(card):
             for (_, label), count in counts.most_common() if count > 1]
 
 
+def market_review(card):
+    src = card.get("source")
+    src = src if isinstance(src, dict) else {}
+    rows = card.get("review_screen", src.get("screen"))
+    if not isinstance(rows, list):
+        yield "Six-way reference screen unavailable in this archive."
+        return
+    for game in rows:
+        if not isinstance(game, dict) or not game.get("teams") or not game.get("game_id"):
+            continue
+        gid = game["game_id"]
+        quotes = {q["side"]: q for q in game.get("screen", []) if isinstance(q, dict) and "side" in q}
+        def show(key):
+            q = quotes.get(key, {})
+            line, price = q.get("line"), q.get("price")
+            if not valid_price(price):
+                return "unavailable"
+            if key.endswith("_ml"):
+                return f"{price:+}"
+            if not points(line):
+                return "unavailable"
+            label = f"{line:+g}" if key.endswith("_spread") else f"{line:g}"
+            return f"{label} ({price:+})"
+        summary = [f"{team} {show(side+'_spread')} ML {show(side+'_ml')}"
+                   for team, side in zip(game["teams"], ("away", "home"))]
+        summary += ["Over " + show("over"), "Under " + show("under")]
+        summary.extend(str(q.get("label", k)) + " " + show(k)
+                       for k,q in quotes.items() if k.startswith("extra_"))
+        yield " / ".join(summary)
+        model = src.get("directions")
+        if isinstance(model, dict) and model.get(gid):
+            yield "Model only / " + str(model[gid])
+        ml = src.get("ml")
+        if isinstance(ml, dict) and isinstance(ml.get(gid), list):
+            for data in ml[gid]:
+                if (isinstance(data, list) and len(data) >= 4 and
+                        points(data[2]) and points(data[3]) and valid_price(data[1])):
+                    yield f"{data[0]} ML {data[1]:+} / model {data[2]:.1%}, break-even {data[3]:.1%}"
+
+
+def review_sections(card, active):
+    """The text and PDF must use the same comparisons, counts and exclusions."""
+    by_id = {r["id"]: r for r in card["singles"]}
+    featured = parlay_pairs(card, research=True)
+    shown = {t["id"] for group in active.values() for t in group}
+    exact, games, total = parlay_counts(card, featured)
+    earlier = {}
+    for n, group in featured.items():
+        if not group:
+            continue
+        rows = ["Individual terms only. No approved ticket." + (" Higher risk." if n > 2 else "")]
+        for letter, ticket in zip("AB", group):
+            name = f"R{n}{letter}"
+            shown.add(ticket["id"])
+            picks = [by_id[k] for k in ticket["legs"]]
+            mix = {r["game_id"] for r in picks}
+            end = min([clock(ticket["expires"]), clock(card["deadline"])] +
+                                     [clock(r["expires"]) for r in picks])
+            rows.append(f"{name} / {ticket.get('comparison_book') or 'Check book'} / "
+                        f"{ct_time(end)} CT")
+            for pos, r in enumerate(picks, 1):
+                label = describe(r)
+                hits = exact[r["game_id"], label]
+                count = games[r["game_id"]]
+                flag = f" / pick {hits}/{total}" if hits > 1 else ""
+                if count > hits:
+                    flag += f" / game {count}/{total}"
+                # Comparison-book prices can differ from the baseline single.
+                quote = None
+                if ticket.get("comparison_book"):
+                    quote = next((p for b,v,p,_ in book_rows(card, r)
+                                  if b == ticket["comparison_book"] and v == r["line"]), None)
+                price = f"{quote:+}" if quote is not None else "check price"
+                if quote is not None and price_state(quote, r.get("floor")) == "miss":
+                    price += " (price miss)"
+                rows.append(f"{pos}. {label} / {price}{flag}")
+            for other, prior in earlier.items():
+                if prior < mix:
+                    rows.append(f"Includes every game in {other}.")
+                elif len(prior) == n:
+                    rows.append(f"Shared games with {other} / {len(mix & prior)}")
+            earlier[name] = mix
+            rows.append(ticket["note"])
+        yield f"Research / {n} legs", rows
+    remaining = ["Research pairs shown separately from active and restricted tickets.",
+                 " · ".join(f"{n} legs {len(group)}/2" for n, group in featured.items())]
+    if any(len(group) < 2 for group in featured.values()):
+        remaining.append("No further distinct eligible research mix supplied for the gaps shown.")
+    for item in card["parlays"]:
+        if item["id"] in shown:
+            continue
+        rows = [by_id[k] for k in item["legs"]]
+        reason = " / restricted" if item.get("restricted") else ""
+        remaining.append(f"{item['id']} / {item['status']}{reason} / {ct_time(clock(item['expires']))} CT")
+        for i, row in enumerate(rows, 1):
+            odds = f"{row['price']:+}" if valid_price(row.get("price")) else "unavailable"
+            remaining.append(f"{i}. {describe(row)} ({odds}) / {row['window']} / {assessment(row)}")
+        remaining.append(item["note"])
+    yield "Coverage / other tickets", remaining
+    src = card.get("source")
+    src = src if isinstance(src, dict) else {}
+    linked = []
+    for i, entry in enumerate(src.get("cross_block") or [], 1):
+        if not isinstance(entry, dict):
+            continue
+        linked.append(f"{entry.get('id', i)} / {entry.get('comparison_book') or entry.get('book') or 'check book'}"
+                      + (f" / {ct_time(clock(entry['expires']))} CT" if entry.get('expires') else ""))
+        linked.extend(str(v) for v in entry.get("numbered") or entry.get("legs", []))
+        linked.append(entry.get("note", "Check scope and quote"))
+    if linked:
+        from collections import Counter
+        # Historical linked rows may lack bound game IDs. Never count a display
+        # string or a team nickname as an independent matchup.
+        counts = Counter()
+        for entry in src["cross_block"]:
+            if isinstance(entry, dict):
+                counts.update(entry.get("legs", []))
+        repeats = [f"{k} {v}/{len(src['cross_block'])}" for k, v in counts.items() if v > 1]
+        if repeats:
+            linked.append("Repeated leg IDs / " + ", ".join(repeats))
+        linked.append("Separate from the scope pairs. Verify shared games before combining menus.")
+        yield "Linked / research only", linked
+    notes = point_review(card)
+    if notes:
+        yield "Point comparisons", ["Individual screens only. Same-game alternatives cannot be combined."] + notes
+    elif not isinstance(src.get("book_checks"), dict) or not any(
+            list(book_rows(card, row)) for row in card["singles"]):
+        yield "Point comparisons", ["No fresh named-book comparison supplied. Joint availability unknown."]
+    markets = list(market_review(card))
+    if markets:
+        yield "Markets / reference", markets
+    detail = [src[k] for k in ("conflict", "exposure_note", "recheck") if isinstance(src.get(k), str)]
+    if detail:
+        yield "Checks / research", detail
+
+
+def decision_cutoff(card):
+    return earlier(card["deadline"], *(r.get("deadline") for r in card["singles"]))
+
+
 def markdown(card):
     def ct(t):
         return clock(t).astimezone(CT).strftime("%b %d %H:%M")
     out = [f"# {card['title']} · {card['subtitle']}", "",
-           f"As of {ct(card['as_of'])} CT · Decide by {ct(card['deadline'])} CT or earlier expiry.",
+           f"As of {ct(card['as_of'])} CT · First decision cutoff {ct_time(decision_cutoff(card))} CT or earlier expiry.",
            "",card["notice"],"", "## Singles", "",
            "Rank | Kickoff CT | Selection | Price | Window | Status | Refresh by CT | Main risk",
            "---|---|---|---|---|---|---|---"]
     lookup = {x["id"]:x for x in card["singles"]}
     for r in lookup.values():
-        if r["role"] == "reserve":
-            continue
         price = f'{r["price"]:+}' if r["price"] is not None else "unverified"
         rank = r["rank"] or "Alt"
         if r["rank"] and r["rank"] <= 3:
             rank = f"**{rank}**"
         out.append(f"{rank} | {ct(r['kickoff'])} | {describe(r)} | {price} | {r['window']} | "
-                   f"{r['status']} ({r['official']}) | {ct(r['expires'])} | {r['risk']}")
+                   f"{assessment(r)} / {r['status']} ({r['official']}) | {ct(r['expires'])} | {r['risk']}")
+    for gid, reason in card.get("omitted", {}).items():
+        out.append(f"- {gid} / {reason}")
     out += ["", "## Parlays", ""]
     remaining = card["parlays"]
     if card.get("parlay_layout") == "pairs-v1":
         pairs = parlay_pairs(card)
         out += pair_summary(card, pairs)
-        shown = {t["id"] for group in pairs.values() for t in group}
-        remaining = [t for t in remaining if t["id"] not in shown]
-        if remaining:
-            out += ["", "### Other reviews · Outside the displayed pairs", ""]
+        for title, rows in review_sections(card, pairs):
+            out += ["", "### " + title, ""] + [line + "  " for line in rows]
+        remaining = []
     else:
         shared = shared_selections(card)
         if shared:
@@ -475,8 +780,15 @@ if __name__ == "__main__":
     cli.add_argument("--root", type=Path, default=Path("."))
     cli.add_argument("--plan", action="store_true", help="Show scope and pending participants only")
     cli.add_argument("--markdown", action="store_true")
+    cli.add_argument("--snapshot", action="store_true",
+                     help="Render Markdown directly from frozen card JSON without rebuilding it")
     args = cli.parse_args()
     data = read(args.input)
+    if args.snapshot:
+        if args.plan or args.calendar or args.publication or data.get("schema") != "cfb-card-v1":
+            cli.error("--snapshot takes only a frozen card")
+        print(markdown(data), end="")
+        raise SystemExit(0)
     if args.plan:
         result = [calendar_scope(data, k) for k in data["trips"]]
     else:

@@ -1,5 +1,11 @@
 # Bowl trip desk • December 16, 2026 through January 25, 2027
 
+## December 27 · Apply first on every card
+
+Follow the [point and price review](../../CFB_ROUTINE_V5_4_WEEKLY_CARDS_20261221.md#point-and-price-review--december-27-2026) for the Monitor companion, independent desk, manual replies and PDFs. This supersedes fixed two-page and five-ticket wording. The two sections are singles and parlays. Keep one pair per supported length, with research, price-only misses, restricted examples and full market detail separate. Render from the same frozen snapshot. Do not hand-assemble a different parlay back.
+
+At the next E and Q checks, keep separate scopes. The Sunday comparison found all four E point targets together at Caesars despite the ECU price miss. That observation expired. Recheck all books freshly before counting point matches. Preserve the earlier ECU target and odds terms. Verify the Army favorite sign, Duke +7 versus +7.5, Houston under 60.5 versus 61.5, Penn State +3.5, Oklahoma State +2.5 versus +3 and the opposing Louisville/Auburn case. Revisit Iowa +10 versus +10.5, Wake +3.5 versus +4, BYU +17 versus +17.5 and Miami health. Keep 7 AM Monday E reconciliation separate from the 9 AM independent check and noon visit. Report any unresolved deadline conflict before departure. No prior quote or approval carries over.
+
 ## Current reader · December 26, 2026 through title handoff
 
 Use the permanent [weekly card rule](../../CFB_ROUTINE_V5_4_WEEKLY_CARDS_20261221.md) for every remaining trip, with the [verified scope file](CARD_SCOPES_20261226_MONDAY_EQ.json) and the latest verified advancement snapshot. This replaces earlier trip-specific page counts, moneyline order, fixed parlay menus and display instructions. Preserve historical versions, previously set limits and deadlines. Check the live daily Evening handoff when relevant.

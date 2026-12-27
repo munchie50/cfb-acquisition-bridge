@@ -167,3 +167,113 @@ class CardTest(unittest.TestCase):
         self.d.update(scope="D",trip="2026-12-23")
         with self.assertRaises(ValueError):
             build(self.d,calendar)
+
+    def test_points_and_odds_are_separate(self):
+        from cfb_opportunity_card import point_state
+        self.d["picks"][0].update(limit=54.5)
+        self.d["picks"][2].update(limit=9, floor=-105)
+        card = build(self.d)
+        self.assertEqual([(r["point_state"], r["price_state"]) for r in card["singles"]],
+                         [("met", "unset"), ("N/A", "unset"), ("met", "miss")])
+        self.assertTrue(all(not r["terms_met"] and r["status"] == "WATCH" for r in card["singles"]))
+        self.assertIn("Points met / odds floor miss", markdown(card))
+        for key, val, limit in [("over", 52, 51.5), ("under", 60, 60.5),
+                                ("spread", -3.5, -3), ("spread", 2.5, 3)]:
+            self.assertEqual(point_state(key, val, limit), "miss")
+            self.assertEqual(point_state(key, limit, val), "met")
+
+    def test_book_comparison_includes_price_miss_and_filters_late_quotes(self):
+        from cfb_opportunity_card import point_review
+        self.d["picks"][0].update(limit=54.5)
+        self.d["picks"][2].update(limit=9, floor=-110)
+        checks = self.d["source"]["book_checks"] = {}
+        for game in self.d["games"]:
+            checks[game["game_id"]] = dict(
+                at=self.d["quoted"], url="fixture",
+                rows=[["First", "+100", "-110", "+9 -115", "-9 -110", "54 -110", "55 -110"],
+                      ["Other", "+105", "-110", "-1 -110", "+1 -110", "54 -110", "–"]])
+        card = build(self.d)
+        text = " ".join(point_review(card))
+        self.assertIn("First / 2 games", text)
+        self.assertIn("+9 -115 (price miss)", text)
+        self.assertIn("under 55", text)
+        self.assertIn("disagree on the favorite", text)
+        self.assertNotIn("Other / 2 games", text)
+        for at in ("2019-01-01T00:00:00Z", "2030-01-01T00:00:00Z"):
+            for book in checks.values():
+                book["at"] = at
+            self.assertEqual(point_review(build(self.d)), [])
+
+    def test_research_exposure_all_lengths_without_approval(self):
+        c = build(self.d)
+        base = c["singles"][2]
+        c["singles"] = [dict(base, id=k, game_id=k, pick=k+" +9", teams=[k,k+"2"])
+                        for k in "ABCDEFGH"]
+        seq = ("AB", "CD", "EF", "ABC", "DEF", "ABCD", "EFGH", "ABCDE", "DFGH")
+        c["parlays"] = [dict(c["parlays"][0], id=k, legs=list(k)) for k in seq]
+        c["parlays"][-1]["restricted"] = True
+        before = deepcopy(c)
+        self.assertFalse(any(parlay_pairs(c).values()))
+        groups = parlay_pairs(c, research=True)
+        self.assertEqual([len(g) for g in groups.values()], [2, 2, 2, 1])
+        text = markdown(c)
+        self.assertIn("R5A /", text)
+        self.assertIn("DFGH / WATCH / restricted", text)
+        self.assertIn("Includes every game", text)
+        self.assertEqual(c, before)
+        c["singles"][0]["limit"] = 10
+        self.assertFalse(any("A" in t["legs"] for g in parlay_pairs(c, research=True).values() for t in g))
+
+    def test_reserves_cutoff_omissions_and_opposite_quotes(self):
+        self.d["games"][0]["cutoff"] = "2026-12-20T18:00:00Z"
+        self.d["picks"].pop()
+        c = build(self.d)
+        c["singles"][1].update(role="reserve", rank=11)
+        m = markdown(c)
+        self.assertIn("First decision cutoff Dec 20 12:00:00 CT", m)
+        self.assertIn("401874411 / no ranked play", m)
+        self.assertIn("11 |", m)
+        self.assertIn("-7.5 (-120)", m)
+        self.assertIn("Under 50.5 (-110)", m)
+
+    def test_frozen_trip_visibility_and_pdf_parity(self):
+        from cfb_opportunity_card import review_sections
+        from tempfile import TemporaryDirectory
+        try:
+            import fitz
+            from cfb_card_pdf import render
+        except ImportError:
+            self.skipTest("PDF inspection needs ReportLab and PyMuPDF")
+        with TemporaryDirectory() as folder:
+            for scope in ("E", "Q"):
+                path = ROOT / f"evidence/operational/bowls_2026/CARD_{scope}_20261227T150724Z.json"
+                card = read(path)
+                original = deepcopy(card)
+                dest = Path(folder) / f"{scope}.pdf"
+                render(card, dest)
+                with fitz.open(dest) as doc:
+                    content = " ".join(" ".join(page.get_text() for page in doc).split())
+                md = markdown(card)
+                for title, rows in review_sections(card, parlay_pairs(card)):
+                    for line in rows:
+                        self.assertIn(" ".join(line.split()), content)
+                        self.assertIn(line, md)
+                if scope == "E":
+                    for key in ("Caesars / 4 games", "+15.5 -113 (price miss)", "under 61.5",
+                                "Army +1.5", "Houston +3.5", "pick 3/4", "R2A", "S2A"):
+                        self.assertIn(key, content)
+                self.assertEqual(original, card)
+
+    def test_research_revisits_short_pairs_after_long_tickets(self):
+        card = build(self.d)
+        card["singles"] = [dict(card["singles"][2], game_id=k, id=k, teams=[k,k+"2"],
+                                pick=k+" +9") for k in "ABCDEFGH"]
+        card["parlays"] = [dict(card["parlays"][0], id=s, legs=list(s))
+                           for s in ("AB","CD","EF","ABC","ADE","ABCG","ADEF","ABCGH","ADEFG")]
+        pairs = parlay_pairs(card, research=True)
+        self.assertEqual([len(v) for v in pairs.values()], [2,2,2,2])
+        self.assertEqual({t["id"] for t in pairs[2]}, {"CD","EF"})
+        counts = parlay_counts(card, pairs)
+        self.assertEqual(counts[2], 8)
+        self.assertEqual(counts[1]["A"], 6)
+        self.assertIn("pick 6/8", markdown(card))
