@@ -306,7 +306,8 @@ def build(data, calendar=None, receipt=None, root=Path(".")):
             combos.append(combination(p, lookup, now))
     combos.sort(key=lambda p: order[p["status"]])
     card = {k: data[k] for k in ("scope","title","subtitle","trip","notice","as_of","source") if k in data}
-    card.update(schema="cfb-card-v1", deadline=stop.isoformat(), singles=picks, parlays=combos,
+    card.update(schema="cfb-card-v1", parlay_layout="pairs-v1",
+                deadline=stop.isoformat(), singles=picks, parlays=combos,
                 screened=list(games), omitted={k:g.get("gap") or g.get("omit") or "no ranked play"
                                                for k,g in games.items() if k not in used})
     if data.get("verified_publication"):
@@ -321,8 +322,102 @@ def describe(row):
     return name
 
 
+def parlay_pairs(card):
+    """Pick two distinct game mixes per length from already reviewed offers only.
+
+    Card order breaks ties. Keep original ranks, prices and statuses intact.
+    Never replace a missing offer by recombining legs.
+    """
+    from collections import Counter
+    from itertools import combinations
+    lookup = {s["id"]: s["game_id"] for s in card["singles"]}
+    result = {n: [] for n in range(2, 6)}
+    pools = {n: {} for n in result}
+    for item in card["parlays"]:
+        if item.get("status") not in LIVE:
+            continue
+        legs = item["legs"]
+        games = frozenset(lookup[k] for k in legs)
+        check(len(legs) in pools and len(games) == len(legs), "invalid ticket mix")
+        # Swapping a book, side or total within the same games adds no new mix.
+        pools[len(legs)].setdefault(games, item)
+    used, earlier = Counter(), []
+    for n, pool in pools.items():
+        if not pool:
+            continue
+
+        def cost(pair):
+            a, b = pair
+            # Avoid a shared game first, then copying a shorter ticket and
+            # concentrating the rest of the menu on the same few games.
+            return (len(a & b),
+                    sum(s <= g for g in pair for s in earlier),
+                    sum(used[k] for g in pair for k in g),
+                    sum(pool[g]["status"] == "BET IF" for g in pair))
+
+        choice = min(combinations(pool, 2), key=cost) if len(pool) > 1 else tuple(pool)
+        for games in choice:
+            result[n].append(pool[games])
+            used.update(games)
+            earlier.append(games)
+    return result
+
+
+def parlay_counts(card, pairs):
+    """Count actual displayed tickets. A shared matchup need not be the same bet."""
+    from collections import Counter
+    lookup = {s["id"]: s for s in card["singles"]}
+    rows = [t for group in pairs.values() for t in group]
+    picks = [lookup[k] for t in rows for k in t["legs"]]
+    return (Counter((s["game_id"], describe(s)) for s in picks),
+            Counter(s["game_id"] for s in picks), len(rows))
+
+
+def pair_summary(card, pairs):
+    """Use the PDF's ticket IDs, order, exact numbers and overlap in chat."""
+    lookup = {r["id"]: r for r in card["singles"]}
+    exact, games, total = parlay_counts(card, pairs)
+    if not total:
+        return ["**No parlay cleared.** No current eligible combined offer."]
+    out, seen = [], {}
+    for n, group in pairs.items():
+        out.append(f"### {n} legs · {len(group)} of 2 options" +
+                   (" · Higher risk" if n > 2 else ""))
+        if len(group) < 2:
+            out.append("No further distinct game mix cleared at this length.")
+        if len(group) == 2:
+            same = set.intersection(*({lookup[k]["game_id"] for k in t["legs"]} for t in group))
+            out.append(f"Shared games between {n}A and {n}B — {len(same)}.")
+        for letter, ticket in zip("AB", group):
+            name = f"{n}{letter}"
+            rows = [lookup[k] for k in ticket["legs"]]
+            game_ids = {s["game_id"] for s in rows}
+            expiry = min(clock(t) for t in [ticket["expires"], card["deadline"]] +
+                         [s[f] for s in rows for f in ("kickoff", "expires")])
+            out.append(f"**{name} · {ticket['status']}** · {ticket['book']} "
+                       f"{ticket['price']:+} · Minimum {ticket['floor']:+} · "
+                       f"{expiry.astimezone(CT):%b %d %H:%M} CT")
+            for i, s in enumerate(rows, 1):
+                label, gid = describe(s), s["game_id"]
+                hits = exact[gid, label]
+                note = f" · Pick {hits}/{total}" if hits > 1 else ""
+                if games[gid] > hits:
+                    note += f" · Game {games[gid]}/{total}"
+                out.append(f"{i}. **{label}** · {s['price']:+} · {s['window']}{note}")
+            for other, prior in seen.items():
+                if prior < game_ids:
+                    out.append(f"Shares all games with {other}.")
+            seen[name] = game_ids
+            out.append(ticket["note"])
+    return out
+
+
 def shared_selections(card):
-    """Count exact selections, including their line, on the first five builds."""
+    """Keep the five-build convention only for archived cards."""
+    if card.get("parlay_layout") == "pairs-v1":
+        counts, _, total = parlay_counts(card, parlay_pairs(card))
+        return [f"{label} on {n} of {total}"
+                for (_, label), n in counts.most_common() if n > 1]
     from collections import Counter
     preferred = card["parlays"][:5]
     lookup = {row["id"]: row for row in card["singles"]}
@@ -351,14 +446,23 @@ def markdown(card):
         out.append(f"{rank} | {ct(r['kickoff'])} | {describe(r)} | {price} | {r['window']} | "
                    f"{r['status']} ({r['official']}) | {ct(r['expires'])} | {r['risk']}")
     out += ["", "## Parlays", ""]
-    shared = shared_selections(card)
-    if shared:
-        out.append("Shared selections in the leading parlays: " + "; ".join(shared) + ".")
-    for p in card["parlays"]:
+    remaining = card["parlays"]
+    if card.get("parlay_layout") == "pairs-v1":
+        pairs = parlay_pairs(card)
+        out += pair_summary(card, pairs)
+        shown = {t["id"] for group in pairs.values() for t in group}
+        remaining = [t for t in remaining if t["id"] not in shown]
+        if remaining:
+            out += ["", "### Other reviews · Outside the displayed pairs", ""]
+    else:
+        shared = shared_selections(card)
+        if shared:
+            out.append("Shared selections in the leading parlays: " + "; ".join(shared) + ".")
+    for p in remaining:
         price = f'{p["price"]:+}' if p["price"] is not None else "no combined quote"
         legs = " / ".join(describe(lookup[k]) for k in p["legs"])
         out.append(f"- **{p['status']}** · {legs} · {price} · {ct(p['expires'])} CT · {p['note']}")
-    if not card["parlays"]:
+    if not card["parlays"] and not card.get("parlay_layout"):
         out.append("No supported combination within this scope.")
     return "\n".join(out) + "\n"
 
