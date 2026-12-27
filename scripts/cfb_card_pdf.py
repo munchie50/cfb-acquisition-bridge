@@ -1,7 +1,7 @@
 """Render the reviewed cfb-card-v1 snapshot. No ranking, pricing, or publication authority.
 
 Run python3 scripts/cfb_card_pdf.py CARD.json OUTPUT.pdf with ReportLab installed.
-The two pages reproduce a dated decision, never a live refresh or renewal.
+The pages reproduce a dated decision, never a live refresh or renewal.
 """
 import argparse
 import json
@@ -10,7 +10,7 @@ from datetime import date, datetime
 from pathlib import Path
 from zoneinfo import ZoneInfo
 
-from cfb_opportunity_card import shared_selections
+from cfb_opportunity_card import parlay_counts, parlay_pairs, shared_selections
 
 from reportlab.lib.colors import HexColor
 from reportlab.pdfbase import pdfmetrics
@@ -221,7 +221,7 @@ def singles_page(card, main):
     return p, y
 
 
-def parlay(p, top, item, by_id, card, repeated, letter):
+def checked_ticket(item, by_id, card):
     chosen = [by_id[i] for i in item["legs"]]
     if not 2 <= len(chosen) <= 5 or len({r["game_id"] for r in chosen}) != len(chosen):
         raise ValueError("Require two to five different games per ticket")
@@ -233,6 +233,11 @@ def parlay(p, top, item, by_id, card, repeated, letter):
                           any(s["status"] not in LIVE for s in chosen) or
                           (state == "BET" and any(s["status"] != "BET" for s in chosen))):
         raise ValueError("Cannot display an unsupported active parlay: " + item["id"])
+    return chosen, state, exp, quoted
+
+
+def parlay(p, top, item, by_id, card, repeated, letter):
+    chosen, state, exp, quoted = checked_ticket(item, by_id, card)
     marker(p, R-62, top+8, state)
     p.txt(L, top+22, f"{letter}   /   {len(chosen)} legs", 13.5, INK, True)
     label = f"{item['book']}  {price(item['price'])}" if quoted else "No verified combined quote"
@@ -282,6 +287,77 @@ def parlays_page(card, by_id, alternates):
     return p, y
 
 
+def paired_pages(card, by_id):
+    """One page per available length. Singles and their alternatives stay together."""
+    from cfb_opportunity_card import describe
+
+    pairs = parlay_pairs(card)
+    exact, games, count = parlay_counts(card, pairs)
+    if not count:
+        p = Page()
+        y = masthead(p, card, 2)
+        y = p.para(L, y+15, "NO PARLAY CLEARED", 23, INK, True)
+        y = p.para(L, y+8, "No current combination meets all requirements. See the review for individual holds.", 14, QUIET)
+        return [(p, y)]
+
+    pages = []
+    missing = ", ".join(str(n) for n, group in pairs.items() if not group)
+    prior = {}
+    for size, tickets in pairs.items():
+        if not tickets:
+            continue
+        p = Page()
+        y = masthead(p, card, 2)
+        if missing and not pages:
+            y = p.para(L, y, f"No cleared tickets for these leg counts — {missing}.", 12, QUIET) + 6
+        shared = set()
+        summary = "One ticket only"
+        if len(tickets) == 2:
+            shared = set.intersection(*({by_id[k]["game_id"] for k in t["legs"]} for t in tickets))
+            summary = f"{len(shared)} shared game" + ("" if len(shared) == 1 else "s")
+        y = section(p, y, f"{size} LEGS" + ("   /   HIGHER RISK" if size > 2 else ""), summary)
+        for letter, item in zip("AB", tickets):
+            chosen, state, exp, quoted = checked_ticket(item, by_id, card)
+            if item.get("floor") is None or item["price"] < item["floor"]:
+                raise ValueError("Missing or missed combined floor")
+            y += 10
+            p.rect(L, y, R-L, 36, COLORS[state])
+            p.txt(L+9, y+24, f"Ticket {size}{letter}", 18, "#FFFFFF", True)
+            p.txt(R-9, y+23, state, 15, "#FFFFFF", True, True)
+            offer = f"{item['book']}  {price(item['price'])}    /    Minimum {price(item['floor'])}"
+            y = p.para(L, y+42, offer, 13, INK, True)
+            y = p.para(L, y+1, "Cutoff  " + expiry_text(exp) + " CT", 12, QUIET, True)
+            ids = {s["game_id"] for s in chosen}
+            contained = [k for k, gameset in prior.items() if gameset < ids]
+            prior[f"{size}{letter}"] = ids
+            if contained:
+                y = p.para(L, y+2, "Includes every game from " + ", ".join(contained), 12, AMBER, True)
+            if item.get("note"):
+                y = p.para(L, y+3, item["note"], 12, QUIET)
+            for number, s in enumerate(chosen, 1):
+                gid, pick = s["game_id"], describe(s)
+                repeats = exact[(gid, pick)]
+                flags = []
+                if gid in shared:
+                    flags.append("A + B")
+                if repeats > 1:
+                    flags.append(f"Pick {repeats}/{count}")
+                if games[gid] > repeats:
+                    flags.append(f"Game {games[gid]}/{count}")
+                p.rect(L, y+6, R-L, .6, HAIR)
+                y += 12
+                p.txt(L+1, y+17, str(number), 15, QUIET, True)
+                badge = "   ".join(flags)
+                room = width(badge, 11, True) + 9 if badge else 0
+                p.txt(R, y+16, badge, 11, AMBER, True, True)
+                y = p.para(L+23, y, pick, 17, INK, True, R-room)
+                terms = f"{stamp(s['kickoff'])}   /   {price(s['price'])}   /   {s['window']}"
+                y = p.para(L+23, y+1, terms, 11.5, QUIET)
+        y = p.para(L, y+13, "Confirm every leg and the combined odds at one book before the cutoff. Skip if any condition fails.", 11.5, QUIET)
+        pages.append((p, y))
+    return pages
+
+
 def render(card, destination):
     if card.get("schema") != "cfb-card-v1":
         raise ValueError("Expected a reviewed cfb-card-v1 snapshot")
@@ -294,7 +370,15 @@ def render(card, destination):
     if len(set(s["rank"] for s in main)) != len(main):
         raise ValueError("Duplicate display rank")
     alternates = [s for s in rows if s.get("role") == "alternate"]
-    pages = [singles_page(card, main), parlays_page(card, by_id, alternates)]
+    if card.get("parlay_layout") == "pairs-v1":
+        front, y = singles_page(card, main)
+        if alternates:
+            y = section(front, y+14, "ALTERNATE SINGLES", "Separate options")
+            for row in alternates:
+                y = single(front, y, row, card, alternate=True)
+        pages = [(front, y)] + paired_pages(card, by_id)
+    else:
+        pages = [singles_page(card, main), parlays_page(card, by_id, alternates)]
     c = Canvas(str(destination), pageCompression=1, invariant=True)
     c.setTitle("CFB  /  " + (card.get("title") or card["scope"]))
     c.setAuthor("CFB Engine")
@@ -302,7 +386,7 @@ def render(card, destination):
         height = max(468, end + 63)
         p.rect(0, height-41, W, 41, NAVY)
         p.txt(L, height-16, "CENTRAL TIME    /    Recheck prices and lineups.", 10, "#FFFFFF", True)
-        p.txt(R, height-16, f"{page_number}   /   2", 11, MINT, True, True)
+        p.txt(R, height-16, f"{page_number}   /   {len(pages)}", 11, MINT, True, True)
         p.draw(c, height)
     c.save()
 
