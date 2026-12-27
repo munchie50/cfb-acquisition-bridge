@@ -849,3 +849,19 @@ CFB_DEC26_D_FINALS_02. [CBS bowl scoreboard](https://www.cbssports.com/college-f
 CFB_DEC17-13 (0697) won leg 5, James Madison ML. Four of six won. Nebraska +3 and LSU ML remain. CFB_DEC26-08 (4435) won Illinois +7.5, leaving Minnesota–UCF Over 41.5. CFB_DEC26-09 (9241) won Illinois +7.5 alongside Northwestern -1.5, leaving the same-game pair of UCF -3.5 and Over 41.5. No partial returns. The prior Northwestern single stays posted once.
 
 Marshall–Central Michigan had reached 24–24 in the third quarter. Ticket 07 Over 43.5 remains open pending a final. Minnesota–UCF was also in progress. Three new grades, 1–2 on $45.00, $37.85 gross and −$7.15 net. Trip D through these finals is 2–2 on $65.00, $77.45 gross and +$12.45 net. Trip D tickets 03, 04, 07, 08, 09 and 10 carry $85.00. Including CFB_DEC17-13 ($5.00) and CFB_DEC20-12 ($30.00), eight tickets carry $120.00. Collection unconfirmed. Next Trip D intake 11.
+
+## December 26, 2026 CT • 68 Ventures and Cactus Bowl finals
+
+CFB_DEC26_D_FINALS_03. Checked through 21:49:03 CT. [CBS](https://www.cbssports.com/college-football/scoreboard/BOWLS/2026/postseason/bowls/) and the [Mid-American Conference](https://getsomemaction.com/news/2026/12/27/football-central-michigan-falls-in-68-ventures-bowl-to-marshall.aspx) confirm Marshall 41, Central Michigan 24 (401874420). The total of 65 cleared 43.5 by 21.5. The [ESPN scoreboard](https://site.api.espn.com/apis/site/v2/sports/football/college-football/scoreboard?dates=20261226&groups=80) confirms all five games final, including [UCF 24, Minnesota 3](https://www.espn.com/college-football/game/_/gameId/401874422/minnesota-ucf) (401874422). The 27 combined points missed 41.5. UCF covered −3.5. The two Minnesota–UCF selections on 09 are a same-game pair. Grade the entire ticket once.
+
+| Ticket | Printed selection | Grade by score | Stake | Gross | Net |
+|---|---|---|---:|---:|---:|
+| CFB_DEC26-07 (4831) | Marshall–Central Michigan Over 43.5 at -117 | WIN | $20.00 | $37.10 | +$17.10 |
+| CFB_DEC26-03 (5015) | Minnesota–UCF Over 41.5 at -110 | LOSS | $20.00 | $0.00 | −$20.00 |
+| CFB_DEC26-04 (2402) | UCF −3.5 at -112 | WIN | $20.00 | $37.85 | +$17.85 |
+| CFB_DEC26-08 (4435) | Illinois +7.5 and Minnesota–UCF Over 41.5 at +262 | LOSS | $10.00 | $0.00 | −$10.00 |
+| CFB_DEC26-09 (9241) | UCF −3.5 and Minnesota–UCF Over 41.5, Illinois +7.5, Northwestern −1.5 at +1175 | LOSS | $10.00 | $0.00 | −$10.00 |
+
+Marshall ML won on the already eliminated ticket 05. Its UCF −3.5 leg won. Pittsburgh ML and North Carolina −7.5 had already lost. No second debit. The three earlier game finals and all prior credits stand. 5 new grades, 2–3 on $80.00, $74.95 gross, −$5.05 net. Trip D is 4–5 on $145.00 graded, $152.40 gross and +$7.40 net.
+
+3 open tickets carry $40.00 across trips B, C and D. CFB_DEC17-13 (0697, $5.00) has four of six legs won with Nebraska +3 and LSU ML remaining. CFB_DEC20-12 (3054, $30.00) is Nebraska +3. CFB_DEC26-10 (3355, $5.00) has all six legs ahead, starting December 28 with Army +2. No parlay leg pays separately. Collection remains unconfirmed. Next Trip D intake 11.

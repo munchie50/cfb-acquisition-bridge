@@ -298,3 +298,9 @@ Cross-check $268.00 estimated outside wagers before this return + $39.60 awaitin
 CFB_DEC26_D_FINALS_02. [Execution grades](CFB_EXECUTION_LEDGER.md) blob 1f87f118c56f336b817306268f1a23f2a30f664a. Close $45.00 at cost and recognize $37.85 for Illinois +7.5. Zero return on the JMU–Pittsburgh total or the five-leg parlay. Two losing legs on the same parlay cost $5.00 once. The estimated bankroll moves from $472.60 to $465.45 (−$7.15).
 
 Eight open tickets carry $120.00, including Trip B $5.00, Trip C $30.00 and Trip D $85.00. Northwestern $39.60 plus Illinois $37.85 gives $77.45 awaiting collection. Cross-check $268.00 outside wagers before outstanding returns + $77.45 pending + $120.00 at cost = $465.45. No other credit, funding, payout or redemption. Settlement and actual holdings unconfirmed. Do not credit these returns again when cashed. Turnover stays $990.65 across 139 tickets.
+
+## December 26, 2026 CT • 68 Ventures and Cactus Bowl finals
+
+CFB_DEC26_D_FINALS_03. [Execution grades](CFB_EXECUTION_LEDGER.md) blob 1f903f9d88e05d90b0eacdbbf02361f8b399a465. Replace $80.00 at cost with $74.95 in new printed returns for a net change of −$5.05. Estimated bankroll moves from $465.45 to $460.40. Trip D is 4–5 on $145.00 graded, $152.40 gross and +$7.40 net.
+
+Returns awaiting collection by ticket suffix are 9349 $39.60, 8100 $37.85, 2402 $37.85, 4831 $37.10. Total $152.40. 3 open tickets carry $40.00 across trips B, C and D. Cross-check $268.00 outside wagers before collection + $152.40 awaiting collection + $40.00 open at cost = $460.40. Turnover remains $990.65 across 139 tickets. No funding, new stakes, confirmed settlement or cash collection. Do not credit these returns again on redemption.
