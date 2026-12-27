@@ -292,3 +292,9 @@ Trip B carries $5.00 on CFB_DEC17-13 and Trip C carries $30.00 on CFB_DEC20-12. 
 CFB_DEC26_D_FINALS_01. [Execution grades](CFB_EXECUTION_LEDGER.md) blob 79deb56e7c9de3ae6f39ce9227769e2b93272c95. Replace the $20.00 stake on CFB_DEC26-01 with its $39.60 printed return. The estimated bankroll moves from $453.00 to $472.60 (+$19.60). Eleven open tickets carry $165.00 at cost, comprising $5.00 on Trip B, $30.00 on Trip C and $130.00 on Trip D. The three winning parlay legs add no payout.
 
 Cross-check $268.00 estimated outside wagers before this return + $39.60 awaiting collection + $165.00 open = $472.60. Estimated amount outside open stakes including the uncollected winner is $307.60. Sportsbook settlement and collection remain unconfirmed. Do not credit the return again on redemption. Turnover stays $990.65 across 139 tickets. No new funding or wager.
+
+## December 26 CT • Fenway and Duke’s Mayo Bowl finals
+
+CFB_DEC26_D_FINALS_02. [Execution grades](CFB_EXECUTION_LEDGER.md) blob 1f87f118c56f336b817306268f1a23f2a30f664a. Close $45.00 at cost and recognize $37.85 for Illinois +7.5. Zero return on the JMU–Pittsburgh total or the five-leg parlay. Two losing legs on the same parlay cost $5.00 once. The estimated bankroll moves from $472.60 to $465.45 (−$7.15).
+
+Eight open tickets carry $120.00, including Trip B $5.00, Trip C $30.00 and Trip D $85.00. Northwestern $39.60 plus Illinois $37.85 gives $77.45 awaiting collection. Cross-check $268.00 outside wagers before outstanding returns + $77.45 pending + $120.00 at cost = $465.45. No other credit, funding, payout or redemption. Settlement and actual holdings unconfirmed. Do not credit these returns again when cashed. Turnover stays $990.65 across 139 tickets.

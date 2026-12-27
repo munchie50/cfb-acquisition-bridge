@@ -835,3 +835,17 @@ CFB_DEC26_D_FINALS_01. [CBS postseason scoreboard](https://www.cbssports.com/col
 | CFB_DEC17-13 (0697) | Leg 3 won, UNLV ML. OPEN, 3 of 6 won including UConn–FAU Under 69.5 and Georgia Southern ML. | James Madison ML, Nebraska +3 and LSU ML |
 
 James Madison–Pittsburgh was in progress. No other pending selection had a verified final. Previously eliminated tickets stay closed. No partial parlay return. Trip D is 1–0 on $20.00 graded, with tickets 02–10 open for $130.00. Together with CFB_DEC17-13 ($5.00) and CFB_DEC20-12 ($30.00), eleven tickets remain open for $165.00. Next Trip D intake 11.
+
+## December 26, 2026 CT • Fenway and Duke’s Mayo Bowl finals
+
+CFB_DEC26_D_FINALS_02. [CBS bowl scoreboard](https://www.cbssports.com/college-football/scoreboard/BOWLS/2026/postseason/bowls/) checked at 19:02–19:03 CT. James Madison 31, Pittsburgh 17 (401874418), 48 total. [Illinois 35, North Carolina 14](https://www.cbssports.com/college-football/gametracker/boxscore/NCAAF_20261226_ILL@UNC/) (401874419). Both final. Graded at the printed terms.
+
+| Ticket | Selection | Grade by score | Stake | Gross | Net |
+|---|---|---|---:|---:|---:|
+| CFB_DEC26-06 (5075) | James Madison–Pittsburgh Over 49.5 at -108 | LOSS | $20.00 | $0.00 | −$20.00 |
+| CFB_DEC26-05 (1300) | Five-leg parlay +3846. Pittsburgh ML lost and North Carolina -7.5 also missed. One ticket loss. | LOSS | $5.00 | $0.00 | −$5.00 |
+| CFB_DEC26-02 (8100) | Illinois +7.5 at -112 | WIN | $20.00 | $37.85 | +$17.85 |
+
+CFB_DEC17-13 (0697) won leg 5, James Madison ML. Four of six won. Nebraska +3 and LSU ML remain. CFB_DEC26-08 (4435) won Illinois +7.5, leaving Minnesota–UCF Over 41.5. CFB_DEC26-09 (9241) won Illinois +7.5 alongside Northwestern -1.5, leaving the same-game pair of UCF -3.5 and Over 41.5. No partial returns. The prior Northwestern single stays posted once.
+
+Marshall–Central Michigan had reached 24–24 in the third quarter. Ticket 07 Over 43.5 remains open pending a final. Minnesota–UCF was also in progress. Three new grades, 1–2 on $45.00, $37.85 gross and −$7.15 net. Trip D through these finals is 2–2 on $65.00, $77.45 gross and +$12.45 net. Trip D tickets 03, 04, 07, 08, 09 and 10 carry $85.00. Including CFB_DEC17-13 ($5.00) and CFB_DEC20-12 ($30.00), eight tickets carry $120.00. Collection unconfirmed. Next Trip D intake 11.
