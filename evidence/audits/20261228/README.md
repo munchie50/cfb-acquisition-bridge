@@ -67,3 +67,10 @@ Previous checkpoint independently verified at f0756df71e848c6baff2691923a95409fc
 All 2,099 receipts reconciled against original manifest row keys. 614 closure records, 579 candidates, 464 starts and other evidence. 82 unresolved startup records are not 82 failed runs. Preserve provenance exceptions. Next finish code exceptions, metadata and references.
 
 Saved here: [receipts.md](receipts.md) · [receipts.tsv](receipts.tsv)
+
+## 09 · Code coverage and historical inputs · 2026-12-28T19:10:08Z
+Previous checkpoint independently verified at 714b78e0bb74d37dd5b9fd1bdcd84e2312eee583. Main observed b6bb45ad00ada68cdfc922ebb4b0d2ded2c9af7e.
+
+273 standalone code files checked by type. Confirmed 113 tests across 16 previously unmapped files and two additional historical reassessment tests via exact historical blob recovery. Two standalone assertions reported separately. One opening archive returns 404. 5,176/5,176 current baseline files now passed hash and structural scan, 443/5176 (8.56%) in targeted source lists. Additional workflow, receipt and code classifications overlap and are not summed. Next persist graph and reconcile external ZIPs against their published hashes.
+
+Saved here: [code.md](code.md) · [code.tsv](code.tsv) · [history_replay.py](history_replay.py) · [lead_paths.txt](lead_paths.txt) · [scan.py](scan.py)
