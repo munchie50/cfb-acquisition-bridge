@@ -46,3 +46,10 @@ Previous checkpoint independently verified at cc4ceb4285feaa5efa898c7c38590fbc19
 Season runner reconciled by rerunning the pinned row-level analysis. 122 targeted source paths. 462 original scored games across nine reported weeks, 275 correct by signed margin vs 278 by probability. Keep Week 12 withheld, prospective and postseason cohorts distinct. 8/8 Week 14 missed on-time decisions. 39/42 stored card inputs passed the structural grader, three recent inputs rejected at legitimate multi-book variants. High priority before next grading. No criteria or ledger changes. Next record verified pipeline and historical archive coverage.
 
 Saved here: [season.md](season.md) · [season_paths.txt](season_paths.txt) · [season_replay.py](season_replay.py)
+
+## 06 · Workflow, producer and retry evidence · 2026-12-28T19:03:30Z
+Previous checkpoint independently verified at 20f7fe11b276378ba43ce96d5f404caeea6f9e96. Main observed 7f84faf546933d64860eb8ed04434f947bf28087.
+
+Pipeline runner reconciled by rerunning both isolated analyses. 130/130 workflow configurations inspected structurally. 80 targeted sources. Reproduced the empty-frame defect, Jan 3 profile cutoff and one conflicting capture field (Dec 23). Technical correctness and real-world delivery remain separate. Cross-check of duplicate Weekly QA score rows agrees with season runner. No runtime changes. Next finish whole-repo scan, static reverse graph, external identity exceptions and main drift. Additional runners cover code families, historical run receipts and privately saved reader cards.
+
+Saved here: [pipeline.md](pipeline.md) · [pipeline_paths.txt](pipeline_paths.txt) · [workflows.tsv](workflows.tsv) · [producer_boundary.py](producer_boundary.py) · [observed_pipeline.py](observed_pipeline.py)
