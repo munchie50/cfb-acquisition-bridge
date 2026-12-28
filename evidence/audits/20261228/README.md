@@ -74,3 +74,10 @@ Previous checkpoint independently verified at 714b78e0bb74d37dd5b9fd1bdcd84e2312
 273 standalone code files checked by type. Confirmed 113 tests across 16 previously unmapped files and two additional historical reassessment tests via exact historical blob recovery. Two standalone assertions reported separately. One opening archive returns 404. 5,176/5,176 current baseline files now passed hash and structural scan, 443/5176 (8.56%) in targeted source lists. Additional workflow, receipt and code classifications overlap and are not summed. Next persist graph and reconcile external ZIPs against their published hashes.
 
 Saved here: [code.md](code.md) · [code.tsv](code.tsv) · [history_replay.py](history_replay.py) · [lead_paths.txt](lead_paths.txt) · [scan.py](scan.py)
+
+## 10 · Whole-tree static scan · 2026-12-28T19:10:18Z
+Previous checkpoint independently verified at 2e5c2fa3f8588e916553edaaf060332ea860e683. Main observed b6bb45ad00ada68cdfc922ebb4b0d2ded2c9af7e.
+
+100% of 5,176 files scanned and format classified. All 1,599 JSON files parsed, 29 CSV tables inspected, 130 YAML workflows, 260 Python ASTs. 10 containers. Current index 618/618 reverified. 99,634 path relationships grouped by source, destination and resolution. Prose links, old pins and runtime paths require context. The full reference tables are being compressed separately. Inspect both import cycles, unbound strings, and main delta.
+
+Saved here: [coverage.tsv](coverage.tsv) · [members.tsv](members.tsv) · [links.tsv](links.tsv) · [interfaces.tsv](interfaces.tsv) · [patterns.tsv](patterns.tsv) · [sources.tsv](sources.tsv) · [cycles.tsv](cycles.tsv) · [exceptions.tsv](exceptions.tsv)
