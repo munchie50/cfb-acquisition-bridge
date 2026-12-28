@@ -1,4 +1,9 @@
 # Weekly QA · Full CFB architecture and efficiency review
+
+[Executive summary](summary.md) · [23 ranked recommendations](roadmap.md) · [Architecture](architecture.md) · [Inventory](current_tree.tsv) · [Per-file ledger](review.tsv) · [Reference follow-through](contexts.md) · [Archive update](archive_update.md)
+
+**Resume at the last numbered entry below.** Older counts and next steps describe earlier checkpoints. The latest audited engine revision is b6bb45ad00ada68cdfc922ebb4b0d2ded2c9af7e on main. The audit branch intentionally retains the morning production tree. Do not use its root files for current operations.
+
 Opened 2026-12-28 by express early-review authorization. Audit evidence only. Branch audit/cfb-end-to-end-20261228 in munchie50/cfb-acquisition-bridge. Never merge this branch as an engine change. Do not change production, tasks, schedules, bets, ledgers, models, criteria or history. Do not publish private evidence. Keep uncertain evidence. No implementation authorized.
 
 ## Recovery ledger · 00
@@ -158,3 +163,12 @@ Previous checkpoint independently verified at 310477af557afc0bab520f5e000b029bc0
 Operations runner 829/829 reconciled. Verified all 6,656 unbound groups have a source location, with zero first-line conflicts across 2,226 runner cases. Week 10 archive 55/55 confirmed, 15 separate raw source digests unresolved. Dec 10 binds a genuine incomplete closure. The entire static census has a disposition. Runtime and historical proof limits remain. Next executive synthesis and fresh GitHub recovery test.
 
 Saved here: [record_review.tsv](record_review.tsv) · [record_review.md](record_review.md) · [contexts.md](contexts.md) · [context.tsv](context.tsv) · [context_check.py](context_check.py)
+
+## 22 · Executive report and recovery package · 2026-12-28T19:31:45Z
+Previous checkpoint independently verified at 64ab8dd78087645f3afd31ba0a9a3682e8b19f95. Main observed b6bb45ad00ada68cdfc922ebb4b0d2ded2c9af7e.
+
+Reports and recovery package ready. No active runners or pending authority writes. All ten requested deliverable areas are indexed in the summary. Original fit run 36212803830 now lists zero artifacts. No likely standalone alternate fit surfaced in the other 62 branch trees. No proof of permanent loss. No change to the 5,194-file main cut. All 618 current selector bindings remain valid.
+
+Recovery verification uses a separate checkout of this audit directory. Run python -B verify.py inside it, optionally passing --source followed by a separate path to main at the exact pinned revision. This checks the 90 manifest entries, links, cohorts and optional source bytes. README and audit_manifest.tsv are anchored by the Git commit itself, outside the manifest to avoid a self-reference. First compare the Git branch tip, parent, tree and both files independently. Next read the new remote tip and compare this revision against the remote audit and current main trees.
+
+Saved here: [summary.md](summary.md) · [branch_evidence.tsv](branch_evidence.tsv) · [verify.py](verify.py) · [audit_manifest.tsv](audit_manifest.tsv)
