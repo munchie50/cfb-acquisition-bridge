@@ -144,3 +144,10 @@ Previous checkpoint independently verified at 1f443adac295a9885e358315d246e233b9
 Reconciled afternoon Actions archives. 163/167 historical union verified (97.6%), 838 member checks. Six original ZIPs retained before they disappeared from later listing. Four failures remain. Matched capture text masked changed raw bytes of equal length. Keep independent raw evidence and fresh publication verification. Next complete targeted reference review and final cross-check.
 
 Saved here: [archive_update.md](archive_update.md) · [afternoon_archives.tsv](afternoon_archives.tsv) · [afternoon_members.tsv](afternoon_members.tsv)
+
+## 20 · Script and workflow exception reviews · 2026-12-28T19:26:53Z
+Previous checkpoint independently verified at 62cfe6f0e7dc564d7c625936437b847b39857fe5. Main observed b6bb45ad00ada68cdfc922ebb4b0d2ded2c9af7e.
+
+Season runner 424/424 script groups and pipeline runner 973/973 targeted workflow groups reconciled to first source lines and exact blob IDs. Lead independently confirmed five historical negative checks accept an absent input at that step, the missing digest comparison and test isolation exposure. Priorities 22 and 23 added for future reuse. No observed historical false acceptance inferred. Next finish the non-code and archive checks, integrated summary and cold verification.
+
+Saved here: [script_review.tsv](script_review.tsv) · [script_review.md](script_review.md) · [yaml_review.tsv](yaml_review.tsv) · [yaml_review.md](yaml_review.md) · [roadmap.md](roadmap.md)
