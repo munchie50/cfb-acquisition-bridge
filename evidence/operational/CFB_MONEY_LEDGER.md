@@ -316,3 +316,9 @@ Carry CFB_DEC17-13 $5.00, CFB_DEC20-12 $30.00 and CFB_DEC26-10 $5.00. Open cost 
 [Execution ledger](CFB_EXECUTION_LEDGER.md) blob 7fcb8e152e879f414c7504559343b2b3c5abd0b7. Tickets CFB_DEC28-11 through 14 add $10.00 + $10.00 + $10.00 + $5.00 = $35.00. Count each once. The full visit now totals $177.70 across 14 tickets, comprising $132.70 in singles and $45.00 in parlays. Cumulative turnover $1,133.35 + $35.00 = $1,168.35 across 153 tickets.
 
 Open cost $182.70 + $35.00 = $217.70 across 17 tickets including the prior $40.00 on trips B, C and D. Estimated funds outside wagers before collection $125.30 − $35.00 = $90.30. The four December 26 returns totaling $152.40 await confirmation of collection. Estimated bankroll $90.30 + $152.40 + $217.70 = $460.40. No funding, payment, redemption, new result or realized change. Actual holdings unconfirmed.
+
+## December 28, 2026 CT • Military Bowl final
+
+CFB_DEC28_E_FINALS_01. [Execution grades](CFB_EXECUTION_LEDGER.md) blob dec4810b8035d229df93e68e7254218bc86201f7. Remove $20.00 on 02 and $10.00 each on 11, 12 and 13 from open cost. Score returns $0.00. Open cost falls from $217.70 to $167.70 and estimated bankroll from $460.40 to $410.40. The winning Army leg on CFB_DEC26-10 earns no separate credit. Trip D’s four returns of $152.40 were previously recognized. Collection remains unconfirmed. No funding, turnover, payout or redemption posted. Actual cash holdings remain unverified.
+
+Position · 13 open at $167.70 · $90.30 outside · $152.40 awaiting collection · $410.40 estimated bankroll · 153 tickets at $1,168.35 turnover.

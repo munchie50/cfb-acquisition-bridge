@@ -918,3 +918,18 @@ Duke +12 on 14 differs from +10.5 on 03. Retain the possibility of a push on Duk
 The four new tickets add $35.00, with $171.45 printed maximum win and $206.45 maximum gross. Combined December 28 visit totals are nine singles and five parlays, 22 selections across eight games. All 14 can win together for $495.15 gross including $177.70 staked, or $317.45 net. Trip E carries $160.00 and quarterfinal Q $17.70. With the three earlier tickets, 17 open tickets carry $217.70. Next December 28 intake 15.
 
 [Pre-event Trip E research](bowls_2026/CARD_E_20261228T173555Z.json) and [Monitor review](CFB_MARKET_MONITOR_20261228T130000Z_SLOT_REVIEW_3.md) remain unchanged. The seven PASS decisions stand. Execution evidence only. No result, collection, model input or retroactive recommendation inferred.
+
+## December 28, 2026 CT • Military Bowl final • Trip E
+
+CFB_DEC28_E_FINALS_01. [CBS final](https://www.cbssports.com/college-football/gametracker/NCAAF_20261228_ARMY@VATECH/) and [second report](https://www.gobblercountry.com/virginia-tech-football/33049/virginia-tech-hokie-football-gets-run-over-by-army-34-18) agree on Army 34, Virginia Tech 18. Neutral game 401874423, CBS 50052496. Virginia Tech +6.5 missed by 9.5 points. Grade each ticket once against its printed number.
+
+| Execution | Graded selection | Ticket result | Stake | Score return | Net |
+|---|---|---|---:|---:|---:|
+| CFB_DEC28-02 | Virginia Tech +6.5, straight | LOSS | $20.00 | $0.00 | −$20.00 |
+| CFB_DEC28-11 | Virginia Tech +6.5, leg 2 of 2 | LOSS | $10.00 | $0.00 | −$10.00 |
+| CFB_DEC28-12 | Virginia Tech +6.5, leg 1 of 2 | LOSS | $10.00 | $0.00 | −$10.00 |
+| CFB_DEC28-13 | Virginia Tech +6.5, leg 2 of 3 | LOSS | $10.00 | $0.00 | −$10.00 |
+
+Four tickets close for −$50.00. Later Houston and Penn State results have no further financial effect on 11–13. CFB_DEC26-10 remains OPEN at $5.00. Army +2 won the second printed leg, the first leg completed. The remaining five are Houston–Oregon Under 57.5, USC–Ole Miss Under 62.5, Iowa +10, BYU +17 and Wisconsin ML. No partial payout.
+
+[The scoreboard](https://www.cbssports.com/college-football/scoreboard/FBS/2026/postseason/bowls/) showed Duke–Arizona in progress. Preserve Duke +10.5 on 03 and +12 on 14 separately. No other open game was final. December 28 tickets 01, 03–10 and 14 carry $127.70, including $110.00 on E and $17.70 on Q. With CFB_DEC17-13, CFB_DEC20-12 and CFB_DEC26-10, 13 open tickets carry $167.70. Next December 28 intake 15. Score grades only. No collection confirmation or change to the pregame record.
