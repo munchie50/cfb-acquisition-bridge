@@ -16,3 +16,12 @@ The original tree.tsv accounts for 100% of 5,176 source paths, with exact IDs, s
 Preliminary priority 1: consecutive scheduled Tuesday failures after successful fit retrieval. Dec 22 job 158017099894 points to E.game_id at refresh producer line 90. Wednesday job 158924192541 reports dispatch only. Dec 28 jobs 161747553285 and 161751620728 both rejected changed CBS offers, retain freshness. Next inspect child runs, archived logs, full object census and replay ticket route. Preserve unknown delivery costs. No changes on main.
 
 Saved here: [tree.tsv](tree.tsv)
+
+## 02 · Actions attempts and task definitions · 2026-12-28T18:57:45Z
+Previous checkpoint independently verified at 44762b652011656234550c493c955393237c9003. Main observed eb98a5d4f181d3961587ed0a5f4fb6ab5d29fe56.
+
+Downloaded and indexed 1,874 distinct Actions records (1,248 success, 624 failure, 2 cancelled, all branches, mixed experimental and live work). Actions totals do not measure production delivery. Direct log review of all 15 rows in freeze_jobs.tsv confirms five consecutive failed scheduled freezes and five failed dispatches, same producer line 90 every time. All ten retrieved the fit. All five fallback workflows merely dispatched. Each dispatch immediately precedes a matching invocation, correlation by time and workflow, no explicit parent ID. Priority high. Never remove the disjointness check. Include both empty partitions and full set equality in offline tests.
+
+Task definitions reflect the read-only connector snapshot. 5 active, 20 inactive. No schedule changes. Runner findings pending reconciliation. 2420/5,176 (46.8%) materialized with object verification so far, no inference of deep coverage. Remaining objects = tree less verified copies. Four ticket tests passed on disposable inputs. Next trace financial and closure evidence, review roles, calculate all dependency and archive dispositions.
+
+Saved here: [actions.tsv](actions.tsv) · [freeze_jobs.tsv](freeze_jobs.tsv) · [task_catalog.tsv](task_catalog.tsv) · [task_references.tsv](task_references.tsv)
