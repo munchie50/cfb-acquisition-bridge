@@ -60,3 +60,10 @@ Previous checkpoint independently verified at 6c5e5527a45eec04b7bc23e46367473080
 Reader inspection reconciled with four pinned board identities and the independent grader failures. The 36 privately inspected pages retained 29 ranked appearances and 99/99 ordered leg terms, even though the grader rejects three boards. Traceability and overlap denominators differ across formats. Preserve selection, offer and combination identities. All 5,176 source paths now materialized. Full static analysis underway.
 
 Saved here: [reader.md](reader.md) · [reader_paths.txt](reader_paths.txt)
+
+## 08 · Historical receipt families · 2026-12-28T19:08:06Z
+Previous checkpoint independently verified at f0756df71e848c6baff2691923a95409fc8adc9a. Main observed 90dd9e39d8c1885150b05f8c737b19d9d7d9f4b3.
+
+All 2,099 receipts reconciled against original manifest row keys. 614 closure records, 579 candidates, 464 starts and other evidence. 82 unresolved startup records are not 82 failed runs. Preserve provenance exceptions. Next finish code exceptions, metadata and references.
+
+Saved here: [receipts.md](receipts.md) · [receipts.tsv](receipts.tsv)
