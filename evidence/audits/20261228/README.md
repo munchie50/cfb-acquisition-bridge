@@ -185,3 +185,111 @@ Fresh branch lookup at checkpoint 22 confirmed the parent and Git tree. Re-read 
 1. First inspect any newly retained copy or attempt for fit 10895838069. Validate all three full identities at control 376. If still unavailable, keep the unresolved status. No silent replacement or refit.
 2. Check for intervening profile or grading evidence before the January boundary and for the first eligible natural three-file intake after installation run 52360061656. Use accounting.md to compare the actual route, output, gates, CI and user delivery separately. Record missing clocks as unknown. No synthetic production event.
 3. Append only genuinely new audit evidence with a single expected-parent commit on the audit branch. Independently read back the new bytes, tree, parent and current main. Keep earlier manifests as historical snapshots and version any new ones. All production remediation requires separate approval. If nothing changed, the outstanding items are evidence-dependent and this is the stopping point.
+
+## 24 · Process time estimate · 2026-12-28T19:54:21Z
+
+Previous verified checkpoint f3387cb5a1689eef38d1c7dd04be614ac7cfae1c. Main still b6bb45ad00ada68cdfc922ebb4b0d2ded2c9af7e. Follow-up measurement only. No implementation, task change or workflow dispatch. The next executable checks remain the evidence triggers in checkpoint 23. No qualifying ticket-only push since installation.
+
+**Six urgent repairs.** In [the five affected weeks](freeze_jobs.tsv) the first five attempts cost 242 runner seconds and the five follow-up attempts cost 225 seconds (41–51 each, average 45). Wednesday's five separate dispatch checks used 50 seconds and would remain necessary. A successful first attempt recognized by the fallback could remove the second attempt. The actual dispatch logic checks UTC dates and can miss delayed starts. The time between the scheduled and follow-up producer run creation stamps ranged from 15.28 to 28.48 hours, median 23.85 hours. Both attempts failed. This measures delay to another attempt, never time saved to a usable forecast.
+
+Successful scheduled producers on Nov 3, 10 and 17 took 139, 118 and 80 seconds respectively (jobs 126193781055, 130131469472 and 134427321243). All reached fit retrieval and prediction. The failed pairs averaged 93.4 seconds combined. Different workloads prevent a like-for-like net estimate. There is no demonstrated net runtime saving from the six fixes. Manual intervention and avoided delay could have more value than compute time. Do not convert runner seconds into a token, billing, operator time or delivery estimate.
+
+**Ticket intake.** Dec 28 runs 52356984699 and 52357867110 used 382 static-gate and 17 Health-handoff seconds. The two historical stages alone took 270 seconds. Under the new successful ticket-only route both stages and the two Health jobs are omitted. This places 287 of 399 runner seconds (71.9%, 143.5 seconds per batch) in scope for equivalent correctly formatted inputs. This is gross prior work, excluding replacement overhead. This calculation does not reclassify historical commits as ticket-mode runs. Preserve every independent funding, duplicate, amount, index and readback check. See [accounting](accounting.md).
+
+**Validation workload.** In the seven days ending Dec 28 at 13:51 CT the main branch had 82 static-gate workflow runs on 82 different commits. The gate jobs consumed 13,431 runner seconds, and their Health handoffs used 1,226. One long step on each of 73 successful gates consumed 9,083 seconds in aggregate (67.6% of gate time). Nine failed gates never reached these steps. The two workflow versions have different steps. Neither version proves every check was redundant. In the later version alone the step used 4,352 of 6,246 seconds over 35 successful gates.
+
+After excluding the two ticket steps the remaining measured long steps account for 8,813 seconds. Each 10% safely eliminated from that pool at this volume is 14m41s gross per week. As sensitivity examples only, a 10% or 25% cut plus the two hypothetical ticket omissions would yield 19m28s or 41m30s respectively in the observed week. Neither reduction has been demonstrated. Any added dependency verification must be charged against it. Preserve full fallback, change detection, timing and live coverage. Do not combine these with prior October optimization, scheduled frequency changes, or retry serialization savings.
+
+<details>
+<summary>Reproduction data for the 82 gate runs</summary>
+
+Join the run IDs to [Actions](actions.tsv) and [the afternoon cases](afternoon.tsv). Use job end minus start in seconds. W is the step “Exercise original Week7 lineage and no-substitution boundaries”. R is “Run all independent regression tests and verify unchanged ZIP coverage”. Dash means neither step ran. These are different versions of the workflow. All 82 runs used attempt 1. Totals exclude queue time and other workflows.
+
+~~~tsv
+run	commit	gate_job	gate_result	gate_seconds	stage	stage_seconds	health_job	health_result	health_seconds
+50915737525	ea269aef8797ace639e1e0479963c3bf65a9d065	157171573871	success	152	W	108	157173218806	success	33
+50944858988	ab97a4c59e7494181c43ec886906b6b14ce29f92	157269706225	success	208	W	152	157271567999	success	13
+50945144881	c9ac8766f53949b7211e0aa61b5238a661356c52	157270672817	success	208	W	152	157272541205	success	13
+51062970387	6cc872b2c1edee352ebf6a2b040118e5338ecf8b	157663768395	success	163	W	117	157665649947	success	14
+51063989157	e44491ef447659bf7da2e0214134ae5bcdc71094	157667234890	success	159	W	105	157669232364	success	11
+51106473006	c69033492024570fd59b000070ea953d4e6ddad7	157815108791	success	179	W	122	157817634798	success	10
+51142579338	e230be50faff8d9455b0b632cbf416f87b277055	157941924428	success	204	W	148	157944561106	success	14
+51143248606	a53698be4a5a9e8400d5fc29c4d07b3f27bef8bc	157944218225	success	138	W	92	157946052982	success	13
+51187451148	6a4af17609e58844a1fe19b35455dfcc79c66681	158097576567	success	172	W	118	158099562266	success	24
+51218644978	58f47f34b0ce0801a0d4e6977b9ed1d7593286bc	158202891036	success	205	W	148	158204811651	success	15
+51219049452	549d345c4e1519bedd720009af937134df05aca5	158204239392	success	135	W	94	158205499163	success	15
+51221800710	571d60795385baecfd0579ab68f4b0e702ee81ef	158213406824	success	200	W	144	158215212321	success	10
+51255559477	54336520c3fe332386d23de09dc188c5b46cbfa9	158325002502	success	180	W	121	158326628319	success	13
+51256740290	b34d72b4d3ca7446ca9d006e2eb7b2c11687e35c	158328924539	success	151	W	105	158330381734	success	10
+51337594504	76b720959282152073838c0012c9869fc37dec61	158600376941	success	157	W	108	158602203801	success	11
+51338595444	c4ccb9ce7b8dd2eb0449f4dd96d30c213a2b1298	158603773843	success	171	W	118	158605731447	success	15
+51413225338	e7dd6bb27cb2dbc9c05845e36ffa45839264a749	158862586304	success	201	W	145	158865044044	success	13
+51414280065	6c32ff7c3b7a214c35128bb29621150b108d82af	158866179081	success	203	W	147	158868632715	success	11
+51454603780	66aa92b1f4a407276b2c9e9fe98fc648d9dcdd50	159004358092	success	206	W	145	159006453685	success	31
+51460607823	189bc65858eea48bb09ca7e4e0eaff02d01b4547	159024710352	success	182	W	121	159026499360	success	12
+51460860490	4866a6c41a5a941cb8a6619b569146a3754b3451	159025559886	success	211	W	148	159027645336	success	12
+51483504687	28ad5a3a73042b6580d6a65f4d5e2b0fee2815d4	159101596280	success	129	W	88	159102719426	success	13
+51483869443	abe1d11dbb21f4f3bac4424f8ac5e7d26e74ccea	159102807424	success	208	W	145	159104609410	success	12
+51484197087	81cb2a35f606a7e40c8447658ec4d24f24844602	159103910908	success	205	W	148	159105701001	success	16
+51522277210	1166d90899bf9dd96b8cf5a950bdf45eecbd9834	159228677579	success	162	W	106	159230128444	success	12
+51589932039	87dd6378692a9f677eac5bb177d4a7af0f2f1485	159452534084	success	148	W	101	159453930248	success	16
+51590810781	c80bad239d20b0716af3a32251e80d882744d5d4	159455424659	success	160	W	104	159457104809	success	12
+51649106652	ffacbf332cff99327af49a092665855d49609a11	159650325952	success	170	W	107	159651877803	success	15
+51649869096	2caeb33d1237c3de9141f062476de10ae34e04cc	159652895425	success	207	W	147	159654722806	success	18
+51679398089	ba48616f779213198de990026ab7c12ad01a9845	159750849032	success	162	W	107	159752161726	success	23
+51686916462	70f674c7eb0bbb3b04df7f4487ce01c40f03c7ed	159775621408	success	173	W	119	159776922628	success	11
+51701994066	45832e535b624a928cd5f9435c7024192b90c669	159825394329	success	167	W	110	159826684034	success	15
+51702320979	7e69bd30ad4ffd0d45ee210ada2f6bee1b046e35	159826435339	success	151	W	105	159827523928	success	11
+51714793381	114aed3f44f4b00630f72569a094c535e0337001	159867144590	success	185	W	126	159868489910	success	12
+51716263938	f0e0eef97125230e795e6fde18a8f65fff6f9f12	159871951453	success	219	W	152	159873510859	success	12
+51717178997	3cfc4d37d7bfc1279edcc62f88235852676954c5	159874932442	success	214	W	148	159876465499	success	13
+51717654729	759bea6f39ec178a1d2b39fec77ebee9ca29263b	159876454741	success	168	W	107	159877698080	success	12
+51719048758	aa538fb191357c31e9b81063226b638dfebb1b66	159881010947	success	215	W	153	159882488854	success	13
+51720881062	e45a8940c382c5af9f9664d78d1d62c8f8e93348	159887031179	failure	44	-	0	159887350312	success	11
+51723071609	1ebf19b261108cd299956d509156662c39603c5b	159894127766	failure	39	-	0	159894531816	success	9
+51725824857	48d6e825ef9ea06a401c38385e8b8db2af5601bd	159903094882	failure	33	-	0	159903341582	success	9
+51726480542	9521366d889031af1cf59caee1e79828242012c0	159905215978	failure	40	-	0	159905530149	success	16
+51788795841	6e52abb8342f946a3fa684728ffd08eff658c7a2	160105086818	failure	33	-	0	160105323270	success	15
+51789323170	2d904369aae651e8b3525ebe0cdf6da57004751b	160106741160	failure	33	-	0	160106986141	success	14
+51832673580	005e057cc222fe0fc6819d354b64a5146e4b49e9	160244893809	failure	43	-	0	160245200385	success	18
+51843420533	3b24b5a32cc6a442c552633366c599b1ea1c0073	160279232339	failure	44	-	0	160279536530	success	13
+51857248545	45b6e6d3778cbfd425fd70047ab78bc6dc7e3c05	160323691689	failure	48	-	0	160324030650	failure	26
+51864110602	41b5f5d3657b733e70d566fd843216a81e252f81	160345668150	success	165	R	115	160346687018	success	10
+51864495246	238463d48e19ec56db20750de84085154ba29a2b	160346938401	success	167	R	116	160347999957	success	21
+51877274264	020bba04b765bf1207bb6609d0d4b7ba40250bad	160388070929	success	206	R	143	160389303670	success	13
+51877597753	6f3c3a93e324b42a98a4fc7e493e06dbef21a079	160389155122	success	203	R	144	160390371340	success	12
+51951575128	57626c730c4d749bf23e74843562ee48f8df43ac	160624437778	success	201	R	143	160625654950	success	15
+51952069960	e36d7e7b9b99d94c43ab0d48e1172b63567934a9	160625971948	success	209	R	142	160627243729	success	14
+51965434107	36a50dfb1e32e996aee20bdf9bcd8d5227cfc387	160667994246	success	153	R	105	160669003894	success	13
+51994205654	c43f2b3cb75a55f99ec647b6d0e77609a62ad5b4	160759183523	success	170	R	119	160760318662	success	14
+51994857917	6bfcae96541c9f80b152e807bf712dd8efdf634b	160761240101	success	205	R	145	160762616418	success	14
+52004456737	0ce4c26769b5b6186a685adca45caaf53e9e0a93	160792092106	success	208	R	147	160793459003	success	19
+52005541866	45bd3744ed734d0dc9c33a5a06931740b5b18db5	160795545985	success	168	R	117	160796629019	success	10
+52018510029	ea64ed56a954501e638129c5e22a462488e4a6ed	160837099942	success	173	R	118	160838201306	success	31
+52035503627	79d53f64e254fc00f1149badb166fd063721a7dc	160891840025	success	216	R	148	160893164056	success	11
+52038244339	55b7da4b64284db3abda83aadb88ad3b24eeb642	160900695019	success	172	R	119	160901710333	success	18
+52038625815	97c98772234f8bbb09241ed0fba7b2e488785d72	160901873252	success	169	R	117	160902846507	success	14
+52051603644	60056edfacd83d94551f3d31bfd9a04bc9f1494d	160943716282	success	197	R	139	160944831466	success	12
+52052833418	4059c543cd9c0314db6358ae520dcb5876a2ef69	160947685057	success	159	R	105	160948613590	success	12
+52053967703	51fc481b7801ee37b1c04f30859f91bbcb037fcd	160951307311	success	204	R	143	160952491233	success	11
+52056098049	46dcf949b401478f6e448fcb764a1f5ff05c06db	160958155110	success	174	R	117	160959141281	success	16
+52111824675	4a9d205b2a062eb1edca6a99c9cefd5b4db957a8	161136384836	success	208	R	148	161137691409	success	13
+52112399761	c6ee33a0c054eb1518d44c8ead8715ecdf454037	161138202401	success	161	R	105	161139360487	success	87
+52126286347	7b161f217ba527533c83d046caed61f7d48f4237	161182494310	success	173	R	121	161183626522	success	14
+52131547786	b3e366dd8114dd5e98136597d08ee5ba31a28c94	161199362732	success	137	R	97	161200304894	success	10
+52156836835	c39fe581cfab6bdfa45ba3ad8d357f5f117f5f13	161280360532	success	168	R	118	161281548458	success	13
+52157498255	b85db4debddda58dc41f2e3634e340bfa107f8ff	161282463782	success	151	R	106	161283621491	success	12
+52181923956	63cede88d2c0b90354fdc83a6dd623f309b065e6	161361189354	success	137	R	97	161362082883	success	22
+52202382382	189a0e5860ed8f6debdef7cfd25d5ac399af2023	161426947252	success	147	R	103	161427906183	success	13
+52202723102	cc3e13a2e6e1cea470017e565ae7ee6fd5da3ecd	161428031915	success	156	R	111	161429053225	success	8
+52299821145	90436581453735596b8f231d377cd63e7179d585	161743655202	success	168	R	119	161745232580	success	10
+52300714767	a080826479b1948ff0638eaac65d7b30617be462	161746631877	success	166	R	118	161748247808	success	12
+52356984699	ff1beafe94827585ad764729eb21fbb10bc6b7a4	161938893956	success	169	R	118	161940639916	success	7
+52357867110	a79c20f520efc81d07a2a9d6851632177a64d3fb	161941909253	success	213	R	152	161944099271	success	10
+52360061656	c5fa7b55424e30901a1bdd3a5f6745f6d37cfad8	161949406671	success	204	R	145	161951511396	success	9
+52363900757	84d96ef533cc7aad2acbf60a365aaa115a94bbda	161962570382	success	160	R	105	161964408753	success	13
+52364622174	4a23e94b832bd6de1adc0aeec5e7d245a3dd762a	161965021146	success	209	R	147	161967222985	success	13
+~~~
+</details>
+
+**Recovery status.** Counts and scope from checkpoint 23 stand. This addition changes the audit ledger only. No active runner or outstanding write. On resumption compare main and external evidence first. For workload estimates, the next decisive observation is the first verified successful ticket-only run, then a paired comparison of candidate and full gates under equal inputs. Never weaken current checks to meet a time target.
