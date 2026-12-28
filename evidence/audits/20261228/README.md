@@ -130,3 +130,10 @@ Previous checkpoint independently verified at 0184088e5859a672d5127b3208980abb97
 The architecture and reference queue are integrated. Current direct graph contains 99,942 distinct directed pairs. 6,656 unmatched groups are classified separately. No call-count inference, automatic retirement or full dynamic closure claim. Current v1.400 verified; funding guard passed against the authenticated 22,284-byte historical execution prefix. Next finish the recommendation register, executive report and a branch-level integrity check.
 
 Saved here: [architecture.md](architecture.md) · [triage.py](triage.py) · [reference_queue.tsv](reference_queue.tsv)
+
+## 18 · Prioritized register and targeted exception sweep · 2026-12-28T19:24:35Z
+Previous checkpoint independently verified at 749900db8cee8eb35169e57d8b330d22bf4a5d2b. Main observed b6bb45ad00ada68cdfc922ebb4b0d2ded2c9af7e.
+
+21 recommendations with timing, dependencies, risks, safeguards and rollback. Reconstructed ten payloads and independently rejected all 50 adverse cases. No implementations or live tests. Supplemental independent work underway for workflow path expressions (pipeline), record literals (operations) and script targets (season). Lead is checking new afternoon archives, ambiguous and external bindings. Next reconcile these refinements, save the executive report and independently verify branch recovery.
+
+Saved here: [roadmap.md](roadmap.md)
