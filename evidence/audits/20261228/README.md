@@ -39,3 +39,10 @@ Previous checkpoint independently verified at 6c49b4e8a4010f6ac8f59773e248bbccd2
 Operations segment reconciled on the initial source pin. Confirmed Dec 20 13 CT natural-credit conflict in original request 4, Health result, work cost record and script. Reran all ten round trips and 50 negative mutations, 126,478 fewer compact handoff bytes in isolation. No production savings claimed. Of 75 common slots, 23 Monitor slots and 13 successful closures, including a known manual rescue. Preserve the seven identity gaps separately from content gaps. Materialization 4166/5176 (80.5%). The Dec 28 13 CT production Monitor is now active on main. Keep the morning interval fixed. Compare the afternoon source tree with the base and save a scoped delta after the run. Do not run production or infer failure from an open receipt. Next finish source links, archives, pipeline and season reconciliation.
 
 Saved here: [operations.md](operations.md) · [operations_paths.txt](operations_paths.txt) · [requests.tsv](requests.tsv) · [slots.tsv](slots.tsv) · [ops_request_replay.py](ops_request_replay.py)
+
+## 05 · Season and card replay · 2026-12-28T19:02:47Z
+Previous checkpoint independently verified at cc4ceb4285feaa5efa898c7c38590fbc19b7bb79. Main observed 7f84faf546933d64860eb8ed04434f947bf28087.
+
+Season runner reconciled by rerunning the pinned row-level analysis. 122 targeted source paths. 462 original scored games across nine reported weeks, 275 correct by signed margin vs 278 by probability. Keep Week 12 withheld, prospective and postseason cohorts distinct. 8/8 Week 14 missed on-time decisions. 39/42 stored card inputs passed the structural grader, three recent inputs rejected at legitimate multi-book variants. High priority before next grading. No criteria or ledger changes. Next record verified pipeline and historical archive coverage.
+
+Saved here: [season.md](season.md) · [season_paths.txt](season_paths.txt) · [season_replay.py](season_replay.py)
