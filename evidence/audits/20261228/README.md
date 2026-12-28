@@ -137,3 +137,10 @@ Previous checkpoint independently verified at 749900db8cee8eb35169e57d8b330d22bf
 21 recommendations with timing, dependencies, risks, safeguards and rollback. Reconstructed ten payloads and independently rejected all 50 adverse cases. No implementations or live tests. Supplemental independent work underway for workflow path expressions (pipeline), record literals (operations) and script targets (season). Lead is checking new afternoon archives, ambiguous and external bindings. Next reconcile these refinements, save the executive report and independently verify branch recovery.
 
 Saved here: [roadmap.md](roadmap.md)
+
+## 19 · Recover afternoon evidence · 2026-12-28T19:25:45Z
+Previous checkpoint independently verified at 1f443adac295a9885e358315d246e233b9eaa7a7. Main observed b6bb45ad00ada68cdfc922ebb4b0d2ded2c9af7e.
+
+Reconciled afternoon Actions archives. 163/167 historical union verified (97.6%), 838 member checks. Six original ZIPs retained before they disappeared from later listing. Four failures remain. Matched capture text masked changed raw bytes of equal length. Keep independent raw evidence and fresh publication verification. Next complete targeted reference review and final cross-check.
+
+Saved here: [archive_update.md](archive_update.md) · [afternoon_archives.tsv](afternoon_archives.tsv) · [afternoon_members.tsv](afternoon_members.tsv)
