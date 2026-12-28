@@ -1,0 +1,666 @@
+--- a/.github/workflows/cfb_monitor_collection.yml
++++ b/.github/workflows/cfb_monitor_collection.yml
+@@ -24,6 +24,8 @@
+ 
+ jobs:
+   collect:
++    outputs:
++      handoff: ${{ steps.package.outputs.handoff }}
+     runs-on: ubuntu-latest
+     timeout-minutes: 8
+     steps:
+@@ -37,12 +39,14 @@
+       - name: Install HTML parser
+         run: python -m pip install lxml==5.4.0
+       - name: Collect and qualify source package
++        id: package
+         timeout-minutes: 2
+         run: >-
+-          python scripts/cfb_monitor_collection.py collect
++          python scripts/cfb_monitor_collection.py collect --allow-handoff
+           --output "$RUNNER_TEMP/monitor-collection"
+           --run "$GITHUB_RUN_ID" --attempt "$GITHUB_RUN_ATTEMPT" --event "$GITHUB_EVENT_NAME"
+       - uses: actions/upload-artifact@v4
++        if: steps.package.outputs.handoff != 'true'
+         with:
+           name: cfb-monitor-collection-${{ github.run_id }}-${{ github.run_attempt }}
+           path: ${{ runner.temp }}/monitor-collection/
+@@ -50,6 +54,7 @@
+           retention-days: 7
+       - name: Verify source for compiler preflight
+         id: preflight_source
++        if: steps.package.outputs.handoff != 'true'
+         continue-on-error: true
+         timeout-minutes: 1
+         run: |
+@@ -257,13 +262,13 @@
+         with:
+           python-version: '3.12'
+       - name: Download same-run CBS collection
+-        if: steps.role.outputs.path != '' && needs.collect.result == 'success'
++        if: steps.role.outputs.path != '' && needs.collect.result == 'success' && needs.collect.outputs.handoff != 'true'
+         uses: actions/download-artifact@v4
+         with:
+           name: cfb-monitor-collection-${{ github.run_id }}-${{ github.run_attempt }}
+           path: ${{ runner.temp }}/role-collection
+       - name: Bind Monitor to its exact compiler input
+-        if: startsWith(steps.role.outputs.path, 'evidence/run_receipts/CFB_MARKET_MONITOR_') && needs.collect.result == 'success'
++        if: startsWith(steps.role.outputs.path, 'evidence/run_receipts/CFB_MARKET_MONITOR_') && needs.collect.result == 'success' && needs.collect.outputs.handoff != 'true'
+         uses: actions/download-artifact@v4
+         continue-on-error: true
+         with:
+@@ -310,7 +315,7 @@
+               retain(start,verified,tmp/'role-preflight')
+           packet=collect(start,verified)
+           packet['gaps'].extend(errors)
+-          if packet['role']=='MARKET_MONITOR':
++          if packet['role']=='MARKET_MONITOR' and 'postseason' not in packet:
+               from cfb_receipt_delivery import save
+               dest='evidence/operational/'+packet['run']+'_WORKER_SOURCE.json'
+               print('Retained current Monitor evidence:',save(dest,packet,os.environ['GITHUB_REF_NAME']))
+@@ -335,10 +340,12 @@
+       - name: Locate reviewed Market Monitor request
+         id: request
+         env:
++          HANDOFF: ${{ needs.collect.outputs.handoff }}
+           BEFORE: ${{ github.event.before }}
+         run: |
+           requests=$(git diff --diff-filter=A --name-only "$BEFORE" "$GITHUB_SHA" -- 'evidence/run_receipts/CFB_MARKET_MONITOR_*_PUBLICATION_REQUEST*.json')
+           if [[ -n "$requests" ]]; then
++            [[ "$HANDOFF" != true ]] || { echo "No official profile for publication"; exit 1; }
+             git diff --quiet "$BEFORE" "$GITHUB_SHA" -- 'evidence/run_receipts/CFB_MARKET_MONITOR_*_MARKET_REFRESH.json'
+             [[ $(wc -l <<< "$requests") == 1 ]]
+             [[ "$requests" =~ ^evidence/run_receipts/CFB_MARKET_MONITOR_[A-Za-z0-9_]+_PUBLICATION_REQUEST[A-Za-z0-9_]*\.json$ ]]
+--- /dev/null
++++ b/scripts/cfb_postseason_handoff.py
+@@ -0,0 +1,153 @@
++"""January 2027 research and finals only. Never a market or publication profile."""
++import json
++import re
++from datetime import datetime
++from pathlib import Path
++from zoneinfo import ZoneInfo
++
++from cfb_recovery_navigation_reader import clock, unique
++from cfb_cbs_full_board_normalizer import WEEK16_LINEAGE_PATH, WEEK16_LINEAGE_SHA
++from cfb_health_handoff import blob
++
++CT = ZoneInfo("America/Chicago")
++BASE = Path("evidence/operational/bowls_2026/CARD_SCOPES_20261226_MONDAY_EQ.json")
++BASE_SHA = "0d0326f2be29599d18282f55c871e44dcf46708e"
++END_DESK = datetime(2027, 1, 26, tzinfo=CT)
++END_REPLAY = datetime(2027, 2, 1, tzinfo=CT)  # Include the following Sunday QA.
++GAP = "No accepted official collection profile. Independent desk and results only."
++
++
++def transition(at):
++    from cfb_monitor_collection import PROFILES
++    return (datetime(2027, 1, 3, tzinfo=CT) <= at < END_REPLAY
++            and not any(p.start <= at < p.end for p in PROFILES))
++
++
++def require(condition, reason):
++    if not condition:
++        raise ValueError(reason)
++
++
++def local(path):
++    # Require the pinned repository file itself. Even a symlink to matching bytes
++    # would otherwise silently transfer ownership of the selected evidence.
++    require(re.fullmatch(r"evidence/[A-Za-z0-9_./-]+", str(path)) and ".." not in path.parts
++            and path.resolve() == Path.cwd() / path and path.is_file(), "Nonlocal or missing evidence")
++    return path.read_bytes()
++
++
++def selected(pointers, kind):
++    p, = [x for x in pointers if x["purpose"].split(":")[0] == kind]
++    path = Path(p["path"])
++    data = local(path)
++    require(blob(data) == p["blob"], "Stale " + kind)
++    return dict(path=str(path), blob=p["blob"]), data
++
++
++def outcome_rows(pointers, at):
++    ref, data = selected(pointers, "ACTIVE_WEEK16_LINEAGE")
++    require(ref == dict(path=WEEK16_LINEAGE_PATH, blob=WEEK16_LINEAGE_SHA), "Wrong finals cohort")
++    rows = json.loads(data, object_pairs_hook=unique)["rows"]
++    require(len({x["game_id"] for x in rows}) == len(rows) == 40
++            and all(clock(x["operational_kickoff_utc"]) <= at for x in rows), "Unelapsed or incomplete cohort")
++    return ref, rows
++
++
++def final_winner(row, evidence, at):
++    """Retained, directed CBS and NCAA results in a selected successor scope."""
++    scores = []
++    for source, host in (("cbs", "www.cbssports.com"), ("ncaa", "www.ncaa.com")):
++        r = evidence[source]
++        require(r["status"] == "FINAL" and re.fullmatch("https://" + re.escape(host) + r"/[^\s]+", r["url"])
++                and r["cbs_id"] == row["cbs_id"] and r["kickoff_utc"] == row["kickoff_utc"]
++                and r["teams"] == [row["away_team"], row["home_team"]]
++                and clock(row["kickoff_utc"]) < clock(r["observed_utc"]) <= at,
++                "Unverified feeder identity, time or source")
++        score = r["final_away_home"]
++        require(isinstance(score, list) and len(score) == 2 and score[0] != score[1]
++                and all(type(x) is int and 0 <= x < 1000 for x in score), "Unresolved final")
++        scores.append(score)
++    require(scores[0] == scores[1], "Conflicting finals")
++    return row["home_team"] if scores[0][1] > scores[0][0] else row["away_team"]
++
++
++def desk(calendar, at, cohort):
++    """Project only reviewed assignments. Keep gaps local to the affected bracket path."""
++    data = local(BASE)
++    require(blob(data) == BASE_SHA, "Original trip scope changed")
++    original = json.loads(data, object_pairs_hook=unique)["trips"]
++    trips = calendar["trips"]
++    require(trips["Q"]["games"] == original["Q"]["games"], "Quarterfinal source changed")
++    if any(trips[k]["games"] != original[k]["games"] for k in ("SF","Final")):
++        require(calendar["playoffs"].get("baseline") == dict(path=str(BASE), blob=BASE_SHA)
++                and calendar["playoffs"]["inherit_feeder_forecast"] is False, "Unbound playoff successor")
++    known = {r["slot"]: r for r in original["Q"]["games"]}
++    occupied = {str(r[k]) for r in [*cohort, *known.values()] for k in ("game_id", "cbs_id", "live_cbs_id") if r.get(k)}
++    finals = calendar.get("verified_finals", {})
++    events = [r for scope in ("SF", "Final") for r in trips[scope]["games"]]
++    slots = []
++    for scope in ("SF", "Final"):
++        trip, base = trips[scope], original[scope]
++        require([r["slot"] for r in trip["games"]] == [r["slot"] for r in base["games"]]
++                and trip["trip_date"] == base["trip_date"]
++                and clock(trip["decision_deadline_utc"]) <= clock(base["decision_deadline_utc"]),
++                "Trip scope or deadline changed")
++        for row, old in zip(trip["games"], base["games"], strict=True):
++            entry = dict(scope=scope, slot=old["slot"], trip=trip["trip_date"], kickoff=old["kickoff_utc"],
++                         deadline=trip["decision_deadline_utc"], state="EXCLUDED", confirmed={})
++            slots.append(entry)
++            for feeder in old["feeder_slots"]:
++                if feeder in known and feeder in finals:
++                    try:
++                        entry["confirmed"][feeder] = final_winner(known[feeder], finals[feeder], at)
++                    except (KeyError, ValueError, TypeError, AttributeError):
++                        pass  # Preserve any independently verified participant.
++            if len(entry["confirmed"]) != 2:
++                entry["gap"] = "Unverified feeder finals"
++                continue
++            try:
++                require(set(row) <= set(old) | {"cfp"} and row["status"] == "confirmed"
++                        and row["excluded"] is False and all(row[k] == old[k] for k in
++                            ("kickoff_utc", "site", "bowl", "feeder_slots")), "Assignment incomplete or changed")
++                teams = [row["away_team"], row["home_team"]]
++                require(set(teams) == set(entry["confirmed"].values()) and len(set(teams)) == 2,
++                        "Feeder winner mismatch")
++                for k in ("cbs_id", "game_id"):
++                    code = row[k]
++                    if k == "game_id" and code is None:
++                        continue  # Existing desk allows CBS-only game identity.
++                    require(re.fullmatch("[0-9]+", code) and code not in occupied
++                            and sum(r.get(field) == code for r in events for field in ("game_id", "cbs_id")) == 1,
++                            "Repeated or missing destination identity")
++                proof = row["cfp"]
++                require(re.fullmatch(r"https://collegefootballplayoff\.com/[^\s]+", proof["url"])
++                        and proof["teams"] == teams and all(proof[k] == row[k] for k in
++                        ("site", "slot", "kickoff_utc", "cbs_id", "game_id"))
++                        and max(clock(finals[f][s]["observed_utc"]) for f in old["feeder_slots"]
++                                for s in ("ncaa", "cbs")) <= clock(proof["observed_utc"]) <= at,
++                        "Unbound CFP assignment")
++                known[row["slot"]] = row
++                entry.update(teams=teams, game_id=row["game_id"] or "CBS-" + row["cbs_id"],
++                             cbs_id=row["cbs_id"], site=row["site"])
++                if at >= clock(row["kickoff_utc"]):
++                    entry["state"] = "FINAL_PENDING"
++                    entry["winner"] = final_winner(row, finals[row["slot"]], at)
++                    entry["state"] = "QA_ONLY"
++                else:
++                    entry["state"] = "DESK_ONLY" if at < clock(entry["deadline"]) else "WINDOW_CLOSED"
++            except (KeyError, TypeError, AttributeError, ValueError) as exc:
++                entry["gap"] = "Assignment or final pending: " + str(exc)
++    return slots
++
++
++def handoff(pointers, at):
++    require(transition(at), "Outside January transition")
++    answer = dict(state="NO_OFFICIAL_SLATE", official_count=0, desk_open=at < END_DESK)
++    try:
++        answer["outcomes"], rows = outcome_rows(pointers, at)
++        answer["plan"], _ = selected(pointers, "CURRENT_BOWL_TRIP_PLAN")
++        answer["calendar"], raw = selected(pointers, "CURRENT_BOWL_TRIP_SCOPES")
++        answer["slots"] = desk(json.loads(raw, object_pairs_hook=unique), at, rows)
++    except (ValueError, KeyError, TypeError, OSError, AttributeError, RuntimeError) as exc:
++        answer.update(state="EVIDENCE_GAP", error=str(exc))
++    return answer
+--- a/scripts/cfb_monitor_collection.py
++++ b/scripts/cfb_monitor_collection.py
+@@ -348,11 +348,20 @@
+         cmd.add_argument("--run", type=int, required=True)
+         cmd.add_argument("--attempt", type=int, required=True)
+         cmd.add_argument("--event", choices=("schedule", "push", "workflow_dispatch"), required=True)
++    commands.choices["collect"].add_argument("--allow-handoff", action="store_true")
+     verifier = commands.choices["verify"]
+     verifier.add_argument("--archive", type=Path, required=True)
+     verifier.add_argument("--head", required=True)
+     args = parser.parse_args()
+     if args.mode == "collect":
++        if args.allow_handoff:
++            from cfb_postseason_handoff import transition, GAP
++            if transition(utc()):
++                import os
++                with open(os.environ["GITHUB_OUTPUT"], "a") as stream:
++                    print("handoff=true", file=stream)
++                print("NO_OFFICIAL_SLATE:", GAP)
++                return
+         collect(args.output, args.run, args.attempt, args.event)
+     else:
+         verify(args.archive, args.output, args.run, args.attempt, args.head, args.event)
+--- a/scripts/cfb_receipt_research.py
++++ b/scripts/cfb_receipt_research.py
+@@ -217,6 +217,15 @@
+     clock = datetime.now(timezone.utc)
+     index = latest_index()
+     nav = read(index.read_text(), clock.isoformat())["frontier"]["pointers"]
++    from cfb_postseason_handoff import transition, handoff, GAP
++    if transition(clock):
++        started = datetime.fromisoformat(info["started_at"])
++        if not transition(started) or started > clock or capture is not None:
++            raise ValueError("Unrelated receipt or expired market package during postseason handoff")
++        status = handoff(nav, clock)
++        return dict(run=run, role=role, as_of=clock.isoformat(), startup={**binding(receipt), "commit":head},
++                    index=binding(index), postseason=status, fixtures=[], groups=[],
++                    gaps=[dict(scope="official coverage", observed_at=clock.isoformat(), error=GAP)])
+     profile = active_profile(clock)
+     def pointer(kind):
+         items = [p for p in nav if p["purpose"].split(":")[0] == kind]
+--- a/scripts/cfb_receipt_delivery.py
++++ b/scripts/cfb_receipt_delivery.py
+@@ -2,6 +2,7 @@
+ import json
+ import os
+ from pathlib import Path
++from http.client import HTTPException
+ import re
+ import subprocess
+ from datetime import datetime, timezone, timedelta, time
+@@ -10,6 +11,7 @@
+ from cfb_recovery_navigation_reader import read
+ from cfb_reviewed_monitor_publication import binding
+ from cfb_monitor_collection import active_profile
++from cfb_postseason_handoff import transition, handoff, outcome_rows, GAP
+ 
+ OPS = "evidence/operational/"
+ RECEIPTS = "evidence/run_receipts/"
+@@ -59,12 +61,19 @@
+ 
+ def weekly_result(packet):
+     clock = datetime.fromisoformat(packet["as_of"])
+-    profile = active_profile(clock)
+-    games = json.loads(profile.lineage.read_text())["rows"]
+     index = Path(packet["index"]["path"])
+     if binding(index) != packet["index"]:
+         raise ValueError("Weekly source selector changed")
+     pointers = read(index.read_text(),clock.isoformat())["frontier"]["pointers"]
++    if transition(clock):
++        if packet.get("postseason") != handoff(pointers, clock) or "outcomes" not in packet["postseason"]:
++            raise ValueError("Unverified postseason handoff")
++        _, games = outcome_rows(pointers, clock)
++        week = "16"
++    else:
++        profile = active_profile(clock)
++        games = json.loads(profile.lineage.read_text())["rows"]
++        week = profile.name.removeprefix("WEEK")
+     def select(kind):
+         candidates=[p for p in pointers if p["purpose"].split(":")[0]==kind]
+         if len(candidates)!=1:
+@@ -88,8 +97,8 @@
+             from cfb_receipt_outcomes import reconcile
+             from lxml import etree
+             try:
+-                status[gid]=reconcile(game,profile.name.removeprefix("WEEK"))
+-            except (OSError,ValueError,KeyError,etree.ParserError) as exc:
++                status[gid]=reconcile(game,week)
++            except (OSError,ValueError,KeyError,etree.ParserError,HTTPException,etree.XMLSyntaxError) as exc:
+                 gaps.append("Official outcome/scorecard reconciliation for "+gid+": "+str(exc))
+     scored=[gid for gid,value in status.items() if isinstance(value,dict) and "prospective_s0" in value]
+     if scored:
+@@ -134,12 +143,38 @@
+     receipt=Path(startup["path"])
+     if json.loads(receipt.read_bytes())["run"]!=run or binding(receipt)["blob"]!=startup["blob"]:
+         raise ValueError("Worker/startup identity differs")
++    at = datetime.fromisoformat(packet["as_of"])
++    if transition(at):
++        from cfb_reviewed_monitor_publication import latest_index
++        idx = latest_index()
++        nav = read(idx.read_text(), packet["as_of"])["frontier"]["pointers"]
++        if (packet.get("postseason") != handoff(nav, at) or binding(idx) != packet["index"]
++                or startup["commit"] != os.environ["GITHUB_SHA"] or json.loads(receipt.read_bytes())["role"] != role
++                or any(k in packet for k in ("weekly_markets","bowl_markets","collection"))
++                or packet["fixtures"] or packet["groups"]):
++            raise ValueError("Unbound postseason packet or inherited market")
++        if "outcomes" not in packet["postseason"]:
++            return close_gap(packet, branch, packet["postseason"]["error"])
++        if role == "MARKET_MONITOR":
++            return close_gap(packet, branch, GAP)
++        audit["basis"] = "Postseason handoff only. No official market collection"
++    elif "postseason" in packet:
++        raise ValueError("Unexpected postseason handoff")
+     base={"run":run,"role":role,"startup":startup}
+     packet_ref=save(OPS+run+"_WORKER_SOURCE.json",packet,branch)
+-    packet=json.loads(remote(packet_ref["path"],branch))
++    stored=json.loads(remote(packet_ref["path"],branch))
++    if ("postseason" in packet or "postseason" in stored) and packet != stored:
++        raise ValueError("Conflicting retained postseason evidence")
++    packet=stored
+     outputs={"review":packet_ref}
+     gaps=[]
+-    if role=="EVENING_AVAILABILITY":
++    if role=="EVENING_AVAILABILITY" and "postseason" in packet:
++        gaps = [GAP]
++        report = dict(**base, as_of=packet["as_of"], owner="Market Monitor", review=packet_ref,
++                      postseason=packet["postseason"], selector=packet["index"], gaps=gaps,
++                      qualified_collection=None, observations=[], source_errors=packet["gaps"])
++        outputs["handoff"]=save(OPS+run+"_REVIEWED_AVAILABILITY_HANDOFF.json",report,branch)
++    elif role=="EVENING_AVAILABILITY":
+         gaps = availability_gaps(packet)
+         profile=active_profile(datetime.fromisoformat(packet["as_of"]))
+         next_slot=next_monitor(datetime.fromisoformat(packet["as_of"]))
+@@ -155,6 +190,11 @@
+         outputs["handoff"]=save(OPS+run+"_REVIEWED_AVAILABILITY_HANDOFF.json",report,branch)
+     elif role=="WEEKLY_QA":
+         findings,gaps=weekly_result(packet)
++        if "postseason" in packet:
++            findings["postseason"] = packet["postseason"]
++            post = packet["postseason"]
++            if post["state"] == "EVIDENCE_GAP" or any("gap" in r for r in post.get("slots", [])):
++                gaps.append("Unresolved CFP advancement or result. Recheck through the independent desk and regular QA.")
+         outputs["scorecard"]=findings["scorecard"]
+         # Compute timeliness as of this receipt through the same audit as Health.
+         from cfb_health_handoff import inspect
+@@ -192,6 +232,8 @@
+     run=packet["run"]
+     base={"run":run,"role":packet["role"],"startup":packet["startup"]}
+     ref=save(OPS+run+"_WORKER_SOURCE.json",packet,branch)
++    if "postseason" in packet and json.loads(remote(ref["path"],branch)) != packet:
++        raise ValueError("Conflicting retained postseason evidence")
+     import subprocess
+     subprocess.run(["git","fetch","origin",branch],check=True)
+     pending=subprocess.check_output(["git","ls-tree","-r","--name-only","origin/"+branch,"--",RECEIPTS],text=True).splitlines()
+--- /dev/null
++++ b/scripts/test_cfb_postseason_handoff.py
+@@ -0,0 +1,280 @@
++"""Offline January 2027 regression. Use PYTHONPATH=scripts from the pinned root."""
++import json
++import os
++import shutil
++import sys
++import unittest
++from contextlib import chdir, ExitStack
++from datetime import datetime, timedelta
++from pathlib import Path
++from tempfile import TemporaryDirectory
++from unittest.mock import patch
++
++import cfb_health_handoff as health
++import cfb_monitor_collection as collection
++import cfb_postseason_handoff as post
++import cfb_receipt_delivery as delivery
++import cfb_receipt_research as research
++from cfb_recovery_navigation_reader import read, clock
++from cfb_reviewed_monitor_publication import latest_index, binding
++from cfb_opportunity_card import calendar_scope
++
++AT = datetime(2027, 1, 13, 9, tzinfo=post.CT)
++TITLE = datetime(2027, 1, 24, 9, tzinfo=post.CT)
++AFTER = datetime(2027, 1, 31, 9, tzinfo=post.CT)
++HEAD = "a"*40
++
++
++def selected():
++    return read(latest_index().read_text(), AT.isoformat())["frontier"]["pointers"]
++
++
++def synthetic():
++    """Invented normalized paired-source observations for unit tests, never real outcomes."""
++    calendar = json.loads(post.BASE.read_text())
++    calendar["playoffs"]["baseline"] = binding(post.BASE)
++    trips = calendar["trips"]
++    winners = {}
++    finals = calendar["verified_finals"] = {}
++    for scope, assignment_time in (("Q", None), ("SF", "2027-01-03T14:00:00Z"), ("Final", "2027-01-17T14:00:00Z")):
++        for row in trips[scope]["games"]:
++            if scope != "Q":
++                row.update(status="confirmed", excluded=False, game_id=None, cbs_id=str(80000000+len(winners)),
++                           away_team=winners[row["feeder_slots"][0]], home_team=winners[row["feeder_slots"][1]])
++                row["cfp"] = dict(url="https://collegefootballplayoff.com/fixture", observed_utc=assignment_time,
++                                  teams=[row["away_team"],row["home_team"]],
++                                  **{k:row[k] for k in ("slot","kickoff_utc","site","cbs_id","game_id")})
++            winners[row["slot"]] = row["away_team"]
++            when = (clock(row["kickoff_utc"])+timedelta(hours=5)).isoformat()
++            finals[row["slot"]] = {key: dict(status="FINAL", cbs_id=row["cbs_id"], kickoff_utc=row["kickoff_utc"],
++                teams=[row["away_team"],row["home_team"]], observed_utc=when, final_away_home=[7,0],
++                url="https://www."+host+"/fixture") for key, host in (("cbs","cbssports.com"),("ncaa","ncaa.com"))}
++    return calendar
++
++
++class Boundary(unittest.TestCase):
++    def test_boundary(self):
++        before = clock("2027-01-03T05:59:59Z")
++        self.assertEqual(collection.active_profile(before).name, "WEEK16")
++        self.assertFalse(post.transition(before))
++        for at in (before+timedelta(seconds=1), AT, TITLE, AFTER):
++            self.assertTrue(post.transition(at))
++            with self.assertRaisesRegex(ValueError, "NO_ACCEPTED"):
++                collection.active_profile(at)
++        self.assertFalse(post.transition(post.END_REPLAY))
++        self.assertFalse(post.transition(clock("2026-11-09T00:00:00Z")))
++        with patch.object(collection, "PROFILES", (*collection.PROFILES,
++                type("Approved", (), dict(start=AT, end=TITLE)))):
++            self.assertFalse(post.transition(AT))
++
++    def test_cli_no_artifact(self):
++        args = ["collect", "--allow-handoff", "--output", "unwritten", "--attempt", "1", "--event", "push", "--run", "1"]
++        with TemporaryDirectory() as tmp, chdir(tmp), patch.object(sys, "argv", ["collect.py", *args]), \
++                patch.dict(os.environ, GITHUB_OUTPUT="out"), patch.object(collection, "utc", return_value=AT), \
++                patch.object(collection, "acquire", side_effect=AssertionError("network")) as calls:
++            collection.main()
++            self.assertEqual(Path("out").read_text(), "handoff=true\n")
++            self.assertFalse(Path("unwritten").exists())
++            calls.assert_not_called()
++
++    def test_active_cli_keeps_collector(self):
++        args = ["collect", "--allow-handoff", "--output", "unwritten", "--attempt", "1", "--event", "push", "--run", "1"]
++        with patch.object(sys, "argv", ["collect.py", *args]), patch.object(collection, "collect") as collect, \
++                patch.object(collection, "utc", return_value=clock("2027-01-03T05:59:59Z")):
++            collection.main()
++            collect.assert_called_once_with(Path("unwritten"),1,1,"push")
++
++    def test_original_exclusions(self):
++        a = post.handoff(selected(), AT)
++        self.assertEqual(a["official_count"], 0)
++        self.assertEqual([s["state"] for s in a["slots"]], ["EXCLUDED"]*3)
++        self.assertEqual([s["trip"] for s in a["slots"]], ["2027-01-13"]*2+["2027-01-24"])
++        self.assertTrue(post.handoff(selected(), post.END_DESK-timedelta(seconds=1))["desk_open"])
++        self.assertFalse(post.handoff(selected(), post.END_DESK)["desk_open"])
++
++    def test_missing_distinct_from_empty(self):
++        for kind in ("CURRENT_BOWL_TRIP_SCOPES", "ACTIVE_WEEK16_LINEAGE", "CURRENT_BOWL_TRIP_PLAN"):
++            ptr = selected()
++            target = next(p for p in ptr if p["purpose"].startswith(kind+":"))
++            target["blob"] = "0"*40
++            self.assertEqual(post.handoff(ptr,AT)["state"], "EVIDENCE_GAP")
++            ptr.remove(target)
++            self.assertEqual(post.handoff(ptr,AT)["state"], "EVIDENCE_GAP")
++
++    def test_nonlocal_or_aliased_selection(self):
++        with TemporaryDirectory() as root, chdir(root):
++            folder = Path("evidence")
++            folder.mkdir()
++            path = folder/"current"
++            path.write_text("observed")
++            (folder/"alias").symlink_to("current")
++            (folder/"mirror").symlink_to(".",target_is_directory=True)
++            p = dict(**binding(path), purpose="TEST")
++            self.assertEqual(post.selected([p],"TEST")[1],b"observed")
++            for invalid in (str(path.resolve()), "evidence/../evidence/current", "evidence/alias",
++                            "evidence/mirror/current","scripts/current","evidence/missing"):
++                with self.assertRaises(ValueError):
++                    post.selected([{**p,"path":invalid}],"TEST")
++
++    def test_progression(self):
++        c = synthetic()
++        current = post.desk(c, AT, [])
++        self.assertEqual([x["state"] for x in current], ["DESK_ONLY","DESK_ONLY","EXCLUDED"])
++        self.assertEqual([r["game_id"] for r in calendar_scope(c,"SF")["games"]], [r["game_id"] for r in current[:2]])
++        self.assertEqual(post.desk(c, clock(current[0]["deadline"]), [])[0]["state"], "WINDOW_CLOSED")
++        self.assertEqual([x["state"] for x in post.desk(c, TITLE, [])], ["QA_ONLY", "QA_ONLY", "DESK_ONLY"])
++        self.assertEqual(post.desk(c, clock("2027-01-26T01:30:00Z"), [])[-1]["state"], "FINAL_PENDING")
++        self.assertEqual([x["state"] for x in post.desk(c, AFTER, [])], ["QA_ONLY"]*3)
++        del c["verified_finals"]["Championship"]
++        self.assertEqual(post.desk(c, AFTER, [])[-1]["state"], "FINAL_PENDING")
++
++    def test_feeder_corruption_local(self):
++        for k, bad in (("teams",["Wrong","Order"]),("cbs_id","0"),("url","https://www.ncaa.com.invalid/path"),
++                       ("observed_utc","2027-02-09T09:00:00Z"),("kickoff_utc","2027-01-04T01:00:00Z"),
++                       ("final_away_home",[0,7]),("status","IN_PROGRESS")):
++            c = synthetic()
++            c["verified_finals"]["Rose"]["ncaa"][k] = bad
++            a,b,_ = post.desk(c, AT, [])
++            self.assertEqual(a["state"],"EXCLUDED")
++            self.assertEqual(list(a["confirmed"]),["Peach"])
++            self.assertEqual(b["state"],"DESK_ONLY")
++
++    def test_assignment_corruption(self):
++        for key, bad in (("teams",["Wrong","Order"]),("site","elsewhere"),("observed_utc","2026-12-28T00:00:00Z"),
++                         ("kickoff_utc","2027-01-14T23:00:00Z"),("slot","Sugar"),("url","https://example.invalid")):
++            c = synthetic()
++            c["trips"]["SF"]["games"][0]["cfp"][key] = bad
++            self.assertEqual(post.desk(c, AT, [])[0]["state"],"EXCLUDED")
++        for key, bad in (("home_team","TBD"),("cbs_id","50052619"),("numeric",{}),("prediction",{}),("excluded",True)):
++            c = synthetic()
++            c["trips"]["SF"]["games"][0][key] = bad
++            self.assertEqual(post.desk(c, AT, [])[0]["state"],"EXCLUDED")
++        c = synthetic()
++        c["trips"]["SF"]["decision_deadline_utc"] = "2027-01-13T22:00:00Z"
++        with self.assertRaises(ValueError):
++            post.desk(c, AT, [])
++        c = synthetic()
++        c["playoffs"].pop("baseline")
++        with self.assertRaises(ValueError):
++            post.desk(c, AT, [])
++
++
++class Worker(unittest.TestCase):
++    """Exercise the actual producer and verifier with transport replaced by private local bytes."""
++    def setUp(self):
++        self.stack = ExitStack()
++        self.addCleanup(self.stack.close)
++        tmp = Path(self.stack.enter_context(TemporaryDirectory()))
++        self.ptr = selected()
++        for src in [latest_index(),post.BASE] + [Path(p["path"]) for p in self.ptr
++                 if p["purpose"].split(":")[0] in {"CURRENT_BOWL_TRIP_PLAN","ACTIVE_WEEK16_LINEAGE",
++                    "CURRENT_FIRST_FROZEN_SCORECARD","CURRENT_WEEKLY_REVIEW","DECISION_TIMELINESS_BASELINE",
++                    "CURRENT_HOT_SHEET","ACTIVE_WEEK16_MONITOR_HANDOFF"} or Path(p["path"]).name in
++                 {"CFB_MARKET_MONITOR_STATE.md","CFB_DECISION_WAIT_LEDGER.md","CFB_EXECUTION_LEDGER.md","CFB_POSTGAME_FIRST_FROZEN_SCORECARD.md"}]:
++            (tmp/src).parent.mkdir(parents=True,exist_ok=True)
++            shutil.copyfile(src,tmp/src)
++        self.stack.enter_context(chdir(tmp))
++        Path("evidence/run_receipts").mkdir()
++        self.stack.enter_context(patch.dict(os.environ,GITHUB_SHA=HEAD,GITHUB_RUN_ID="123",GITHUB_RUN_ATTEMPT="1"))
++        def upload(path, obj, branch):
++            self.assertEqual(branch,"fixture")
++            with open(path,"xb") as out:
++                out.write(health.dump(obj))
++            return binding(Path(path))
++        def read_bytes(path, ref):
++            return Path(path).read_bytes() if Path(path).exists() else None
++        for mod in (health,delivery):
++            self.stack.enter_context(patch.object(mod, "publish", side_effect=upload))
++            self.stack.enter_context(patch.object(mod, "remote", side_effect=read_bytes))
++        self.stack.enter_context(patch("subprocess.run"))
++        self.stack.enter_context(patch("subprocess.check_output",side_effect=lambda a,**kw: HEAD if "log" in a else ""))
++        self.stack.enter_context(patch("socket.socket.connect",side_effect=AssertionError("network access")))
++        self.reconcile = self.stack.enter_context(patch("cfb_receipt_outcomes.reconcile",side_effect=ValueError("unresolved")))
++
++    def successor(self, at=AT):
++        scope = post.BASE.with_name("CARD_SCOPES_TEST.json")
++        calendar = synthetic()
++        future = [k for k,v in calendar["verified_finals"].items() if clock(v["cbs"]["observed_utc"]) > at]
++        for key in future:
++            del calendar["verified_finals"][key]
++        if at == AT:
++            calendar["trips"]["Final"] = json.loads(post.BASE.read_text())["trips"]["Final"]
++        scope.write_text(json.dumps(calendar))
++        p = next(p for p in self.ptr if p["purpose"].startswith("CURRENT_BOWL_TRIP_SCOPES:"))
++        p.update(binding(scope))
++        checkpoint = read(latest_index().read_text(), AT.isoformat())["frontier"]
++        checkpoint.update(as_of_utc=at.isoformat(),pointers=self.ptr)
++        with latest_index().open("a") as f:
++            f.write("\n```cfb-frontier-json\n"+json.dumps(checkpoint)+"\n```\n")
++
++    def packet(self, role, at=AT):
++        run = "CFB_"+role+"_TEST"
++        path = Path("evidence/run_receipts")/(run+"_RUN_STARTED.json")
++        path.write_text(json.dumps(dict(run=run,role=role,started_at=at.isoformat())))
++        with patch.object(research,"datetime", wraps=datetime) as dt:
++            dt.now.return_value=at
++            return research.collect(path,None)
++
++    def roles(self, at=AT):
++        for role in ("MARKET_MONITOR","EVENING_AVAILABILITY","WEEKLY_QA"):
++            packet = self.packet(role, at)
++            delivery.close(packet,"fixture")
++            end = json.loads(Path("evidence/run_receipts/"+packet["run"]+"_RUN_CLOSURE.json").read_text())
++            self.assertEqual(end["classification"],"RUN_INCOMPLETE")
++            self.assertFalse(set(end["outputs"]) & {"sheet","index","decision","market"})
++            self.assertEqual(json.loads(Path(end["outputs"]["review"]["path"]).read_text()), packet)
++            self.assertEqual(packet["fixtures"],[])
++            if role == "MARKET_MONITOR":
++                self.assertEqual(set(end["outputs"]), {"review"})
++            elif role == "EVENING_AVAILABILITY":
++                saved = json.loads(Path(end["outputs"]["handoff"]["path"]).read_text())
++                self.assertEqual(saved["postseason"], packet["postseason"])
++                self.assertIsNone(saved["qualified_collection"])
++            else:
++                saved = json.loads(Path(end["outputs"]["findings"]["path"]).read_text())
++                self.assertEqual(saved["report"]["postseason"], packet["postseason"])
++                self.assertEqual(len(saved["report"]["fixtures"]),40)
++                self.assertEqual(self.reconcile.call_count,40)
++                self.assertEqual(len([g for g in saved["gaps"] if "unresolved" in g]),40)
++                self.assertTrue(all(c.args[1]=="16" for c in self.reconcile.call_args_list))
++            yield packet["postseason"]
++
++    def test_empty_roles(self):
++        for h in self.roles():
++            self.assertEqual([s["state"] for s in h["slots"]], ["EXCLUDED"]*3)
++
++    def test_successor_roles(self):
++        self.successor()
++        for h in self.roles():
++            self.assertEqual([s["state"] for s in h["slots"]], ["DESK_ONLY"]*2+["EXCLUDED"])
++
++    def test_handoff_after_desk(self):
++        self.successor(AFTER)
++        for h in self.roles(AFTER):
++            self.assertEqual([s["state"] for s in h["slots"]],["QA_ONLY"]*3)
++            self.assertFalse(h["desk_open"])
++            self.assertEqual(h["slots"][-1]["winner"], h["slots"][-1]["teams"][0])
++
++    def test_stale_worker_rejected(self):
++        p = self.packet("MARKET_MONITOR")
++        path = Path(p["startup"]["path"])
++        with patch.object(research,"datetime", wraps=datetime) as dt:
++            dt.now.return_value=AT
++            with self.assertRaises(ValueError):
++                research.collect(path, Path("expired"))
++            path.write_text(json.dumps(dict(run=p["run"],role=p["role"],started_at="2026-12-28T19:00:00Z")))
++            with self.assertRaises(ValueError):
++                research.collect(path, None)
++
++    def test_inherited_authority_rejected(self):
++        p = self.packet("WEEKLY_QA")
++        for field,value in (("collection",{"capture":"stale"}),("fixtures",[1]),("postseason",{})):
++            with self.assertRaises(ValueError):
++                delivery.close({**p,field:value},"fixture")
++        with self.assertRaises(ValueError):
++            delivery.close({**p,"index":{"path":"different"}},"fixture")
++        self.reconcile.assert_not_called()
++
++
++if __name__ == "__main__":
++    unittest.main()

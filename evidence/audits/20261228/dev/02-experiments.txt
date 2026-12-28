@@ -1,0 +1,180 @@
+P0 02 historical experiment record only. Do not install as candidate.
+Base v1.py = original stage-1 candidate, SHA-256 db67b42d1eb819c5189d0ad57da2c504bb43340d9520189885f3b368608f0a77. Each diff is relative to v1.py.
+Measured median wall ms for 203 targets, 30 repeats each.
+v2 4.936 vs control 4.358. v3 4.805 vs 5.281. v4 4.816 vs 5.212.
+v2 slower, v3 overloaded one key, v4 required a nanosecond clock guard. All superseded by the final two-set candidate.
+
+SHA-256 500e1f32ff1443e9e46a431412caef12c8ab0deea72d7e4111944dc66ab7884a
+--- v1.py
++++ v2.py
+@@ -90,9 +90,6 @@
+     identity=["season","game_id","start_date","home_team","away_team","population_class","venue_state"]
+-    X=pd.DataFrame(rows, columns=identity+pred)
+-    E=pd.DataFrame(exclusions, columns=identity+["reasons"])
+-    L=pd.DataFrame(sideledger, columns=["game_id","side","team","target_kickoff","qualified_prior_games","eligible","reason"]+features)
+-    A=pd.DataFrame(audit, columns=["game_id","side","team","prior_games","max_prior_kickoff","target_kickoff","own_game_excluded","strict_chronology"])
+     targets=set(S.game_id)
+-    predicted, excluded=set(X.game_id), set(E.game_id)
+-    if (not targets or len(targets)!=len(S) or len(X)+len(E)!=len(S)
++    predicted={r["game_id"] for r in rows}
++    excluded={r["game_id"] for r in exclusions}
++    if (not targets or len(targets)!=len(S) or len(rows)+len(exclusions)!=len(S)
+             or predicted & excluded or predicted | excluded != targets):
+@@ -104,8 +101,13 @@
+         raise SystemExit("fixture identity")
+-    expected={(gid,role,team,stamp) for gid,(home,away,stamp) in fixtures.items()
+-              for role,team in (("home",home),("away",away))}
+-    if len(L)!=2*len(S) or set(zip(L.game_id,L.side,L.team,L.target_kickoff))!=expected:
+-        raise SystemExit("team-side ledger identity")
++    pending={(gid,role,team,stamp) for gid,(home,away,stamp) in fixtures.items()
++             for role,team in (("home",home),("away",away))}
++    checks=set()
+     failures={}
+     for r in sideledger:
++        key=(r["game_id"],r["side"],r["team"],r["target_kickoff"])
++        if key not in pending:
++            raise SystemExit("team-side ledger identity")
++        pending.remove(key)
++        if r["qualified_prior_games"]>0:
++            checks.add(key+(r["qualified_prior_games"],))
+         if not r["eligible"]:
+@@ -114,2 +116,4 @@
+             failures.setdefault(r["game_id"],[]).append(r["side"]+"_"+r["reason"])
++    if pending:
++        raise SystemExit("team-side ledger identity")
+     if set(failures)!=excluded or any(r["reasons"]!="|".join(sorted(failures[r["game_id"]]))
+@@ -117,11 +121,16 @@
+         raise SystemExit("exclusion identity")
++    for r in audit:
++        key=(r["game_id"],r["side"],r["team"],r["target_kickoff"],r["prior_games"])
++        if key not in checks or not r["own_game_excluded"] or not r["strict_chronology"]:
++            raise SystemExit("leakage audit")
++        checks.remove(key)
++    if checks or (audit and not (pd.to_datetime([r["max_prior_kickoff"] for r in audit],format="ISO8601",utc=True)<cutoff).all()):
++        raise SystemExit("leakage audit")
++    del pending,checks,fixtures
++    X=pd.DataFrame(rows, columns=identity+pred)
++    E=pd.DataFrame(exclusions, columns=identity+["reasons"])
++    L=pd.DataFrame(sideledger, columns=["game_id","side","team","target_kickoff","qualified_prior_games","eligible","reason"]+features)
++    A=pd.DataFrame(audit, columns=["game_id","side","team","prior_games","max_prior_kickoff","target_kickoff","own_game_excluded","strict_chronology"])
+     if len(pred)!=34 or (len(X) and not np.isfinite(X[pred].to_numpy(float)).all()):
+         raise SystemExit("predictor invariant")
+-    expected_audit={(r["game_id"],r["side"],r["team"],r["qualified_prior_games"],r["target_kickoff"])
+-                    for r in sideledger if r["qualified_prior_games"]>0}
+-    if (len(A)!=len(expected_audit)
+-            or set(zip(A.game_id,A.side,A.team,A.prior_games,A.target_kickoff))!=expected_audit
+-            or any(not r["own_game_excluded"] or not r["strict_chronology"]
+-                   or not pd.Timestamp(r["max_prior_kickoff"])<cutoff for r in audit)):
+-        raise SystemExit("leakage audit")
+     return X,E,A,L,pred
+
+
+SHA-256 ba25cdab86e561e8df2ab48c0d711ed860516e4b244484fbcb7e944c4c398ff1
+--- v1.py
++++ v3.py
+@@ -90,9 +90,6 @@
+     identity=["season","game_id","start_date","home_team","away_team","population_class","venue_state"]
+-    X=pd.DataFrame(rows, columns=identity+pred)
+-    E=pd.DataFrame(exclusions, columns=identity+["reasons"])
+-    L=pd.DataFrame(sideledger, columns=["game_id","side","team","target_kickoff","qualified_prior_games","eligible","reason"]+features)
+-    A=pd.DataFrame(audit, columns=["game_id","side","team","prior_games","max_prior_kickoff","target_kickoff","own_game_excluded","strict_chronology"])
+     targets=set(S.game_id)
+-    predicted, excluded=set(X.game_id), set(E.game_id)
+-    if (not targets or len(targets)!=len(S) or len(X)+len(E)!=len(S)
++    predicted={r["game_id"] for r in rows}
++    excluded={r["game_id"] for r in exclusions}
++    if (not targets or len(targets)!=len(S) or len(rows)+len(exclusions)!=len(S)
+             or predicted & excluded or predicted | excluded != targets):
+@@ -104,5 +101,5 @@
+         raise SystemExit("fixture identity")
+-    expected={(gid,role,team,stamp) for gid,(home,away,stamp) in fixtures.items()
+-              for role,team in (("home",home),("away",away))}
+-    if len(L)!=2*len(S) or set(zip(L.game_id,L.side,L.team,L.target_kickoff))!=expected:
++    checks={(gid,role):(team,stamp) for gid,(home,away,stamp) in fixtures.items()
++            for role,team in (("home",home),("away",away))}
++    if len(sideledger)!=2*len(S):
+         raise SystemExit("team-side ledger identity")
+@@ -110,2 +107,7 @@
+     for r in sideledger:
++        key=(r["game_id"],r["side"])
++        if checks.pop(key,None)!=(r["team"],r["target_kickoff"]):
++            raise SystemExit("team-side ledger identity")
++        if r["qualified_prior_games"]>0:
++            checks[key]=(r["team"],r["target_kickoff"],r["qualified_prior_games"])
+         if not r["eligible"]:
+@@ -117,11 +119,18 @@
+         raise SystemExit("exclusion identity")
++    from datetime import datetime
++    for r in audit:
++        key=(r["game_id"],r["side"])
++        if (checks.pop(key,None)!=(r["team"],r["target_kickoff"],r["prior_games"])
++                or not r["own_game_excluded"] or not r["strict_chronology"]
++                or not datetime.fromisoformat(r["max_prior_kickoff"])<cutoff):
++            raise SystemExit("leakage audit")
++    if checks:
++        raise SystemExit("leakage audit")
++    del checks,fixtures,targets,excluded,predicted
++    X=pd.DataFrame(rows, columns=identity+pred)
++    E=pd.DataFrame(exclusions, columns=identity+["reasons"])
++    L=pd.DataFrame(sideledger, columns=["game_id","side","team","target_kickoff","qualified_prior_games","eligible","reason"]+features)
++    A=pd.DataFrame(audit, columns=["game_id","side","team","prior_games","max_prior_kickoff","target_kickoff","own_game_excluded","strict_chronology"])
+     if len(pred)!=34 or (len(X) and not np.isfinite(X[pred].to_numpy(float)).all()):
+         raise SystemExit("predictor invariant")
+-    expected_audit={(r["game_id"],r["side"],r["team"],r["qualified_prior_games"],r["target_kickoff"])
+-                    for r in sideledger if r["qualified_prior_games"]>0}
+-    if (len(A)!=len(expected_audit)
+-            or set(zip(A.game_id,A.side,A.team,A.prior_games,A.target_kickoff))!=expected_audit
+-            or any(not r["own_game_excluded"] or not r["strict_chronology"]
+-                   or not pd.Timestamp(r["max_prior_kickoff"])<cutoff for r in audit)):
+-        raise SystemExit("leakage audit")
+     return X,E,A,L,pred
+
+
+SHA-256 8693aa5e5d50cc3363443652d2f61717994f06905d88332c46986fe81c02643d
+--- v1.py
++++ v4.py
+@@ -90,9 +90,5 @@
+     identity=["season","game_id","start_date","home_team","away_team","population_class","venue_state"]
+-    X=pd.DataFrame(rows, columns=identity+pred)
+-    E=pd.DataFrame(exclusions, columns=identity+["reasons"])
+-    L=pd.DataFrame(sideledger, columns=["game_id","side","team","target_kickoff","qualified_prior_games","eligible","reason"]+features)
+-    A=pd.DataFrame(audit, columns=["game_id","side","team","prior_games","max_prior_kickoff","target_kickoff","own_game_excluded","strict_chronology"])
+     targets=set(S.game_id)
+-    predicted, excluded=set(X.game_id), set(E.game_id)
+-    if (not targets or len(targets)!=len(S) or len(X)+len(E)!=len(S)
++    predicted, excluded={r["game_id"] for r in rows},{r["game_id"] for r in exclusions}
++    if (not targets or len(targets)!=len(S) or len(rows)+len(exclusions)!=len(S)
+             or predicted & excluded or predicted | excluded != targets):
+@@ -106,3 +102,3 @@
+               for role,team in (("home",home),("away",away))}
+-    if len(L)!=2*len(S) or set(zip(L.game_id,L.side,L.team,L.target_kickoff))!=expected:
++    if len(sideledger)!=2*len(S) or {(r["game_id"],r["side"],r["team"],r["target_kickoff"]) for r in sideledger}!=expected:
+         raise SystemExit("team-side ledger identity")
+@@ -117,11 +113,20 @@
+         raise SystemExit("exclusion identity")
++    expected_audit={(r["game_id"],r["side"],r["team"],r["qualified_prior_games"],r["target_kickoff"])
++                    for r in sideledger if r["qualified_prior_games"]>0}
++    from datetime import datetime
++    for r in audit:
++        key=(r["game_id"],r["side"],r["team"],r["prior_games"],r["target_kickoff"])
++        if (key not in expected_audit or not r["own_game_excluded"] or not r["strict_chronology"]
++                or not datetime.fromisoformat(r["max_prior_kickoff"])<cutoff):
++            raise SystemExit("leakage audit")
++        expected_audit.remove(key)
++    if expected_audit:
++        raise SystemExit("leakage audit")
++    del expected_audit, expected, fixtures, targets, predicted, excluded
++    X=pd.DataFrame(rows, columns=identity+pred)
++    E=pd.DataFrame(exclusions, columns=identity+["reasons"])
++    L=pd.DataFrame(sideledger, columns=["game_id","side","team","target_kickoff","qualified_prior_games","eligible","reason"]+features)
++    A=pd.DataFrame(audit, columns=["game_id","side","team","prior_games","max_prior_kickoff","target_kickoff","own_game_excluded","strict_chronology"])
+     if len(pred)!=34 or (len(X) and not np.isfinite(X[pred].to_numpy(float)).all()):
+         raise SystemExit("predictor invariant")
+-    expected_audit={(r["game_id"],r["side"],r["team"],r["qualified_prior_games"],r["target_kickoff"])
+-                    for r in sideledger if r["qualified_prior_games"]>0}
+-    if (len(A)!=len(expected_audit)
+-            or set(zip(A.game_id,A.side,A.team,A.prior_games,A.target_kickoff))!=expected_audit
+-            or any(not r["own_game_excluded"] or not r["strict_chronology"]
+-                   or not pd.Timestamp(r["max_prior_kickoff"])<cutoff for r in audit)):
+-        raise SystemExit("leakage audit")
+     return X,E,A,L,pred
