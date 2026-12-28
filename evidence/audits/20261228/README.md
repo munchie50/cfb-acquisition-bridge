@@ -53,3 +53,10 @@ Previous checkpoint independently verified at 20f7fe11b276378ba43ce96d5f404caeea
 Pipeline runner reconciled by rerunning both isolated analyses. 130/130 workflow configurations inspected structurally. 80 targeted sources. Reproduced the empty-frame defect, Jan 3 profile cutoff and one conflicting capture field (Dec 23). Technical correctness and real-world delivery remain separate. Cross-check of duplicate Weekly QA score rows agrees with season runner. No runtime changes. Next finish whole-repo scan, static reverse graph, external identity exceptions and main drift. Additional runners cover code families, historical run receipts and privately saved reader cards.
 
 Saved here: [pipeline.md](pipeline.md) · [pipeline_paths.txt](pipeline_paths.txt) · [workflows.tsv](workflows.tsv) · [producer_boundary.py](producer_boundary.py) · [observed_pipeline.py](observed_pipeline.py)
+
+## 07 · Reader delivery checks · 2026-12-28T19:07:42Z
+Previous checkpoint independently verified at 6c5e5527a45eec04b7bc23e463674730800d1f23. Main observed 90dd9e39d8c1885150b05f8c737b19d9d7d9f4b3.
+
+Reader inspection reconciled with four pinned board identities and the independent grader failures. The 36 privately inspected pages retained 29 ranked appearances and 99/99 ordered leg terms, even though the grader rejects three boards. Traceability and overlap denominators differ across formats. Preserve selection, offer and combination identities. All 5,176 source paths now materialized. Full static analysis underway.
+
+Saved here: [reader.md](reader.md) · [reader_paths.txt](reader_paths.txt)
