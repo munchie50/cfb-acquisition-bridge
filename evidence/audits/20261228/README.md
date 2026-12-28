@@ -293,3 +293,15 @@ run	commit	gate_job	gate_result	gate_seconds	stage	stage_seconds	health_job	heal
 </details>
 
 **Recovery status.** Counts and scope from checkpoint 23 stand. This addition changes the audit ledger only. No active runner or outstanding write. On resumption compare main and external evidence first. For workload estimates, the next decisive observation is the first verified successful ticket-only run, then a paired comparison of candidate and full gates under equal inputs. Never weaken current checks to meet a time target.
+
+## 25 · Corrective development opened in isolation · 2026-12-28T19:59:40Z
+
+Parent 2c3eb2231f4f831c8fb95b6662bb36963ff95fb8. Main b6bb45ad00ada68cdfc922ebb4b0d2ded2c9af7e.
+
+Dec 28 authorization covers isolated P0 01–06 implementation and testing only. No production deployment, dispatch, promotion, refit, recommendation change, financial mutation, resettlement or new task. Retain all history and [backlog](roadmap.md) 07–23. The 25–40% recurring overhead objective is unproved. Compare equal work, timing, repeated calls, resources, coverage and manual burden separately. No production request before independent verification, regression, efficiency and rollback proofs.
+
+Verified checkpoint 24 parent f3387cb5a1689eef38d1c7dd04be614ac7cfae1c and tree 25bd3614f6b013d3cead7b55294646a08ade33b8. Verified all 92 audit objects, 90 digest rows, original 5,176 path identities, main tree 9a61d661f0860f1e6e33a3ef73be6773dd8f2571 and 5,194 main bodies. No intervening main change. v1.400 b8a394666ac3e7ab9bff14b67149666138bb584d passed 618 bindings, selected 13:06 CT. Use v5, core 132/133, 5.1 A/C, 5.2 D/E/F, 5.3 and 5.4 through Dec 27, test-only v6 diagnostics, v1.236, Monitor ownership, persistence and two-phase closure.
+
+All 130 workflow definitions match both trees. Of 125 push listeners, 113 exclude this branch and 12 accept paths disjoint from this directory. No PR from this branch. Initial literal-only check caught a glob restricted to evidence/qa_s2_projections/. Verified disjoint prefixes including that case. Encoded branch URL rejected before write, use git/ref/heads/ with literal branch path. Restrict expected-parent writes to this ledger and dev/ beneath this directory with [skip ci]. Never merge the audit branch. Work from pinned main bytes in disposable copies. Roll back by discarding copies and withholding patches, retaining evidence.
+
+Next verify this checkpoint from remote parent, tree, ledger and push-run lookup before starting. Recheck 01 retention, isolate 02, 03 and 04 in parallel, trace 05 and 06 through real consumers. Reconcile on a fresh copy. No implementation yet.
