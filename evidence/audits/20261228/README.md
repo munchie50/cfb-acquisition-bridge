@@ -151,3 +151,10 @@ Previous checkpoint independently verified at 62cfe6f0e7dc564d7c625936437b847b39
 Season runner 424/424 script groups and pipeline runner 973/973 targeted workflow groups reconciled to first source lines and exact blob IDs. Lead independently confirmed five historical negative checks accept an absent input at that step, the missing digest comparison and test isolation exposure. Priorities 22 and 23 added for future reuse. No observed historical false acceptance inferred. Next finish the non-code and archive checks, integrated summary and cold verification.
 
 Saved here: [script_review.tsv](script_review.tsv) · [script_review.md](script_review.md) · [yaml_review.tsv](yaml_review.tsv) · [yaml_review.md](yaml_review.md) · [roadmap.md](roadmap.md)
+
+## 21 · Full queue reconciliation and historical checks · 2026-12-28T19:28:44Z
+Previous checkpoint independently verified at 310477af557afc0bab520f5e000b029bc0987ac2. Main observed b6bb45ad00ada68cdfc922ebb4b0d2ded2c9af7e.
+
+Operations runner 829/829 reconciled. Verified all 6,656 unbound groups have a source location, with zero first-line conflicts across 2,226 runner cases. Week 10 archive 55/55 confirmed, 15 separate raw source digests unresolved. Dec 10 binds a genuine incomplete closure. The entire static census has a disposition. Runtime and historical proof limits remain. Next executive synthesis and fresh GitHub recovery test.
+
+Saved here: [record_review.tsv](record_review.tsv) · [record_review.md](record_review.md) · [contexts.md](contexts.md) · [context.tsv](context.tsv) · [context_check.py](context_check.py)
