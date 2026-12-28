@@ -1,0 +1,223 @@
+--- /dev/null
++++ b/scripts/test_cfb_refresh_population_candidate.py
+@@ -0,0 +1,220 @@
++"""Offline QA. Replays stored rows, never fits, predicts or accepts a model."""
++import ast
++import contextlib
++import copy
++import hashlib
++import io
++import json
++import runpy
++import sys
++import tempfile
++import unittest
++from pathlib import Path
++from unittest.mock import patch
++
++import numpy as np
++import pandas as pd
++
++SCRIPTS = Path(__file__).resolve().parent
++ROOT = SCRIPTS.parent
++CONTROL = (SCRIPTS / "phase4_challenger_b_2026_refresh_predict_v1_246.py").read_text()
++CANDIDATE = (SCRIPTS / "cfb_refresh_population_candidate.py").read_text()
++WORKFLOW = (ROOT / ".github/workflows/cfb_weekly_tuesday_candidate_freeze.yml").read_text()
++AUDIT = SCRIPTS / "cfb_qa_weekly_refresh_acceptance.py"
++FIT = 'coefp=fitp/'
++OLD_START = "X=pd.DataFrame(rows)"
++NEW_START = "# Isolated candidate."
++COHORTS = {
++    "CFB_WEEK14_S0_PROSPECTIVE_20261129T202940Z": (7, 2),
++    "CFB_WEEK15_S0_PROSPECTIVE_20261207": (1, 0),
++    "CFB_BOWL_OPENING_20261207": (40, 0),
++    "CFB_QUARTERFINALS_20261222_S0_QA/forecast": (4, 0),
++}
++
++
++def digest(data):
++    return hashlib.sha256(data).hexdigest()
++
++
++def csv_name(name):
++    return f"challenger_b_2026_refresh_{name}_v1_246.csv"
++
++
++def boundary(source, marker):
++    # Execute only the guard including the actual producer call site.
++    features = next(line for line in source.splitlines() if line.startswith("features=["))
++    return compile(features+"\n"+source[source.index(marker):source.index(FIT)], marker, "exec")
++
++
++CONTROL_GUARD = boundary(CONTROL, OLD_START)
++CANDIDATE_GUARD = boundary(CANDIDATE, NEW_START)
++
++
++def replay(inputs, code=CANDIDATE_GUARD):
++    state = dict(inputs, pd=pd, np=np)
++    exec(code, state)
++    return state
++
++
++def read_cohort(root):
++    manifest = json.loads((root / "manifest_v1_246.json").read_text())
++    if len(manifest["hashes"]) != 6:
++        raise ValueError("incomplete archive")
++    for name, expected in manifest["hashes"].items():
++        if digest((root / name).read_bytes()) != expected:
++            raise ValueError(name)
++
++    def table(name):
++        return pd.read_csv(root / csv_name(name), dtype={"game_id": str}, float_precision="round_trip")
++
++    def records(name):
++        original = table(name)
++        return original[[k for k in original if not k.startswith(("snapshot_", "pred_"))]].to_dict("records")
++
++    targets = table("target_ledger").drop(columns=["snapshot_type", "snapshot_cutoff_utc"])
++    targets["start_date"] = pd.to_datetime(targets.start_date, utc=True)
++    return dict(S=targets, rows=records("fair_predictions"), exclusions=records("exclusions"),
++                sideledger=records("feature_eligibility_ledger"), audit=records("chronology_audit"),
++                cutoff=pd.Timestamp(manifest["cutoff_utc"]))
++
++
++def restore_saved_fields(root, state, out):
++    # Serialization test only. Original predictions are joined by ID after the
++    # guard and never enter the producer, acceptance authority or calibration.
++    saved = pd.read_csv(root / csv_name("fair_predictions"), dtype={"game_id": str},
++                        float_precision="round_trip").set_index("game_id")
++    for field in ("pred_margin", "pred_total", "pred_win"):
++        state["X"][field] = saved.loc[state["X"].game_id, field].to_numpy()
++    write = CANDIDATE[CANDIDATE.index("for df in (X,E,A,L,S):"):]
++    with contextlib.redirect_stdout(io.StringIO()):
++        exec(write, dict(state, outp=out, hashlib=hashlib, json=json))
++    for name in json.loads((root/"manifest_v1_246.json").read_text())["hashes"]:
++        if (root/name).read_bytes() != (out/name).read_bytes():
++            raise AssertionError("serialization mismatch "+name)
++    if json.loads((root/"manifest_v1_246.json").read_text()) != json.loads((out/"manifest_v1_246.json").read_text()):
++        raise AssertionError("manifest mismatch")
++
++
++def all_excluded(inputs):
++    data = copy.deepcopy(inputs)
++    record = data["rows"].pop()
++    data["exclusions"] = [{k: v for k, v in record.items() if not k.startswith(("home_", "away_"))
++                           or k in ("home_team", "away_team")} | {"reasons": "away_opening_no_prior|home_opening_no_prior"}]
++    data["sideledger"] = [dict(game_id=r["game_id"], side=r["side"], team=r["team"],
++                               target_kickoff=r["target_kickoff"], qualified_prior_games=0,
++                               eligible=False, reason="opening_no_prior") for r in data["sideledger"]]
++    data["audit"] = []
++    return data
++
++
++class TestPopulation(unittest.TestCase):
++    @classmethod
++    def setUpClass(cls):
++        cls.roots = [ROOT/"evidence/audits"/name for name in COHORTS]
++        cls.mixed = read_cohort(cls.roots[0])
++        cls.one = read_cohort(cls.roots[1])
++
++    def test_frozen_code(self):
++        self.assertEqual(digest(CONTROL.encode()), "62784e62d49e92b11a069792f8c8c14def0e9e7bc9eb7a00b4793b95f1a8ebfd")
++        self.assertEqual(CONTROL.partition(OLD_START)[0], CANDIDATE.partition(NEW_START)[0])
++        self.assertEqual(CONTROL.partition(FIT)[2], CANDIDATE.partition(FIT)[2])
++        self.assertEqual(WORKFLOW.count(digest(CONTROL.encode())), 2)
++        compile(CANDIDATE, "candidate", "exec")
++
++    def test_cohorts_serialization_and_prefit_acceptance(self):
++        for root, counts in zip(self.roots, COHORTS.values()):
++            with self.subTest(root=root), tempfile.TemporaryDirectory() as tmp:
++                data = read_cohort(root)
++                if counts[1]:
++                    replay(data, CONTROL_GUARD)
++                else:
++                    with self.assertRaisesRegex(AttributeError, "game_id"):
++                        replay(data, CONTROL_GUARD)
++                state = replay(data)
++                self.assertEqual((len(state["X"]),len(state["E"])),counts)
++                out = Path(tmp)/"roundtrip"
++                out.mkdir()
++                restore_saved_fields(root, state, out)
++                # The entire unmodified weekly auditor must pass structural checks,
++                # then stop exactly at its missing fit, without an acceptance file.
++                argv = list(map(str, (AUDIT, out, tmp, Path(tmp)/"absent-fit", Path(tmp)/"check")))
++                with patch.object(sys, "argv", argv), self.assertRaises(FileNotFoundError) as err:
++                    runpy.run_path(str(AUDIT))
++                self.assertEqual(Path(err.exception.filename), Path(tmp)/"absent-fit/selected_coefficients.csv")
++                self.assertFalse(any((Path(tmp)/"check").iterdir()))
++
++    def test_all_excluded_no_history(self):
++        inputs = all_excluded(self.one)
++        with self.assertRaisesRegex(AttributeError, "game_id"):
++            replay(inputs, CONTROL_GUARD)
++        candidate = replay(inputs)
++        self.assertEqual((len(candidate["X"]),len(candidate["E"]),len(candidate["A"])),(0,1,0))
++        self.assertEqual(candidate["X"][candidate["pred"]].to_numpy(float).shape,(0,34))
++        self.assertTrue(candidate["L"].rest_days.isna().all())
++        original = replay(self.mixed)
++        for key in ("X","E","A","L"):
++            self.assertEqual(list(candidate[key]), list(original[key]))
++
++    def test_all_excluded_with_prior(self):
++        data = copy.deepcopy(self.mixed)
++        ids = {r["game_id"] for r in data["exclusions"]}
++        data["S"] = data["S"][data["S"].game_id.isin(ids)]
++        data["rows"] = []
++        for key in ("audit", "sideledger"):
++            data[key] = [r for r in data[key] if r["game_id"] in ids]
++        state = replay(data)
++        self.assertEqual([len(state[key]) for key in ("X","E","A","L")], [0,2,4,4])
++
++    def test_no_targets_source_gate_and_direct_rejection(self):
++        # Evaluate the real predicates without executing any workflow.
++        lines = WORKFLOW.splitlines()
++        expressions = [next(line.strip().split("=",1)[1] for line in lines if line.strip().startswith(token))
++                       for token in ("candidate_needed=", 'reason="NO_FUTURE_TARGETS"')]
++        for count, changed, needed, reason in [(0,True,False,"NO_FUTURE_TARGETS"),(0,False,False,"NO_FUTURE_TARGETS"),
++                                             (1,False,False,"SOURCE_STATE_UNCHANGED"),(1,True,True,None)]:
++            values = dict(pre={"future_at_cutoff":count}, changed=changed)
++            self.assertEqual(eval(expressions[0],values),needed)
++            if not needed:
++                self.assertEqual(eval(expressions[1],values),reason)
++        empty = self.one["S"].iloc[:0].copy()
++        with self.assertRaisesRegex(SystemExit,"target schedule identity"):
++            exec(CANDIDATE[CANDIDATE.index("REQS="):CANDIDATE.index("# Quarantine")],dict(S=empty))
++        with self.assertRaisesRegex(SystemExit,"population accounting"):
++            replay(dict(S=empty,rows=[],exclusions=[],sideledger=[],audit=[],cutoff=self.one["cutoff"]))
++
++    def test_invalid_mutations(self):
++        first = self.mixed["rows"][0]["game_id"]
++        tests = {
++            "wrong ID": lambda d:d["exclusions"][0].update(game_id="999999999"),
++            "missing": lambda d:d["rows"].pop(),
++            "extra": lambda d:d["rows"].append(dict(d["rows"][0],game_id="999999999")),
++            "overlap": lambda d:d["exclusions"][0].update(game_id=first),
++            "duplicate eligible": lambda d:d["rows"][1].update(game_id=first),
++            "duplicate excluded": lambda d:d["exclusions"][1].update(game_id=d["exclusions"][0]["game_id"]),
++            "wrong fixture": lambda d:d["rows"][0].update(home_team=d["rows"][0]["away_team"]),
++            "duplicate side": lambda d:d["sideledger"][1].update(d["sideledger"][0]),
++            "misnamed side": lambda d:d["sideledger"][0].update(side="other"),
++            "wrong side team": lambda d:d["sideledger"][0].update(team="other"),
++            "wrong side clock": lambda d:d["sideledger"][0].update(target_kickoff=d["cutoff"].isoformat()),
++            "wrong reason": lambda d:d["exclusions"][0].update(reasons="other"),
++            "wrong eligibility": lambda d:d["sideledger"][0].update(eligible=False,reason="invalid"),
++            "missing predictor": lambda d:d["rows"][0].pop("home_rest_days"),
++            "nonfinite": lambda d:d["rows"][0].update(home_rest_days=np.inf),
++            "own game": lambda d:d["audit"][0].update(own_game_excluded=False),
++            "invalid chronology": lambda d:d["audit"][0].update(strict_chronology=False),
++            "missing chronology": lambda d:d["audit"].pop(),
++            "prior count": lambda d:d["audit"][0].update(prior_games=0),
++            "prior at cutoff": lambda d:d["audit"][0].update(max_prior_kickoff=d["cutoff"].isoformat()),
++        }
++        for name, edit in tests.items():
++            with self.subTest(mutation=name):
++                data=copy.deepcopy(self.mixed)
++                edit(data)
++                if name=="wrong ID":
++                    replay(data, CONTROL_GUARD)
++                with self.assertRaises(SystemExit):
++                    replay(data)
++
++
++if __name__ == "__main__":
++    unittest.main()
