@@ -123,3 +123,10 @@ Previous checkpoint independently verified at aeed0b2242483112eeb78b44fabde65611
 All runner outputs reconciled. 637 additional evidence records, 130/130 workflow states active at observation. Per-file coverage joined at 5,194/5,194 source and family classifications (100%). Zero paths left without a pass. 1,377 lack an inbound literal link, 99,942 distinct directed path pairs. These are screening counts, not individually adjudicated runtime semantics. No cleanup authorized. Next integrate architecture, tradeoffs, exceptions, corrective roadmap and last verification.
 
 Saved here: [governance.md](governance.md) · [governance.tsv](governance.tsv) · [workflow_state.tsv](workflow_state.tsv) · [review.tsv](review.tsv) · [assemble.py](assemble.py)
+
+## 17 · Architecture and dependency exceptions · 2026-12-28T19:20:34Z
+Previous checkpoint independently verified at 0184088e5859a672d5127b3208980abb97ba238a. Main observed b6bb45ad00ada68cdfc922ebb4b0d2ded2c9af7e.
+
+The architecture and reference queue are integrated. Current direct graph contains 99,942 distinct directed pairs. 6,656 unmatched groups are classified separately. No call-count inference, automatic retirement or full dynamic closure claim. Current v1.400 verified; funding guard passed against the authenticated 22,284-byte historical execution prefix. Next finish the recommendation register, executive report and a branch-level integrity check.
+
+Saved here: [architecture.md](architecture.md) · [triage.py](triage.py) · [reference_queue.tsv](reference_queue.tsv)
