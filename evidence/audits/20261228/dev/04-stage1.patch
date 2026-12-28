@@ -1,0 +1,184 @@
+--- a/qa/cfb_weekly_card_qa.py
++++ b/qa/cfb_weekly_card_qa.py
+@@ -10,16 +10,19 @@
+ DEPARTURE is a verified actual departure record {at, verified:true, source}.
+ A recheck is a point observation unless its source supplies valid_until.
+ All clocks require offsets. Combined prices require price_kind BOOK_OFFER, book
+-and source. Inputs exclude slips. Results are hypothetical at $5 per priced row.
++and source. Inputs exclude slips. Results are hypothetical at $5 per priced selection
++or quoted ticket. Linked alternate_of rows are comparisons only. The ordered
++legs contain offer IDs. Display terms may name the underlying selection.
+ """
+ 
+ import argparse
+ from collections import Counter
+-from datetime import datetime, timezone
++from datetime import datetime, timedelta, timezone
+ import json
+ from pathlib import Path
+ 
+ from cfb_grade_paired_straights import compare_graded_pair
++from cfb_opportunity_card import book_rows
+ from cfb_parlay_matrix import grade_leg, identity, scenario_returns, timestamp
+ from cfb_recovery_navigation_reader import unique
+ 
+@@ -100,6 +103,66 @@
+     return "PUSH_REPRICE_REQUIRED" if "PUSH" in outcomes else "WIN"
+ 
+ 
++def bind_offer(card, row, at, seen):
++    """Reconcile a comparison with the same directed book evidence used by the reader."""
++    key = row["id"]
++    book = row.get("comparison_book")
++    raw = card.get("source", {}).get("book_checks", {}).get(row["game_id"], {})
++    source = raw.get("source_by_book", {}).get(book)
++    if not (isinstance(book, str) and book.strip() and isinstance(source, str)
++            and source.strip() and row.get("quoted") and raw.get("at")
++            and card.get("deadline") and row.get("book") in (None, book)
++            and row.get("book_source") in (None, source)):
++        raise ValueError(f"unbound book observation for {key}")
++    expiry = timestamp(row["expires"])
++    matches = [(line, price, end) for name, line, price, end in book_rows(card, row)
++               if name == book]
++    if (row["status"] == "EXPIRED" or not at < expiry
++            or expiry > timestamp(row.get("deadline") or card["deadline"])
++            or timestamp(row["quoted"]) != timestamp(raw["at"])
++            or matches != [(row["line"], row["price"], expiry)]):
++        raise ValueError(f"ambiguous, expired or changed book observation for {key}")
++    signature = (row["game_id"], row["market"], row["side"], book)
++    if signature in seen:
++        raise ValueError(f"duplicate book observation for {key}")
++    seen.add(signature)
++    return source
++
++
++def bind_terms(row, legs, at):
++    """Resolve display fields against each specific offer, in the stored order."""
++    key = row["id"]
++    book = row.get("comparison_book")
++    expiry = timestamp(row["expires"])
++    if (not book or row.get("book") not in (None, book)
++            or row["status"] == "EXPIRED" or not at < expiry
++            or any(leg["comparison_book"] != book or expiry > timestamp(leg["expires"])
++                   for leg in legs)):
++        raise ValueError(f"wrong book or expired parlay {key}")
++    terms = row.get("terms")
++    if not isinstance(terms, list) or len(terms) != len(legs):
++        raise ValueError(f"missing ordered terms for {key}")
++    for term, leg in zip(terms, legs):
++        required = {"game_id", "price", "label", "kickoff"}
++        # Historical restricted examples carry only these four fields.
++        if not row.get("restricted"):
++            required.update(("id", "market", "side", "teams", "line"))
++        if (not isinstance(term, dict) or not required <= term.keys()
++                or term.get("id", leg["id"]) not in (leg["id"], leg.get("alternate_of", leg["id"]))
++                or any(term[k] != leg.get(k) for k in term if k != "id")):
++            raise ValueError(f"conflicting ordered terms for {key}")
++    offer = [[leg["id"], leg["line"], leg["price"]] for leg in legs]
++    if row.get("price_kind") == "BOOK_OFFER":
++        if (row.get("book") != book or not (row.get("source") or "").strip()
++                or row["price"] is None or row.get("offer") != offer
++                or not row.get("quoted") or expiry > timestamp(row["quoted"]) + timedelta(minutes=15)
++                or any(leg.get("book") != book or not leg.get("book_source") for leg in legs)):
++            raise ValueError(f"unverified combined offer for {key}")
++    elif (row.get("price_kind") != "UNQUOTED" or row["price"] is not None
++          or row.get("offer") is not None or row["status"] not in HOLDS):
++        raise ValueError(f"unsupported combined offer for {key}")
++
++
+ def replay(card, finals, now):
+     at = timestamp(card["as_of"])
+     if (card["schema"] != "cfb-card-v1" or not isinstance(card["scope"], str)
+@@ -107,6 +170,9 @@
+         raise ValueError("invalid card or future snapshot")
+     singles, parlays, fixtures = {}, [], {}
+     ids, markets, ranks, ranked_games, builds = set(), set(), set(), set(), set()
++    linked = any("alternate_of" in r for r in card["singles"])
++    named = linked or any("terms" in r for r in card["parlays"])
++    seen_offers = set()
+     for row in card["singles"]:
+         validate_row(row, ids, at)
+         game, rank = row["game_id"], row["rank"]
+@@ -118,10 +184,14 @@
+                 or not all(isinstance(team, str) and team.strip() for team in teams)):
+             raise ValueError(f"invalid ordered teams for {game}")
+         fixture = (kickoff, teams)
+-        key = (game, row["market"], row["side"], row["line"])
+-        if key in markets or fixtures.setdefault(game, fixture) != fixture:
++        key = (game, row["market"], row["side"])
++        if not named:
++            key += (row["line"],)
++        alternate = "alternate_of" in row
++        if fixtures.setdefault(game, fixture) != fixture or (not alternate and key in markets):
+             raise ValueError(f"duplicate selection or conflicting game {game}")
+-        markets.add(key)
++        if not alternate:
++            markets.add(key)
+         if at >= kickoff or expires > kickoff:
+             raise ValueError(f"post-kickoff window for {game}")
+         if rank is not None:
+@@ -132,7 +202,21 @@
+         grade = grade_single(row, finals, now)
+         active = at < expires and row["status"] != "EXPIRED"
+         singles[row["id"]] = dict(row, games=[game], grade=grade, active=active,
+-                                  net_cents=net(grade, row["price"]) if active else None)
++                                  net_cents=net(grade, row["price"]) if active and not alternate else None)
++        if named:
++            source = bind_offer(card, row, at, seen_offers)
++            if linked:
++                singles[row["id"]]["comparison_source"] = source
++
++    if linked:
++        for row in singles.values():
++            if "alternate_of" not in row:
++                continue
++            parent = singles.get(row["alternate_of"])
++            if (not parent or "alternate_of" in parent or row["rank"] is not None
++                    or row.get("role") != "alternate"
++                    or any(row[k] != parent[k] for k in ("game_id", "market", "side"))):
++                raise ValueError(f"orphan or incompatible alternate {row['id']}")
+ 
+     for row in card["parlays"]:
+         validate_row(row, ids, at)
+@@ -140,10 +224,12 @@
+             raise ValueError("invalid parlay leg list")
+         legs = [singles[key] for key in row["legs"]]
+         games = [leg["game_id"] for leg in legs]
+-        build = tuple(sorted(row["legs"]))
+-        if len(legs) < 2 or len(set(games)) != len(legs) or build in builds:
++        build = tuple(sorted(leg.get("alternate_of", leg["id"]) for leg in legs))
++        if not 2 <= len(legs) <= 5 or len(set(games)) != len(legs) or build in builds:
+             raise ValueError("duplicate build, same-game legs or short parlay")
+         builds.add(build)
++        if named:
++            bind_terms(row, legs, at)
+         grade = grade_combo(legs)
+         expires = timestamp(row["expires"])
+         quoted = (row.get("price_kind") == "BOOK_OFFER" and (row.get("book") or "").strip()
+@@ -267,7 +353,8 @@
+     singles, parlays = replay(card, finals, now)
+     at = timestamp(card["as_of"])
+     observations = availability(singles, checks, at, now)
+-    rows = list(singles.values())
++    rows = [r for r in singles.values() if "alternate_of" not in r]
++    comparisons = [r for r in singles.values() if "alternate_of" in r]
+     ranked = [row for row in rows if row["rank"] is not None]
+     holds = [row for row in rows if row["status"] in HOLDS]
+     groups = {name: summary([r for r in ranked if low <= r["rank"] <= high])
+@@ -284,8 +371,15 @@
+                   parlay_by_legs=grouped(parlays, "length"), parlay_by_status=grouped(parlays, "status"),
+                   parlay_game_counts=dict(Counter(game for p in parlays for game in p["games"])),
+                   basis="Hypothetical $5 per priced final. Groups overlap. Available holds are possible misses. Placement unassessed.")
++    if comparisons:
++        result["comparison_offers"] = comparisons
++        result["basis"] += " Linked offers have no independent stake. Parlay legs use exact offer IDs."
+     if departure is not None:
+-        result["availability_at_departure"] = at_departure(card, singles, observations, departure, at, now)
++        result["availability_at_departure"] = at_departure(
++            card, {r["id"]: r for r in rows}, observations, departure, at, now)
++        if comparisons:
++            result["comparison_availability_at_departure"] = at_departure(
++                card, {r["id"]: r for r in comparisons}, observations, departure, at, now)
+     if previous is not None:
+         if previous["scope"] != card["scope"] or timestamp(previous["as_of"]) >= at:
+             raise ValueError("previous card must precede current card in the same scope")
