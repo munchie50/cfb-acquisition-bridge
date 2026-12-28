@@ -27,6 +27,21 @@ Use the existing weekly session and dated learning review. Start with a process 
 
 For each experiment, record baseline and candidate side by side: eligible slots, on-time reader deliveries, elapsed time to verified delivery, manual rescues, repeated calls or reruns, and any lost coverage. Distinguish unattended runtime from the user's hands-on time. Mark unavailable clocks unknown. Compare equivalent workloads and include the cost of the new step. At monthly review, show what improved, what regressed, what was retired, and the next bottleneck. Keep a replay gain provisional until an applicable natural run demonstrates it. If neither user effort nor delivery improves, close the experiment and retain the result for future sessions.
 
+## End-to-end engine efficiency review
+
+**Start or resume with** “Using established routine, run the full CFB Engine efficiency review. Account for every file and reference, measure wasted work and rank the fixes. Start read-only.”
+
+Use the existing Weekly QA record. Keep live obligations and the Week 14 deadline investigation first. The review itself makes no production changes.
+
+1. **Establish coverage.** Pin current main, verify the latest accepted Recovery Index and enumerate the complete Git tree. Record every path, blob, size, purpose, producer, consumers and disposition. Include hidden files, workflows, tests, data, archive contents, generated outputs and receipts. Classify active, shared, historical, superseded, unrelated and unresolved items. Read identical bytes once and account for every path. A missing inbound link alone never justifies deletion.
+2. **Follow every reference both ways.** Check imports, links, configuration, dynamic paths, pinned commits and blobs, task prompts, external sources, saved files and manual handoffs. Trace each input to its final consumer and each delivered result back to its source. Distinguish intentional historical pins from stale active references. Record broken, circular, ambiguous and inaccessible dependencies with evidence.
+3. **Time the actual work.** Replay normal and interrupted weeks, a bowl trip, ticket intake and settlement. Follow scheduling → CBS collection → normalization → forecasts → market review → Hot Sheet and trip cards → Evening and Health → execution and money ledgers → outcomes, Weekly QA and recovery. Measure user wait, compute, downloads, repeated reads, writes, retries and manual rescues separately. Flag unused code, duplicate work, unnecessary handoffs and full runs triggered by small changes. Test whether each can be removed, combined or limited to changed inputs.
+4. **Rank and test fixes.** Prioritize missed deadlines and recurring cost by frequency × avoidable work. For each finding give the affected paths, evidence, smallest fix, surviving safeguard, risk and rollback. Replay identical inputs and a failure case. Require equivalent decisions, frozen history, financial totals, coverage and independent readback. Confirm savings on the next applicable live run.
+
+**Resume and finish.** Split independent inspections across runners, then reconcile overlaps. Save the pinned revision, coverage counts, exceptions and next unchecked item after each session. Recheck changed paths and their dependents on resume. Deliver the inventory, dependency map and ranked cleanup list. Give every file and reference a disposition. Report any blocked inspection as incomplete.
+
+The [December 28 baseline](https://github.com/munchie50/cfb-acquisition-bridge/tree/35ca868cda5b1304066a62f3fc8aed77f3156026) had 5,176 tracked files and 618 current index pointers. Recount each run. Use the [ticket intake measurements](evidence/scheduler_qa/20261215_recovery/work_cost_plan.md#december-28--manual-ticket-intake) as the first comparison.
+
 ## First season scorecard
 
 Keep four questions visible side by side. Missing records belong in the denominator with a reason.
