@@ -95,3 +95,10 @@ Previous checkpoint independently verified at bca803db669aa93b4aee0aba85534f7868
 159/163 original Actions ZIPs (97.55%) downloaded or recovered and independently hashed, 818 members. Four private packages saved plus the existing Oct 6 archive. Four time-sensitive 404s recorded. Outside this catalog the accepted fit 10895838069 and Week 13 opening ZIP 14771817242 returned 404. Urgent fit recovery risk independent of producer failure. No substitutions. Next complete off-tree and historical checks, scoped main delta and consolidated report.
 
 Saved here: [retention.md](retention.md) · [archives.py](archives.py) · [artifacts.tsv](artifacts.tsv) · [artifact_members.tsv](artifact_members.tsv) · [prefix.py](prefix.py) · [prefix.tsv](prefix.tsv)
+
+## 13 · Afternoon main change and historical recovery · 2026-12-28T19:16:38Z
+Previous checkpoint independently verified at 1774a1893481f16aa593e15d44af05aad7dfac64. Main observed b6bb45ad00ada68cdfc922ebb4b0d2ded2c9af7e.
+
+Current audited main b6bb45ad00ada68cdfc922ebb4b0d2ded2c9af7e. 5,194/5,194 verified paths, 618/618 references. New afternoon RUN_PASS independently checked on eight outputs plus candidate. 18 new paths and two append-only bodies. Historical sample denominators unchanged. 539/540 alternate identities recovered. One typo-like historical object and one deliberately private rehearsal source unresolved. 18/20 workflow ZIP pins returned 404. Next reconcile the remaining per-family inventories and publish the prioritized register and recovery instructions.
+
+Saved here: [current.md](current.md) · [current_tree.tsv](current_tree.tsv) · [live_changes.tsv](live_changes.tsv) · [delta.py](delta.py) · [delta_graph.zip](delta_graph.zip) · [afternoon.tsv](afternoon.tsv) · [workflow_artifacts.tsv](workflow_artifacts.tsv) · [blob_readback.tsv](blob_readback.tsv)

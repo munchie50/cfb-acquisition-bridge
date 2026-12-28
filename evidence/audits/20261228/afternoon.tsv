@@ -1,0 +1,188 @@
+run	trigger_commit	job	job_id	start_utc	end_utc	conclusion	step	duration_s	step_result
+52364717333	6c71ea125161be8201bd211ef0d9706d6c62a4ea	collect	161965336813	2026-12-28T19:05:28Z	2026-12-28T19:06:04Z	success	Set up job	0	success
+52364717333	6c71ea125161be8201bd211ef0d9706d6c62a4ea	collect	161965336813	2026-12-28T19:05:28Z	2026-12-28T19:06:04Z	success	Run actions/checkout@v4	6	success
+52364717333	6c71ea125161be8201bd211ef0d9706d6c62a4ea	collect	161965336813	2026-12-28T19:05:28Z	2026-12-28T19:06:04Z	success	Run actions/setup-python@v5	0	success
+52364717333	6c71ea125161be8201bd211ef0d9706d6c62a4ea	collect	161965336813	2026-12-28T19:05:28Z	2026-12-28T19:06:04Z	success	Install HTML parser	8	success
+52364717333	6c71ea125161be8201bd211ef0d9706d6c62a4ea	collect	161965336813	2026-12-28T19:05:28Z	2026-12-28T19:06:04Z	success	Collect and qualify source package	1	success
+52364717333	6c71ea125161be8201bd211ef0d9706d6c62a4ea	collect	161965336813	2026-12-28T19:05:28Z	2026-12-28T19:06:04Z	success	Run actions/upload-artifact@v4	1	success
+52364717333	6c71ea125161be8201bd211ef0d9706d6c62a4ea	collect	161965336813	2026-12-28T19:05:28Z	2026-12-28T19:06:04Z	success	Verify source for compiler preflight	1	success
+52364717333	6c71ea125161be8201bd211ef0d9706d6c62a4ea	collect	161965336813	2026-12-28T19:05:28Z	2026-12-28T19:06:04Z	success	Compile and audit a read-only preflight draft	16	success
+52364717333	6c71ea125161be8201bd211ef0d9706d6c62a4ea	collect	161965336813	2026-12-28T19:05:28Z	2026-12-28T19:06:04Z	success	Run actions/upload-artifact@v4	0	success
+52364717333	6c71ea125161be8201bd211ef0d9706d6c62a4ea	collect	161965336813	2026-12-28T19:05:28Z	2026-12-28T19:06:04Z	success	Report optional preflight failure	0	skipped
+52364717333	6c71ea125161be8201bd211ef0d9706d6c62a4ea	collect	161965336813	2026-12-28T19:05:28Z	2026-12-28T19:06:04Z	success	Post Run actions/setup-python@v5	0	success
+52364717333	6c71ea125161be8201bd211ef0d9706d6c62a4ea	collect	161965336813	2026-12-28T19:05:28Z	2026-12-28T19:06:04Z	success	Post Run actions/checkout@v4	1	success
+52364717333	6c71ea125161be8201bd211ef0d9706d6c62a4ea	collect	161965336813	2026-12-28T19:05:28Z	2026-12-28T19:06:04Z	success	Complete job	0	success
+52364717333	6c71ea125161be8201bd211ef0d9706d6c62a4ea	research-role	161965757002	2026-12-28T19:06:22Z	2026-12-28T19:06:33Z	success	Set up job	2	success
+52364717333	6c71ea125161be8201bd211ef0d9706d6c62a4ea	research-role	161965757002	2026-12-28T19:06:22Z	2026-12-28T19:06:33Z	success	Run actions/checkout@v4	4	success
+52364717333	6c71ea125161be8201bd211ef0d9706d6c62a4ea	research-role	161965757002	2026-12-28T19:06:22Z	2026-12-28T19:06:33Z	success	Match an explicitly delegated producer receipt	1	success
+52364717333	6c71ea125161be8201bd211ef0d9706d6c62a4ea	research-role	161965757002	2026-12-28T19:06:22Z	2026-12-28T19:06:33Z	success	Run actions/setup-python@v5	0	skipped
+52364717333	6c71ea125161be8201bd211ef0d9706d6c62a4ea	research-role	161965757002	2026-12-28T19:06:22Z	2026-12-28T19:06:33Z	success	Download same-run CBS collection	0	skipped
+52364717333	6c71ea125161be8201bd211ef0d9706d6c62a4ea	research-role	161965757002	2026-12-28T19:06:22Z	2026-12-28T19:06:33Z	success	Bind Monitor to its exact compiler input	0	skipped
+52364717333	6c71ea125161be8201bd211ef0d9706d6c62a4ea	research-role	161965757002	2026-12-28T19:06:22Z	2026-12-28T19:06:33Z	success	Research, retain and independently verify owned delivery	0	skipped
+52364717333	6c71ea125161be8201bd211ef0d9706d6c62a4ea	research-role	161965757002	2026-12-28T19:06:22Z	2026-12-28T19:06:33Z	success	Post Run actions/checkout@v4	0	success
+52364717333	6c71ea125161be8201bd211ef0d9706d6c62a4ea	research-role	161965757002	2026-12-28T19:06:22Z	2026-12-28T19:06:33Z	success	Complete job	0	success
+52364717333	6c71ea125161be8201bd211ef0d9706d6c62a4ea	publish-reviewed	161965757031	2026-12-28T19:06:11Z	2026-12-28T19:06:46Z	success	Set up job	0	success
+52364717333	6c71ea125161be8201bd211ef0d9706d6c62a4ea	publish-reviewed	161965757031	2026-12-28T19:06:11Z	2026-12-28T19:06:46Z	success	Run actions/checkout@v4	5	success
+52364717333	6c71ea125161be8201bd211ef0d9706d6c62a4ea	publish-reviewed	161965757031	2026-12-28T19:06:11Z	2026-12-28T19:06:46Z	success	Locate reviewed Market Monitor request	0	success
+52364717333	6c71ea125161be8201bd211ef0d9706d6c62a4ea	publish-reviewed	161965757031	2026-12-28T19:06:11Z	2026-12-28T19:06:46Z	success	Run actions/download-artifact@v4	1	success
+52364717333	6c71ea125161be8201bd211ef0d9706d6c62a4ea	publish-reviewed	161965757031	2026-12-28T19:06:11Z	2026-12-28T19:06:46Z	success	Run actions/download-artifact@v4	1	success
+52364717333	6c71ea125161be8201bd211ef0d9706d6c62a4ea	publish-reviewed	161965757031	2026-12-28T19:06:11Z	2026-12-28T19:06:46Z	success	Run actions/setup-python@v5	0	success
+52364717333	6c71ea125161be8201bd211ef0d9706d6c62a4ea	publish-reviewed	161965757031	2026-12-28T19:06:11Z	2026-12-28T19:06:46Z	success	Compile, audit and deliver reviewed decision	25	success
+52364717333	6c71ea125161be8201bd211ef0d9706d6c62a4ea	publish-reviewed	161965757031	2026-12-28T19:06:11Z	2026-12-28T19:06:46Z	success	Post Run actions/setup-python@v5	0	success
+52364717333	6c71ea125161be8201bd211ef0d9706d6c62a4ea	publish-reviewed	161965757031	2026-12-28T19:06:11Z	2026-12-28T19:06:46Z	success	Post Run actions/checkout@v4	1	success
+52364717333	6c71ea125161be8201bd211ef0d9706d6c62a4ea	publish-reviewed	161965757031	2026-12-28T19:06:11Z	2026-12-28T19:06:46Z	success	Complete job	0	success
+52364717333	6c71ea125161be8201bd211ef0d9706d6c62a4ea	verify-reviewed	161966188406	2026-12-28T19:06:53Z	2026-12-28T19:07:24Z	success	Set up job	1	success
+52364717333	6c71ea125161be8201bd211ef0d9706d6c62a4ea	verify-reviewed	161966188406	2026-12-28T19:06:53Z	2026-12-28T19:07:24Z	success	Run actions/checkout@v4	5	success
+52364717333	6c71ea125161be8201bd211ef0d9706d6c62a4ea	verify-reviewed	161966188406	2026-12-28T19:06:53Z	2026-12-28T19:07:24Z	success	Run actions/setup-python@v5	0	success
+52364717333	6c71ea125161be8201bd211ef0d9706d6c62a4ea	verify-reviewed	161966188406	2026-12-28T19:06:53Z	2026-12-28T19:07:24Z	success	Verify saved publication and close original Monitor run	23	success
+52364717333	6c71ea125161be8201bd211ef0d9706d6c62a4ea	verify-reviewed	161966188406	2026-12-28T19:06:53Z	2026-12-28T19:07:24Z	success	Post Run actions/setup-python@v5	0	success
+52364717333	6c71ea125161be8201bd211ef0d9706d6c62a4ea	verify-reviewed	161966188406	2026-12-28T19:06:53Z	2026-12-28T19:07:24Z	success	Post Run actions/checkout@v4	0	success
+52364717333	6c71ea125161be8201bd211ef0d9706d6c62a4ea	verify-reviewed	161966188406	2026-12-28T19:06:53Z	2026-12-28T19:07:24Z	success	Complete job	0	success
+52364622174	4a23e94b832bd6de1adc0aeec5e7d245a3dd762a	static-gate	161965021146	2026-12-28T19:04:59Z	2026-12-28T19:08:28Z	success	Set up job	1	success
+52364622174	4a23e94b832bd6de1adc0aeec5e7d245a3dd762a	static-gate	161965021146	2026-12-28T19:04:59Z	2026-12-28T19:08:28Z	success	Run actions/checkout@v4	5	success
+52364622174	4a23e94b832bd6de1adc0aeec5e7d245a3dd762a	static-gate	161965021146	2026-12-28T19:04:59Z	2026-12-28T19:08:28Z	success	Run actions/setup-python@v5	0	success
+52364622174	4a23e94b832bd6de1adc0aeec5e7d245a3dd762a	static-gate	161965021146	2026-12-28T19:04:59Z	2026-12-28T19:08:28Z	success	Replay affected Monitor and scheduled task paths	0	success
+52364622174	4a23e94b832bd6de1adc0aeec5e7d245a3dd762a	static-gate	161965021146	2026-12-28T19:04:59Z	2026-12-28T19:08:28Z	success	Recover and validate current navigation candidate	0	success
+52364622174	4a23e94b832bd6de1adc0aeec5e7d245a3dd762a	static-gate	161965021146	2026-12-28T19:04:59Z	2026-12-28T19:08:28Z	success	Identify a verified ticket-only push	1	success
+52364622174	4a23e94b832bd6de1adc0aeec5e7d245a3dd762a	static-gate	161965021146	2026-12-28T19:04:59Z	2026-12-28T19:08:28Z	success	Replay ticket intake and reject duplicate or inconsistent amounts	1	success
+52364622174	4a23e94b832bd6de1adc0aeec5e7d245a3dd762a	static-gate	161965021146	2026-12-28T19:04:59Z	2026-12-28T19:08:28Z	success	Exercise complete CBS table capture and incomplete-response rejection	0	success
+52364622174	4a23e94b832bd6de1adc0aeec5e7d245a3dd762a	static-gate	161965021146	2026-12-28T19:04:59Z	2026-12-28T19:08:28Z	success	Exercise recommendation versus venue readiness separation	2	success
+52364622174	4a23e94b832bd6de1adc0aeec5e7d245a3dd762a	static-gate	161965021146	2026-12-28T19:04:59Z	2026-12-28T19:08:28Z	success	Exercise descriptive consensus source and price boundaries	0	success
+52364622174	4a23e94b832bd6de1adc0aeec5e7d245a3dd762a	static-gate	161965021146	2026-12-28T19:04:59Z	2026-12-28T19:08:28Z	success	Exercise saved-view clock separation without weakening live gate	7	success
+52364622174	4a23e94b832bd6de1adc0aeec5e7d245a3dd762a	static-gate	161965021146	2026-12-28T19:04:59Z	2026-12-28T19:08:28Z	success	Exercise conditional review evidence and unchanged neutral boundaries	6	success
+52364622174	4a23e94b832bd6de1adc0aeec5e7d245a3dd762a	static-gate	161965021146	2026-12-28T19:04:59Z	2026-12-28T19:08:28Z	success	Normalize retained real full-board capture without operational mutation	1	success
+52364622174	4a23e94b832bd6de1adc0aeec5e7d245a3dd762a	static-gate	161965021146	2026-12-28T19:04:59Z	2026-12-28T19:08:28Z	success	Exercise confirmed funding deduplication and transaction-type boundaries	0	success
+52364622174	4a23e94b832bd6de1adc0aeec5e7d245a3dd762a	static-gate	161965021146	2026-12-28T19:04:59Z	2026-12-28T19:08:28Z	success	Exercise complete recovery consumer dependency boundaries	0	success
+52364622174	4a23e94b832bd6de1adc0aeec5e7d245a3dd762a	static-gate	161965021146	2026-12-28T19:04:59Z	2026-12-28T19:08:28Z	success	Validate complete current recovery consumer bindings	0	success
+52364622174	4a23e94b832bd6de1adc0aeec5e7d245a3dd762a	static-gate	161965021146	2026-12-28T19:04:59Z	2026-12-28T19:08:28Z	success	Validate selected money record and its historical execution snapshot	1	success
+52364622174	4a23e94b832bd6de1adc0aeec5e7d245a3dd762a	static-gate	161965021146	2026-12-28T19:04:59Z	2026-12-28T19:08:28Z	success	Exercise weekly carry-forward ancestry and historical-preservation boundaries	0	success
+52364622174	4a23e94b832bd6de1adc0aeec5e7d245a3dd762a	static-gate	161965021146	2026-12-28T19:04:59Z	2026-12-28T19:08:28Z	success	Validate selected weekly learning correction and exact source bindings	0	success
+52364622174	4a23e94b832bd6de1adc0aeec5e7d245a3dd762a	static-gate	161965021146	2026-12-28T19:04:59Z	2026-12-28T19:08:28Z	success	Validate original research candidate	0	success
+52364622174	4a23e94b832bd6de1adc0aeec5e7d245a3dd762a	static-gate	161965021146	2026-12-28T19:04:59Z	2026-12-28T19:08:28Z	success	Exercise production presentation rejection boundaries	0	success
+52364622174	4a23e94b832bd6de1adc0aeec5e7d245a3dd762a	static-gate	161965021146	2026-12-28T19:04:59Z	2026-12-28T19:08:28Z	success	Exercise append-only decision naming coverage boundaries	1	success
+52364622174	4a23e94b832bd6de1adc0aeec5e7d245a3dd762a	static-gate	161965021146	2026-12-28T19:04:59Z	2026-12-28T19:08:28Z	success	Exercise declared canonical market-total display boundaries	0	success
+52364622174	4a23e94b832bd6de1adc0aeec5e7d245a3dd762a	static-gate	161965021146	2026-12-28T19:04:59Z	2026-12-28T19:08:28Z	success	Exercise qualified Saturday market-total boundaries	1	success
+52364622174	4a23e94b832bd6de1adc0aeec5e7d245a3dd762a	static-gate	161965021146	2026-12-28T19:04:59Z	2026-12-28T19:08:28Z	success	Exercise qualified afternoon fresh and retained total boundaries	0	success
+52364622174	4a23e94b832bd6de1adc0aeec5e7d245a3dd762a	static-gate	161965021146	2026-12-28T19:04:59Z	2026-12-28T19:08:28Z	success	Exercise explicit recovery navigation boundaries	0	success
+52364622174	4a23e94b832bd6de1adc0aeec5e7d245a3dd762a	static-gate	161965021146	2026-12-28T19:04:59Z	2026-12-28T19:08:28Z	success	Exercise full-review scope and explicit trip-clock boundaries	0	success
+52364622174	4a23e94b832bd6de1adc0aeec5e7d245a3dd762a	static-gate	161965021146	2026-12-28T19:04:59Z	2026-12-28T19:08:28Z	success	Validate retained full Saturday dinner review coverage	0	success
+52364622174	4a23e94b832bd6de1adc0aeec5e7d245a3dd762a	static-gate	161965021146	2026-12-28T19:04:59Z	2026-12-28T19:08:28Z	success	Exercise current decision and conditional cutoff display boundaries	0	success
+52364622174	4a23e94b832bd6de1adc0aeec5e7d245a3dd762a	static-gate	161965021146	2026-12-28T19:04:59Z	2026-12-28T19:08:28Z	success	Exercise explicit current-publication source binding boundaries	1	success
+52364622174	4a23e94b832bd6de1adc0aeec5e7d245a3dd762a	static-gate	161965021146	2026-12-28T19:04:59Z	2026-12-28T19:08:28Z	success	Validate explicitly selected current Hot Sheet against canonical decision state	0	success
+52364622174	4a23e94b832bd6de1adc0aeec5e7d245a3dd762a	static-gate	161965021146	2026-12-28T19:04:59Z	2026-12-28T19:08:28Z	success	Verify clean pinned runtime and immutable review ancestry	9	success
+52364622174	4a23e94b832bd6de1adc0aeec5e7d245a3dd762a	static-gate	161965021146	2026-12-28T19:04:59Z	2026-12-28T19:08:28Z	success	Validate selected Week 14 saved publication and prospective lineage	0	success
+52364622174	4a23e94b832bd6de1adc0aeec5e7d245a3dd762a	static-gate	161965021146	2026-12-28T19:04:59Z	2026-12-28T19:08:28Z	success	Bind historical checks to the exact previously verified inputs	0	success
+52364622174	4a23e94b832bd6de1adc0aeec5e7d245a3dd762a	static-gate	161965021146	2026-12-28T19:04:59Z	2026-12-28T19:08:28Z	success	Run all independent regression tests and verify unchanged ZIP coverage	147	success
+52364622174	4a23e94b832bd6de1adc0aeec5e7d245a3dd762a	static-gate	161965021146	2026-12-28T19:04:59Z	2026-12-28T19:08:28Z	success	Recover authenticated accepted FIRST_FROZEN archive	0	skipped
+52364622174	4a23e94b832bd6de1adc0aeec5e7d245a3dd762a	static-gate	161965021146	2026-12-28T19:04:59Z	2026-12-28T19:08:28Z	success	Recover separate accepted October6 REFRESH ancestry archive	0	skipped
+52364622174	4a23e94b832bd6de1adc0aeec5e7d245a3dd762a	static-gate	161965021146	2026-12-28T19:04:59Z	2026-12-28T19:08:28Z	success	Exercise original Week7 lineage and no-substitution boundaries	0	skipped
+52364622174	4a23e94b832bd6de1adc0aeec5e7d245a3dd762a	static-gate	161965021146	2026-12-28T19:04:59Z	2026-12-28T19:08:28Z	success	Validate separate historical accepted October6 refresh field interface	0	skipped
+52364622174	4a23e94b832bd6de1adc0aeec5e7d245a3dd762a	static-gate	161965021146	2026-12-28T19:04:59Z	2026-12-28T19:08:28Z	success	Exercise execution-aware current decision rejection boundaries	0	success
+52364622174	4a23e94b832bd6de1adc0aeec5e7d245a3dd762a	static-gate	161965021146	2026-12-28T19:04:59Z	2026-12-28T19:08:28Z	success	Exercise typed neutral publication chronology and decision boundaries	3	success
+52364622174	4a23e94b832bd6de1adc0aeec5e7d245a3dd762a	static-gate	161965021146	2026-12-28T19:04:59Z	2026-12-28T19:08:28Z	success	Exercise full-week source reconciliation and historical PASS boundaries	3	success
+52364622174	4a23e94b832bd6de1adc0aeec5e7d245a3dd762a	static-gate	161965021146	2026-12-28T19:04:59Z	2026-12-28T19:08:28Z	success	Replay authentic Monday legacy inputs through the neutral schema without operational writes	1	success
+52364622174	4a23e94b832bd6de1adc0aeec5e7d245a3dd762a	static-gate	161965021146	2026-12-28T19:04:59Z	2026-12-28T19:08:28Z	success	Exercise bounded Monday source-profile and publication rejection boundaries	1	success
+52364622174	4a23e94b832bd6de1adc0aeec5e7d245a3dd762a	static-gate	161965021146	2026-12-28T19:04:59Z	2026-12-28T19:08:28Z	success	Validate current execution-aware decision and ticket projection	12	success
+52364622174	4a23e94b832bd6de1adc0aeec5e7d245a3dd762a	static-gate	161965021146	2026-12-28T19:04:59Z	2026-12-28T19:08:28Z	success	Report saved timing exceptions without certifying practical deadlines	0	success
+52364622174	4a23e94b832bd6de1adc0aeec5e7d245a3dd762a	static-gate	161965021146	2026-12-28T19:04:59Z	2026-12-28T19:08:28Z	success	Validate retained historical dinner decision Hot Sheet projection	0	success
+52364622174	4a23e94b832bd6de1adc0aeec5e7d245a3dd762a	static-gate	161965021146	2026-12-28T19:04:59Z	2026-12-28T19:08:28Z	success	Exercise frozen display rejection boundaries	0	skipped
+52364622174	4a23e94b832bd6de1adc0aeec5e7d245a3dd762a	static-gate	161965021146	2026-12-28T19:04:59Z	2026-12-28T19:08:28Z	success	Validate retained and newly changed Week 6 production sheets	0	success
+52364622174	4a23e94b832bd6de1adc0aeec5e7d245a3dd762a	static-gate	161965021146	2026-12-28T19:04:59Z	2026-12-28T19:08:28Z	success	Post Run actions/setup-python@v5	1	success
+52364622174	4a23e94b832bd6de1adc0aeec5e7d245a3dd762a	static-gate	161965021146	2026-12-28T19:04:59Z	2026-12-28T19:08:28Z	success	Post Run actions/checkout@v4	0	success
+52364622174	4a23e94b832bd6de1adc0aeec5e7d245a3dd762a	static-gate	161965021146	2026-12-28T19:04:59Z	2026-12-28T19:08:28Z	success	Complete job	0	success
+52364622174	4a23e94b832bd6de1adc0aeec5e7d245a3dd762a	health-handoff	161967222985	2026-12-28T19:08:43Z	2026-12-28T19:08:56Z	success	Set up job	2	success
+52364622174	4a23e94b832bd6de1adc0aeec5e7d245a3dd762a	health-handoff	161967222985	2026-12-28T19:08:43Z	2026-12-28T19:08:56Z	success	Run actions/checkout@v4	5	success
+52364622174	4a23e94b832bd6de1adc0aeec5e7d245a3dd762a	health-handoff	161967222985	2026-12-28T19:08:43Z	2026-12-28T19:08:56Z	success	Complete and independently verify Health handoff	2	success
+52364622174	4a23e94b832bd6de1adc0aeec5e7d245a3dd762a	health-handoff	161967222985	2026-12-28T19:08:43Z	2026-12-28T19:08:56Z	success	Verify Health delivery against the original push and scheduler observation	0	success
+52364622174	4a23e94b832bd6de1adc0aeec5e7d245a3dd762a	health-handoff	161967222985	2026-12-28T19:08:43Z	2026-12-28T19:08:56Z	success	Post Run actions/checkout@v4	1	success
+52364622174	4a23e94b832bd6de1adc0aeec5e7d245a3dd762a	health-handoff	161967222985	2026-12-28T19:08:43Z	2026-12-28T19:08:56Z	success	Complete job	0	success
+52363900809	84d96ef533cc7aad2acbf60a365aaa115a94bbda	collect	161962570810	2026-12-28T19:00:54Z	2026-12-28T19:01:27Z	success	Set up job	1	success
+52363900809	84d96ef533cc7aad2acbf60a365aaa115a94bbda	collect	161962570810	2026-12-28T19:00:54Z	2026-12-28T19:01:27Z	success	Run actions/checkout@v4	4	success
+52363900809	84d96ef533cc7aad2acbf60a365aaa115a94bbda	collect	161962570810	2026-12-28T19:00:54Z	2026-12-28T19:01:27Z	success	Run actions/setup-python@v5	1	success
+52363900809	84d96ef533cc7aad2acbf60a365aaa115a94bbda	collect	161962570810	2026-12-28T19:00:54Z	2026-12-28T19:01:27Z	success	Install HTML parser	3	success
+52363900809	84d96ef533cc7aad2acbf60a365aaa115a94bbda	collect	161962570810	2026-12-28T19:00:54Z	2026-12-28T19:01:27Z	success	Collect and qualify source package	3	success
+52363900809	84d96ef533cc7aad2acbf60a365aaa115a94bbda	collect	161962570810	2026-12-28T19:00:54Z	2026-12-28T19:01:27Z	success	Run actions/upload-artifact@v4	1	success
+52363900809	84d96ef533cc7aad2acbf60a365aaa115a94bbda	collect	161962570810	2026-12-28T19:00:54Z	2026-12-28T19:01:27Z	success	Verify source for compiler preflight	0	success
+52363900809	84d96ef533cc7aad2acbf60a365aaa115a94bbda	collect	161962570810	2026-12-28T19:00:54Z	2026-12-28T19:01:27Z	success	Compile and audit a read-only preflight draft	16	success
+52363900809	84d96ef533cc7aad2acbf60a365aaa115a94bbda	collect	161962570810	2026-12-28T19:00:54Z	2026-12-28T19:01:27Z	success	Run actions/upload-artifact@v4	1	success
+52363900809	84d96ef533cc7aad2acbf60a365aaa115a94bbda	collect	161962570810	2026-12-28T19:00:54Z	2026-12-28T19:01:27Z	success	Report optional preflight failure	0	skipped
+52363900809	84d96ef533cc7aad2acbf60a365aaa115a94bbda	collect	161962570810	2026-12-28T19:00:54Z	2026-12-28T19:01:27Z	success	Post Run actions/setup-python@v5	0	success
+52363900809	84d96ef533cc7aad2acbf60a365aaa115a94bbda	collect	161962570810	2026-12-28T19:00:54Z	2026-12-28T19:01:27Z	success	Post Run actions/checkout@v4	1	success
+52363900809	84d96ef533cc7aad2acbf60a365aaa115a94bbda	collect	161962570810	2026-12-28T19:00:54Z	2026-12-28T19:01:27Z	success	Complete job	0	success
+52363900809	84d96ef533cc7aad2acbf60a365aaa115a94bbda	research-role	161962976192	2026-12-28T19:01:34Z	2026-12-28T19:01:54Z	success	Set up job	1	success
+52363900809	84d96ef533cc7aad2acbf60a365aaa115a94bbda	research-role	161962976192	2026-12-28T19:01:34Z	2026-12-28T19:01:54Z	success	Run actions/checkout@v4	6	success
+52363900809	84d96ef533cc7aad2acbf60a365aaa115a94bbda	research-role	161962976192	2026-12-28T19:01:34Z	2026-12-28T19:01:54Z	success	Match an explicitly delegated producer receipt	0	success
+52363900809	84d96ef533cc7aad2acbf60a365aaa115a94bbda	research-role	161962976192	2026-12-28T19:01:34Z	2026-12-28T19:01:54Z	success	Run actions/setup-python@v5	0	success
+52363900809	84d96ef533cc7aad2acbf60a365aaa115a94bbda	research-role	161962976192	2026-12-28T19:01:34Z	2026-12-28T19:01:54Z	success	Download same-run CBS collection	1	success
+52363900809	84d96ef533cc7aad2acbf60a365aaa115a94bbda	research-role	161962976192	2026-12-28T19:01:34Z	2026-12-28T19:01:54Z	success	Bind Monitor to its exact compiler input	0	success
+52363900809	84d96ef533cc7aad2acbf60a365aaa115a94bbda	research-role	161962976192	2026-12-28T19:01:34Z	2026-12-28T19:01:54Z	success	Research, retain and independently verify owned delivery	10	success
+52363900809	84d96ef533cc7aad2acbf60a365aaa115a94bbda	research-role	161962976192	2026-12-28T19:01:34Z	2026-12-28T19:01:54Z	success	Post Run actions/setup-python@v5	0	success
+52363900809	84d96ef533cc7aad2acbf60a365aaa115a94bbda	research-role	161962976192	2026-12-28T19:01:34Z	2026-12-28T19:01:54Z	success	Post Run actions/checkout@v4	0	success
+52363900809	84d96ef533cc7aad2acbf60a365aaa115a94bbda	research-role	161962976192	2026-12-28T19:01:34Z	2026-12-28T19:01:54Z	success	Complete job	0	success
+52363900809	84d96ef533cc7aad2acbf60a365aaa115a94bbda	publish-reviewed	161962976298	2026-12-28T19:01:33Z	2026-12-28T19:01:41Z	success	Set up job	1	success
+52363900809	84d96ef533cc7aad2acbf60a365aaa115a94bbda	publish-reviewed	161962976298	2026-12-28T19:01:33Z	2026-12-28T19:01:41Z	success	Run actions/checkout@v4	5	success
+52363900809	84d96ef533cc7aad2acbf60a365aaa115a94bbda	publish-reviewed	161962976298	2026-12-28T19:01:33Z	2026-12-28T19:01:41Z	success	Locate reviewed Market Monitor request	0	success
+52363900809	84d96ef533cc7aad2acbf60a365aaa115a94bbda	publish-reviewed	161962976298	2026-12-28T19:01:33Z	2026-12-28T19:01:41Z	success	Run actions/download-artifact@v4	0	skipped
+52363900809	84d96ef533cc7aad2acbf60a365aaa115a94bbda	publish-reviewed	161962976298	2026-12-28T19:01:33Z	2026-12-28T19:01:41Z	success	Run actions/download-artifact@v4	0	skipped
+52363900809	84d96ef533cc7aad2acbf60a365aaa115a94bbda	publish-reviewed	161962976298	2026-12-28T19:01:33Z	2026-12-28T19:01:41Z	success	Run actions/setup-python@v5	0	skipped
+52363900809	84d96ef533cc7aad2acbf60a365aaa115a94bbda	publish-reviewed	161962976298	2026-12-28T19:01:33Z	2026-12-28T19:01:41Z	success	Compile, audit and deliver reviewed decision	0	skipped
+52363900809	84d96ef533cc7aad2acbf60a365aaa115a94bbda	publish-reviewed	161962976298	2026-12-28T19:01:33Z	2026-12-28T19:01:41Z	success	Post Run actions/checkout@v4	0	success
+52363900809	84d96ef533cc7aad2acbf60a365aaa115a94bbda	publish-reviewed	161962976298	2026-12-28T19:01:33Z	2026-12-28T19:01:41Z	success	Complete job	0	success
+52363900757	84d96ef533cc7aad2acbf60a365aaa115a94bbda	static-gate	161962570382	2026-12-28T19:01:10Z	2026-12-28T19:03:50Z	success	Set up job	3	success
+52363900757	84d96ef533cc7aad2acbf60a365aaa115a94bbda	static-gate	161962570382	2026-12-28T19:01:10Z	2026-12-28T19:03:50Z	success	Run actions/checkout@v4	5	success
+52363900757	84d96ef533cc7aad2acbf60a365aaa115a94bbda	static-gate	161962570382	2026-12-28T19:01:10Z	2026-12-28T19:03:50Z	success	Run actions/setup-python@v5	0	success
+52363900757	84d96ef533cc7aad2acbf60a365aaa115a94bbda	static-gate	161962570382	2026-12-28T19:01:10Z	2026-12-28T19:03:50Z	success	Replay affected Monitor and scheduled task paths	1	success
+52363900757	84d96ef533cc7aad2acbf60a365aaa115a94bbda	static-gate	161962570382	2026-12-28T19:01:10Z	2026-12-28T19:03:50Z	success	Recover and validate current navigation candidate	1	success
+52363900757	84d96ef533cc7aad2acbf60a365aaa115a94bbda	static-gate	161962570382	2026-12-28T19:01:10Z	2026-12-28T19:03:50Z	success	Identify a verified ticket-only push	0	success
+52363900757	84d96ef533cc7aad2acbf60a365aaa115a94bbda	static-gate	161962570382	2026-12-28T19:01:10Z	2026-12-28T19:03:50Z	success	Replay ticket intake and reject duplicate or inconsistent amounts	2	success
+52363900757	84d96ef533cc7aad2acbf60a365aaa115a94bbda	static-gate	161962570382	2026-12-28T19:01:10Z	2026-12-28T19:03:50Z	success	Exercise complete CBS table capture and incomplete-response rejection	1	success
+52363900757	84d96ef533cc7aad2acbf60a365aaa115a94bbda	static-gate	161962570382	2026-12-28T19:01:10Z	2026-12-28T19:03:50Z	success	Exercise recommendation versus venue readiness separation	2	success
+52363900757	84d96ef533cc7aad2acbf60a365aaa115a94bbda	static-gate	161962570382	2026-12-28T19:01:10Z	2026-12-28T19:03:50Z	success	Exercise descriptive consensus source and price boundaries	0	success
+52363900757	84d96ef533cc7aad2acbf60a365aaa115a94bbda	static-gate	161962570382	2026-12-28T19:01:10Z	2026-12-28T19:03:50Z	success	Exercise saved-view clock separation without weakening live gate	4	success
+52363900757	84d96ef533cc7aad2acbf60a365aaa115a94bbda	static-gate	161962570382	2026-12-28T19:01:10Z	2026-12-28T19:03:50Z	success	Exercise conditional review evidence and unchanged neutral boundaries	5	success
+52363900757	84d96ef533cc7aad2acbf60a365aaa115a94bbda	static-gate	161962570382	2026-12-28T19:01:10Z	2026-12-28T19:03:50Z	success	Normalize retained real full-board capture without operational mutation	0	success
+52363900757	84d96ef533cc7aad2acbf60a365aaa115a94bbda	static-gate	161962570382	2026-12-28T19:01:10Z	2026-12-28T19:03:50Z	success	Exercise confirmed funding deduplication and transaction-type boundaries	0	success
+52363900757	84d96ef533cc7aad2acbf60a365aaa115a94bbda	static-gate	161962570382	2026-12-28T19:01:10Z	2026-12-28T19:03:50Z	success	Exercise complete recovery consumer dependency boundaries	0	success
+52363900757	84d96ef533cc7aad2acbf60a365aaa115a94bbda	static-gate	161962570382	2026-12-28T19:01:10Z	2026-12-28T19:03:50Z	success	Validate complete current recovery consumer bindings	0	success
+52363900757	84d96ef533cc7aad2acbf60a365aaa115a94bbda	static-gate	161962570382	2026-12-28T19:01:10Z	2026-12-28T19:03:50Z	success	Validate selected money record and its historical execution snapshot	1	success
+52363900757	84d96ef533cc7aad2acbf60a365aaa115a94bbda	static-gate	161962570382	2026-12-28T19:01:10Z	2026-12-28T19:03:50Z	success	Exercise weekly carry-forward ancestry and historical-preservation boundaries	0	success
+52363900757	84d96ef533cc7aad2acbf60a365aaa115a94bbda	static-gate	161962570382	2026-12-28T19:01:10Z	2026-12-28T19:03:50Z	success	Validate selected weekly learning correction and exact source bindings	0	success
+52363900757	84d96ef533cc7aad2acbf60a365aaa115a94bbda	static-gate	161962570382	2026-12-28T19:01:10Z	2026-12-28T19:03:50Z	success	Validate original research candidate	0	success
+52363900757	84d96ef533cc7aad2acbf60a365aaa115a94bbda	static-gate	161962570382	2026-12-28T19:01:10Z	2026-12-28T19:03:50Z	success	Exercise production presentation rejection boundaries	0	success
+52363900757	84d96ef533cc7aad2acbf60a365aaa115a94bbda	static-gate	161962570382	2026-12-28T19:01:10Z	2026-12-28T19:03:50Z	success	Exercise append-only decision naming coverage boundaries	0	success
+52363900757	84d96ef533cc7aad2acbf60a365aaa115a94bbda	static-gate	161962570382	2026-12-28T19:01:10Z	2026-12-28T19:03:50Z	success	Exercise declared canonical market-total display boundaries	1	success
+52363900757	84d96ef533cc7aad2acbf60a365aaa115a94bbda	static-gate	161962570382	2026-12-28T19:01:10Z	2026-12-28T19:03:50Z	success	Exercise qualified Saturday market-total boundaries	0	success
+52363900757	84d96ef533cc7aad2acbf60a365aaa115a94bbda	static-gate	161962570382	2026-12-28T19:01:10Z	2026-12-28T19:03:50Z	success	Exercise qualified afternoon fresh and retained total boundaries	0	success
+52363900757	84d96ef533cc7aad2acbf60a365aaa115a94bbda	static-gate	161962570382	2026-12-28T19:01:10Z	2026-12-28T19:03:50Z	success	Exercise explicit recovery navigation boundaries	0	success
+52363900757	84d96ef533cc7aad2acbf60a365aaa115a94bbda	static-gate	161962570382	2026-12-28T19:01:10Z	2026-12-28T19:03:50Z	success	Exercise full-review scope and explicit trip-clock boundaries	0	success
+52363900757	84d96ef533cc7aad2acbf60a365aaa115a94bbda	static-gate	161962570382	2026-12-28T19:01:10Z	2026-12-28T19:03:50Z	success	Validate retained full Saturday dinner review coverage	0	success
+52363900757	84d96ef533cc7aad2acbf60a365aaa115a94bbda	static-gate	161962570382	2026-12-28T19:01:10Z	2026-12-28T19:03:50Z	success	Exercise current decision and conditional cutoff display boundaries	1	success
+52363900757	84d96ef533cc7aad2acbf60a365aaa115a94bbda	static-gate	161962570382	2026-12-28T19:01:10Z	2026-12-28T19:03:50Z	success	Exercise explicit current-publication source binding boundaries	0	success
+52363900757	84d96ef533cc7aad2acbf60a365aaa115a94bbda	static-gate	161962570382	2026-12-28T19:01:10Z	2026-12-28T19:03:50Z	success	Validate explicitly selected current Hot Sheet against canonical decision state	0	success
+52363900757	84d96ef533cc7aad2acbf60a365aaa115a94bbda	static-gate	161962570382	2026-12-28T19:01:10Z	2026-12-28T19:03:50Z	success	Verify clean pinned runtime and immutable review ancestry	6	success
+52363900757	84d96ef533cc7aad2acbf60a365aaa115a94bbda	static-gate	161962570382	2026-12-28T19:01:10Z	2026-12-28T19:03:50Z	success	Validate selected Week 14 saved publication and prospective lineage	0	success
+52363900757	84d96ef533cc7aad2acbf60a365aaa115a94bbda	static-gate	161962570382	2026-12-28T19:01:10Z	2026-12-28T19:03:50Z	success	Bind historical checks to the exact previously verified inputs	1	success
+52363900757	84d96ef533cc7aad2acbf60a365aaa115a94bbda	static-gate	161962570382	2026-12-28T19:01:10Z	2026-12-28T19:03:50Z	success	Run all independent regression tests and verify unchanged ZIP coverage	105	success
+52363900757	84d96ef533cc7aad2acbf60a365aaa115a94bbda	static-gate	161962570382	2026-12-28T19:01:10Z	2026-12-28T19:03:50Z	success	Recover authenticated accepted FIRST_FROZEN archive	0	skipped
+52363900757	84d96ef533cc7aad2acbf60a365aaa115a94bbda	static-gate	161962570382	2026-12-28T19:01:10Z	2026-12-28T19:03:50Z	success	Recover separate accepted October6 REFRESH ancestry archive	0	skipped
+52363900757	84d96ef533cc7aad2acbf60a365aaa115a94bbda	static-gate	161962570382	2026-12-28T19:01:10Z	2026-12-28T19:03:50Z	success	Exercise original Week7 lineage and no-substitution boundaries	0	skipped
+52363900757	84d96ef533cc7aad2acbf60a365aaa115a94bbda	static-gate	161962570382	2026-12-28T19:01:10Z	2026-12-28T19:03:50Z	success	Validate separate historical accepted October6 refresh field interface	0	skipped
+52363900757	84d96ef533cc7aad2acbf60a365aaa115a94bbda	static-gate	161962570382	2026-12-28T19:01:10Z	2026-12-28T19:03:50Z	success	Exercise execution-aware current decision rejection boundaries	1	success
+52363900757	84d96ef533cc7aad2acbf60a365aaa115a94bbda	static-gate	161962570382	2026-12-28T19:01:10Z	2026-12-28T19:03:50Z	success	Exercise typed neutral publication chronology and decision boundaries	2	success
+52363900757	84d96ef533cc7aad2acbf60a365aaa115a94bbda	static-gate	161962570382	2026-12-28T19:01:10Z	2026-12-28T19:03:50Z	success	Exercise full-week source reconciliation and historical PASS boundaries	2	success
+52363900757	84d96ef533cc7aad2acbf60a365aaa115a94bbda	static-gate	161962570382	2026-12-28T19:01:10Z	2026-12-28T19:03:50Z	success	Replay authentic Monday legacy inputs through the neutral schema without operational writes	0	success
+52363900757	84d96ef533cc7aad2acbf60a365aaa115a94bbda	static-gate	161962570382	2026-12-28T19:01:10Z	2026-12-28T19:03:50Z	success	Exercise bounded Monday source-profile and publication rejection boundaries	1	success
+52363900757	84d96ef533cc7aad2acbf60a365aaa115a94bbda	static-gate	161962570382	2026-12-28T19:01:10Z	2026-12-28T19:03:50Z	success	Validate current execution-aware decision and ticket projection	8	success
+52363900757	84d96ef533cc7aad2acbf60a365aaa115a94bbda	static-gate	161962570382	2026-12-28T19:01:10Z	2026-12-28T19:03:50Z	success	Report saved timing exceptions without certifying practical deadlines	0	success
+52363900757	84d96ef533cc7aad2acbf60a365aaa115a94bbda	static-gate	161962570382	2026-12-28T19:01:10Z	2026-12-28T19:03:50Z	success	Validate retained historical dinner decision Hot Sheet projection	1	success
+52363900757	84d96ef533cc7aad2acbf60a365aaa115a94bbda	static-gate	161962570382	2026-12-28T19:01:10Z	2026-12-28T19:03:50Z	success	Exercise frozen display rejection boundaries	0	skipped
+52363900757	84d96ef533cc7aad2acbf60a365aaa115a94bbda	static-gate	161962570382	2026-12-28T19:01:10Z	2026-12-28T19:03:50Z	success	Validate retained and newly changed Week 6 production sheets	0	success
+52363900757	84d96ef533cc7aad2acbf60a365aaa115a94bbda	static-gate	161962570382	2026-12-28T19:01:10Z	2026-12-28T19:03:50Z	success	Post Run actions/setup-python@v5	0	success
+52363900757	84d96ef533cc7aad2acbf60a365aaa115a94bbda	static-gate	161962570382	2026-12-28T19:01:10Z	2026-12-28T19:03:50Z	success	Post Run actions/checkout@v4	0	success
+52363900757	84d96ef533cc7aad2acbf60a365aaa115a94bbda	static-gate	161962570382	2026-12-28T19:01:10Z	2026-12-28T19:03:50Z	success	Complete job	0	success
+52363900757	84d96ef533cc7aad2acbf60a365aaa115a94bbda	health-handoff	161964408753	2026-12-28T19:03:57Z	2026-12-28T19:04:10Z	success	Set up job	1	success
+52363900757	84d96ef533cc7aad2acbf60a365aaa115a94bbda	health-handoff	161964408753	2026-12-28T19:03:57Z	2026-12-28T19:04:10Z	success	Run actions/checkout@v4	6	success
+52363900757	84d96ef533cc7aad2acbf60a365aaa115a94bbda	health-handoff	161964408753	2026-12-28T19:03:57Z	2026-12-28T19:04:10Z	success	Complete and independently verify Health handoff	3	success
+52363900757	84d96ef533cc7aad2acbf60a365aaa115a94bbda	health-handoff	161964408753	2026-12-28T19:03:57Z	2026-12-28T19:04:10Z	success	Verify Health delivery against the original push and scheduler observation	0	success
+52363900757	84d96ef533cc7aad2acbf60a365aaa115a94bbda	health-handoff	161964408753	2026-12-28T19:03:57Z	2026-12-28T19:04:10Z	success	Post Run actions/checkout@v4	0	success
+52363900757	84d96ef533cc7aad2acbf60a365aaa115a94bbda	health-handoff	161964408753	2026-12-28T19:03:57Z	2026-12-28T19:04:10Z	success	Complete job	0	success
