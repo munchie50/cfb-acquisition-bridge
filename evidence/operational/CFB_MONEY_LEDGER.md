@@ -310,3 +310,9 @@ Returns awaiting collection by ticket suffix are 9349 $39.60, 8100 $37.85, 2402 
 [Execution ledger](CFB_EXECUTION_LEDGER.md) blob de94214feb11a848c007e66c692289f1a21b3622. Record CFB_DEC28-01 through 10 once. Nine singles $132.70 plus one two-leg parlay $10.00 add $142.70 at cost. Trip E $125.00 and Q $17.70. Turnover $990.65 + $142.70 = $1,133.35 across 149 tickets. The printed maximum returns are contingent and receive no credit at intake.
 
 Carry CFB_DEC17-13 $5.00, CFB_DEC20-12 $30.00 and CFB_DEC26-10 $5.00. Open cost $40.00 + $142.70 = $182.70 across 13 tickets. Estimated funds outside wagers before collection $268.00 − $142.70 = $125.30. The four December 26 returns totaling $152.40 still await collection confirmation. Estimated bankroll $125.30 + $152.40 + $182.70 = $460.40. No change to realized results. No deposit, withdrawal, voucher, payout or redemption inferred. Actual holdings unconfirmed. Count any later collection once as a transfer of previously recognized returns.
+
+## CFB_DEC28_EQ02 • December 28, 2026 • Four additional Trip E parlays
+
+[Execution ledger](CFB_EXECUTION_LEDGER.md) blob 7fcb8e152e879f414c7504559343b2b3c5abd0b7. Tickets CFB_DEC28-11 through 14 add $10.00 + $10.00 + $10.00 + $5.00 = $35.00. Count each once. The full visit now totals $177.70 across 14 tickets, comprising $132.70 in singles and $45.00 in parlays. Cumulative turnover $1,133.35 + $35.00 = $1,168.35 across 153 tickets.
+
+Open cost $182.70 + $35.00 = $217.70 across 17 tickets including the prior $40.00 on trips B, C and D. Estimated funds outside wagers before collection $125.30 − $35.00 = $90.30. The four December 26 returns totaling $152.40 await confirmation of collection. Estimated bankroll $90.30 + $152.40 + $217.70 = $460.40. No funding, payment, redemption, new result or realized change. Actual holdings unconfirmed.

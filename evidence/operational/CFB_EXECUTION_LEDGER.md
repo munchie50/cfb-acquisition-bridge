@@ -894,3 +894,27 @@ Nine singles cost $132.70 with $252.70 maximum gross. One two-leg parlay costs $
 Houston–Oregon appears on $40.00 of new tickets, including $30.00 on Under 60.5. CFB_DEC26-10 separately holds Under 57.5 and Army +2. Preserve both lines, including Virginia Tech +6.5 on 02. Penn State +4.5 appears on $40.00 of new tickets. The same $10.00 parlay is in both game totals. Three earlier open tickets carry $40.00, bringing open exposure to $182.70 on 13 tickets. Next December 28 intake 11.
 
 [Monitor review](CFB_MARKET_MONITOR_20261228T130000Z_SLOT_REVIEW_3.md), [Trip E](bowls_2026/CARD_E_20261228T173555Z.json), [quarterfinals](bowls_2026/CARD_Q_20261228T173555Z.json) and [combined visit](bowls_2026/VISIT_EQ_TOP10_20261228T173555Z.json) are pre-event context. Preserve seven E passes and the separate Q research scope. Execution evidence only. No retroactive authorization, recommendation credit, model input, settlement or cash collection.
+
+## December 28, 2026 • Caesars Sportsbook, Harrah’s Columbus • Trip E, batch 2
+
+CFB_DEC28_EQ02. Four additional real-money parlays in photo order. OPEN and ungraded, allocation UNASSIGNED. All issued before their earliest printed event. Times local as printed, time zone omitted. Each ticket has one stake. The printed dollar amounts govern even when the displayed odds are rounded.
+
+| Execution ID | Suffix | Issued | Selection or legs in printed order | Odds | Stake | Max win | Max payout | Photo SHA-256 |
+|---|---|---|---|---:|---:|---:|---:|---|
+| CFB_DEC28-11 | 5944 | 11:59 | Penn State +4.5 at Kentucky (-113) / Virginia Tech +6.5 vs Army (-114) | +254 | $10.00 | $25.40 | $35.40 | fa7363986523ab2244854e33c8eb3a2723a9a90cbcfba20f6bbe98809459de2b |
+| CFB_DEC28-12 | 6065 | 11:59 | Virginia Tech +6.5 vs Army (-114) / Houston–Oregon Under 60.5 (-110) | +259 | $10.00 | $25.85 | $35.85 | 44274dcbacabb9c82a1d95efac595bd6b87df0f5e8b622b94ed800cca16b78db |
+| CFB_DEC28-13 | 5315 | 11:59 | Houston–Oregon Under 60.5 (-110) / Virginia Tech +6.5 vs Army (-114) / Penn State +4.5 at Kentucky (-113) | +576 | $10.00 | $57.55 | $67.55 | 0c23ad3e29131e0a0e89cad1705cff9fa55d0d01ce6f3b56975b62caaecb07f6 |
+| CFB_DEC28-14 | 3728 | 12:01 | East Carolina +14 at South Carolina (-107) / Duke +12 at Arizona (-109) / Houston +3.5 at Oregon (-114) / Oklahoma State +2.5 at Clemson (-106) | +1253 | $5.00 | $62.65 | $67.65 | 6b4454e9dac63ff2e0ce82df765186f9ccc36e35d9e3cfc9801e9ff9fd65f6dd |
+
+Printed events in 2026, by leg in ticket order.
+
+- 11 · Dec 30 14:10 Penn State–Kentucky / Dec 28 13:10 Army–Virginia Tech.
+- 12 · Dec 28 13:10 Army–Virginia Tech / Dec 29 20:10 Houston–Oregon.
+- 13 · Dec 29 20:10 Houston–Oregon / Dec 28 13:10 Army–Virginia Tech / Dec 30 14:10 Penn State–Kentucky.
+- 14 · Dec 29 13:10 East Carolina–South Carolina / Dec 28 16:10 Duke–Arizona / Dec 29 20:10 Houston–Oregon / Dec 29 16:40 Oklahoma State–Clemson.
+
+Duke +12 on 14 differs from +10.5 on 03. Retain the possibility of a push on Duke +12 or East Carolina +14 and use the book’s adjusted parlay return when established. Tickets 10, 11 and 12 are the three pairs within 13. A miss on Penn State +4.5 (08, 10, 11, 13, $60.00), Virginia Tech +6.5 (02, 11, 12, 13, $50.00) or Houston–Oregon Under 60.5 (06, 10, 12, 13, $50.00) would lose the single and three parlays. The Houston spread on 09 and 14 adds $15.00 for $65.00 across six December 28 tickets involving Houston–Oregon. These exposures overlap. Keep CFB_DEC26-10 separate.
+
+The four new tickets add $35.00, with $171.45 printed maximum win and $206.45 maximum gross. Combined December 28 visit totals are nine singles and five parlays, 22 selections across eight games. All 14 can win together for $495.15 gross including $177.70 staked, or $317.45 net. Trip E carries $160.00 and quarterfinal Q $17.70. With the three earlier tickets, 17 open tickets carry $217.70. Next December 28 intake 15.
+
+[Pre-event Trip E research](bowls_2026/CARD_E_20261228T173555Z.json) and [Monitor review](CFB_MARKET_MONITOR_20261228T130000Z_SLOT_REVIEW_3.md) remain unchanged. The seven PASS decisions stand. Execution evidence only. No result, collection, model input or retroactive recommendation inferred.
