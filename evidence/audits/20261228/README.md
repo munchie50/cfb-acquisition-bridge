@@ -32,3 +32,10 @@ Previous checkpoint independently verified at e453588cc419d3fe4d0d2a25f15e37fef2
 All 618 current files independently rehashed and consumer preflight passed. 624 loader calls and 6 repeated reads, 4,772,384 bytes. Priority low. Four ticket regression cases passed, 153 original stake identities reconciled including one prose-only intake. No natural ticket-only release benefit established. See accounting.md. Materialized 3292/5176 (63.6%) at sample. Remaining historical paths, reference graph and archive internals in progress. Runners cross-confirm 58 QA score rows with 24 distinct fixtures. Next reconcile the producer exception, QA offer compatibility and natural-delivery classification against primary evidence.
 
 Saved here: [accounting.md](accounting.md) · [accounting.py](accounting.py)
+
+## 04 · Operator handoffs and retry experiment · 2026-12-28T19:02:00Z
+Previous checkpoint independently verified at 6c49b4e8a4010f6ac8f59773e248bbccd2736a4f. Main observed 7f84faf546933d64860eb8ed04434f947bf28087.
+
+Operations segment reconciled on the initial source pin. Confirmed Dec 20 13 CT natural-credit conflict in original request 4, Health result, work cost record and script. Reran all ten round trips and 50 negative mutations, 126,478 fewer compact handoff bytes in isolation. No production savings claimed. Of 75 common slots, 23 Monitor slots and 13 successful closures, including a known manual rescue. Preserve the seven identity gaps separately from content gaps. Materialization 4166/5176 (80.5%). The Dec 28 13 CT production Monitor is now active on main. Keep the morning interval fixed. Compare the afternoon source tree with the base and save a scoped delta after the run. Do not run production or infer failure from an open receipt. Next finish source links, archives, pipeline and season reconciliation.
+
+Saved here: [operations.md](operations.md) · [operations_paths.txt](operations_paths.txt) · [requests.tsv](requests.tsv) · [slots.tsv](slots.tsv) · [ops_request_replay.py](ops_request_replay.py)
