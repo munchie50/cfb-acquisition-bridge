@@ -1,0 +1,28 @@
+# Scheduler history · which evidence still matters
+
+The [scheduler table](scheduler.tsv) covers all 568 tracked files under `evidence/scheduler_qa/` on main `eb98a5d4`. Join its id to coverage.tsv or path and git_blob to tree.tsv. All 7,955,607 bytes matched Git identities. All 242 JSON files were parsed. The 307 Markdown files, six text records, patch and nine scripts were screened for purpose, verification, supersession and failure evidence. Three encoded objects were checked by signature or ZIP CRC. See the separate archive and code reviews for internal coverage.
+
+## Correct the proof gap before trusting a green rehearsal
+
+**Verified, high priority.** Both local Node harnesses, `scripts/test_cfb_monitor_recovery.cjs` and `scripts/test_cfb_scheduled_prompts.cjs`, exited successfully with virtual tools. The second reads the Dec 15 set and replaces its Monitor entry with the Dec 25 candidate (lines 5–7). Of four core startup fixtures, **only Monitor matched the live definition** by full prompt SHA-256. Repeating the comparison on just the executable segment selected by the harness at lines 13–14 gave the same result. None of the other three fixture bodies matched any current startup body. This shows coverage drift. It does not establish that any live role is defective. The separate temporary desk was outside this test.
+
+The static gate watches the older set but omits the newer Monitor fixture, Dec 17 repair and October regression trace read by its tests. A change to just those inputs need not run their consumers. In an approved change, compare live version and executable identity privately at activation, replay each changed role against its real current startup in the offline harness and retain earlier fixtures as historical cases. Keep ambiguous invocation, unavailable history, stale capture and duplicate-write rejections. Retain a digest-only result, then require a timely natural delivery under that same version. Medium effort and risk. Restore the last matched controller and prompt pair on regression. Do not copy authorizations or schedules from a historical rollback.
+
+## What would be lost in an index-only cleanup
+
+Only 102 files here are direct v1.399 pointers. Twelve full paths occur literally in scripts, tests or workflow definitions. Four occur in enabled task references. One overlaps, giving 15 dependency candidates, **11 outside the Recovery Index**. Some are documentary references. Two require special handling.
+
+- `health_followup.json` is read at runtime by `scripts/cfb_health_handoff.py` line 509. The similarly named `health_handoff_replay.json` is absent on main, but lines 574–577 explicitly limit it to a separate rehearsal branch. Treat the latter as a branch fixture. The production control must remain recoverable.
+- `20261215_recovery/dec25_health_repair.json` is hash-bound by `scripts/cfb_historical_archive_checks.py` lines 11–12 and 49–69. It supports reuse only with unchanged protected inputs and qualified weeks. The September archive gap and October archive retention remain separate obligations. Preserve the recovery copy and reproduce it independently before broader use.
+
+The 36 top-level JSON records carrying a prompt digest each matched the retained restore text. There are 36 distinct versions, comprising Monitor 16, Health 9, Evening 6 and Weekly 5 by filename. These count preserved rollback states, not 36 diagnosed faults or 36 required live reads. Retain all versions privately. Cross-check current configuration before any future rollback. No contents or private task identifiers are reproduced here.
+
+## Distinguish three different failure boundaries
+
+1. `20261215_recovery/recovery.md` and its companion README document October 29 verified deliveries followed on October 30 by a 1.29-second exit before observable startup. The initiating platform cause remains unresolved. GitHub's November native execution proof exercises a pinned checkout and compiler only.
+2. December records show durable startup without a reviewed request. The Dec 15 investigation reproduces a controller lookup inconsistency separately from collector alias failures. The Dec 16 closure repair records that an instruction edit dropped required reads. Pair startup, review and closure checks in the same role-specific rehearsal. A successful collector alone cannot certify delivery.
+3. The recovery README initially points to the Dec 18 rollback plan. Its Dec 19 section explicitly supersedes that action. The Dec 25 section requires fresh verification after interruption. The [slot ledger](slots.tsv) records four matching RUN_PASS Monitor deliveries Dec 26–27. Reconcile both saved readers and the exact deployed version before closing the repair. Preserve the earlier unresolved slots individually.
+
+The October origin-index integration record `CFB_ORIGIN_INDEX_MAIN_INTEGRATION_20261030.json` resolves a previously pending benchmark. Its paired run recorded 298.8505 versus 59.5208 seconds for the same 216 tests, zero skips, seven extra boundary tests and identical saved-sheet audits. The 239.3297-second reduction is already historical and specific to that stage. Do not add it to future savings or extrapolate it to a complete Monitor run.
+
+**Limits.** The table's families are provisional purpose labels. Claim and diagnostic terms are text indicators, including negations and quoted history. They do not certify outcomes or establish supersession on their own. The dependency scan excludes constructed paths and external systems. No production prompt was executed, no new scheduled run was started and no historical experiment was promoted.

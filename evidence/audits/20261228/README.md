@@ -109,3 +109,10 @@ Previous checkpoint independently verified at 1455d4bbe82e471725c07a8500e60aef5a
 All 1,325 operational paths at baseline accounted for. Replayed baseline 109 and current 110 paired ledger observations. At current main 3,113/5,474 decision rows repeated, 35 full decision maps identical, zero identical whole market maps. The afternoon 40/40 decisions matched despite 15 changed market rows. Preserve fresh market checks. Independently resolved Dec 14 alternate branch. Next save scheduler and governance inventories and rank fixes.
 
 Saved here: [operational.tsv](operational.tsv) · [operational.md](operational.md) · [packet_check.py](packet_check.py)
+
+## 15 · Scheduler QA and coverage drift · 2026-12-28T19:18:02Z
+Previous checkpoint independently verified at 2ec0edfeb60f3a975009284e269d4785459b98da. Main observed b6bb45ad00ada68cdfc922ebb4b0d2ded2c9af7e.
+
+568/568 scheduler QA files screened. Independently confirmed one of four core startup fixture digests matches its live counterpart, 36/36 archived rollback digest matches. Eleven dependency candidates outside the index. Preserve the recovery path and require current role-specific tests before any change. Next reconcile remaining controls and close the integrated ledger.
+
+Saved here: [scheduler.tsv](scheduler.tsv) · [scheduler.md](scheduler.md)
