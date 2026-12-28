@@ -33,6 +33,10 @@ For each experiment, record baseline and candidate side by side: eligible slots,
 
 Use the existing Weekly QA record. Keep live obligations and the Week 14 deadline investigation first. The review itself makes no production changes.
 
+**Protect year-end evidence before cleanup.** Remove redundant work from the live process while retaining the history needed to explain it. This review authorizes no deletion or overwriting of evidence. Treat uncertain value as a reason to retain and flag the item. In the existing season manifest, preserve original versions, dates, links and checksums. Capture expiring logs and timings before they disappear. Keep sensitive ticket evidence private.
+
+Keep failed, incomplete and late attempts alongside retries, manual rescues and successes. Retain original forecasts, available lines, passes, exclusions, decision changes, delivery times, outcomes, cost measurements and negative tests. Identical files can share one verified copy. Keep each occurrence, timestamp and relationship so repeated work remains measurable. Before retiring a live dependency, have another reader recover a normal run and a failure from the retained sources and reconcile counts, timings and totals. If that fails, keep the affected dependency in place.
+
 1. **Establish coverage.** Pin current main, verify the latest accepted Recovery Index and enumerate the complete Git tree. Record every path, blob, size, purpose, producer, consumers and disposition. Include hidden files, workflows, tests, data, archive contents, generated outputs and receipts. Classify active, shared, historical, superseded, unrelated and unresolved items. Read identical bytes once and account for every path. A missing inbound link alone never justifies deletion.
 2. **Follow every reference both ways.** Check imports, links, configuration, dynamic paths, pinned commits and blobs, task prompts, external sources, saved files and manual handoffs. Trace each input to its final consumer and each delivered result back to its source. Distinguish intentional historical pins from stale active references. Record broken, circular, ambiguous and inaccessible dependencies with evidence.
 3. **Time the actual work.** Replay normal and interrupted weeks, a bowl trip, ticket intake and settlement. Follow scheduling → CBS collection → normalization → forecasts → market review → Hot Sheet and trip cards → Evening and Health → execution and money ledgers → outcomes, Weekly QA and recovery. Measure user wait, compute, downloads, repeated reads, writes, retries and manual rescues separately. Flag unused code, duplicate work, unnecessary handoffs and full runs triggered by small changes. Test whether each can be removed, combined or limited to changed inputs.
@@ -54,6 +58,12 @@ Keep four questions visible side by side. Missing records belong in the denomina
 | What did it cost to operate? | For each of the four roles, count scheduled starts, verified owned outputs, closures, manual interventions and duplicate work. Time from slot to verified reader delivery, plus source acquisition, analysis, publication and closure where timestamps exist. Show median and slowest case, and p90 when sample size supports it. Report coverage for every timing claim. |
 
 Actual ticket grades and net results are a separate execution review using printed terms and settlement evidence. Separate live wagers from pregame wagers. Never use tickets to train, select features or reconstruct an unavailable market. Report ATS or closing-line value only against a specified qualified line and clock.
+
+### Where did the season go wrong?
+
+Join the four scorecard views by game, run and decision time. Compare successes with misses on similar slates. Trace each miss to the earliest supported cause and any contributing factors. Separate bad forecasts, unavailable information, market movement, decision rules, late delivery, execution errors and ordinary variance. Keep unknowns visible. A later rescue cannot erase the original delay, and a losing ticket alone cannot establish a defect.
+
+Rank recurring causes by frequency, affected games and deadlines, avoidable time and manual effort. Count one incident once even when it affected multiple games or parlays. Report downstream impact separately. Show the evidence, confidence, proposed fix and same-workload before-and-after measure for each priority.
 
 ## How to run one experiment
 
