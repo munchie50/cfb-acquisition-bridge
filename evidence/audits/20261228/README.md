@@ -25,3 +25,10 @@ Downloaded and indexed 1,874 distinct Actions records (1,248 success, 624 failur
 Task definitions reflect the read-only connector snapshot. 5 active, 20 inactive. No schedule changes. Runner findings pending reconciliation. 2420/5,176 (46.8%) materialized with object verification so far, no inference of deep coverage. Remaining objects = tree less verified copies. Four ticket tests passed on disposable inputs. Next trace financial and closure evidence, review roles, calculate all dependency and archive dispositions.
 
 Saved here: [actions.tsv](actions.tsv) · [freeze_jobs.tsv](freeze_jobs.tsv) · [task_catalog.tsv](task_catalog.tsv) · [task_references.tsv](task_references.tsv)
+
+## 03 · Ticket replay and financial control boundary · 2026-12-28T18:59:49Z
+Previous checkpoint independently verified at e453588cc419d3fe4d0d2a25f15e37fef29f9efe. Main observed eb98a5d4f181d3961587ed0a5f4fb6ab5d29fe56.
+
+All 618 current files independently rehashed and consumer preflight passed. 624 loader calls and 6 repeated reads, 4,772,384 bytes. Priority low. Four ticket regression cases passed, 153 original stake identities reconciled including one prose-only intake. No natural ticket-only release benefit established. See accounting.md. Materialized 3292/5176 (63.6%) at sample. Remaining historical paths, reference graph and archive internals in progress. Runners cross-confirm 58 QA score rows with 24 distinct fixtures. Next reconcile the producer exception, QA offer compatibility and natural-delivery classification against primary evidence.
+
+Saved here: [accounting.md](accounting.md) · [accounting.py](accounting.py)
