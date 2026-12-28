@@ -3,6 +3,8 @@ on:
   push:
     branches: [main, cfb-health-handoff-dec7]
     paths:
+      - 'scripts/cfb_ticket_intake.py'
+      - 'scripts/test_cfb_ticket_intake.py'
       - 'scripts/cfb_historical_archive_checks.py'
       - 'evidence/scheduler_qa/20261215_recovery/dec25_health_repair.json'
       - 'scripts/cfb_monitor_task.js'
@@ -156,6 +158,8 @@ on:
     branches: [main]
     types: [opened, synchronize, reopened, ready_for_review]
     paths:
+      - 'scripts/cfb_ticket_intake.py'
+      - 'scripts/test_cfb_ticket_intake.py'
       - 'scripts/cfb_week16_publication.py'
       - 'evidence/operational/CFB_WEEK16_HOT_SHEET_*.md'
       - 'scripts/cfb_week15_publication.py'
@@ -191,6 +195,8 @@ on:
   workflow_dispatch:
 jobs:
   static-gate:
+    outputs:
+      scope: ${{ steps.intake.outputs.scope }}
     runs-on: ubuntu-latest
     permissions:
       contents: read
@@ -234,17 +240,30 @@ jobs:
           with open(os.environ['GITHUB_ENV'], 'a') as out:
               out.write('CFB_CURRENT_INDEX=' + str(path) + '\n')
           PY
+      - name: Identify a verified ticket-only push
+        id: intake
+        env:
+          BEFORE: ${{ github.event.before }}
+        run: python scripts/cfb_ticket_intake.py route
+      - name: Replay ticket intake and reject duplicate or inconsistent amounts
+        run: python -m unittest discover -s scripts -p test_cfb_ticket_intake.py
       - name: Exercise complete CBS table capture and incomplete-response rejection
+        if: steps.intake.outputs.scope != 'tickets'
         run: python -m unittest discover -s scripts -p test_cfb_cbs_full_board_normalizer.py
       - name: Exercise recommendation versus venue readiness separation
+        if: steps.intake.outputs.scope != 'tickets'
         run: python -m unittest discover -s scripts -p test_cfb_hot_sheet_readiness.py
       - name: Exercise descriptive consensus source and price boundaries
+        if: steps.intake.outputs.scope != 'tickets'
         run: python -m unittest discover -s scripts -p test_cfb_consensus_reference.py
       - name: Exercise saved-view clock separation without weakening live gate
+        if: steps.intake.outputs.scope != 'tickets'
         run: python -m unittest discover -s scripts -p test_cfb_saved_publication_audit.py
       - name: Exercise conditional review evidence and unchanged neutral boundaries
+        if: steps.intake.outputs.scope != 'tickets'
         run: python -m unittest discover -s scripts -p test_cfb_conditional_recommendation_profile.py
       - name: Normalize retained real full-board capture without operational mutation
+        if: steps.intake.outputs.scope != 'tickets'
         run: python scripts/cfb_cbs_full_board_normalizer.py --markdown evidence/scheduler_qa/CFB_CBS_FULL_BOARD_TABLES_20261014T225920Z.md --lineage evidence/operational/CFB_WEEK7_ORIGINAL_FIRST_FROZEN_LINEAGE_2026-10-11.json --recovered-by 2026-10-14T22:59:20Z
       - name: Exercise confirmed funding deduplication and transaction-type boundaries
         run: python -m unittest discover -s scripts -p test_cfb_money_ledger_guard.py
@@ -259,29 +278,40 @@ jobs:
           PYTHONPATH=scripts python -c 'import sys; from test_cfb_week7_opening_display_gate import snapshot; sys.stdout.write(snapshot("evidence/operational/CFB_EXECUTION_LEDGER.md","75caee4052e02ea7d2453d1d37fd3866e13ecc07"))' > "$RUNNER_TEMP/cfb_funding_execution_snapshot.md"
           python scripts/cfb_money_ledger_guard.py --money evidence/operational/CFB_MONEY_LEDGER.md --execution "$RUNNER_TEMP/cfb_funding_execution_snapshot.md" --index "$CFB_CURRENT_INDEX"
       - name: Exercise weekly carry-forward ancestry and historical-preservation boundaries
+        if: steps.intake.outputs.scope != 'tickets'
         run: python -m unittest discover -s scripts -p test_cfb_weekly_carry_forward_gate.py
       - name: Validate selected weekly learning correction and exact source bindings
+        if: steps.intake.outputs.scope != 'tickets'
         run: |
           python scripts/cfb_weekly_carry_forward_gate.py --review evidence/CFB_ENGINE_WEEKLY_BETA_LEARNING_REVIEW_2026-10-11_R2.md --original evidence/CFB_ENGINE_WEEKLY_BETA_LEARNING_REVIEW_2026-10-11_R1.md --lineage evidence/operational/CFB_WEEK7_ORIGINAL_FIRST_FROZEN_LINEAGE_2026-10-11.json --health evidence/scheduler_qa/CFB_DUAL_ENGINE_HEALTH_20261011T215456Z_AUDIT.md --index "$CFB_CURRENT_INDEX"
       - name: Validate original research candidate
+        if: steps.intake.outputs.scope != 'tickets'
         run: python scripts/cfb_hot_sheet_kickoff_section_static_gate.py
       - name: Exercise production presentation rejection boundaries
+        if: steps.intake.outputs.scope != 'tickets'
         run: python -m unittest discover -s scripts -p test_cfb_hot_sheet_production_section_gate.py
       - name: Exercise append-only decision naming coverage boundaries
+        if: steps.intake.outputs.scope != 'tickets'
         run: python -m unittest discover -s scripts -p test_cfb_week6_decision_coverage_audit.py
       - name: Exercise declared canonical market-total display boundaries
+        if: steps.intake.outputs.scope != 'tickets'
         run: python -m unittest discover -s scripts -p test_cfb_week6_market_total_display_gate.py
       - name: Exercise qualified Saturday market-total boundaries
+        if: steps.intake.outputs.scope != 'tickets'
         run: python -m unittest discover -s scripts -p test_cfb_week6_saturday_total_display_gate.py
       - name: Exercise qualified afternoon fresh and retained total boundaries
+        if: steps.intake.outputs.scope != 'tickets'
         run: python -m unittest discover -s scripts -p test_cfb_week6_afternoon_total_display_gate.py
       - name: Exercise explicit recovery navigation boundaries
         run: python -m unittest discover -s scripts -p test_cfb_recovery_navigation_reader.py
       - name: Exercise full-review scope and explicit trip-clock boundaries
+        if: steps.intake.outputs.scope != 'tickets'
         run: python -m unittest discover -s scripts -p test_cfb_full_review_scope_gate.py
       - name: Validate retained full Saturday dinner review coverage
+        if: steps.intake.outputs.scope != 'tickets'
         run: python scripts/cfb_full_review_scope_gate.py --baseline evidence/operational/CFB_WEEK6_HOT_SHEET_2026-10-09_1538CT.md --review evidence/operational/CFB_WEEK6_FULL_SATURDAY_DINNER_REVIEW_2026-10-09.md
       - name: Exercise current decision and conditional cutoff display boundaries
+        if: steps.intake.outputs.scope != 'tickets'
         run: python -m unittest discover -s scripts -p test_cfb_hot_sheet_decision_projection_gate.py
       - name: Exercise explicit current-publication source binding boundaries
         run: python -m unittest discover -s scripts -p test_cfb_hot_sheet_current_decision_binding_gate.py
@@ -290,6 +320,7 @@ jobs:
           python scripts/cfb_hot_sheet_current_decision_binding_gate.py --index "$CFB_CURRENT_INDEX" --current-ledger evidence/operational/CFB_DECISION_WAIT_LEDGER.md > "$RUNNER_TEMP/cfb_current_sheet_binding.json"
           cat "$RUNNER_TEMP/cfb_current_sheet_binding.json"
       - name: Verify clean pinned runtime and immutable review ancestry
+        if: steps.intake.outputs.scope != 'tickets'
         # PR bootstrap checks accepted base; remaining checks use candidate workspace.
         # Main pushes still pin their own accepted main revision.
         env:
@@ -307,19 +338,21 @@ jobs:
           digest="$(sha256sum "$bundle" | cut -d ' ' -f 1)"
           python scripts/cfb_runtime_checkout.py --destination "$RUNNER_TEMP/cfb_runtime_check" --expected-head "$expected" --bundle "$bundle" --bundle-sha256 "$digest"
       - name: Validate selected Week 14 saved publication and prospective lineage
+        if: steps.intake.outputs.scope != 'tickets'
         run: |
           cfb_current_sheet=$(python -c 'import json,sys; print(json.load(open(sys.argv[1]))["sheet_path"])' "$RUNNER_TEMP/cfb_current_sheet_binding.json")
           if [[ "$cfb_current_sheet" == evidence/operational/CFB_WEEK14_HOT_SHEET_* ]]; then
             python scripts/cfb_saved_publication_audit.py --profile WEEK14 --recover-saved-inputs --sheet "$cfb_current_sheet" --market evidence/operational/CFB_MARKET_MONITOR_STATE.md --decision evidence/operational/CFB_DECISION_WAIT_LEDGER.md --execution evidence/operational/CFB_EXECUTION_LEDGER.md --scorecard evidence/operational/CFB_POSTGAME_FIRST_FROZEN_SCORECARD.md --lineage evidence/audits/CFB_WEEK14_APPROVED_PROSPECTIVE_BINDINGS_20261129.json --as-of "$(date -u +%Y-%m-%dT%H:%M:%SZ)"
           fi
       - name: Bind historical checks to the exact previously verified inputs
+        if: steps.intake.outputs.scope != 'tickets'
         id: archive
         run: python scripts/cfb_historical_archive_checks.py route "$RUNNER_TEMP/cfb_current_sheet_binding.json"
       - name: Run all independent regression tests and verify unchanged ZIP coverage
-        if: steps.archive.outputs.mode == 'retained'
+        if: steps.intake.outputs.scope != 'tickets' && (steps.archive.outputs.mode == 'retained')
         run: python scripts/cfb_historical_archive_checks.py live "$RUNNER_TEMP/cfb_current_sheet_binding.json"
       - name: Recover authenticated accepted FIRST_FROZEN archive
-        if: steps.archive.outputs.mode != 'retained'
+        if: steps.intake.outputs.scope != 'tickets' && (steps.archive.outputs.mode != 'retained')
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
@@ -332,7 +365,7 @@ jobs:
           done
           echo "772b8683365ebf62d35fc3813beb138688b84af4172a0b261fd9218691d5adcf  $RUNNER_TEMP/cfb_first_frozen.zip" | sha256sum -c -
       - name: Recover separate accepted October6 REFRESH ancestry archive
-        if: steps.archive.outputs.mode != 'retained'
+        if: steps.intake.outputs.scope != 'tickets' && (steps.archive.outputs.mode != 'retained')
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
@@ -345,7 +378,7 @@ jobs:
           done
           echo "674501a82f6eb207b58b30c483910304c881b3ce29ba2506258152455cb6047b  $RUNNER_TEMP/cfb_accepted_refresh.zip" | sha256sum -c -
       - name: Exercise original Week7 lineage and no-substitution boundaries
-        if: steps.archive.outputs.mode != 'retained'
+        if: steps.intake.outputs.scope != 'tickets' && (steps.archive.outputs.mode != 'retained')
         env:
           CFB_ACCEPTED_FREEZE_ARCHIVE: ${{ runner.temp }}/cfb_first_frozen.zip
           CFB_ACCEPTED_REFRESH_ARCHIVE: ${{ runner.temp }}/cfb_accepted_refresh.zip
@@ -362,24 +395,30 @@ jobs:
           python -m unittest discover -s scripts -p test_cfb_week7_opening_display_gate.py
           python -m unittest discover -s scripts -p test_cfb_week7_afternoon_display_gate.py
       - name: Validate separate historical accepted October6 refresh field interface
-        if: steps.archive.outputs.mode != 'retained'
+        if: steps.intake.outputs.scope != 'tickets' && (steps.archive.outputs.mode != 'retained')
         run: |
           PYTHONPATH=scripts python -c 'import sys; from test_cfb_week7_opening_display_gate import snapshot; sys.stdout.write(snapshot("evidence/operational/CFB_ACCEPTED_PREDICTION_SOURCE_STATE.json","6254ab28b90d9fa4a815124ea7ffec2850ddfc30"))' > "$RUNNER_TEMP/cfb_accepted_oct6_pointer.json"
           PYTHONPATH=scripts python -c 'import sys; from test_cfb_week7_opening_display_gate import snapshot; sys.stdout.write(snapshot("evidence/CFB_QA_WEEKLY_REFRESH_ACCEPTANCE_2026-10-07.md","a4fb4c56addf12335a477034673e167afc28ebb4"))' > "$RUNNER_TEMP/cfb_oct6_acceptance.md"
           python scripts/cfb_accepted_refresh_field_adapter.py --refresh "$RUNNER_TEMP/cfb_accepted_refresh.zip" --pointer "$RUNNER_TEMP/cfb_accepted_oct6_pointer.json" --acceptance "$RUNNER_TEMP/cfb_oct6_acceptance.md" --lineage evidence/operational/CFB_WEEK7_ORIGINAL_FIRST_FROZEN_LINEAGE_2026-10-11.json
       - name: Exercise execution-aware current decision rejection boundaries
+        if: steps.intake.outputs.scope != 'tickets'
         run: python -m unittest discover -s scripts -p test_cfb_hot_sheet_execution_aware_decision_gate.py
       - name: Exercise typed neutral publication chronology and decision boundaries
+        if: steps.intake.outputs.scope != 'tickets'
         run: |
           python -m unittest discover -s scripts -p 'test_cfb_neutral_publication*.py'
           python -m unittest discover -s scripts -p test_cfb_origin_text_index.py
       - name: Exercise full-week source reconciliation and historical PASS boundaries
+        if: steps.intake.outputs.scope != 'tickets'
         run: python -m unittest discover -s scripts -p test_cfb_neutral_weekly_reconciliation.py
       - name: Replay authentic Monday legacy inputs through the neutral schema without operational writes
+        if: steps.intake.outputs.scope != 'tickets'
         run: python scripts/cfb_neutral_publication_legacy_replay.py --historical --market evidence/operational/CFB_MARKET_MONITOR_STATE.md --decision evidence/operational/CFB_DECISION_WAIT_LEDGER.md --execution evidence/operational/CFB_EXECUTION_LEDGER.md --scorecard evidence/operational/CFB_POSTGAME_FIRST_FROZEN_SCORECARD.md --lineage evidence/operational/CFB_WEEK7_ORIGINAL_FIRST_FROZEN_LINEAGE_2026-10-11.json
       - name: Exercise bounded Monday source-profile and publication rejection boundaries
+        if: steps.intake.outputs.scope != 'tickets'
         run: python -m unittest discover -s scripts -p test_cfb_week7_monday_publication_gate.py
       - name: Validate current execution-aware decision and ticket projection
+        if: steps.intake.outputs.scope != 'tickets'
         run: |
           cfb_current_sheet=$(python -c 'import json,sys; print(json.load(open(sys.argv[1]))["sheet_path"])' "$RUNNER_TEMP/cfb_current_sheet_binding.json")
           if [[ "$cfb_current_sheet" == evidence/operational/CFB_WEEK7_HOT_SHEET_* ]]; then
@@ -432,6 +471,7 @@ jobs:
             *) echo "Unsupported current publication requires qualification"; exit 1 ;;
           esac
       - name: Report saved timing exceptions without certifying practical deadlines
+        if: steps.intake.outputs.scope != 'tickets'
         run: |
           cfb_current_sheet=$(python -c 'import json,sys; print(json.load(open(sys.argv[1]))["sheet_path"])' "$RUNNER_TEMP/cfb_current_sheet_binding.json")
           if [[ "$cfb_current_sheet" == evidence/operational/CFB_WEEK7_HOT_SHEET_2026-10-11_1305CT.md ]]; then
@@ -442,13 +482,15 @@ jobs:
             echo "Timing diagnostic not qualified for this boundary; no timing authority acceptance."
           fi
       - name: Validate retained historical dinner decision Hot Sheet projection
+        if: steps.intake.outputs.scope != 'tickets'
         run: python scripts/cfb_hot_sheet_decision_projection_gate.py --baseline evidence/operational/CFB_WEEK6_HOT_SHEET_2026-10-09_1538CT.md --review evidence/operational/CFB_WEEK6_FULL_SATURDAY_DINNER_REVIEW_2026-10-09.md --sheet evidence/operational/CFB_WEEK6_HOT_SHEET_2026-10-09_2012CT.md
       - name: Exercise frozen display rejection boundaries
-        if: steps.archive.outputs.mode != 'retained'
+        if: steps.intake.outputs.scope != 'tickets' && (steps.archive.outputs.mode != 'retained')
         env:
           CFB_ACCEPTED_FREEZE_ARCHIVE: ${{ runner.temp }}/cfb_first_frozen.zip
         run: python -m unittest discover -s scripts -p test_cfb_week6_production_frozen_gate.py
       - name: Validate retained and newly changed Week 6 production sheets
+        if: steps.intake.outputs.scope != 'tickets'
         env:
           ARCHIVE_MODE: ${{ steps.archive.outputs.mode }}
           BEFORE_COMMIT: ${{ github.event.before }}
@@ -472,7 +514,7 @@ jobs:
 
   health-handoff:
     needs: static-gate
-    if: always() && github.event_name == 'push'
+    if: always() && github.event_name == 'push' && (needs.static-gate.result != 'success' || needs.static-gate.outputs.scope != 'tickets')
     runs-on: ubuntu-latest
     timeout-minutes: 15
     permissions:
