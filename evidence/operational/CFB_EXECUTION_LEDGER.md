@@ -865,3 +865,32 @@ CFB_DEC26_D_FINALS_03. Checked through 21:49:03 CT. [CBS](https://www.cbssports.
 Marshall ML won on the already eliminated ticket 05. Its UCF −3.5 leg won. Pittsburgh ML and North Carolina −7.5 had already lost. No second debit. The three earlier game finals and all prior credits stand. 5 new grades, 2–3 on $80.00, $74.95 gross, −$5.05 net. Trip D is 4–5 on $145.00 graded, $152.40 gross and +$7.40 net.
 
 3 open tickets carry $40.00 across trips B, C and D. CFB_DEC17-13 (0697, $5.00) has four of six legs won with Nebraska +3 and LSU ML remaining. CFB_DEC20-12 (3054, $30.00) is Nebraska +3. CFB_DEC26-10 (3355, $5.00) has all six legs ahead, starting December 28 with Army +2. No parlay leg pays separately. Collection remains unconfirmed. Next Trip D intake 11.
+
+## December 28, 2026 • Caesars Sportsbook, Harrah’s Columbus • Trip E and quarterfinals, batch 1
+
+CFB_DEC28_EQ01. Ten real-money tickets in photo order. OPEN and ungraded at intake, allocation UNASSIGNED. Each was issued before its printed event time. All times are local as printed. The slips omit the time zone. The last minute digit on 04 is blurred and appears to be 3. Each suffix was checked against the barcode. The older Army +3 ticket CFB_DEC12-01 also ends in 8154. It is a different purchase from 09.
+
+| Execution ID | Suffix | Issued | Selection or legs in printed order | Odds | Stake | Max win | Max payout | Photo SHA-256 |
+|---|---|---|---|---:|---:|---:|---:|---|
+| CFB_DEC28-01 | 5060 | 12:02 | Miami (FL) -1 at Utah | -107 | $17.70 | $16.55 | $34.25 | 07cf9bc826c2d8d63fa555ec3ade4d79fe48c690acec26bcfd0a5a6ec0ee212c |
+| CFB_DEC28-02 | 1681 | 11:52 | Virginia Tech +6.5 vs Army | -114 | $20.00 | $17.55 | $37.55 | b1209914dfcd779b8754abf706e79b683d526a25f35bbfb1302aea915bc01027 |
+| CFB_DEC28-03 | 7351 | 11:52 | Duke +10.5 at Arizona | -108 | $10.00 | $9.25 | $19.25 | 5de5d397cb772ebc93b2d2c50a783b06953681bf370ce841011fb993731ecaaa |
+| CFB_DEC28-04 | 9011 | 11:53? | East Carolina +14 at South Carolina | -107 | $10.00 | $9.35 | $19.35 | 1d4aa6ca22ec6efe3f90d55046ec1fb2f1d320d603a5691b8c2a41fea5f432cd |
+| CFB_DEC28-05 | 9734 | 11:54 | Oklahoma State +2.5 at Clemson | -106 | $5.00 | $4.70 | $9.70 | 0bbaa9e37b1e3cfd4c4a37668e176e69ba0043956a8cee193515dfece4ae71dc |
+| CFB_DEC28-06 | 7862 | 11:54 | Houston–Oregon Under 60.5 | -110 | $20.00 | $18.20 | $38.20 | 59e119d9775273817ffb135d230dd1dc27d93c79422b4c6dd07ddcd3939a1be2 |
+| CFB_DEC28-07 | 0080 | 11:56 | Louisville +9.5 at Auburn | -110 | $10.00 | $9.10 | $19.10 | 663816f6b75123706b0cefe8434b1c9fe15310eb9a69e20d1633b0f217e72225 |
+| CFB_DEC28-08 | 2291 | 11:57 | Penn State +4.5 at Kentucky | -113 | $30.00 | $26.55 | $56.55 | 1b487e76885ef8a1973b68a4601a5b8c27ec7fd13854a22305b562f731617b12 |
+| CFB_DEC28-09 | 8154 | 11:57 | Houston +3.5 at Oregon | -114 | $10.00 | $8.75 | $18.75 | 2d48ab555eb7af8e4209652d6579eb3566a0ae788edf7a757bac9da30f1344e1 |
+| CFB_DEC28-10 | 4891 | 11:58 | Houston–Oregon Under 60.5 (-110) / Penn State +4.5 at Kentucky (-113) | +260 | $10.00 | $26.00 | $36.00 | 3e32cab0c9fac5441f8c7fd0d9028d784841b4edf5a352dd55d4b6f045efdc3e |
+
+Printed event times by ticket, with both legs of 10 linked to their games.
+
+- Dec 28 · 13:10 Army–Virginia Tech (02), 16:10 Duke–Arizona (03).
+- Dec 29 · 13:10 East Carolina–South Carolina (04), 16:40 Oklahoma State–Clemson (05), 20:10 Houston–Oregon (06, 09, 10 leg 1).
+- Dec 30 · 10:40 Louisville–Auburn (07), 14:10 Penn State–Kentucky (08, 10 leg 2), 18:45 Miami (FL)–Utah (01).
+
+Nine singles cost $132.70 with $252.70 maximum gross. One two-leg parlay costs $10.00 with $36.00 maximum gross. Total $142.70 across 11 selections in eight games. All ten can win together for $288.70 gross including stakes, or $146.00 net. Use the printed amounts. Trip E covers 02–10 ($125.00). Quarterfinal Q covers 01 ($17.70). Keep Miami -1 and East Carolina +14 eligible for a push. Count 10 once with no payment for individual legs.
+
+Houston–Oregon appears on $40.00 of new tickets, including $30.00 on Under 60.5. CFB_DEC26-10 separately holds Under 57.5 and Army +2. Preserve both lines, including Virginia Tech +6.5 on 02. Penn State +4.5 appears on $40.00 of new tickets. The same $10.00 parlay is in both game totals. Three earlier open tickets carry $40.00, bringing open exposure to $182.70 on 13 tickets. Next December 28 intake 11.
+
+[Monitor review](CFB_MARKET_MONITOR_20261228T130000Z_SLOT_REVIEW_3.md), [Trip E](bowls_2026/CARD_E_20261228T173555Z.json), [quarterfinals](bowls_2026/CARD_Q_20261228T173555Z.json) and [combined visit](bowls_2026/VISIT_EQ_TOP10_20261228T173555Z.json) are pre-event context. Preserve seven E passes and the separate Q research scope. Execution evidence only. No retroactive authorization, recommendation credit, model input, settlement or cash collection.
