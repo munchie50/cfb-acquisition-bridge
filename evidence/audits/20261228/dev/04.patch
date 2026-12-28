@@ -1,0 +1,526 @@
+--- a/qa/cfb_weekly_card_qa.py
++++ b/qa/cfb_weekly_card_qa.py
+@@ -10,16 +10,22 @@
+ DEPARTURE is a verified actual departure record {at, verified:true, source}.
+ A recheck is a point observation unless its source supplies valid_until.
+ All clocks require offsets. Combined prices require price_kind BOOK_OFFER, book
+-and source. Inputs exclude slips. Results are hypothetical at $5 per priced row.
++and source. Inputs exclude slips. Results are hypothetical at $5 per priced selection
++or quoted ticket. Linked alternate_of rows are comparisons only. The ordered
++legs contain offer IDs. Display terms may name the underlying selection.
++For book screens without stored terms, a marked unranked alternate at a
++different number maps to its unique ranked game, market and side. Its
++quote remains distinct. Other unranked sides retain their own evaluations.
+ """
+ 
+ import argparse
+ from collections import Counter
+-from datetime import datetime, timezone
++from datetime import datetime, timedelta, timezone
+ import json
+ from pathlib import Path
+ 
+ from cfb_grade_paired_straights import compare_graded_pair
++from cfb_opportunity_card import book_rows
+ from cfb_parlay_matrix import grade_leg, identity, scenario_returns, timestamp
+ from cfb_recovery_navigation_reader import unique
+ 
+@@ -100,6 +106,66 @@
+     return "PUSH_REPRICE_REQUIRED" if "PUSH" in outcomes else "WIN"
+ 
+ 
++def book_observation(card, leg, book, at, cache):
++    """Bind one directed quote to the reader's saved screen. Cache only within a card."""
++    key = leg["id"]
++    raw = card.get("source", {}).get("book_checks", {}).get(leg["game_id"], {})
++    source = (raw["source_by_book"].get(book) if "source_by_book" in raw
++              else raw.get("url") if not raw.get("comparison_url") else None)
++    if not (isinstance(book, str) and book.strip() and isinstance(source, str)
++            and source.strip() and source in (raw.get("url"), raw.get("comparison_url"))
++            and leg.get("quoted") and raw.get("at") and card.get("deadline")):
++        raise ValueError(f"unbound book observation for {key}")
++    expiry = timestamp(leg["expires"])
++    binding = (leg["game_id"], leg["market"], leg["side"], expiry)
++    if binding not in cache:
++        cache[binding] = list(book_rows(card, leg))
++    matches = [(line, price, end) for name, line, price, end in cache[binding] if name == book]
++    if (leg["status"] == "EXPIRED" or not at < expiry
++            or expiry > timestamp(leg.get("deadline") or card["deadline"])
++            or timestamp(leg["quoted"]) != timestamp(raw["at"].replace(" UTC", "+00:00"))
++            or len(matches) != 1 or matches[0][0] != leg["line"] or matches[0][2] != expiry):
++        raise ValueError(f"ambiguous, expired or changed book observation for {key}")
++    return dict(id=key, game_id=leg["game_id"], market=leg["market"], side=leg["side"],
++                book=book, line=leg["line"], price=matches[0][1], source=source,
++                quoted=leg["quoted"], expires=leg["expires"])
++
++
++def bind_terms(row, legs, at, printed):
++    """Resolve display fields against each specific offer, in the stored order."""
++    key = row["id"]
++    book = row.get("comparison_book")
++    expiry = timestamp(row["expires"])
++    if (not book or row.get("book") not in (None, book)
++            or row["status"] == "EXPIRED" or not at < expiry
++            or any(expiry > timestamp(leg["expires"]) for leg in legs)):
++        raise ValueError(f"wrong book or expired parlay {key}")
++    if printed:
++        terms = row.get("terms")
++        if not isinstance(terms, list) or len(terms) != len(legs):
++            raise ValueError(f"missing ordered terms for {key}")
++        required = {"game_id", "price", "label", "kickoff"}
++        # Historical restricted examples carry only these four fields.
++        if not row.get("restricted"):
++            required.update(("id", "market", "side", "teams", "line"))
++        for term, leg in zip(terms, legs):
++            if (leg.get("comparison_book") != book or not isinstance(term, dict)
++                    or not required <= term.keys()
++                    or term.get("id", leg["id"]) not in (leg["id"], leg.get("alternate_of", leg["id"]))
++                    or any(term[k] != leg.get(k) for k in term if k != "id")):
++                raise ValueError(f"conflicting ordered terms for {key}")
++    offer = [[leg["id"], leg["line"], leg["price"]] for leg in legs]
++    if row.get("price_kind") == "BOOK_OFFER":
++        if (row.get("book") != book or not (row.get("source") or "").strip()
++                or row["price"] is None or row.get("offer") != offer
++                or not row.get("quoted") or expiry > timestamp(row["quoted"]) + timedelta(minutes=15)
++                or any(leg.get("book") != book or not leg.get("book_source") for leg in legs)):
++            raise ValueError(f"unverified combined offer for {key}")
++    elif (row.get("price_kind") != "UNQUOTED" or row["price"] is not None
++          or row.get("offer") is not None or row["status"] not in HOLDS):
++        raise ValueError(f"unsupported combined offer for {key}")
++
++
+ def replay(card, finals, now):
+     at = timestamp(card["as_of"])
+     if (card["schema"] != "cfb-card-v1" or not isinstance(card["scope"], str)
+@@ -107,6 +173,12 @@
+         raise ValueError("invalid card or future snapshot")
+     singles, parlays, fixtures = {}, [], {}
+     ids, markets, ranks, ranked_games, builds = set(), set(), set(), set(), set()
++    printed = any("terms" in r for r in card["parlays"])
++    explicit = any("alternate_of" in r for r in card["singles"])
++    primary = {(r["game_id"], r["market"], r["side"]): r for r in card["singles"]
++               if r["rank"] is not None and r.get("comparison_book")}
++    cache, observations = {}, {}
++    seen_offers = set()
+     for row in card["singles"]:
+         validate_row(row, ids, at)
+         game, rank = row["game_id"], row["rank"]
+@@ -118,10 +190,18 @@
+                 or not all(isinstance(team, str) and team.strip() for team in teams)):
+             raise ValueError(f"invalid ordered teams for {game}")
+         fixture = (kickoff, teams)
+-        key = (game, row["market"], row["side"], row["line"])
+-        if key in markets or fixtures.setdefault(game, fixture) != fixture:
++        key = (game, row["market"], row["side"])
++        if (not printed and not explicit and row.get("role") == "alternate"
++                and rank is None and row.get("comparison_book") and key in primary
++                and row["line"] != primary[key]["line"]):
++            row = dict(row, alternate_of=primary[key]["id"], link_basis="same ranked game, market and side")
++        if not (printed or explicit or key in primary):
++            key += (row["line"],)
++        alternate = "alternate_of" in row
++        if fixtures.setdefault(game, fixture) != fixture or (not alternate and key in markets):
+             raise ValueError(f"duplicate selection or conflicting game {game}")
+-        markets.add(key)
++        if not alternate:
++            markets.add(key)
+         if at >= kickoff or expires > kickoff:
+             raise ValueError(f"post-kickoff window for {game}")
+         if rank is not None:
+@@ -132,7 +212,29 @@
+         grade = grade_single(row, finals, now)
+         active = at < expires and row["status"] != "EXPIRED"
+         singles[row["id"]] = dict(row, games=[game], grade=grade, active=active,
+-                                  net_cents=net(grade, row["price"]) if active else None)
++                                  net_cents=net(grade, row["price"]) if active and not alternate else None)
++        if printed or explicit or row.get("comparison_book"):
++            book = row.get("comparison_book")
++            observation = book_observation(card, row, book, at, cache)
++            if (row["price"] != observation["price"] or row.get("book") not in (None, book)
++                    or row.get("book_source") not in (None, observation["source"])):
++                raise ValueError(f"conflicting single quote for {row['id']}")
++            if (key, book) in seen_offers:
++                raise ValueError(f"duplicate book observation for {row['id']}")
++            seen_offers.add((key, book))
++            observations[row["id"]] = observation
++
++    if any("alternate_of" in r for r in singles.values()):
++        for row in singles.values():
++            if row["id"] in observations:
++                row["comparison_source"] = observations[row["id"]]["source"]
++            if "alternate_of" not in row:
++                continue
++            parent = singles.get(row["alternate_of"])
++            if (not parent or "alternate_of" in parent or row["rank"] is not None
++                    or row.get("role") != "alternate"
++                    or any(row[k] != parent[k] for k in ("game_id", "market", "side"))):
++                raise ValueError(f"orphan or incompatible alternate {row['id']}")
+ 
+     for row in card["parlays"]:
+         validate_row(row, ids, at)
+@@ -140,10 +242,18 @@
+             raise ValueError("invalid parlay leg list")
+         legs = [singles[key] for key in row["legs"]]
+         games = [leg["game_id"] for leg in legs]
+-        build = tuple(sorted(row["legs"]))
+-        if len(legs) < 2 or len(set(games)) != len(legs) or build in builds:
++        build = tuple(sorted(leg.get("alternate_of", leg["id"]) for leg in legs))
++        if not 2 <= len(legs) <= 5 or len(set(games)) != len(legs) or build in builds:
+             raise ValueError("duplicate build, same-game legs or short parlay")
+         builds.add(build)
++        book = row.get("comparison_book")
++        if printed or explicit or book:
++            bind_terms(row, legs, at, printed or explicit)
++            # Older unquoted comparisons use selection IDs. Require the exact
++            # line at the ticket's book and retain that book's actual price.
++            offers = [observations[leg["id"]] if leg.get("comparison_book") == book
++                      else book_observation(card, leg, book, at, cache) for leg in legs]
++            row = dict(row, leg_offers=offers)
+         grade = grade_combo(legs)
+         expires = timestamp(row["expires"])
+         quoted = (row.get("price_kind") == "BOOK_OFFER" and (row.get("book") or "").strip()
+@@ -267,7 +377,8 @@
+     singles, parlays = replay(card, finals, now)
+     at = timestamp(card["as_of"])
+     observations = availability(singles, checks, at, now)
+-    rows = list(singles.values())
++    rows = [r for r in singles.values() if "alternate_of" not in r]
++    comparisons = [r for r in singles.values() if "alternate_of" in r]
+     ranked = [row for row in rows if row["rank"] is not None]
+     holds = [row for row in rows if row["status"] in HOLDS]
+     groups = {name: summary([r for r in ranked if low <= r["rank"] <= high])
+@@ -284,8 +395,15 @@
+                   parlay_by_legs=grouped(parlays, "length"), parlay_by_status=grouped(parlays, "status"),
+                   parlay_game_counts=dict(Counter(game for p in parlays for game in p["games"])),
+                   basis="Hypothetical $5 per priced final. Groups overlap. Available holds are possible misses. Placement unassessed.")
++    if comparisons:
++        result["comparison_offers"] = comparisons
++        result["basis"] += " Linked offers have no independent stake. Use leg_offers for ordered named comparisons."
+     if departure is not None:
+-        result["availability_at_departure"] = at_departure(card, singles, observations, departure, at, now)
++        result["availability_at_departure"] = at_departure(
++            card, {r["id"]: r for r in rows}, observations, departure, at, now)
++        if comparisons:
++            result["comparison_availability_at_departure"] = at_departure(
++                card, {r["id"]: r for r in comparisons}, observations, departure, at, now)
+     if previous is not None:
+         if previous["scope"] != card["scope"] or timestamp(previous["as_of"]) >= at:
+             raise ValueError("previous card must precede current card in the same scope")
+--- /dev/null
++++ b/qa/test_cfb_card_offers.py
+@@ -0,0 +1,197 @@
++"""Regression checks for frozen December boards. No observations or results are written."""
++from copy import deepcopy
++from datetime import datetime, timedelta, timezone
++import json
++from pathlib import Path
++import unittest
++from unittest.mock import patch
++
++import cfb_weekly_card_qa as qa
++
++ROOT = Path(__file__).resolve().parents[1] / 'evidence/operational/bowls_2026'
++REPAIRED = {'CARD_E': (8, 4, 7), 'CARD_Q': (4, 4, 5), 'VISIT_EQ_TOP10': (12, 7, 8)}
++SUFFIX = '_20261228T173555Z.json'
++
++
++def snapshot(name):
++    return json.loads((ROOT / (name + SUFFIX)).read_text(), object_pairs_hook=qa.unique)
++
++
++def synthetic_finals(card, away=20, home=30):
++    # Deliberately synthetic differential at a boundary. Never admit to history.
++    return {r['game_id']: dict(status='QUALIFIED_FINAL', away=away, home=home,
++                               teams=r['teams'], kickoff=r['kickoff'], source='test fixture',
++                               retrieved=(qa.timestamp(r['kickoff']) + timedelta(hours=6)).isoformat())
++            for r in card['singles']}
++
++
++class TestOffers(unittest.TestCase):
++    def setUp(self):
++        # Fixed synthetic outcome replay clock. No dependence on actual finals.
++        self.clock = patch.object(qa, 'datetime')
++        self.clock.start().now.return_value = datetime(2027, 2, 1, tzinfo=timezone.utc)
++        self.addCleanup(self.clock.stop)
++        self.card = snapshot('CARD_Q')
++
++    def test_selection_units_including_independent_unranked_sides(self):
++        for name, counts in REPAIRED.items():
++            card = snapshot(name)
++            original = deepcopy(card)
++            report = qa.grade(card, synthetic_finals(card))
++            rows, offers = report['singles'], report['comparison_offers']
++            self.assertEqual((len(rows), len(offers), len(report['parlays'])), counts)
++            self.assertEqual([s['id'] for s in rows],
++                             [s['id'] for s in card['singles'] if 'alternate_of' not in s])
++            self.assertEqual(sum(v['stake_cents'] for v in report['by_market'].values()), len(rows)*500)
++            self.assertEqual(sum(v['rows'] for v in report['by_status'].values()), len(rows))
++            self.assertTrue(all(x['net_cents'] is None and x['comparison_source'] for x in offers))
++            self.assertTrue(all(x['net_cents'] is None for x in report['parlays']))
++            self.assertEqual(card, original)
++
++    def test_offer_grade_changes_ticket_without_changing_single(self):
++        result = qa.grade(self.card, synthetic_finals(self.card))
++        rows = {x['id']: x for x in result['singles'] + result['comparison_offers']}
++        parlays = {x['id']: x for x in result['parlays']}
++        self.assertEqual((rows['i']['grade'], rows['i_FanDuel']['grade']), ('WIN', 'LOSS'))
++        self.assertEqual(rows['i_HardRockBet']['grade'], 'WIN')
++        self.assertEqual((parlays['Q2A']['grade'], parlays['Q3A']['grade']), ('WIN', 'LOSS'))
++        self.assertEqual(qa.grade(self.card, {})['groups']['top5']['priced_finals'], 0)
++
++    def test_different_line_legacy_alternates_and_ordered_screen_quotes(self):
++        path = ROOT / 'CARD_F_20261228T195926Z.json'
++        card = json.loads(path.read_text(), object_pairs_hook=qa.unique)
++        original = deepcopy(card)
++        report = qa.grade(card, synthetic_finals(card, away=30, home=20))
++        self.assertEqual(len(report["singles"]), 8)
++        self.assertEqual(sum(x["stake_cents"] for x in report["by_status"].values()), 4000)
++        offers = {x["id"]: x for x in report["comparison_offers"]}
++        self.assertEqual({k: x["alternate_of"] for k, x in offers.items()},
++                         {"latech10": "latech", "neb25": "neb"})
++        self.assertEqual(offers["latech10"]["grade"], "PUSH")
++        self.assertEqual(report["singles"][0]["grade"], "WIN")
++        ticket = next(x for x in report["parlays"] if x["id"] == "F4A")
++        quotes = ticket["leg_offers"]
++        self.assertEqual(ticket["legs"], [x["id"] for x in quotes])
++        self.assertEqual([x["price"] for x in quotes], [-110, -120, -110, -115])
++        self.assertEqual({x["book"] for x in quotes}, {"Circa Sports"})
++        self.assertIsNone(ticket["net_cents"])
++        self.assertEqual(card, original)
++        # A different number cannot be filled from another book.
++        game = quotes[1]["game_id"]
++        rows = card["source"]["book_checks"][game]["rows"]
++        next(r for r in rows if r[0] == "Circa Sports")[4] = "+3.5 -120"
++        with self.assertRaisesRegex(ValueError, "changed book"):
++            qa.grade(card, {})
++
++    def test_previous_and_current_merge_only_ranked_decisions(self):
++        prior = snapshot("CARD_F")
++        current = json.loads((ROOT / "CARD_F_20261228T195926Z.json").read_text())
++        result = qa.grade(current, synthetic_finals(current), previous=prior)
++        pairs = result["comparison"]["pairs"]
++        self.assertEqual(len(pairs), 8)
++        self.assertEqual(len({x["game_id"] for x in pairs}), 8)
++        self.assertFalse(any("alternate_of" in x["after"] for x in pairs))
++
++    def test_only_exact_verified_combined_offer_can_receive_a_return(self):
++        card = deepcopy(self.card)
++        ticket = card["parlays"][0]
++        rows = {x["id"]: x for x in card["singles"]}
++        legs = [rows[k] for k in ticket["legs"]]
++        for leg in legs:
++            leg.update(book=ticket["comparison_book"], book_source=card["source"]["book_checks"]
++                       [leg["game_id"]]["source_by_book"][ticket["comparison_book"]])
++        ticket.update(price_kind="BOOK_OFFER", book=ticket["comparison_book"],
++                      source="synthetic fixture", price=220, quoted=legs[0]["quoted"],
++                      offer=[[x["id"], x["line"], x["price"]] for x in legs])
++        result = qa.grade(card, synthetic_finals(card))
++        self.assertEqual(result["parlays"][0]["net_cents"], 1100)
++        self.assertEqual(result["parlay_by_legs"][2]["stake_cents"], 500)
++        ticket["offer"][0][0] = "i"
++        with self.assertRaisesRegex(ValueError, "unverified combined"):
++            qa.grade(card, {})
++
++    def test_recheck_does_not_create_a_second_miss_or_change_primary(self):
++        key = 'i_FanDuel'
++        check = dict(id=key, verified=True, at='2026-12-28T17:40:00Z', source='fixture',
++                     available=True, line=9.5, price=102)
++        report = qa.grade(self.card, {}, checks=[check],
++                          departure=dict(verified=True, at=check['at'], source='fixture'))
++        self.assertEqual(report['possible_missed_ids'], [])
++        self.assertEqual(report['availability_at_departure']['counts'], {'UNKNOWN': 4})
++        alt = report['comparison_availability_at_departure']['rows'][key]
++        self.assertEqual(alt['availability'], 'OBSERVED')
++
++    def test_snapshot_order_independent_but_ticket_order_bound(self):
++        card = deepcopy(self.card)
++        card['singles'].reverse()
++        self.assertEqual(qa.grade(card, {})['parlays'], qa.grade(self.card, {})['parlays'])
++        card['parlays'][0]['legs'].reverse()
++        with self.assertRaisesRegex(ValueError, 'ordered terms'):
++            qa.grade(card, {})
++
++    def test_duplicate_or_unbound_offers(self):
++        for change in (dict(alternate_of='missing'), dict(alternate_of='m_FanDuel'),
++                       dict(alternate_of='b'), dict(rank=7), dict(role='primary'),
++                       dict(teams=['wrong', 'order']), dict(side='home'), dict(line=10),
++                       dict(comparison_book='BetRivers'), dict(price=-101),
++                       dict(quoted='2026-12-28T17:35:53Z'), dict(quoted='2026-12-28T17:35:56Z'),
++                       dict(expires=self.card['as_of']), dict(expires='2026-12-28T17:51:00Z'),
++                       dict(status='EXPIRED'), dict(deadline=self.card['as_of'])):
++            with self.subTest(change=change), self.assertRaises(ValueError):
++                card = deepcopy(self.card)
++                card['singles'][4].update(change)
++                qa.grade(card, {})
++        for index in (0, 4):
++            with self.assertRaisesRegex(ValueError, 'duplicate'):
++                card = deepcopy(self.card)
++                card['singles'].append(dict(card['singles'][index], id='copy', rank=None))
++                qa.grade(card, {})
++
++    def test_source_absent_or_conflicting(self):
++        for operation in ('missing', 'different source', 'duplicate', 'conflict', 'clock'):
++            with self.subTest(operation=operation), self.assertRaises(ValueError):
++                card = deepcopy(self.card)
++                row = card['singles'][4]
++                raw = card['source']['book_checks'][row['game_id']]
++                offer = next(x for x in raw['rows'] if x[0] == row['comparison_book'])
++                if operation == 'missing':
++                    del raw['source_by_book'][row['comparison_book']]
++                elif operation == 'different source':
++                    raw['source_by_book'][row['comparison_book']] = 'wrong'
++                elif operation == 'duplicate':
++                    raw['rows'].append(offer)
++                elif operation == 'conflict':
++                    offer[3] = '+11 -110'
++                else:
++                    raw['at'] = '2026-12-28T17:35:50Z'
++                qa.grade(card, {})
++
++    def test_ticket_identity_and_eligibility(self):
++        for change in (dict(legs=['i', 'b_HardRockBet']), dict(legs=['ghost', 'b']),
++                       dict(legs=['i', 'i_FanDuel']), dict(comparison_book='FanDuel'),
++                       dict(status='EXPIRED'), dict(expires=self.card['as_of']),
++                       dict(expires='2026-12-28T17:50:55Z'), dict(terms=[]),
++                       dict(price_kind='BOOK_OFFER', price=225, book='Hard Rock Bet', source='test'),
++                       dict(price=220), dict(status='BET IF')):
++            with self.subTest(change=change), self.assertRaises(ValueError):
++                card = deepcopy(self.card)
++                card['parlays'][0].update(change)
++                qa.grade(card, {})
++        for change in (dict(id='b'), dict(game_id='x'), dict(price=-109),
++                       dict(line=9.5), dict(side='home'), dict(teams=['wrong','teams'])):
++            with self.subTest(change=change), self.assertRaises(ValueError):
++                card = deepcopy(self.card)
++                card['parlays'][0]['terms'][0].update(change)
++                qa.grade(card, {})
++        card = snapshot('CARD_E')
++        card['parlays'][-1]['terms'][0]['label'] = 'wrong spread'
++        with self.assertRaisesRegex(ValueError, 'ordered terms'):
++            qa.grade(card, {})
++        card = deepcopy(self.card)
++        card['parlays'].append(dict(card['parlays'][0], id='second', legs=['i', 'b']))
++        with self.assertRaisesRegex(ValueError, 'duplicate build'):
++            qa.grade(card, {})
++
++
++if __name__ == '__main__':
++    unittest.main()
+--- /dev/null
++++ b/qa/check_cfb_card_offer_replay.py
+@@ -0,0 +1,115 @@
++"""Run offline with PYTHONPATH=scripts python -B qa/check_cfb_card_offer_replay.py PATH_TO_ORIGINAL_GRADER."""
++from datetime import datetime, timezone
++from hashlib import sha256
++from importlib.util import module_from_spec, spec_from_file_location
++import json
++from pathlib import Path
++from statistics import median
++import sys
++from time import perf_counter_ns, process_time_ns
++import tracemalloc
++from unittest.mock import patch
++
++import cfb_weekly_card_qa as candidate
++from test_cfb_card_offers import ROOT, REPAIRED, SUFFIX, synthetic_finals
++
++
++class Fixed(datetime):
++    @classmethod
++    def now(cls, tz=None):
++        return cls(2027, 2, 1, tzinfo=timezone.utc)  # synthetic scoring cases only
++
++
++def run(grader, jobs):
++    rejected = []
++    for name, card, finals in jobs:
++        try:
++            grader.grade(card, finals)
++        except ValueError as err:
++            if name not in rejected_names or 'duplicate selection' not in str(err):
++                raise
++            rejected.append(name)
++    assert set(rejected) == (rejected_names & {j[0] for j in jobs} if grader is baseline else set())
++
++
++def measure(jobs):
++    times = {g: [] for g in (baseline, candidate)}
++    for g in times:
++        run(g, jobs)
++    for _ in range(16):
++        for g in (baseline, candidate, candidate, baseline):
++            clock, cpu = perf_counter_ns(), process_time_ns()
++            run(g, jobs)
++            times[g].append((perf_counter_ns() - clock, process_time_ns() - cpu))
++    for g in times:
++        tracemalloc.start()
++        run(g, jobs)
++        peak = tracemalloc.get_traced_memory()[1]
++        tracemalloc.stop()
++        wall, cpu = [round(median(x)/1e6, 3) for x in zip(*times[g])]
++        print(len(jobs), g.__name__, 'median wall ms', wall, 'cpu ms', cpu, 'peak traced bytes', peak)
++
++
++if __name__ == '__main__':
++    path = Path(sys.argv[1])
++    assert sha256(path.read_bytes()).hexdigest() == '93f35294317d235f5bb2ecf3432ed7bba8b1560f69c6a347682aec9270b2f993'
++    spec = spec_from_file_location('original', path)
++    baseline = module_from_spec(spec)
++    spec.loader.exec_module(baseline)
++    baseline.datetime = candidate.datetime = Fixed
++    rejected_names = {name + SUFFIX for name in REPAIRED}
++    delta = 'CARD_F_20261228T195926Z.json'
++    original, recovered, current = [], [], []
++    for path in sorted(ROOT.glob('*.json')):
++        card = json.loads(path.read_text())
++        if not isinstance(card, dict) or card.get('schema') != 'cfb-card-v1':
++            continue
++        name = path.name
++        group = current if name == delta else recovered if name in rejected_names else original
++        group.append((name, card, {}))
++        for finals in ({}, synthetic_finals(card), synthetic_finals(card, away=30, home=20)):
++            result = candidate.grade(card, finals)
++            # Ignore only additive, independently checked quote provenance for comparison.
++            for ticket in result["parlays"]:
++                if ticket.get('comparison_book'):
++                    offers = ticket.pop("leg_offers")
++                    assert ticket['legs'] == [x['id'] for x in offers]
++                    assert all(x['book'] == ticket['comparison_book'] for x in offers)
++            if group is original:
++                assert result == baseline.grade(card, finals), name
++            elif group is current:
++                before = baseline.grade(card, finals)
++                assert before['parlays'] == result['parlays']
++                assert before['groups']['top10'] == result['groups']['top10']
++                assert len(before["singles"]) == len(result["singles"]) + 2
++            else:
++                try:
++                    baseline.grade(card, finals)
++                except ValueError as error:
++                    assert "duplicate selection" in str(error)
++                else:
++                    raise AssertionError(name)
++        if group is not current:
++            candidate.replay(card, {}, candidate.timestamp('2026-12-28T18:51:00Z'))
++    assert (len(original), len(recovered), len(current)) == (39, 3, 1)
++    jobs = original + recovered + current
++    print('39 full parity + 3 recovered + 1 successor. Empty and two synthetic outcome sets.')
++    with patch.object(candidate, "book_rows", wraps=candidate.book_rows) as scans, \
++            patch.object(candidate, "book_observation", wraps=candidate.book_observation) as binds:
++        run(candidate, jobs)
++        singles = sum(bool(x.get("comparison_book")) for _, c, _ in jobs for x in c["singles"])
++        legs = sum(len(x["legs"]) for _, c, _ in jobs for x in c["parlays"] if x.get("comparison_book"))
++        print("named singles, legs, bindings, screens", singles, legs, binds.call_count, scans.call_count)
++        assert (singles, legs, binds.call_count, scans.call_count) == (83, 168, 123, 74)
++    for group in (original, recovered, current):
++        counts = [0]*5
++        for name, card, finals in group:
++            result = candidate.grade(card, finals)
++            counts[0] += len(result["singles"])
++            counts[1] += len(result.get("comparison_offers", ()))
++            counts[2] += len(result["parlays"])
++            counts[3] += sum(len(t["legs"]) for t in result["parlays"])
++            counts[4] += sum(len(t.get("leg_offers", ())) for t in result["parlays"])
++        print('boards, selections, linked comparisons, tickets, legs, named legs', len(group), *counts)
++    measure(original)
++    measure(jobs)
