@@ -116,3 +116,10 @@ Previous checkpoint independently verified at 2ec0edfeb60f3a975009284e269d478545
 568/568 scheduler QA files screened. Independently confirmed one of four core startup fixture digests matches its live counterpart, 36/36 archived rollback digest matches. Eleven dependency candidates outside the index. Preserve the recovery path and require current role-specific tests before any change. Next reconcile remaining controls and close the integrated ledger.
 
 Saved here: [scheduler.tsv](scheduler.tsv) · [scheduler.md](scheduler.md)
+
+## 16 · Governance and complete family census · 2026-12-28T19:18:50Z
+Previous checkpoint independently verified at aeed0b2242483112eeb78b44fabde6561160779a. Main observed b6bb45ad00ada68cdfc922ebb4b0d2ded2c9af7e.
+
+All runner outputs reconciled. 637 additional evidence records, 130/130 workflow states active at observation. Per-file coverage joined at 5,194/5,194 source and family classifications (100%). Zero paths left without a pass. 1,377 lack an inbound literal link, 99,942 distinct directed path pairs. These are screening counts, not individually adjudicated runtime semantics. No cleanup authorized. Next integrate architecture, tradeoffs, exceptions, corrective roadmap and last verification.
+
+Saved here: [governance.md](governance.md) · [governance.tsv](governance.tsv) · [workflow_state.tsv](workflow_state.tsv) · [review.tsv](review.tsv) · [assemble.py](assemble.py)
