@@ -102,3 +102,10 @@ Previous checkpoint independently verified at 1774a1893481f16aa593e15d44af05aad7
 Current audited main b6bb45ad00ada68cdfc922ebb4b0d2ded2c9af7e. 5,194/5,194 verified paths, 618/618 references. New afternoon RUN_PASS independently checked on eight outputs plus candidate. 18 new paths and two append-only bodies. Historical sample denominators unchanged. 539/540 alternate identities recovered. One typo-like historical object and one deliberately private rehearsal source unresolved. 18/20 workflow ZIP pins returned 404. Next reconcile the remaining per-family inventories and publish the prioritized register and recovery instructions.
 
 Saved here: [current.md](current.md) · [current_tree.tsv](current_tree.tsv) · [live_changes.tsv](live_changes.tsv) · [delta.py](delta.py) · [delta_graph.zip](delta_graph.zip) · [afternoon.tsv](afternoon.tsv) · [workflow_artifacts.tsv](workflow_artifacts.tsv) · [blob_readback.tsv](blob_readback.tsv)
+
+## 14 · Operational packets and review bindings · 2026-12-28T19:17:55Z
+Previous checkpoint independently verified at 1455d4bbe82e471725c07a8500e60aef5ad3a133. Main observed b6bb45ad00ada68cdfc922ebb4b0d2ded2c9af7e.
+
+All 1,325 operational paths at baseline accounted for. Replayed baseline 109 and current 110 paired ledger observations. At current main 3,113/5,474 decision rows repeated, 35 full decision maps identical, zero identical whole market maps. The afternoon 40/40 decisions matched despite 15 changed market rows. Preserve fresh market checks. Independently resolved Dec 14 alternate branch. Next save scheduler and governance inventories and rank fixes.
+
+Saved here: [operational.tsv](operational.tsv) · [operational.md](operational.md) · [packet_check.py](packet_check.py)
