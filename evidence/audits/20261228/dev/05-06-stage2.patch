@@ -1,0 +1,538 @@
+--- a/scripts/cfb_monitor_task.js
++++ b/scripts/cfb_monitor_task.js
+@@ -153,6 +153,16 @@
+     }
+     return result;
+   }
++  async function retainedGap(closed){
++    if(closed.run!==run||closed.role!==role||closed.classification!=="RUN_INCOMPLETE")
++      throw Error("Unexpected closure");
++    if(closed.terminal_candidate?.path!==base+"_TERMINAL_CANDIDATE.json")throw Error("Unbound terminal");
++    const c=JSON.parse(await read(closed.terminal_candidate));
++    if(c.run!==run||c.role!==role||c.classification!=="RUN_INCOMPLETE"||!closed.gaps?.length||
++       c.startup?.path!==path||c.startup.blob!==blob||c.startup.commit!==commit||
++       canonical(c.outputs)!==canonical(closed.outputs))throw Error("Unverified gap startup or outputs");
++    return {state:"RUN_INCOMPLETE",closure:closed};
++  }
+   let suffix="",retry=null,checkpoint=ops+"_ASSESSMENT.json",partial=null;
+   if(["resume","submit","gap","progress"].includes(step)){
+     const delivery=await parse(base+"_PUBLICATION.json");
+@@ -194,10 +204,7 @@
+       }
+     }else{
+       const closed=await parse(base+"_RUN_CLOSURE.json");
+-      if(closed){
+-        if(closed.run!==run||closed.classification!=="RUN_INCOMPLETE")throw Error("Unexpected closure");
+-        return {state:"RUN_INCOMPLETE",closure:closed};
+-      }
++      if(closed)return retainedGap(closed);
+       const prior=await parse(checkpoint);
+       if(prior){
+         if(prior.run!==run||prior.startup!==blob||prior.commit!==commit)throw Error("Other assessment");
+@@ -218,6 +225,8 @@
+     if(!d||d.run!==run||d.collection.run_id!==closure.audit?.run||d.collection.head!==review.request_commit||d.request.path!==review.request.path||d.request.blob!==review.request.blob||closure.gaps.length||closure.audit?.status!=="success")throw Error("Unverified publication");
+     const req=JSON.parse(await read(d.request));
+     const rc=req.research_completion;
++    if(req.capture_proof&&req.capture_proof.collection?.capture!==req.capture_blob)
++      throw Error("Different published capture");
+     if(req.run!==run||req.startup.blob!==blob||req.startup.path!==path||req.capture_blob!==d.outputs.source.blob||
+        rc?.run!==run||rc.classification!=="RUN_PASS"||rc.gaps?.length!==0||
+        !["six_market_review","personnel_review","venue_price_review","opportunity_screen","postseason_review"].every(k=>
+@@ -243,11 +252,61 @@
+     const b=await save(ops+"_GAP_REVIEW.md",run+"\n"+review.gaps.join("\n")+"\n");
+     return await eval("("+src.content+"\n)")(tools,receipt,b,review.gaps);
+   }
+-  const packet=await wait(ops+"_REVIEW_INPUT.json",step==="prepare"?[0,35,17,15,12]:[0]);
++  let packet=await parse(ops+"_REVIEW_INPUT.json");
++  if(!packet&&step==="prepare"){
++    const gap=await parse(base+"_RUN_CLOSURE.json");
++    if(gap?.classification==="RUN_INCOMPLETE")return retainedGap(gap);
++    packet=await wait(ops+"_REVIEW_INPUT.json",[35,17,15,12]);
++    if(!packet){
++      const terminal=await parse(base+"_RUN_CLOSURE.json");
++      if(terminal?.classification==="RUN_INCOMPLETE")return retainedGap(terminal);
++    }
++  }
+   if(!packet)return {state:"CHECK_ACTIONS",receipt,workflow:await status(commit)};
+   let x=packet.review_input;
+   const rows=x.decision_rows;
+   if(packet.run!==run||packet.startup.blob!==blob||packet.startup.path!==path||x.head!==commit||!x.capture_blob||!rows.length||new Set(rows.map(r=>r.game_id)).size!==rows.length)throw Error("Unrelated review packet");
++  // Schedule mirror for triage only. An equal-time start cannot deliver before a cutoff.
++  function reviewOrder(models,rows,now,slot,earlier=[],sources=[]){
++    const instant=s=>{
++      if(typeof s!=="string"||!/^\d{4}-\d\d-\d\dT(?:[01]\d|2[0-3]):[0-5]\d:[0-5]\d(?:\.\d+)?(?:Z|[+-](?:[01]\d|2[0-3]):[0-5]\d)$/.test(s)||
++         !Number.isFinite(Date.parse(s))||new Date(s.slice(0,10)+"T00:00:00Z").toISOString().slice(0,10)!==s.slice(0,10))
++        throw Error("Invalid decision clock");
++      return Date.parse(s);
++    };
++    for(const item of sources)if(instant(item.at)>now)throw Error("Future research");
++    const tick=Math.max(now,slot);
++    const ct=new Intl.DateTimeFormat("en-US",{timeZone:"America/Chicago",hour:"2-digit",hourCycle:"h23"});
++    let next=Math.floor(tick/3600000)*3600000+3600000;
++    while(![7,13].includes(Number(ct.format(next))))next+=3600000;
++    const byId=new Map(models.map(m=>[m.game_id,m])),limits=new Map();
++    if(byId.size!==models.length||new Set(rows.map(r=>r.game_id)).size!==models.length||rows.length!==models.length)
++      throw Error("Decision slate mismatch");
++    for(const e of earlier){
++      if(!byId.has(e.game_id)||!e.source?.trim()||instant(e.observed)>now)throw Error("Unverified earlier departure");
++      limits.set(e.game_id,Math.min(limits.get(e.game_id)??Infinity,instant(e.at)));
++    }
++    const order=rows.map((r,i)=>{
++      const m=byId.get(r.game_id);
++      if(!m||!["PREDICTION","EXCLUSION"].includes(m.status))throw Error("Unknown fixture");
++      const kickoff=instant(m.operational_kickoff_utc);
++      const end=Math.min(kickoff,instant(m.latest_decision_deadline_utc),
++        ...[r.planning_cutoff_utc,r.reconciliation_utc].filter(s=>s!=null).map(instant),limits.get(r.game_id)??Infinity);
++      const pending=r.state==="INCONCLUSIVE";
++      const stage=m.status==="EXCLUSION"?"EXCLUDED":kickoff<=now?"ELAPSED":
++        end<=now?(pending?"MISSED":"CLOSED_WINDOW"):end<=next?"LAST_REVIEW":"OPEN";
++      return {i,id:r.game_id,end,kickoff,stage,pending,
++        due:m.status==="PREDICTION"&&kickoff>now&&(kickoff-now<=72*3600000||end<=now+24*3600000)};
++    });
++    const priority=x=>x.stage==="LAST_REVIEW"?0:x.due?1:x.stage==="OPEN"?2:3;
++    order.sort((a,b)=>priority(a)-priority(b)||a.end-b.end||Number(b.pending)-Number(a.pending)||a.kickoff-b.kickoff||a.i-b.i);
++    return {owner:"MARKET_MONITOR",next:new Date(next).toISOString(),order};
++  }
++  const nominal=run.match(/_(\d{4})(\d\d)(\d\d)T(\d\d)(\d\d)(\d\d)Z_SLOT$/);
++  const slot=nominal?Date.parse(nominal.slice(1,4).join("-")+"T"+nominal.slice(4).join(":")+"Z"):0;
++  const priorities=(models,earlier,sources)=>reviewOrder(models,rows,Date.now(),slot,earlier,sources);
++  const visible=q=>({owner:q.owner,next:q.next,action:"Resolve LAST_REVIEW now or record a named gap. Retain full six-way coverage.",
++    pending:q.order.filter(v=>v.pending&&!["ELAPSED","EXCLUDED"].includes(v.stage)).map(v=>[v.id,new Date(v.end).toISOString(),v.stage,rows[v.i].reason])});
+   let worker=await wait(ops+"_WORKER_SOURCE.json",[0]);
+   if(worker&&(worker.run!==run||worker.startup.blob!==blob||worker.collection?.capture!==x.capture_blob||worker.collection.head!==commit||worker.collection.run!==x.run||worker.collection.attempt!==x.attempt))throw Error("Worker mismatch");
+   if(!worker && packet.weekly_markets) {
+@@ -335,7 +394,7 @@
+          (await api("fetch_file",{repository_full_name:repo,path:b.path,ref:branch,start_line:1,end_line:1}))?.sha!==b.blob)
+         throw Error("Changed authority "+k);
+     }
+-    if(step==="reprice")return {state:"REPRICE",run,previousRequest:previous.request.blob,
++    if(step==="reprice")return {state:"REPRICE",deadlines:visible(priorities(JSON.parse(await read(packet.lineage)).rows,req.earlier)),run,previousRequest:previous.request.blob,
+       capture:fresh.capture_blob,observed:fresh.source,quotes:fresh.capture,
+       priorCard:await read(req.companion),priorReview:await read(req.review)};
+     if(!worker||review?.previousRequest!==previous.request.blob||!review?.reconciliation?.trim()||
+@@ -349,15 +408,29 @@
+     worker={...worker,weekly_markets:{capture:x.capture,previous_request:previous.request},
+       collection:{run:x.run,head:x.head,attempt:x.attempt,capture:x.capture_blob,recovered_by:x.source}};
+   }
++  // Use the current packet as the independent expected observation. Optional
++  // personnel information can arrive late, but cannot supply a different board.
++  function sameGeneration(w,expected,screen){
++    const c=w?.collection;
++    if(!c||c.run!==expected.run||c.head!==expected.head||c.attempt!==expected.attempt||
++       c.capture!==expected.capture_blob||c.recovered_by!==expected.source||
++       canonical(w.weekly_markets)!==canonical(screen)||
++       (w.run!=null&&w.run!==run)||(w.startup&&w.startup.blob!==blob))
++      throw Error("Capture generation mismatch; quarantine assessment and require full review");
++  }
++  const expectedScreen=retry?{capture:x.capture,previous_request:retry.previous.request}:
++    refreshInput?worker.weekly_markets:packet.weekly_markets;
++  if(worker)sameGeneration(worker,x,expectedScreen);
+   if(step==="prepare"){
+     if(!worker)return {state:"CHECK_ACTIONS",workflow:await status(commit),input:ops+"_REVIEW_INPUT.json"};
+     const [old,evening,model,progress]=await Promise.all([read(packet.prior),read(packet.evening),read(packet.lineage),parse(progressPath)]);
+     if(progress&&(progress.run!==run||progress.capture!==x.capture_blob||progress.refreshInput!==refreshInput))throw Error("Stale review notes");
+     const models=JSON.parse(model).rows;
+-    return {state:"REVIEW",receipt,run,progress,refreshInput,capture:x.capture_blob,observed:x.source,profile:x.profile,
++    const q=priorities(models);
++    return {state:"REVIEW",deadlines:visible(q),receipt,run,progress,refreshInput,capture:x.capture_blob,observed:x.source,profile:x.profile,
+       prior:old,evening:evening.slice(0,2200),previousReview:await read(packet.screen),sources:worker.groups.map(g=>[g.url,g.retrieved_utc,g.observations?.slice(0,2)]),gaps:worker.gaps.map(g=>[g.url,g.error]),
+-      games:rows.map(r=>{const m=models.find(t=>t.game_id===r.game_id),w=worker.weekly_markets[r.game_id];
+-        return [r.game_id,m.batch,m.away_team,m.home_team,m.kickoff_utc,r.state,r.reconciliation_utc,w.exclusion||w.markets.map(q=>[q.line,q.price,q.point_cushion??q.breakeven,q.model_probability])]}),
++      games:q.order.map(({i})=>{const r=rows[i],m=models.find(t=>t.game_id===r.game_id),w=worker.weekly_markets[r.game_id];
++        return [r.game_id,m.batch,m.away_team,m.home_team,m.operational_kickoff_utc,r.state,r.reconciliation_utc,w.exclusion||w.markets.map(q=>[q.line,q.price,q.point_cushion??q.breakeven,q.model_probability])]}),
+       order:"away spread/ML, home spread/ML, over, under. Third number raw cushion or ML break-even. Fourth is model win probability for ML."};
+   }
+   if(step==="progress"){
+@@ -374,11 +447,13 @@
+   if(refreshInput&&(!review.reconciliation?.trim()||!review.sources.some(s=>Date.parse(s.at)>=Date.parse(x.source)&&Date.parse(s.at)<=now)))
+     throw Error("Reassess refreshed markets with current evidence");
+   const ids=new Set(review.checked);
+-  for(const r of rows){
+-    const m=models.find(m=>m.game_id===r.game_id);
+-    if(!m)throw Error("Unknown fixture");
+-    const kickoff=Date.parse(m.operational_kickoff_utc);
+-    if(kickoff>now && (kickoff-now<=72*3600000||Date.parse(m.latest_decision_deadline_utc)<=now+24*3600000)&&!ids.has(r.game_id))throw Error("Missing due review "+r.game_id);
++  if(new Set((review.changes||[]).map(v=>v.game_id)).size!==(review.changes||[]).length)throw Error("Duplicate changes");
++  const limits=[...new Map([...(retry?.req.earlier||[]),...(review.earlier||[])].map(e=>[canonical(e),e])).values()];
++  const agenda=priorities(models,limits,review.sources);
++  for(const item of agenda.order){
++    if(item.due&&!ids.has(item.id))throw Error("Missing due review "+item.id);
++    if(item.pending&&item.stage==="ELAPSED")
++      throw Error("Decision due "+item.id+"; record missed window through gap, no retrospective change");
+   }
+   for(const id of ids)if(!rows.some(r=>r.game_id===id))throw Error("Unknown checked game "+id);
+   for(const change of review.changes||[]){
+@@ -390,20 +465,38 @@
+     }else rows[i]=change;
+   }
+   for(const r of rows)if(r.state==="INCONCLUSIVE"&&Date.parse(r.reconciliation_utc)<=now)throw Error("Decision due "+r.game_id);
++  // A missing disposition must remain a visible gap, never an automatic football PASS.
++  const submitted=review;
++  const missed=agenda.order.filter(v=>v.stage==="MISSED");
++  for(const v of missed)if(rows[v.i].state!=="PASS")throw Error("Decision due "+v.id+"; retain the miss, no late recommendation");
++  const unresolved=agenda.order.filter(v=>v.stage==="LAST_REVIEW"&&rows[v.i].state==="INCONCLUSIVE").concat(missed);
++  if(unresolved.length){
++    const labels=unresolved.map(v=>"Market Monitor "+(v.stage==="MISSED"?"missed":"incomplete before")+" "+new Date(v.end).toISOString()+": "+v.id+" "+rows[v.i].reason);
++    review={...review,gaps:[...new Set([...review.gaps,...labels])]};
++  }
+   const names=["six_market_review","personnel_review","venue_price_review","opportunity_screen","postseason_review"];
+   if(!names.every(k=>review.stages?.[k]?.trim()))throw Error("Five stage findings required");
+   const stages=Object.fromEntries(names.map(k=>[k,{status:review.gaps.length?"INCOMPLETE":"COMPLETE",basis:review.stages[k]}]));
+   // Commit judgment before any derived write. Replay the same packet even if optional findings arrive later.
+   const savedReview=await parse(checkpoint);
+-  if(savedReview&&json(savedReview.review)!==json(review))throw Error("Conflicting assessment");
+-  if(savedReview)worker=savedReview.worker;
+-  await save(checkpoint,json({run,startup:blob,commit,review,worker}));
++  if(savedReview&&json(savedReview.review)!==json(submitted))throw Error("Conflicting assessment");
++  if(savedReview){
++    if(savedReview.run!==run||savedReview.startup!==blob||savedReview.commit!==commit)
++      throw Error("Other assessment");
++    sameGeneration(savedReview.worker,x,expectedScreen);
++    if(canonical(savedReview.worker.collection)!==canonical(worker.collection))
++      throw Error("Conflicting saved collection");
++    worker=savedReview.worker;
++  }
++  const assessment=await save(checkpoint,json({run,startup:blob,commit,review:submitted,worker}));
+   const source=await save(ops+"_SOURCE_REVIEW"+suffix+".json",json({run,role,startup:{path,blob,commit},index:packet.index,sheet:packet.sheet,fixtures:worker.fixtures,groups:[...worker.groups,...review.sources],gaps:review.gaps,worker_errors:worker.gaps,collection:worker.collection,screen:worker.weekly_markets}));
++  const warnings=unresolved.length?"\n\nIncomplete decisions\n"+unresolved.map(v=>"- "+v.stage+" "+v.id+" by "+new Date(v.end).toISOString()+" • "+rows[v.i].reason).join("\n"):"";
+   const heading=run+" • "+x.source+" • CBS mixed-book observation "+x.capture_blob+"\n\n";
+-  const companion=await save(ops+"_BOWL_CARD"+suffix+".md","# Market Monitor • current card\n\n"+heading+review.card+"\n");
++  const companion=await save(ops+"_BOWL_CARD"+suffix+".md","# Market Monitor • current card\n\n"+heading+review.card+warnings+"\n");
+   const evidence=await save(ops+"_REVIEW"+suffix+".md","# Market Monitor review\n\n"+heading+(retry||refreshInput?review.reconciliation+"\n\n":"")+review.reasoning+"\n\n"+review.summary+"\n\nChecked "+review.checked.join(", ")+"\n\n"+names.map(k=>review.stages[k]).join("\n\n")+"\n\nSources "+source.path+" "+source.blob+"\nEvening "+packet.evening.path+" "+packet.evening.blob+"\n");
+   const {startup,index,market,decision,evening}=packet;
+-  const request={run,startup,index,market,decision,evening,review:evidence,companion,capture_blob:x.capture_blob,decision_rows:rows,summary:review.summary,
++  const request={run,startup,index,market,decision,evening,review:evidence,companion,capture_blob:x.capture_blob,
++    capture_proof:{assessment,source,collection:worker.collection},earlier:limits,decision_rows:rows,summary:review.summary,
+     research_completion:{run,review:evidence,companion,classification:review.gaps.length?"RUN_INCOMPLETE":"RUN_PASS",gaps:review.gaps,stages}};
+   if(await parse(base+"_PUBLICATION.json")||await parse(base+"_RUN_CLOSURE.json"))throw Error("Resume existing terminal");
+   if(retry){
+--- /dev/null
++++ b/scripts/cfb_monitor_generation.py
+@@ -0,0 +1,138 @@
++"""Verify a new reviewed Monitor request before mutation and again at saved readback."""
++from datetime import timedelta
++import json
++from pathlib import Path
++import re
++from cfb_hot_sheet_current_decision_binding_gate import blob
++from cfb_recovery_navigation_reader import unique, clock
++
++
++def require(condition, detail):
++    if not condition:
++        raise ValueError("Full review required: " + detail)
++
++
++def ref(path):
++    return {"path": str(path), "blob": blob(path.read_bytes().decode())}
++
++
++def load(path):
++    return json.loads(path.read_bytes(), object_pairs_hook=unique)
++
++
++def check_capture(digest, capture, collection, screen):
++    require(blob(capture) == digest == collection.get("capture"), "nested capture mismatch")
++    if "capture" in screen:
++        require(screen["capture"] == capture, "embedded capture mismatch")
++
++
++def verify_generation(request_path, req, capture, profile, at):
++    """Same standards for initial, refreshed and numbered requests. No historical rewrites."""
++    run = req["run"]
++    require(re.fullmatch(r"CFB_MARKET_MONITOR_[A-Za-z0-9_]+", run), "run")
++    ops = "evidence/operational/" + run
++    base = "evidence/run_receipts/" + run + "_PUBLICATION_REQUEST"
++    match = re.fullmatch(re.escape(base) + r"(?:_([0-9]+))?\.json", str(request_path))
++    require(match and load(request_path) == req, "request path or content")
++    num = int(match[1]) if match[1] else 1
++    suffix = "_" + str(num) if num > 1 else ""
++    require(str(request_path) == base + suffix + ".json", "request number")
++    if num == 1 and req["review"]["path"] == ops + "_REVIEW_REFRESH.md":
++        suffix = "_REFRESH"
++    proof = req.get("capture_proof")
++    require(isinstance(proof, dict), "no assessment and source binding")
++    ap, sp = (Path(ops + "_" + k + suffix + ".json") for k in ("ASSESSMENT", "SOURCE_REVIEW"))
++    require(ref(ap) == proof["assessment"] and ref(sp) == proof["source"], "changed evidence")
++    assessment, source = load(ap), load(sp)
++    review, worker, c = assessment["review"], assessment["worker"], source["collection"]
++    packet = load(Path(ops + "_REVIEW_INPUT.json"))
++    initial = packet["review_input"]
++    require(assessment["run"] == source["run"] == packet["run"] == run and
++            source["role"] == "MARKET_MONITOR" and source["index"] == packet["index"] == req["index"] and
++            source["sheet"] == packet["sheet"] and
++            assessment["startup"] == req["startup"]["blob"] and
++            req["startup"] == packet["startup"] and assessment["commit"] == initial["head"] and
++            source["startup"] == dict(req["startup"], commit=assessment["commit"]), "owner or authority")
++    require(c == worker["collection"] == proof["collection"] and
++            review["capture"] == req["capture_blob"] and source["screen"] == worker["weekly_markets"],
++            "worker generation")
++    check_capture(req["capture_blob"], capture, c, source["screen"])
++    observed = clock(c["recovered_by"])
++    require(observed <= at <= observed + timedelta(seconds=900), "expired observation")
++    require(type(c["run"]) is int and c["run"] > 0 and type(c["attempt"]) is int and c["attempt"] > 0
++            and re.fullmatch("[0-9a-f]{40}", c["head"]), "collection identity")
++    prior_limits = []
++    if num > 1:
++        prev = Path(base + ("_" + str(num-1) if num > 2 else "") + ".json")
++        prior = load(prev)
++        prior_limits = prior.get("earlier", [])
++        require(prior["run"] == run and prior["capture_blob"] != req["capture_blob"] and
++                review["previousRequest"] == ref(prev)["blob"] and
++                source["screen"] == dict(capture=capture, previous_request=ref(prev)) and
++                observed >= clock(initial["source"]), "reprice ancestry")
++    else:
++        current = packet
++        if "input" in c or "refresh" in c or suffix:
++            fresh = Path(ops + "_REFRESH_INPUT.json")
++            current = load(fresh)
++            require(current["run"] == run and c["input"] == ref(fresh) and
++                    review["refreshInput"] == ref(fresh)["blob"] and
++                    c["refresh"] == current["refresh"] == ref(Path("evidence/run_receipts/" + run + "_MARKET_REFRESH.json"))
++                    and current["review_input"]["decision_rows"] == initial["decision_rows"], "refresh ancestry")
++        inp = current["review_input"]
++        require((c["head"],c["run"],c["attempt"],c["recovered_by"],c["capture"],capture) ==
++                (inp["head"],inp["run"],inp["attempt"],inp["source"],inp["capture_blob"],inp["capture"]),
++                "packet generation")
++        from cfb_receipt_markets import weekly_offers
++        require(source["screen"] == current["weekly_markets"] ==
++                weekly_offers(profile, profile.lineage, capture, c), "derived screen")
++    heading = run + " • " + c["recovered_by"] + " • CBS mixed-book observation " + c["capture"]
++    for key, label in (("review","REVIEW"),("companion","BOWL_CARD")):
++        path = Path(ops+"_"+label+suffix+".md")
++        lines = path.read_text().splitlines()
++        require(req[key] == ref(path) and lines[2:3] == [heading], "reader capture")
++        if key == "review":
++            require([line for line in lines if line.startswith("Sources evidence/operational/")] ==
++                    ["Sources " + str(sp) + " " + ref(sp)["blob"]], "unbound source")
++    verify_rows(req, initial["decision_rows"], review, prior_limits, load(profile.lineage)["rows"], at)
++
++
++def verify_rows(req, before, review, prior_limits, models, at):
++    by_id = {m["game_id"]:m for m in models}
++    prior = {r["game_id"]:r for r in before}
++    changes = {r["game_id"]:r for r in review.get("changes", [])}
++    checked = set(review["checked"])
++    require(len(changes) == len(review.get("changes", [])) and changes.keys() <= checked <= by_id.keys()
++            and len(before) == len(prior) == len(models) and prior.keys() == by_id.keys(), "decision identity")
++    limits = req.get("earlier", [])
++    require(all(e in limits for e in prior_limits + review.get("earlier", []))
++            and all(e in prior_limits + review.get("earlier", []) for e in limits), "omitted or unrelated cutoff")
++    require(all(clock(item["at"]) <= at for item in review["sources"]), "future research")
++    expected = []
++    for r in before:
++        gid = r["game_id"]
++        m = by_id[gid]
++        v = changes.get(gid,r)
++        if gid in changes:
++            require(v.get("reason","").strip(), "missing decision basis")
++            if r["state"] == "INCONCLUSIVE" and v["state"] == "PASS":
++                v = dict(r,state="PASS",reconciliation_utc=None,reason=v["reason"])
++        expected.append(v)
++        if r["state"] != "INCONCLUSIVE":
++            continue
++        end = min(clock(m["operational_kickoff_utc"]), clock(m["latest_decision_deadline_utc"]),
++                  clock(r["reconciliation_utc"]))
++        if r.get("planning_cutoff_utc"):
++            end = min(end,clock(r["planning_cutoff_utc"]))
++        for earlier in limits:
++            require(earlier["game_id"] in by_id and earlier["source"].strip() and
++                    clock(earlier["observed"]) <= at, "departure evidence")
++            if earlier["game_id"] == gid:
++                end = min(end, clock(earlier["at"]))
++        if at >= end:
++            rc = req["research_completion"]
++            require(v["state"] == "PASS" and at < clock(m["operational_kickoff_utc"]) and
++                    rc["classification"] == "RUN_INCOMPLETE" and
++                    any(g.startswith("Market Monitor missed ") and ": "+gid+" " in g for g in rc["gaps"]),
++                    "decision window crossed " + gid)
++    require(expected == req["decision_rows"], "rows differ from reviewed changes")
+--- a/scripts/cfb_monitor_review_input.py
++++ b/scripts/cfb_monitor_review_input.py
+@@ -87,9 +87,9 @@
+                 review_input=data)
+     if binding(profile.lineage.relative_to(Path.cwd())) != packet['lineage']:
+         raise ValueError('wrong active lineage')
++    if data['capture'] != (verified/'capture.md').read_text():
++        raise ValueError('Review capture content mismatch')
+     if refresh:
+-        if data['capture'] != (verified/'capture.md').read_text():
+-            raise ValueError('Refresh capture content mismatch')
+         print('Verified refreshed review input',retain_refresh(refresh,req,packet))
+         return
+     print('Verified review input',save('evidence/operational/'+run+'_REVIEW_INPUT.json',packet,os.environ['GITHUB_REF_NAME']))
+--- a/scripts/cfb_reviewed_monitor_publication.py
++++ b/scripts/cfb_reviewed_monitor_publication.py
+@@ -14,6 +14,7 @@
+ import cfb_neutral_publication_gate as gate
+ from cfb_monitor_collection import active_profile, verify
+ from cfb_recovery_navigation_reader import read
++from cfb_monitor_generation import verify_generation
+ 
+ OPS = Path("evidence/operational")
+ RECEIPTS = Path("evidence/run_receipts")
+@@ -146,6 +147,7 @@
+         raise ValueError("Selected sheet or lineage mismatch")
+     compiler = importlib.import_module("cfb_"+profile.name.lower()+"_publication")
+     week = profile.name
++    verify_generation(request_path,req,capture,profile,now)
+     source = create(OPS/(run+"_CBS_CAPTURE.md"),capture)
+     rows = req["decision_rows"]
+     if len(rows) != len({r["game_id"] for r in rows}) or {r["game_id"] for r in rows} != {g["game_id"] for g in json.loads(lineage)["rows"]}:
+@@ -248,6 +250,7 @@
+     for key,kind in (("sheet","CURRENT_HOT_SHEET"),("handoff","ACTIVE_"+profile.name+"_MONITOR_HANDOFF"),("review","CURRENT_"+profile.name+"_SCREEN"),("companion","CURRENT_BOWL_COMPANION")):
+         if [dict(path=i["path"],blob=i["blob"]) for i in nav["pointers"] if i["purpose"].split(":")[0]==kind] != [outputs[key]]:
+             raise ValueError("Reader pointer mismatch: "+key)
++    verify_generation(request_path,req,Path(outputs["source"]["path"]).read_text(),profile,gate.clock(delivery["at"]))
+     classification, gaps = research_completion(req)
+     candidate = dict(run=run,role="MARKET_MONITOR",classification=classification,outputs=outputs,
+                      publication=publication,publication_receipt=binding(delivery_path),
+--- /dev/null
++++ b/scripts/test_cfb_decision_order.cjs
+@@ -0,0 +1,105 @@
++// Offline replay. No outcome, receipt of a wager or subsequent event enters triage.
++const fs=require("fs"),assert=require("node:assert/strict"),crypto=require("crypto");
++const read=p=>fs.readFileSync(p,"utf8"),json=p=>JSON.parse(read(p));
++const code=read("scripts/cfb_monitor_task.js"),controller=eval("("+code+")");
++const order=eval("("+code.slice(code.indexOf("function reviewOrder("),code.indexOf("  const nominal="))+")");
++const models=json("evidence/audits/CFB_WEEK14_APPROVED_PROSPECTIVE_BINDINGS_20261129.json").rows;
++const sheet=read("evidence/operational/CFB_WEEK14_HOT_SHEET_2026-12-01_1709CT.md").split("\n");
++const rows=models.map(m=>{
++  const found=sheet.filter(l=>l.includes("| "+m.away_team+" @ "+m.home_team+" |"));
++  assert.equal(found.length,1);
++  const c=found[0].split("|").map(x=>x.trim());
++  const state=c[6],reason=c[7],reconciliation_utc=c[8].match(/Reconcile (\S+Z)/)?.[1]??null;
++  if(m.status==="PREDICTION"){
++    assert.equal(state,"INCONCLUSIVE");assert.equal(m.latest_decision_deadline_utc,reconciliation_utc);
++    assert(reason&&c[4].includes("ML")&&c[4].includes("away")&&c[4].includes("home"));
++  }
++  return {game_id:m.game_id,state,reason,reconciliation_utc};
++}).reverse();
++const at=s=>Date.parse("2026-12-"+s+":00Z");
++function windowAt(s,n){
++  const t=at(s),q=order(models,rows,t,t);
++  assert.equal(q.order.length,10);assert.equal(q.owner,"MARKET_MONITOR");
++  assert.equal(q.order.filter(v=>v.stage==="EXCLUDED").length,2);
++  const due=q.order.filter(v=>v.stage==="LAST_REVIEW");
++  assert.equal(due.length,n);assert(due.every(v=>v.pending&&v.due&&v.end>t));
++  assert.deepEqual(q.order.slice(0,n),due);
++  console.log("last review",s,due.map(v=>v.id).join(","));
++  return due;
++}
++windowAt("02T13:00",0);
++const seen=[...windowAt("04T13:00",4),...windowAt("04T19:00",2),...windowAt("05T13:00",2)];
++assert.equal(new Set(seen.map(v=>v.id)).size,8);
++const t=at("04T13:00"),slot=at("04T19:00");
++assert.equal(order(models,rows,t-180000,t).order.filter(x=>x.stage==="LAST_REVIEW").length,4);
++assert.equal(order(models,rows,slot+231000,slot).order.filter(x=>x.stage==="MISSED").length,4);
++assert.equal(order(models,rows,slot,slot).order.filter(x=>x.stage==="MISSED").length,4);
++const depart={game_id:"401869532",at:"2026-12-04T17:00:00Z",observed:"2026-12-04T12:30:00Z",source:"simulation"};
++assert.equal(order(models,rows,t,t,[depart]).order[0].id,depart.game_id);
++assert.throws(()=>order(models,rows,t,t,[{...depart,observed:depart.at}]),/Unverified/);
++assert.throws(()=>order(models,rows,t,t,[{...depart,at:"2026-12-04T17:00"}]),/clock/);
++assert.throws(()=>order(models,rows.slice(1),t,t),/slate/);
++const op="evidence/operational/",run="CFB_MARKET_MONITOR_20261228T190000Z_SLOT";
++const packet=json(op+run+"_REVIEW_INPUT.json"),r=packet.review_input;
++const bowl=json(packet.lineage.path).rows,clock=at("30T13:00");
++const shortlist=order(bowl,r.decision_rows,Date.parse(r.source)+230000,Date.parse(r.source)).order.slice(0,8);
++assert.equal(shortlist.filter(v=>v.due).length,8);
++assert.equal(shortlist.filter(v=>r.decision_rows[v.i].state==="PASS").length,6);
++assert.throws(()=>order(models,rows,t,t,[{...depart,at:"2026-02-31T12:30:00Z"}]),/clock/);
++const final=order(bowl,r.decision_rows,clock,clock).order;
++assert.equal(final.filter(g=>g.stage==="LAST_REVIEW").length,8);
++assert.equal(final.length,40);
++const fcard=json(op+"bowls_2026/CARD_F_20261228T195926Z.json");
++assert.deepEqual(new Set(final.filter(g=>g.stage==="LAST_REVIEW").map(v=>v.id)),new Set(fcard.singles.map(x=>x.game_id)));
++console.log("Trip F IDs agree. 8 last reviews, 40 retained.");
++const hash=c=>crypto.createHash("sha1").update("blob "+Buffer.byteLength(c)+"\0"+c).digest("hex");
++async function simulate(earlier,mode){
++  let time=Date.parse(r.source)+230000;
++  Date.now=()=>time;
++  const saved=new Map(),calls={},key="mcp__codex_apps__github_",tools={};
++  for(const k of ["fetch_file","create_file"]){
++    tools[key+k]=async ({path,content})=>{
++      calls[k]=(calls[k]||0)+1;
++      if(k==="create_file"){
++        assert(!saved.has(path));saved.set(path,content);return {structuredContent:{commit_sha:hash(path)}};
++      }
++      if(saved.has(path))content=saved.get(path);
++      else if([op+run+"_REVIEW_INPUT.json",op+run+"_WORKER_SOURCE.json",packet.lineage.path].includes(path))content=read(path);
++      else return {isError:true,structuredContent:{error_code:"NOT_FOUND"}};
++      return {structuredContent:{sha:hash(content),content}};
++    };
++  }
++  const receipt={run,...packet.startup,commit:r.head};
++  const review=json(op+run+"_ASSESSMENT.json").review;
++  const id=earlier[0]?.game_id;
++  review.checked=r.decision_rows.map(x=>x.game_id);review.earlier=earlier;
++  if(mode==="late")time+=901000;
++  if(mode==="future")review.sources[0].at=new Date(time+1000).toISOString();
++  if(mode==="omit")review.checked=review.checked.filter(x=>x!==id);
++  if(["resolve","latepass"].includes(mode))review.changes=[{game_id:id,state:"PASS",reason:"offline completed review"}];
++  if(["miss","latepass"].includes(mode))earlier[0].at=new Date(time).toISOString();
++  const send=()=>controller(tools,"submit",receipt,review);
++  if(["late","omit","miss","future"].includes(mode)){
++    await assert.rejects(send(),/Capture expired|Missing due|Decision due|Future research/);
++    assert.equal(saved.size,0);return;
++  }
++  const out=await send(),req=JSON.parse(saved.get(out.request.path)),rc=req.research_completion;
++  assert.equal(req.decision_rows.length,40);
++  const row=req.decision_rows.find(x=>x.game_id===id);
++  if(mode==="latepass"){
++    assert.equal(row.state,"PASS");assert.equal(rc.classification,"RUN_INCOMPLETE");assert(rc.gaps.some(x=>x.includes("missed")));
++  }else if(mode==="risk"){
++    assert.equal(rc.classification,"RUN_INCOMPLETE");assert(rc.gaps.some(x=>x.includes(id)));
++    assert.equal(row.state,"INCONCLUSIVE");assert(saved.get(req.companion.path).includes("Incomplete decisions"));
++  }else{
++    assert.equal(rc.classification,"RUN_PASS");
++    if(["resolve","latepass"].includes(mode))assert.equal(row.state,"PASS");
++  }
++  console.log("mock",mode,calls);
++}
++(async()=>{
++  const row=final.find(g=>g.stage==="LAST_REVIEW");
++  for(const mode of ["normal","risk","omit","late","miss","resolve","future","latepass"])
++    await simulate(mode==="normal"?[]:[{game_id:row.id,at:"2026-12-28T20:00:00Z",observed:r.source,source:"offline earlier trip test"}],mode);
++  console.log("PASS deadline queue, accelerated cutoff, disposition and gap tests");
++})().catch(e=>{console.error(e);process.exitCode=1});
+--- /dev/null
++++ b/scripts/test_cfb_postseason_controller.cjs
+@@ -0,0 +1,38 @@
++// Offline. Exercise the controller when the worker retained a gap instead of a review packet.
++const fs=require("node:fs"),vm=require("node:vm"),assert=require("node:assert/strict");
++const hash=data=>require("node:crypto").createHash("sha1").update("blob "+Buffer.byteLength(data)+"\0"+data).digest("hex");
++const delays=[],calls=[],files=new Map();
++class Clock extends Date {static now(){return Date.parse("2027-01-13T13:01:00Z")}}
++const monitor=vm.runInNewContext("("+fs.readFileSync("scripts/cfb_monitor_task.js","utf8")+"\n)",{
++  setTimeout:(f,n)=>{delays.push(n);f()},Date:Clock,URL,TextEncoder
++});
++const role="MARKET_MONITOR",run="CFB_MARKET_MONITOR_20270113T130000Z_SLOT",commit="b".repeat(40);
++const path="evidence/run_receipts/"+run,ops="evidence/operational/"+run;
++function add(path,obj){
++  const content=JSON.stringify(obj,null,2)+"\n",sha=hash(content);
++  files.set(path,{content,sha});return {path,blob:sha};
++}
++const startup={...add(path+"_RUN_STARTED.json",{run,role,trigger:"scheduled",started_at:"2027-01-13T13:00:00Z"}),commit};
++const receipt={run,role,...startup};
++const reason="No accepted official collection profile. Independent desk and results only.";
++const review=add(ops+"_WORKER_SOURCE.json",{run,role,startup,postseason:{state:"NO_OFFICIAL_SLATE",official_count:0},
++  fixtures:[],groups:[],gaps:[{scope:"official coverage",error:reason}]});
++const end={run,role,classification:"RUN_INCOMPLETE",outputs:{review},gaps:[reason]};
++const candidate=add(path+"_TERMINAL_CANDIDATE.json",{...end,startup});
++add(path+"_RUN_CLOSURE.json",{...end,terminal_candidate:candidate,audit:{status:"success",head:commit,run:1,attempt:1}});
++const native={mcp__codex_apps__github_fetch_file:async({path})=>{
++    calls.push(path);return files.has(path)?{structuredContent:files.get(path)}:{isError:true,structuredContent:{error_code:"NOT_FOUND"}};
++  },mcp__codex_apps__github_fetch:async()=>({structuredContent:{content:'{"workflow_runs":[]}'}})};
++(async()=>{
++  for(const action of ["resume","prepare"]){
++    calls.length=delays.length=0;
++    const result=await monitor(native,action,receipt);
++    console.log(action,result.state,calls.length,"file probes",delays,"mock delays (ms)");
++    assert.equal(result.state,"RUN_INCOMPLETE");
++    assert.equal(result.closure.run,run);
++    assert.equal(result.closure.outputs.review.blob,review.blob);
++  }
++  const wrong=add(path+"_TERMINAL_CANDIDATE.json",{...end,startup:{...startup,blob:"c".repeat(40)}});
++  add(path+"_RUN_CLOSURE.json",{...end,terminal_candidate:wrong,audit:{status:"success",head:commit,run:1,attempt:1}});
++  await assert.rejects(monitor(native,"prepare",receipt));
++})().catch(e=>{console.error(e);process.exitCode=1});
