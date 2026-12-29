@@ -330,3 +330,11 @@ CFB_DEC29_E_FINALS_02. [Execution grades](CFB_EXECUTION_LEDGER.md) blob 05648d7b
 Four December 26 returns of $152.40 plus these two returns of $38.60 leave $191.00 across six tickets awaiting collection confirmation. Estimated funds outside wagers and outstanding returns remain $90.30. Cross-check $90.30 + $191.00 + $147.70 = $429.00. No new stake, funding, redemption or confirmed payment. Actual cash holdings unverified. Later redemption transfers a previously recognized return without adding profit again.
 
 Position · 11 open at $147.70 · $90.30 outside · $191.00 awaiting collection · $429.00 estimated bankroll · 153 tickets at $1,168.35 turnover.
+
+## December 29, 2026 CT • Trip D winning tickets cashed
+
+CFB_DEC29_D_CASHED_01. The user confirmed collection of the four December 26 winners in the [execution ledger](CFB_EXECUTION_LEDGER.md) at blob 1fb7edcbe75691e904fe39301cc0096a86eebaeb. The printed returns on 01, 02, 04 and 07 total $39.60 + $37.85 + $37.85 + $37.10 = $152.40. These returns were already recognized on grading.
+
+Estimated funds outside wagers rise from $90.30 to $242.70. Outstanding returns fall from $191.00 to $38.60 for Duke and East Carolina. Open cost, turnover, funding and profit are unchanged. No withdrawal or exact holdings count was reported. Cross-check $242.70 + $38.60 + $147.70 = $429.00.
+
+Position · 11 open at $147.70 · $242.70 outside · $38.60 awaiting collection · $429.00 estimated bankroll · 153 tickets at $1,168.35 turnover.

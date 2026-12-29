@@ -951,3 +951,16 @@ CFB_DEC28-14 (3728) stays OPEN. East Carolina +14 (leg 1) and Duke +12 (leg 2) b
 The two singles return $38.60 on $20.00 for +$18.60. Trip E is 2–4 on six closed tickets at $70.00, $38.60 gross and −$31.40 net, including the four Military Bowl losses already recorded. Trip E 05–10 and 14 carry $90.00. Quarterfinal 01 carries $17.70. With CFB_DEC17-13, CFB_DEC20-12 and CFB_DEC26-10 at $40.00, 11 tickets remain open at $147.70.
 
 The [scoreboard](https://www.cbssports.com/college-football/scoreboard/) showed Oklahoma State–Clemson in progress and Houston–Oregon upcoming. Preserve Houston–Oregon Under 57.5 on CFB_DEC26-10 separately from Under 60.5 on CFB_DEC28-06 and 10. Tickets 11–13 remain closed. Next December 28 intake 15. Score grades only. Collection and sportsbook settlement unconfirmed. No change to forecasts or pregame decisions.
+
+## December 29, 2026 CT • Trip D collection confirmed
+
+CFB_DEC29_D_CASHED_01. The user confirmed cashing all December 26 winners. The four previously graded winning tickets are now CASHED. The dollar amounts below are their recorded printed returns. The exact redemption time was not reported.
+
+| Execution | Ticket ending | Selection | Return |
+|---|---|---|---:|
+| CFB_DEC26-01 | 9349 | Northwestern -1.5 | $39.60 |
+| CFB_DEC26-02 | 8100 | Illinois +7.5 | $37.85 |
+| CFB_DEC26-04 | 2402 | UCF -3.5 | $37.85 |
+| CFB_DEC26-07 | 4831 | Marshall–Central Michigan Over 43.5 | $37.10 |
+
+Total collected $152.40. No December 26 winning ticket remains uncollected. CFB_DEC26-10 (3355) is still OPEN at $5.00 with five legs pending. No early cash-out was reported. December 28 tickets 03 (Duke, $19.25) and 04 (East Carolina, $19.35) still await collection confirmation. All prior grades stand. Eleven open tickets carry $147.70.
