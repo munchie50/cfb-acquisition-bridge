@@ -933,3 +933,21 @@ CFB_DEC28_E_FINALS_01. [CBS final](https://www.cbssports.com/college-football/ga
 Four tickets close for −$50.00. Later Houston and Penn State results have no further financial effect on 11–13. CFB_DEC26-10 remains OPEN at $5.00. Army +2 won the second printed leg, the first leg completed. The remaining five are Houston–Oregon Under 57.5, USC–Ole Miss Under 62.5, Iowa +10, BYU +17 and Wisconsin ML. No partial payout.
 
 [The scoreboard](https://www.cbssports.com/college-football/scoreboard/FBS/2026/postseason/bowls/) showed Duke–Arizona in progress. Preserve Duke +10.5 on 03 and +12 on 14 separately. No other open game was final. December 28 tickets 01, 03–10 and 14 carry $127.70, including $110.00 on E and $17.70 on Q. With CFB_DEC17-13, CFB_DEC20-12 and CFB_DEC26-10, 13 open tickets carry $167.70. Next December 28 intake 15. Score grades only. No collection confirmation or change to the pregame record.
+
+## December 29, 2026 CT • Holiday and Birmingham Bowl finals • Trip E
+
+CFB_DEC29_E_FINALS_02. Score review at 2026-12-29T23:20:43Z. Each final is recorded once against the printed ticket terms.
+
+- December 28 Holiday Bowl, game 401915453, CBS 50052527. [Arizona](https://arizonawildcats.com/sports/football/stats/2026/duke/boxscore/32319) and [CBS](https://www.cbssports.com/college-football/gametracker/recap/NCAAF_20261228_DUKE@ARIZ/) confirm Arizona 24, Duke 14. Duke lost by 10. The straight covered by 0.5 and the parlay leg by 2.
+- December 29 Birmingham Bowl, game 401874424, CBS 50052524. [East Carolina](https://ecupirates.com/game-center/14585) and [CBS](https://www.cbssports.com/college-football/gametracker/boxscore/NCAAF_20261229_ECU@SC/) confirm South Carolina 35, East Carolina 27. East Carolina lost by 8 and covered both +14 selections by 6.
+
+| Execution | Selection | Grade | Stake | Gross return | Net |
+|---|---|---|---:|---:|---:|
+| CFB_DEC28-03 (7351) | Duke +10.5 | WIN | $10.00 | $19.25 | +$9.25 |
+| CFB_DEC28-04 (9011) | East Carolina +14 | WIN | $10.00 | $19.35 | +$9.35 |
+
+CFB_DEC28-14 (3728) stays OPEN. East Carolina +14 (leg 1) and Duke +12 (leg 2) both won. Houston +3.5 (leg 3) and Oklahoma State +2.5 (leg 4) remain. Carry the single $5.00 stake once. No partial payment. The printed $67.65 gross requires both remaining legs to win.
+
+The two singles return $38.60 on $20.00 for +$18.60. Trip E is 2–4 on six closed tickets at $70.00, $38.60 gross and −$31.40 net, including the four Military Bowl losses already recorded. Trip E 05–10 and 14 carry $90.00. Quarterfinal 01 carries $17.70. With CFB_DEC17-13, CFB_DEC20-12 and CFB_DEC26-10 at $40.00, 11 tickets remain open at $147.70.
+
+The [scoreboard](https://www.cbssports.com/college-football/scoreboard/) showed Oklahoma State–Clemson in progress and Houston–Oregon upcoming. Preserve Houston–Oregon Under 57.5 on CFB_DEC26-10 separately from Under 60.5 on CFB_DEC28-06 and 10. Tickets 11–13 remain closed. Next December 28 intake 15. Score grades only. Collection and sportsbook settlement unconfirmed. No change to forecasts or pregame decisions.

@@ -322,3 +322,11 @@ Open cost $182.70 + $35.00 = $217.70 across 17 tickets including the prior $40.0
 CFB_DEC28_E_FINALS_01. [Execution grades](CFB_EXECUTION_LEDGER.md) blob dec4810b8035d229df93e68e7254218bc86201f7. Remove $20.00 on 02 and $10.00 each on 11, 12 and 13 from open cost. Score returns $0.00. Open cost falls from $217.70 to $167.70 and estimated bankroll from $460.40 to $410.40. The winning Army leg on CFB_DEC26-10 earns no separate credit. Trip D’s four returns of $152.40 were previously recognized. Collection remains unconfirmed. No funding, turnover, payout or redemption posted. Actual cash holdings remain unverified.
 
 Position · 13 open at $167.70 · $90.30 outside · $152.40 awaiting collection · $410.40 estimated bankroll · 153 tickets at $1,168.35 turnover.
+
+## December 29, 2026 CT • Holiday and Birmingham Bowl finals
+
+CFB_DEC29_E_FINALS_02. [Execution grades](CFB_EXECUTION_LEDGER.md) blob 05648d7b4480ed4110ca8fb982a8b7a63728e03f. Replace the two $10.00 stakes on CFB_DEC28-03 and 04 with $19.25 and $19.35 in printed returns. Open cost falls from $167.70 to $147.70. The $38.60 gross adds $18.60 net, moving the estimate from $410.40 to $429.00. CFB_DEC28-14 remains open at $5.00 with no partial return.
+
+Four December 26 returns of $152.40 plus these two returns of $38.60 leave $191.00 across six tickets awaiting collection confirmation. Estimated funds outside wagers and outstanding returns remain $90.30. Cross-check $90.30 + $191.00 + $147.70 = $429.00. No new stake, funding, redemption or confirmed payment. Actual cash holdings unverified. Later redemption transfers a previously recognized return without adding profit again.
+
+Position · 11 open at $147.70 · $90.30 outside · $191.00 awaiting collection · $429.00 estimated bankroll · 153 tickets at $1,168.35 turnover.
