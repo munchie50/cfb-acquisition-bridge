@@ -1,0 +1,70 @@
+# Market Monitor • current card
+
+CFB_MARKET_MONITOR_20261230T190000Z_SLOT • 2026-12-30T19:03:59.338429+00:00 • CBS mixed-book observation 7593342494650b08563e6a7efa3321c835c5cb1a
+
+# December 30, 2026 • afternoon decision reconciliation • Thursday Dec31 mid-morning visit
+Captured 13:03:59 CT, research quotes expire 13:18:59 CT or earlier on change; official Trip F deadline 13:00 CT already elapsed. No renewal. Next official review Dec31 07 CT, separate visit card 09 CT before departure or 11 CT kickoff, earlier bound controls.
+
+## Singles — top three research only
+1. Baylor +3 (-114), moderate-low; Bennett experience supports competitive game, opposing Missouri rushing/protection case remains. Target +3 or better.
+2. USC–Ole Miss U67.5 (-105), low and restricted; target 66.5 or higher only as research; fast pace and depleted USC defense threaten total.
+3. Ohio +10.5 (-120), low restricted; NDSU departures and weather support dog, Ohio QB/protection unresolved. Target +10.5 or better.
+No official placement price or clearance. All eight overdue F calls resolve PASS at existing deadline; no retrospective reopening. Price-only change does not alter confidence. PSU +3 improved from +2 but E expired and target +3.5 missed. SMU +8.5 improved half point, still hold. Memphis U55.5 lost one point. LSU confirmed edge opt-out worsens defensive matchup.
+
+| Game | Kickoff CT | Frozen winner, margin, total | Football research direction / status |
+|---|---|---|---|
+|Penn State–Kentucky|Dec30 14:00|PSU 51.76%, +0.40, 49.86|PSU +3 research only, prefer +3.5; low, expired / PASS expired|
+|Florida–Nebraska|Dec31 11:00|NEB 58.28%, +5.64, 50.81|NEB +2.5 low, prefer +3 or better / PASS|
+|SMU–UCLA|Dec31 13:00|UCLA 58.00%, +5.28, 53.37|SMU +8.5 tentative numerical lean only; +7.5 minimum if QB/protection resolves / PASS|
+|USC–Ole Miss|Dec31 14:45|Ole Miss 50.39%, +2.10, 55.86|Under 67.5 low, restricted; 66.5 minimum research only / PASS|
+|Baylor–Missouri|Dec31 18:30|Baylor 53.88%; margin Missouri +0.32; total 51.66|Baylor +3 moderate-low research, no worse than +3 / PASS|
+|Oklahoma–Wisconsin|Jan2 11:00|WIS 58.15%, +5.79, 42.49|WIS +2.5 low, prefer +3, saved comparison +4/-108 / PASS|
+|Memphis–Louisiana Tech|Jan2 14:30|MEM 52.58%; margin LT +0.13; total 58.85|Under 55.5 low, restricted; 56.5 preferred / PASS|
+|Ohio–North Dakota State|Jan2 15:30|NDSU 61.69%, +6.34, 48.90|Ohio +10.5 low research, +10.5 or better / PASS|
+|Iowa State–LSU|Jan2 18:30|LSU 75.70%, +12.70, 54.35|LSU -6.5 low, restricted; no worse than -6.5 / PASS|
+| Louisville–Auburn | Dec30 10:30 | LOU 58.61%, +2.43, 56.43 | PASS expired; kickoff elapsed, no live call |
+
+## Six-market evidence and score countercases
+### Penn State–Kentucky (401874428)
+PSU +3 -115 / +125; UK -2.5 -120 / -146; O44.5 -115 / U45.5 -116. Minchey now reported absent from venue by ESPN/KSR, freshman Ponatoski expected first start without a prior college pass; supersedes clearance report. Becht experience matters but missing PSU guards/tackles and defensive starters remain. PSU24–21 wins spread and over; UK24–20 fails PSU +3 and under45.5 wins; UK24–21 pushes PSU +3 and UK -2.5 covers, over44.5 wins. Raw PSU ML 51.76 vs 44.44% break-even, not revised probability. Opposite UK -2.5 depends on run game/protection; H1/quarter not modeled. +3 improved from +2, not +3.5, E cutoff irrevocable. Nashville 47F dry light wind.
+
+### Florida–Nebraska (401874429)
+FLA -2.5 -108 / -130; NEB +2.5 -106 / +114; O47.5 -108 / U47.5 -110. Philo throwing shoulder recovered per CBS; Baugh out, Florida tackle and receiver uncertainty; Nebraska McDougle officially unavailable per coordinator, linebackers Chambliss/Shavers and WR Barney missing. Colandrea continuity offsets only partly. FLA27–24 beats +2.5 and over; NEB24–21 covers and under. FLA -2.5 credible via rushing/defensive attrition; NEB ML 46.73% break-even versus frozen 58.28% not personnel calibrated. Tampa dry 60–65F NNE 9mph. No new proof supporting +2.5; existing +3 exposure. PASS at original cutoff.
+
+### SMU–UCLA (401874396)
+SMU +8.5 -110 / +265; UCLA -8 -111 / -298; O48.5 -115 / U49.5 -114. Jennings both ankles questionable, RT Williams out, C Bates/RB Raphael/WR Smith expected out, RG Nichols questionable; UCLA Dieffenbach expected, Iamaleava long out, UCLA pressure/takeaways can punish makeshift line. UCLA27–20 dog covers/under; 31–17 UCLA covers/under; 31–24 dog covers/over. UCLA -8 credible counter, but no final SMU starter. SMU ML 27.40% break-even vs frozen 42%, not adjusted. El Paso 59F dry light wind. Extra half point does not resolve personnel; PASS.
+
+### USC–Ole Miss (401874430)
+USC +3.5 -110 / +146; MISS -3.5 -105 / -167; O67.5 -111 / U67.5 -105. Fresh countercase: Ole Miss sixth-fastest seconds per snap per Covers, USC pass-defense EPA rank 127, both Maiava and Chambliss expected, USC LT Paige and defensive backs/front attrition; Ole Miss OL/RB and staff losses support slower script only if protection deteriorates. 34–30 Ole Miss stays under but USC +3.5 fails; 35–31 stays under (USC must reach33 if MISS35 to go over); 38–31 over and MISS covers. USC34–31 outright supports dog and under. Ole Miss -3.5/over credible, do not elevate under into anchor. USC ML 40.65% BE vs frozen49.61% unadjusted. Indoor Allegiant. Prior U62.5 existing exposure. PASS.
+
+### Baylor–Missouri (401874431)
+BAY +3 -114 / +125; MIZ -2.5 -115 / -142; O43.5 +100 / U43.5 -114. Coach named Bennett (third start this season, earlier productive starts 567 passing yards and eight total TD); Zollers has prior starts and Missouri Roberts rushing 1,212 yards, Baylor CB Devon Jordan out. Both regular QBs unavailable, MIZ LT Green and CB Graves absent; both play-callers changed. Baylor24–21 covers and over; Missouri24–21 pushes BAY+3, MIZ -2.5 covers, over; Missouri27–17 fails dog and over; 20–17 under. MIZ pressure/run continuity credible, no automatic quarterback penalty. BAY ML BE44.44% vs frozen53.88% but conflicting margin. O43.5 raw cushion +8.16, no calibrated distribution; lower-scoring countercase. Houston NRG roof position unconfirmed, outdoor 68F dry. PASS at cutoff because protection/defensive matchup unresolved, not price.
+
+### Oklahoma–Wisconsin (401874432)
+OU -2.5 -110 / -139; WIS +2.5 -105 / +120; O38.5 -105 / U38.5 -111. Wisconsin Joseph continuity/run defense, OU Mateer practicing per prior and Stone/Bowen absences; OU tackle/CB injuries, Wisconsin Cheeks/OL and Robinson concerns remain. Fresh Wisconsin preview and tracker do not settle final lineups. WIS20–17 covers/under, OU24–17 covers favorite/over, OU21–17 covers favorite/under. OU pressure and short fields can overcome run defense. WIS ML BE45.45% vs frozen58.15% not bowl-adjusted; +2.5 misses key3, stricter +4. Orlando 65F dry 5mph; existing WIS ML exposure. PASS.
+
+### Memphis–Louisiana Tech (401874433)
+MEM -10.5 -110 / -395; LT +10.5 -108 / +340; O55.5 -111 / U55.5 -106. Official Memphis confirms Noland first start (9 career attempts this season), Carter 1,370 rush yards and team 229.1 rush/game, 2.82 sacks/game. Tech top 3 QB portal, protection/receivers and defensive starters missing; Vodicka speculative, no final certification. Memphis27–17 dog covers/under; 35–14 favorite covers/under; 35–24 over and favorite covers; if MEM35 Tech needs21 for over55.5. Tech attrition threatens both dog and under via short fields, MEM -10.5 credible opposing side despite QB. LT ML 22.73% BE vs frozen47.42% but margin/probability conflict and severe roster shifts. Dallas 76F wind15 gust30, 7% rain updated forecast. Under lost a point from 56.5, no promotion. PASS.
+
+### Ohio–North Dakota State (401923399)
+Ohio +10.5 -120 / +310; NDSU -9.5 -114 / -375; O44.5 -108 / U44.5 -110. Tracker directly lists Moore/Wilson/Stenbroten/Kessel portal, including Stenbroten's pressure role; Hayes expected after injury. Ohio Poulos hurt, Davis replacement played well, LT Shelby and WR Neer portal. NDSU27–17 Ohio covers and under, NDSU -9.5 also covers at 10 (mixed books); NDSU31–17 dog fails and over. NDSU run/protection countercase; Ohio ML BE24.39% vs frozen38.31% not adjusted. Tucson 57F wind17 gust28 77% precip; under possible but short fields undermine. Ohio official 15:30 vs NDSU 15:40 retain earlier. PASS.
+
+### Iowa State–LSU (401874395)
+ISU +6.5 -105 / +225; LSU -6.5 -114 / -250; O52.5 -108 / U52.5 -106. Official ISU primer confirms Umanmielen opt-out (9.5 sacks), LSU defense originally 94.9 rush yds allowed and ISU rush >200; LSU November scoring 18/game and 19 season turnovers. Leavitt expected, new play callers, TE/LB/S losses, LT Seaton/C Moore/RG Bah uncertainty; ISU center and pressure losses. LSU31–21 covers/under; 27–24 fails/under; 35–21 covers/over; ISU +6.5 plausible if protection/defense suffers. LSU ML BE71.43% vs frozen75.70% thin. Memphis 58F wind5 11% rain. Existing LSU ML exposure. Fresh confirmed edge opt-out strengthens countercase, no upgrade. PASS.
+Frozen point directions at observed lines: PSU spread/over; NEB spread/over; SMU spread/over; USC spread/under; BAY spread/over; WIS spread/over; LT spread/over; Ohio spread/over; LSU spread/over. These are raw numerical directions, not calibrated ATS or total probabilities. Baylor and Memphis conflicting margin/winner retained. Mixed-book offers not a paired two-way quote.
+
+## Parlays — no cleared mix
+Prior five and 4A/5A remain visible as restricted comparisons, not counter instructions. Exact requested terms differ from observed in places; no combined offer verified.
+2A: 1 USC U66.5 (not exact observed U67.5); 2 NEB +3 (unquoted, +2.5). Weakest USC defense.
+2B: 1 LSU -6.5; 2 WIS +3.5 (unquoted, +2.5, saved +4). Weakest WIS number.
+2C: 1 Baylor +3; 2 SMU +7.5 (unquoted exact, +8.5 observed). Weakest SMU QB/protection.
+3A: 1 USC U66.5; 2 NEB +3; 3 Ohio +10.5. Weakest Ohio QB/protection and USC defense.
+3B: 1 LSU -6.5; 2 WIS +3.5; 3 Memphis U55.5 (now observed -106). Weakest WIS number.
+4A: 1 USC U67.5; 2 NEB +3.5 alternate (unquoted); 3 LSU -6.5; 4 Ohio +10.5. Weakest NEB point/defense.
+5A: 1 USC U67.5; 2 SMU +7.5; 3 BAY +3; 4 LSU -6.5; 5 MEM U55.5. Weakest SMU QB.
+Two more distinct restricted comparison mixes for A/B length visibility only: 4B: 1 Baylor +3; 2 SMU +8.5; 3 Memphis U55.5; 4 Wisconsin +2.5 (below target); weakest SMU QB/WIS number. 5B: 1 Baylor +3; 2 Ohio +10.5; 3 Wisconsin +2.5; 4 Nebraska +2.5; 5 Memphis U55.5; weakest NEB/WIS numbers, Ohio QB. No forced qualified length.
+Across these nine examples, by game: USC 4, LSU 4, NEB 4, Wisconsin 4, SMU 3, Baylor 4, Ohio 3, Memphis 4. 2A nested 3A; 2B nested 3B; 2C nested 5A at requested numbers; 4A/5A share USC/LSU. 2C avoids all four existing-exposure games; no qualified alternative. Existing Dec30 prep snapshot seven open tickets $107.70, three $40 touching F; NEB +3 $35 across two (one includes LSU ML), $5 other ticket includes USC U62.5 and WIS ML. Actual active balance not independently re-settled; Thursday recheck required. No implied combined odds across books, no loss-chasing.
+
+## Market and postseason limits
+Independent spread screen (CashCapper) differs on some half points, e.g. SMU +7.5, U66.5 and NDSU -10; current CBS mixed offers above govern this review. TheSpread PSU first-half +0.5 -117 / UK -0.5 -103, O21.5 -108/U21.5 -112; BetUS PSU Q1 +0.5 -160, total7.5. No period model, local executable alternate, team total, props or combined quotes verified for F; no derivative promoted. Public weather checked across all nine; NRG roof actual position unknown, Dallas/Tucson provisional.
+Louisville CBS in-progress at retrieved view, not a certified final; excluded from pregame. Prior three Dec29 finals and margin errors 3.04/20/20.42 preserved; no retrospective calls. Official bowl schedule confirms Q independent, Miami–Utah tonight; no new governed rows. Frozen model remains unchanged. All eight F overdue decisions now reasoned PASS; prior 32 PASS preserved. No existing wagers altered.
