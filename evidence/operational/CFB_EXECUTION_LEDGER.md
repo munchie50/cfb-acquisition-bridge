@@ -964,3 +964,26 @@ CFB_DEC29_D_CASHED_01. The user confirmed cashing all December 26 winners. The f
 | CFB_DEC26-07 | 4831 | Marshall–Central Michigan Over 43.5 | $37.10 |
 
 Total collected $152.40. No December 26 winning ticket remains uncollected. CFB_DEC26-10 (3355) is still OPEN at $5.00 with five legs pending. No early cash-out was reported. December 28 tickets 03 (Duke, $19.25) and 04 (East Carolina, $19.35) still await collection confirmation. All prior grades stand. Eleven open tickets carry $147.70.
+
+
+## December 29, 2026 CT • Pop-Tarts and Alamo Bowl finals • Trip E
+
+CFB_DEC29_E_FINALS_03. Scores checked by 2026-12-30T05:41:30Z against the printed selections.
+
+- Pop-Tarts Bowl, game 401874425, CBS 50052497. [Clemson](https://clemsontigers.com/news/2026/12/29/hauser-breaks-ncaa-record-as-clemson-falls-to-oklahoma-state-44-21) and [CBS](https://www.cbssports.com/college-football/gametracker/boxscore/NCAAF_20261229_OKLAST@CLEM/) confirm Oklahoma State 44, Clemson 21. Oklahoma State +2.5 covered by 25.5.
+- Alamo Bowl, game 401874426, CBS 50052498. [Houston](https://uhcougars.com/game-center/17127) and [Oregon](https://goducks.com/game-center/24919) show Oregon 38, Houston 16 at the end of the fourth quarter. [CBS](https://www.cbssports.com/college-football/gametracker/live/NCAAF_20261229_HOU@OREG/) records the final kneel. The 54 points cleared Under 60.5 by 6.5 and Under 57.5 by 3.5. Houston +3.5 missed by 18.5.
+
+| Execution | Selection | Grade | Stake | Gross return | Net |
+|---|---|---|---:|---:|---:|
+| CFB_DEC28-05 (9734) | Oklahoma State +2.5 | WIN | $5.00 | $9.70 | +$4.70 |
+| CFB_DEC28-06 (7862) | Houston–Oregon Under 60.5 | WIN | $20.00 | $38.20 | +$18.20 |
+| CFB_DEC28-09 (8154) | Houston +3.5 | LOSS | $10.00 | $0.00 | −$10.00 |
+| CFB_DEC28-14 (3728) | Four legs, Houston +3.5 lost | LOSS | $5.00 | $0.00 | −$5.00 |
+
+On 14, Oklahoma State +2.5 won leg 4, joining East Carolina +14 and Duke +12. Houston lost leg 3, closing the ticket at 3 of 4 with one $5.00 loss. The Under 60.5 legs on 12 and 13 won, but both tickets already lost on Virginia Tech. No second charge.
+
+Two parlays advance without any payout. CFB_DEC28-10 (4891, $10.00) won Under 60.5 and needs only Penn State +4.5 for the printed $36.00 gross. CFB_DEC26-10 (3355, $5.00) won Under 57.5, joining Army +2. USC–Ole Miss Under 62.5, Iowa +10, BYU +17 and Wisconsin ML remain.
+
+Four new grades on $40.00 return $47.90 for +$7.90. Including East Carolina from the earlier entry, tickets decided by December 29 games went 3–2 on $50.00 for $67.25 gross and +$17.25 net. The Duke game was December 28. Trip E is 4–6 on $110.00 graded for $86.50 gross and −$23.50 net.
+
+Seven open stakes total $107.70. Trip E holds $50.00 on 07, 08 and 10. Quarterfinal 01 holds $17.70. CFB_DEC17-13, CFB_DEC20-12 and CFB_DEC26-10 carry $40.00. Next December 28 intake 15. Score grades only. No sportsbook payment, redemption or change to prior decisions or forecasts.

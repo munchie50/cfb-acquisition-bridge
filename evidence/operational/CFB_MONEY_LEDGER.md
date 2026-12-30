@@ -338,3 +338,12 @@ CFB_DEC29_D_CASHED_01. The user confirmed collection of the four December 26 win
 Estimated funds outside wagers rise from $90.30 to $242.70. Outstanding returns fall from $191.00 to $38.60 for Duke and East Carolina. Open cost, turnover, funding and profit are unchanged. No withdrawal or exact holdings count was reported. Cross-check $242.70 + $38.60 + $147.70 = $429.00.
 
 Position · 11 open at $147.70 · $242.70 outside · $38.60 awaiting collection · $429.00 estimated bankroll · 153 tickets at $1,168.35 turnover.
+
+
+## December 29, 2026 CT • Pop-Tarts and Alamo Bowl finals
+
+CFB_DEC29_E_FINALS_03. [Execution grades](CFB_EXECUTION_LEDGER.md) blob 7786c593dc90bfaa7682c6e10a3f9c93961461d4. Remove $40.00 of open cost for CFB_DEC28-05, 06, 09 and 14. Oklahoma State +2.5 and Houston–Oregon Under 60.5 return $9.70 and $38.20. Houston +3.5 and the four-leg parlay return zero. The $47.90 gross adds $7.90 net to the $429.00 prior estimate. Both surviving parlays retain their stakes with no partial return. The earlier Virginia Tech losses stand without another charge.
+
+The $38.60 for Duke and East Carolina plus $47.90 for the two new wins leave $86.50 awaiting collection confirmation on four tickets. The $152.40 from December 26 was already collected and stays in estimated funds outside wagers. Cross-check $242.70 + $86.50 + $107.70 = $436.90. No new wager, funding, payment or redemption recorded. Actual holdings unverified.
+
+Position · 7 open at $107.70 · $242.70 outside · $86.50 awaiting collection · $436.90 estimated bankroll · 153 tickets at $1,168.35 turnover.
