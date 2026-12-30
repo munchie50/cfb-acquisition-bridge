@@ -1,0 +1,78 @@
+{
+ "schema": "CFB_TRIP_FINALS_RECHECK_V1",
+ "scope": "E",
+ "as_of": "2026-12-30T15:07:07+00:00",
+ "frozen_reference": "evidence/operational/bowls_2026/CARD_E_20261228T150126Z.json",
+ "prior_snapshot": "evidence/operational/bowls_2026/CARD_E_20261229T150601Z.json",
+ "official_cutoff": "2026-12-28T13:00:00Z",
+ "existing_execution_reconciliation": "7a0f5b6842b7b47d71f562dfba512685c42ad981",
+ "scope_note": "Dec 29 final-score additions for Weekly QA. No execution changes. All three frozen ML favorites won. The Oklahoma State and Oregon margins exceeded the frozen projection by about 20 points. One slate does not establish drift.",
+ "finals": [
+  {
+   "game_id": "401874424",
+   "date_ct": "2026-12-29",
+   "away": "East Carolina",
+   "home": "South Carolina",
+   "score": [
+    27,
+    35
+   ],
+   "status": "FINAL_DUAL_VERIFIED",
+   "checked_at": "2026-12-30T15:07:07+00:00",
+   "sources": [
+    "https://www.cbssports.com/college-football/news/college-football-bowl-games-2026-scores-schedule-live-updates/live/",
+    "https://www.ncaa.com/news/football/article/2026-12-30/2026-27-college-football-bowl-game-schedule-scores-tv-channels-times"
+   ],
+   "frozen_home_margin": 4.957724966135714,
+   "frozen_total": 49.87527653993692,
+   "frozen_home_win": 0.5774704455540337,
+   "margin_abs_error": 3.0422750338642857,
+   "total_abs_error": 12.12472346006308,
+   "brier": 0.1785312243803068
+  },
+  {
+   "game_id": "401874425",
+   "date_ct": "2026-12-29",
+   "away": "Oklahoma State",
+   "home": "Clemson",
+   "score": [
+    44,
+    21
+   ],
+   "status": "FINAL_DUAL_VERIFIED",
+   "checked_at": "2026-12-30T15:07:07+00:00",
+   "sources": [
+    "https://www.cbssports.com/college-football/news/college-football-bowl-games-2026-scores-schedule-live-updates/live/",
+    "https://www.ncaa.com/news/football/article/2026-12-30/2026-27-college-football-bowl-game-schedule-scores-tv-channels-times"
+   ],
+   "frozen_home_margin": -3.001927597553986,
+   "frozen_total": 55.50462435936162,
+   "frozen_home_win": 0.37067489037135715,
+   "margin_abs_error": 19.998072402446013,
+   "total_abs_error": 9.495375640638379,
+   "brier": 0.13739987435181764
+  },
+  {
+   "game_id": "401874426",
+   "date_ct": "2026-12-29",
+   "away": "Houston",
+   "home": "Oregon",
+   "score": [
+    16,
+    38
+   ],
+   "status": "FINAL_DUAL_VERIFIED",
+   "checked_at": "2026-12-30T15:07:07+00:00",
+   "sources": [
+    "https://www.cbssports.com/college-football/news/college-football-bowl-games-2026-scores-schedule-live-updates/live/",
+    "https://www.ncaa.com/news/football/article/2026-12-30/2026-27-college-football-bowl-game-schedule-scores-tv-channels-times"
+   ],
+   "frozen_home_margin": 1.57637275541081,
+   "frozen_total": 55.5784914186132,
+   "frozen_home_win": 0.5028548087280172,
+   "margin_abs_error": 20.42362724458919,
+   "total_abs_error": 1.578491418613197,
+   "brier": 0.24715334120485632
+  }
+ ]
+}
