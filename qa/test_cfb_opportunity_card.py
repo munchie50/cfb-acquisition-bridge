@@ -277,3 +277,68 @@ class CardTest(unittest.TestCase):
         self.assertEqual(counts[2], 8)
         self.assertEqual(counts[1]["A"], 6)
         self.assertIn("pick 6/8", markdown(card))
+
+
+class ReviewControls(unittest.TestCase):
+    def test_hold_flows_to_featured_and_linked_only_on_that_side(self):
+        data = archive()
+        data['picks'][0].update(confidence='Low', why='Tempo', other='Short fields',
+                                change_reason='New absence', restricted=True)
+        data['source']['cross_block'] = [dict(id='X', legs=['413', '411'])]
+        before = deepcopy(data)
+        card = build(data, receipt=C, root=ROOT)
+        row = next(x for x in card['singles'] if x['id'] == '413')
+        self.assertEqual(data, before)
+        self.assertEqual(row['status'], 'WATCH')
+        self.assertTrue(card['parlays'][0]['restricted'])
+        self.assertTrue(card['source']['cross_block'][0]['restricted'])
+        self.assertEqual(row['change_reason'], 'New absence')
+        self.assertIn('Against / Short fields', markdown(card))
+        self.assertIn('X / restricted', markdown(card))
+        card['singles'] += [dict(row, id='alt', restricted=False, line=54),
+                            dict(row, id='opp', restricted=False, market='over', side='over')]
+        card['parlays'] = [dict(id=k, status='BET', legs=[k, '411']) for k in ('alt','opp')]
+        self.assertEqual([p['id'] for p in parlay_pairs(card)[2]], ['opp'])
+        for item in card['parlays']:
+            item.update(status='WATCH', expires=row['expires'])
+        self.assertTrue(all('alt' not in p['legs'] for p in parlay_pairs(card, research=True)[2]))
+
+    def test_open_stakes_reconcile_and_count_once(self):
+        from tempfile import TemporaryDirectory
+        from cfb_ticket_intake import EXEC, MONEY, blob
+        from cfb_opportunity_card import with_exposure
+        card = build(archive())
+        card['source']['cross_block'] = [dict(id='a', legs=['413','415']),
+                                         dict(id='b', legs=['413','415','411'])]
+        frozen = deepcopy(card)
+        execution = ('| CFB_DEC20-01 | 0001 | 09:00 | Under 54.5 / Wyoming ML | +220 | $5.00 |\n'
+                     '| CFB_DEC20-02 | 0002 | 09:01 | Wyoming ML | -120 | $10.00 |\n')
+        money = ('Position · 2 open at $15.00 · $20.00 outside · $9.00 awaiting collection · '
+                 '$44.00 estimated bankroll · 2 tickets at $15.00 turnover.')
+        mapping = dict(execution_blob=blob(execution), money_blob=blob(money), tickets={
+            'CFB_DEC20-01': [['401874413','Under 54.5'],['401874415','Wyoming ML']],
+            'CFB_DEC20-02': [['401874415','Wyoming ML']]})
+        with TemporaryDirectory() as dirname:
+            root = Path(dirname)
+            (root / EXEC).parent.mkdir(parents=True)
+            (root / EXEC).write_text(execution)
+            (root / MONEY).write_text(money)
+            result = markdown(with_exposure(card, mapping, root))
+            self.assertEqual(card, frozen)
+            self.assertIn('2 games / 2 distinct tickets / $15.00', result)
+            self.assertIn('Wyoming ML / 2 open / $15.00', result)
+            self.assertIn('1 of 2 contain a shorter mix', result)
+            self.assertIn('2 of 2 repeat an open game', result)
+            self.assertIn('$9.00 awaiting collection', result)
+            self.assertIn('unverified', markdown(card))
+            for bad in (dict(mapping, money_blob='stale'), dict(mapping, tickets={})):
+                with self.assertRaises(ValueError):
+                    with_exposure(card, bad, root)
+            bad = deepcopy(mapping)
+            bad['tickets']['CFB_DEC20-01'][0][1] = 'Under 54'
+            with self.assertRaises(ValueError):
+                with_exposure(card, bad, root)
+            changed = execution.replace('$10.00', '$11.00')
+            (root / EXEC).write_text(changed)
+            with self.assertRaises(ValueError):
+                with_exposure(card, dict(mapping, execution_blob=blob(changed)), root)

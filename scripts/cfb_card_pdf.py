@@ -4,7 +4,6 @@ Run python3 scripts/cfb_card_pdf.py CARD.json OUTPUT.pdf with ReportLab installe
 The pages reproduce a dated decision, never a live refresh or renewal.
 """
 import argparse
-import json
 from collections import Counter
 from datetime import date, datetime
 from pathlib import Path
@@ -423,5 +422,11 @@ if __name__ == "__main__":
     cli = argparse.ArgumentParser(description=__doc__)
     cli.add_argument("card", type=Path)
     cli.add_argument("output", type=Path)
+    cli.add_argument("--exposure", type=Path, help="Same private reconciliation as the text view")
+    cli.add_argument("--root", type=Path, default=Path("."))
     args = cli.parse_args()
-    render(json.loads(args.card.read_text(encoding="utf-8")), args.output)
+    from cfb_opportunity_card import read, with_exposure
+    card = read(args.card)
+    if args.exposure:
+        card = with_exposure(card, read(args.exposure), args.root)
+    render(card, args.output)

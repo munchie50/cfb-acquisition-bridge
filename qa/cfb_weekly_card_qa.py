@@ -15,7 +15,7 @@ and source. Inputs exclude slips. Results are hypothetical at $5 per priced row.
 
 import argparse
 from collections import Counter
-from datetime import datetime, timezone
+from datetime import datetime, timedelta, timezone
 import json
 from pathlib import Path
 
@@ -43,6 +43,38 @@ def summary(rows):
 def grouped(rows, key):
     return {value: summary([row for row in rows if row[key] == value])
             for value in sorted({row[key] for row in rows})}
+
+
+def note(row, field):
+    value = row.get(field)
+    return value.strip() if isinstance(value, str) else ""
+
+
+def judgment(card, ranked):
+    """One ranked call per game per freeze. Never infer confidence from rank or stakes."""
+    at = timestamp(card["as_of"])
+    groups = {"active": {}, "research": {}}
+    missing = {key: [] for key in ("confidence", "why", "other")}
+    for row in ranked:
+        for field in missing:
+            if not note(row, field):
+                missing[field].append(row["id"])
+        live = (row["active"] and row["status"] in {"BET", "BET IF"} and not row.get("restricted")
+                and row.get("official") not in HOLDS | {"INCONCLUSIVE"}
+                and row["price"] is not None and row.get("quoted")
+                and at < timestamp(row["quoted"]) + timedelta(minutes=15)
+                and all(at < timestamp(d) for d in (row.get("deadline"), card.get("deadline")) if d))
+        lane = groups["active" if live else "research"]
+        label = note(row, "confidence").casefold() or "unlabeled"
+        lane.setdefault(label, []).append(row)
+    for lane in groups.values():
+        for label, rows in lane.items():
+            counts = Counter(row["grade"] for row in rows)
+            decided = counts["WIN"] + counts["LOSS"]
+            lane[label] = dict(rows=len(rows), results=dict(counts), decided=decided,
+                               win_rate=counts["WIN"] / decided if decided else None)
+    return dict(as_of=card["as_of"], ranked_games=len(ranked), by_confidence=groups,
+                missing_fields=missing)
 
 
 def net(grade, price):
@@ -106,7 +138,7 @@ def replay(card, finals, now):
             or not card["scope"].strip() or at > now):
         raise ValueError("invalid card or future snapshot")
     singles, parlays, fixtures = {}, [], {}
-    ids, markets, ranks, ranked_games, builds = set(), set(), set(), set(), set()
+    ids, markets, ranks, ranked_games, builds = set(), {}, set(), set(), set()
     for row in card["singles"]:
         validate_row(row, ids, at)
         game, rank = row["game_id"], row["rank"]
@@ -119,9 +151,18 @@ def replay(card, finals, now):
             raise ValueError(f"invalid ordered teams for {game}")
         fixture = (kickoff, teams)
         key = (game, row["market"], row["side"], row["line"])
-        if key in markets or fixtures.setdefault(game, fixture) != fixture:
+        # A research parlay may reference a second book's quote for the exact
+        # ranked selection. Require an explicit link and count the call once.
+        books = markets.setdefault(key, {})
+        book = note(row, "comparison_book").casefold()
+        original = next(iter(books.values()), None)
+        duplicate = original and not (
+            rank is None and row.get("role") == "alternate" and row["status"] in HOLDS
+            and row.get("alternate_of") == original and singles[original]["rank"] is not None
+            and book and "" not in books and book not in books)
+        if duplicate or fixtures.setdefault(game, fixture) != fixture:
             raise ValueError(f"duplicate selection or conflicting game {game}")
-        markets.add(key)
+        books[book] = row["id"]
         if at >= kickoff or expires > kickoff:
             raise ValueError(f"post-kickoff window for {game}")
         if rank is not None:
@@ -129,10 +170,13 @@ def replay(card, finals, now):
                 raise ValueError(f"duplicate ranked fixture or invalid rank for {game}")
             ranks.add(rank)
             ranked_games.add(game)
-        grade = grade_single(row, finals, now)
+        grade = singles[original]["grade"] if original else grade_single(row, finals, now)
         active = at < expires and row["status"] != "EXPIRED"
         singles[row["id"]] = dict(row, games=[game], grade=grade, active=active,
                                   net_cents=net(grade, row["price"]) if active else None)
+        singles[row["id"]].pop("quote_only_for", None)
+        if original:
+            singles[row["id"]]["quote_only_for"] = original
 
     for row in card["parlays"]:
         validate_row(row, ids, at)
@@ -238,7 +282,15 @@ def compare(old, current):
             raise ValueError(f"previous game binding changed for {game}")
         switch = (a["market"], a["side"]) != (b["market"], b["side"])
         priced = a["net_cents"] is not None and b["net_cents"] is not None
+        fields = ("market", "side", "line", "limit", "floor", "official", "status")
+        changed = [key for key in fields if a.get(key) != b.get(key)]
+        if bool(a.get("restricted")) != bool(b.get("restricted")):
+            changed.append("restricted")
+        if note(a, "confidence").casefold() != note(b, "confidence").casefold():
+            changed.append("confidence")
         changes.append(dict(game_id=game, switched=switch, before=a, after=b,
+                            changed_fields=changed,
+                            missing_change_reason=bool(changed) and not note(b, "change_reason"),
                             delta_cents=b["net_cents"] - a["net_cents"] if priced else None,
                             effects=compare_graded_pair(a, b) if priced and not switch else None))
     # Group by both markets so switching from a spread to a total remains visible.
@@ -258,7 +310,9 @@ def compare(old, current):
                             matched_games=len(batch), priced_pairs=len(priced),
                             first_net_cents=sum(p["before"]["net_cents"] for p in priced) if priced else None,
                             last_net_cents=sum(p["after"]["net_cents"] for p in priced) if priced else None))
-    return dict(added=sorted(later.keys() - first.keys()), removed=sorted(first.keys() - later.keys()),
+    removed = sorted(first.keys() - later.keys())
+    return dict(added=sorted(later.keys() - first.keys()), removed=removed,
+                removed_rows=[first[key] for key in removed],
                 pairs=changes, by_market_pair=results)
 
 
@@ -267,7 +321,7 @@ def grade(card, finals, previous=None, checks=(), departure=None):
     singles, parlays = replay(card, finals, now)
     at = timestamp(card["as_of"])
     observations = availability(singles, checks, at, now)
-    rows = list(singles.values())
+    rows = [row for row in singles.values() if not row.get("quote_only_for")]
     ranked = [row for row in rows if row["rank"] is not None]
     holds = [row for row in rows if row["status"] in HOLDS]
     groups = {name: summary([r for r in ranked if low <= r["rank"] <= high])
@@ -276,7 +330,8 @@ def grade(card, finals, previous=None, checks=(), departure=None):
     groups["holds"] = summary(holds)
     possible_misses = [r for r in holds if r["availability"] == "OBSERVED"]
     groups["available_holds"] = summary(possible_misses)
-    result = dict(scope=card["scope"], as_of=card["as_of"], singles=rows, groups=groups,
+    result = dict(scope=card["scope"], as_of=card["as_of"], singles=list(singles.values()), groups=groups,
+                  judgment=judgment(card, ranked),
                   by_market=grouped(rows, "market"), by_status=grouped(rows, "status"),
                   by_availability=grouped(rows, "availability"), parlays=parlays,
                   possible_missed_ids=[row["id"] for row in possible_misses],
@@ -291,6 +346,8 @@ def grade(card, finals, previous=None, checks=(), departure=None):
             raise ValueError("previous card must precede current card in the same scope")
         old, _ = replay(previous, finals, now)
         result["comparison"] = compare(old, singles)
+        result["comparison"]["previous_judgment"] = judgment(
+            previous, [r for r in old.values() if r["rank"] is not None])
     return result
 
 
