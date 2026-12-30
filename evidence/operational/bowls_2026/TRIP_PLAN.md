@@ -1,5 +1,15 @@
 # Bowl trip desk • December 16, 2026 through January 25, 2027
 
+## December 30, 2026 only · Trip F morning review
+
+Apply this user-approved check only to the eight Trip F games at the Wednesday 9 a.m. CT review and any valid pre-departure correction. It expires at departure or 1 p.m. CT on December 30, whichever comes first. Earlier quote, news and game cutoffs still govern. Do not reopen at 2 p.m. No effect on other trips, forecasts, official calls, ledgers or schedules.
+
+Start from the [last F comparison](CARD_F_20261229T200415Z.json), current Monitor and latest Evening handoff. Refresh the numbers. Keep all eight leans visible. For each leading single and each proposed leg, compare the exact line with a plausible score and a credible adverse score. Grade the side and total separately, including pushes. If neither case supports the pick, explain what evidence makes a different score credible or hold it. Price or extra points alone cannot clear a football concern. Check QB experience, protection, opponent pressure and takeaways, run defense and fourth-down matchups. Distinguish fresh absences from old injuries or portal reports. Compare the opposite at its own number and a different market.
+
+Before ranking parlays, carry unresolved objections and fallback-only choices into every affected combination as `restricted: true`. Match game ID, market and side across books and line variants, then check the exact terms. Keep the single and reason visible. To lift a restriction, identify the new evidence or fulfilled alternate condition and why it resolves the risk. A warning in the notes alone does not change selection. Check linked menus separately. Label affected linked rows RESTRICTED in the displayed note and keep them outside featured mixes. Verify text and PDF agree.
+
+Count each repeated leg and shared game across all lengths. Compare the strongest reviewed mix without the most repeated or disputed leg. A pair inside a triple repeats both risks. Recheck the [execution ledger](../CFB_EXECUTION_LEDGER.md) for Nebraska +3, LSU moneyline, USC–Ole Miss Under 62.5 and Wisconsin moneyline. Flag overlap separately from football rank. Do not add legs to fill a length. Resolve open analyst calls by the cutoff, passing unresolved cases for this visit only.
+
 ## December 27 · Apply first on every card
 
 Follow the [point and price review](../../CFB_ROUTINE_V5_4_WEEKLY_CARDS_20261221.md#point-and-price-review--december-27-2026) for the Monitor companion, independent desk, manual replies and PDFs. This supersedes fixed two-page and five-ticket wording. The two sections are singles and parlays. Keep one pair per supported length, with research, price-only misses, restricted examples and full market detail separate. Render from the same frozen snapshot. Do not hand-assemble a different parlay back.
