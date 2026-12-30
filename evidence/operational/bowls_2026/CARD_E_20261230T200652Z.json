@@ -1,0 +1,31 @@
+{
+ "schema": "CFB_TRIP_FINALS_RECHECK_V1",
+ "scope": "E",
+ "as_of": "2026-12-30T20:06:52+00:00",
+ "prior_snapshot": "evidence/operational/bowls_2026/CARD_E_20261230T150707Z.json",
+ "frozen_reference": "evidence/operational/bowls_2026/CARD_E_20261228T150126Z.json",
+ "finals": [
+  {
+   "game_id": "401874427",
+   "date_ct": "2026-12-30",
+   "away": "Louisville",
+   "home": "Auburn",
+   "status": "PROVISIONAL_CONFLICT",
+   "score": null,
+   "checked_at": "2026-12-30T20:06:52+00:00",
+   "frozen_home_margin": -2.430945099658464,
+   "frozen_total": 56.42921914167532,
+   "frozen_home_win": 0.41394671525761284,
+   "margin_abs_error": null,
+   "total_abs_error": null,
+   "brier": null,
+   "sources": [
+    "https://www.ncaa.com/game/6679737",
+    "https://www.cbssports.com/college-football/scoreboard/FBS/2026/postseason/",
+    "evidence/operational/CFB_MARKET_MONITOR_20261230T190000Z_SLOT_SOURCE_REVIEW_5.json",
+    "https://gocards.com/game-center/26800"
+   ],
+   "note": "CBS capture displayed 17–51. The accompanying notes separately asserted a 17–45 final. Louisville live page had 17–61 in the fourth quarter. NCAA exact-game page did not corroborate a final. Weekly QA recheck required; skip scoring and ticket settlement."
+  }
+ ]
+}
