@@ -1052,3 +1052,29 @@ Trip F, batch 2, including January 1 quarterfinal legs. Seven distinct user phot
 | CFB_DEC31-15 | 6631 | 09:57 | Ohio +10 at North Dakota State (-108, Jan 2 2027 15:40) | -108 | $20.00 | $18.50 | $38.50 | 2805f62d130b448fbe73bd6c42b351770dd436d54e3c74ae043178dd9b4398ea |
 | CFB_DEC31-16 | 6034 | 09:56 | USC–Ole Miss Under 69.5 (-117, Dec 31 2026 14:55) / Ohio +10 at North Dakota State (-108, Jan 2 2027 15:40) / Memphis–Louisiana Tech Under 55.5 (-113, Jan 2 2027 14:40) / LSU -7 vs Iowa State (-106, Jan 2 2027 18:40) | +1209 | $5.00 | $60.45 | $65.45 | bd544ce75eee8cd7727ec216dcf7f5a25a20a66504a83adf81f263cb190de4dd |
 | CFB_DEC31-17 | 7955 | 09:55 | Nebraska +2.5 vs Florida (-110, Dec 31 2026 11:10) / Baylor +2.5 at Missouri (-104, Dec 31 2026 18:40) / Ohio +10 at North Dakota State (-108, Jan 2 2027 15:40) / Memphis–Louisiana Tech Under 55.5 (-113, Jan 2 2027 14:40) / LSU -7 vs Iowa State (-106, Jan 2 2027 18:40) | +2542 | $5.00 | $127.10 | $132.10 | 0e8dd3c08c986e7a44af59dadee7a87e4ba511ce660e62318b346625fae5f6a6 |
+
+## December 31, 2026 CT • Fiesta and ReliaQuest Bowl finals
+
+CFB_DEC31_QF_FINALS_01. Checked through 2026-12-31T22:08:36Z against the issued tickets. Both results were still open in the execution ledger.
+
+- December 30 Fiesta Bowl, CBS 50052623. [Utah](https://utahutes.com/news/2026/12/30/utah-football-wins-cfp-quarterfinal-at-vrbo-fiesta-bowl) 35, [Miami (FL)](https://www.ncaa.com/news/football/article/2026-12-30/2026-27-college-football-playoff-schedule-dates-tv-channel-sites) 18. The [quarterfinal record](bowls_2026/CARD_Q_20261231T145849Z.json) already advanced Utah. Miami -1 missed by 18.
+- December 31 ReliaQuest Bowl, game 401874429. [Nebraska](https://huskers.com/news/2026/12/31/huskers-rally-for-22-18-win-over-no-18-florida) 22, [Florida](https://floridagators.com/sports/football/schedule/2026) 18. The final replaces the [provisional 18–8 Florida lead](bowls_2026/CARD_F_20261231T200353Z.json) for grading. Nebraska ML won, +3 covered by 7 and +2.5 covered by 6.5.
+
+| Execution | Selection | Grade | Stake | Gross return | Net |
+|---|---|---|---:|---:|---:|
+| CFB_DEC28-01 (5060) | Miami (FL) -1 | LOSS | $17.70 | $0.00 | −$17.70 |
+| CFB_DEC20-12 (3054) | Nebraska +3 | WIN | $30.00 | $57.25 | +$27.25 |
+
+Two singles closed, 1–1 on $47.70 with $57.25 gross and +$9.55 net. Nebraska awaits collection confirmation. Trip C closes at 9–7 on $230.00 for $318.80 gross and +$88.80 net. The December 28 visit including the separate Miami quarterfinal closes at 6–8 on $177.70 for $179.05 gross and +$1.35 net. Its six winners were previously collected.
+
+| Open parlay | Nebraska leg won | Remaining selections |
+|---|---|---|
+| CFB_DEC17-13 (0697) | +3, five of six won | LSU ML |
+| CFB_DEC31-03 (6670) | ML | Baylor–Missouri Over 44 |
+| CFB_DEC31-06 (6196) | +2.5 | Ohio +10 |
+| CFB_DEC31-08 (4413) | +2.5 | USC–Ole Miss Under 69.5 / SMU +10.5 |
+| CFB_DEC31-17 (7955) | +2.5 | Baylor +2.5 / Ohio +10 / Memphis–Louisiana Tech Under 55.5 / LSU -7 |
+
+No partial returns. Nebraska +3 also won on CFB_DEC17-11, already lost on Oregon State ML. No second charge. [SMU–UCLA](https://smumustangs.com/game-center/14896) and [USC–Ole Miss](https://www.cbssports.com/college-football/gametracker/boxscore/NCAAF_20261231_USC%40MISS/) were still live at the check. Keep CFB_DEC26-10 Under 62.5 separate from the December 31 Under 69.5 selections. Baylor–Missouri and the January games remain pending.
+
+19 tickets remain OPEN at $189.05. All 17 December 31 tickets carry $179.05, plus $5.00 each on CFB_DEC17-13 and CFB_DEC26-10. Next December 31 intake 18. Score grades only. No confirmed payment, collection, recommendation credit or forecast change.

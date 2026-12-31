@@ -375,3 +375,11 @@ Position · 14 open at $172.70 · $306.75 outside · $0.00 awaiting collection �
 [Execution ledger](CFB_EXECUTION_LEDGER.md) blob 49b83f37e4aa8374baf917285c9287db3d99e0fc. 7 tickets added for $64.05. 21 open at $236.75. Next CFB_DEC31-18. No funding, settlement or collection posted.
 
 Position · 21 open at $236.75 · $242.70 outside · $0.00 awaiting collection · $479.45 estimated bankroll · 170 tickets at $1,347.40 turnover.
+
+## December 31, 2026 CT • Fiesta and ReliaQuest Bowl finals
+
+CFB_DEC31_QF_FINALS_01. [Execution grades](CFB_EXECUTION_LEDGER.md) blob 18e8c08cc2880d321605b71acd968c7beb518eef. Remove $17.70 on Miami -1 and $30.00 on Nebraska +3 from open cost. Miami returned zero. The Nebraska single (CFB_DEC20-12, ending 3054) returns $57.25 by printed terms, including stake. Net change +$9.55 on $47.70 graded moves the estimate from $479.45 to $489.00.
+
+Open cost falls from $236.75 to $189.05. The five surviving Nebraska parlays retain their stakes. No partial credit. Estimated funds outside wagers stay $242.70. The $57.25 return awaits collection confirmation. Cross-check $242.70 + $57.25 + $189.05 = $489.00. No collection, new stake, new funding or other payment recorded. On confirmed collection transfer this return once without recognizing profit again.
+
+Position · 19 open at $189.05 · $242.70 outside · $57.25 awaiting collection · $489.00 estimated bankroll · 170 tickets at $1,347.40 turnover.
