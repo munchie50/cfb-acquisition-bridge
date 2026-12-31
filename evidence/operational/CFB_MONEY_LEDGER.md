@@ -347,3 +347,11 @@ CFB_DEC29_E_FINALS_03. [Execution grades](CFB_EXECUTION_LEDGER.md) blob 7786c593
 The $38.60 for Duke and East Carolina plus $47.90 for the two new wins leave $86.50 awaiting collection confirmation on four tickets. The $152.40 from December 26 was already collected and stays in estimated funds outside wagers. Cross-check $242.70 + $86.50 + $107.70 = $436.90. No new wager, funding, payment or redemption recorded. Actual holdings unverified.
 
 Position · 7 open at $107.70 · $242.70 outside · $86.50 awaiting collection · $436.90 estimated bankroll · 153 tickets at $1,168.35 turnover.
+
+## December 30, 2026 CT • Gator and Music City Bowl finals
+
+CFB_DEC30_E_FINALS_04. [Execution grades](CFB_EXECUTION_LEDGER.md) blob c98e693e1ca3b7197c1dcbf15bd2ceb7569de289. Remove $50.00 in open cost for CFB_DEC28-07, 08 and 10. Louisville returned zero. The Penn State single returned $56.55 and the completed Houston–Oregon Under / Penn State parlay returned $36.00. Printed returns of $92.55 less $50.00 staked add $42.55 net to the prior estimate of $436.90. Tickets 11 and 13 were already closed.
+
+Prior uncollected returns of $86.50 plus $92.55 leave $179.05 awaiting collection on six December 28 winners. Trip E is fully graded. The separate Miami–Utah quarterfinal and three older tickets remain open. Cross-check $242.70 + $179.05 + $57.70 = $479.45. December 26 collection stays counted once. No new stake, funding, redemption or sportsbook payment confirmed. Actual cash holdings remain unverified.
+
+Position · 4 open at $57.70 · $242.70 outside · $179.05 awaiting collection · $479.45 estimated bankroll · 153 tickets at $1,168.35 turnover.

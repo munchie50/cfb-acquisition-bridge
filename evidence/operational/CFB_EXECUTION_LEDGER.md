@@ -987,3 +987,20 @@ Two parlays advance without any payout. CFB_DEC28-10 (4891, $10.00) won Under 60
 Four new grades on $40.00 return $47.90 for +$7.90. Including East Carolina from the earlier entry, tickets decided by December 29 games went 3–2 on $50.00 for $67.25 gross and +$17.25 net. The Duke game was December 28. Trip E is 4–6 on $110.00 graded for $86.50 gross and −$23.50 net.
 
 Seven open stakes total $107.70. Trip E holds $50.00 on 07, 08 and 10. Quarterfinal 01 holds $17.70. CFB_DEC17-13, CFB_DEC20-12 and CFB_DEC26-10 carry $40.00. Next December 28 intake 15. Score grades only. No sportsbook payment, redemption or change to prior decisions or forecasts.
+
+## December 30, 2026 CT • Gator and Music City Bowl finals • Trip E closed
+
+CFB_DEC30_E_FINALS_04. [CBS](https://www.cbssports.com/college-football/scoreboard/) and the [NCAA](https://www.ncaa.com/news/football/article/2026-12-30/2026-27-college-football-bowl-game-schedule-scores-tv-channels-times) confirmed both [final scores](bowls_2026/CARD_E_20261231T000708Z.json) by 2026-12-31T00:07:08Z. The earlier [Gator Bowl conflict](bowls_2026/CARD_E_20261230T200652Z.json) is resolved.
+
+- Gator Bowl, game 401874427. [Auburn](https://auburntigers.com/sports/football/schedule) 61, [Louisville](https://gocards.com/game-center/26800) 17. The [scoring summary](https://gocards.com/news/2026/12/30/football-cards-drop-taxslayer-gator-bowl-contest-to-no-23-auburn) puts 45–17 in the third quarter and 51–17 early in the fourth. Louisville +9.5 missed by 34.5.
+- Music City Bowl, game 401874428. [Penn State](https://gopsusports.com/sports/football/schedule/season/2026) 27, [Kentucky](https://ukathletics.com/boxscore/penn-state-7/) 20. Penn State +4.5 covered by 11.5. The Houston–Oregon total of 54 had already won the first leg of 10.
+
+| Execution | Selection | Grade | Stake | Gross return | Net |
+|---|---|---|---:|---:|---:|
+| CFB_DEC28-07 (0080) | Louisville +9.5 | LOSS | $10.00 | $0.00 | −$10.00 |
+| CFB_DEC28-08 (2291) | Penn State +4.5 | WIN | $30.00 | $56.55 | +$26.55 |
+| CFB_DEC28-10 (4891) | Houston–Oregon Under 60.5 / Penn State +4.5 | WIN | $10.00 | $36.00 | +$26.00 |
+
+Penn State +4.5 also won leg 1 of 11 and leg 3 of 13. Both tickets remain losses on Virginia Tech +6.5. No second charge or return. The three newly graded tickets went 2–1 on $50.00 for $92.55 gross and +$42.55 net. Trip E closes at 6–7 on $160.00 for $179.05 gross and +$19.05 net. The six winners 03–06, 08 and 10 await collection confirmation.
+
+Four tickets remain OPEN at $57.70. CFB_DEC28-01 (5060) is a separate $17.70 quarterfinal single on Miami (FL) -1 vs Utah. CFB_DEC20-12 (3054) carries $30.00 on Nebraska +3. CFB_DEC17-13 (0697, $5.00) needs Nebraska +3 and LSU ML. CFB_DEC26-10 (3355, $5.00) needs USC–Ole Miss Under 62.5, Iowa +10, BYU +17 and Wisconsin ML. Next December 28 intake 15. Score grades only. No confirmed sportsbook payment, redemption or change to pregame decisions.

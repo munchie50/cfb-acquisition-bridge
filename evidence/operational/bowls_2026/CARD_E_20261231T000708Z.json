@@ -1,0 +1,62 @@
+{
+ "schema": "CFB_TRIP_FINALS_RECHECK_V1",
+ "scope": "E",
+ "as_of": "2026-12-31T00:07:08Z",
+ "prior_snapshot": "evidence/operational/bowls_2026/CARD_E_20261230T200652Z.json",
+ "frozen_reference": "evidence/operational/bowls_2026/CARD_E_20261228T150126Z.json",
+ "official_cutoff": "2026-12-28T13:00:00Z",
+ "scope_note": "December 30 CT finals for Weekly QA. The verified Gator Bowl final supersedes the provisional conflict only. The two December 28 and three December 29 results remain in the prior snapshots. All seven Trip E games now have dual-verified finals. Original forecasts, official decisions and weekly scoring authority are unchanged.",
+ "finals": [
+  {
+   "game_id": "401874427",
+   "date_ct": "2026-12-30",
+   "away": "Louisville",
+   "home": "Auburn",
+   "score": [
+    17,
+    61
+   ],
+   "status": "FINAL_DUAL_VERIFIED",
+   "checked_at": "2026-12-31T00:07:08Z",
+   "sources": [
+    "https://www.cbssports.com/college-football/scoreboard/",
+    "https://www.ncaa.com/news/football/article/2026-12-30/2026-27-college-football-bowl-game-schedule-scores-tv-channels-times",
+    "https://gocards.com/game-center/26800",
+    "https://auburntigers.com/sports/football/schedule",
+    "https://gocards.com/news/2026/12/30/football-cards-drop-taxslayer-gator-bowl-contest-to-no-23-auburn"
+   ],
+   "frozen_home_margin": -2.430945099658464,
+   "frozen_total": 56.42921914167532,
+   "frozen_home_win": 0.41394671525761284,
+   "margin_abs_error": 46.430945099658466,
+   "total_abs_error": 21.57078085832468,
+   "brier": 0.34345845255734153,
+   "note": "Louisville's scoring summary places Auburn's 45–17 lead at 6:08 of Q3 and 51–17 at 14:56 of Q4. CBS, NCAA and both teams confirm 61–17 as final."
+  },
+  {
+   "game_id": "401874428",
+   "date_ct": "2026-12-30",
+   "away": "Penn State",
+   "home": "Kentucky",
+   "score": [
+    27,
+    20
+   ],
+   "status": "FINAL_DUAL_VERIFIED",
+   "checked_at": "2026-12-31T00:07:08Z",
+   "sources": [
+    "https://www.cbssports.com/college-football/scoreboard/",
+    "https://www.ncaa.com/news/football/article/2026-12-30/2026-27-college-football-bowl-game-schedule-scores-tv-channels-times",
+    "https://gopsusports.com/sports/football/schedule/season/2026",
+    "https://ukathletics.com/boxscore/penn-state-7/"
+   ],
+   "frozen_home_margin": 0.39897102139161333,
+   "frozen_total": 49.86093077580215,
+   "frozen_home_win": 0.4823841622836917,
+   "margin_abs_error": 7.398971021391613,
+   "total_abs_error": 2.860930775802153,
+   "brier": 0.232694480022139,
+   "note": "The CBS main scoreboard marked the game final. NCAA and both teams agree. A separate CBS bowls view still showed 2:00 left at the same score."
+  }
+ ]
+}
