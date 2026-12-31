@@ -369,3 +369,9 @@ Position · 4 open at $57.70 · $421.75 outside · $0.00 awaiting collection · 
 [Execution ledger](CFB_EXECUTION_LEDGER.md) blob 8a48c7afccb9678cdb9f4090dcbd5bd3c32fabb7. 10 tickets added for $115.00. 14 open at $172.70. Next CFB_DEC31-11. No funding, settlement or collection posted.
 
 Position · 14 open at $172.70 · $306.75 outside · $0.00 awaiting collection · $479.45 estimated bankroll · 163 tickets at $1,283.35 turnover.
+
+## Ticket intake • 2026-12-31 • CFB_DEC31-11 through 17
+
+[Execution ledger](CFB_EXECUTION_LEDGER.md) blob 49b83f37e4aa8374baf917285c9287db3d99e0fc. 7 tickets added for $64.05. 21 open at $236.75. Next CFB_DEC31-18. No funding, settlement or collection posted.
+
+Position · 21 open at $236.75 · $242.70 outside · $0.00 awaiting collection · $479.45 estimated bankroll · 170 tickets at $1,347.40 turnover.
