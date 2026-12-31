@@ -2,6 +2,32 @@ async function monitor(native,step="resume",receipt,review,branch="main",catalog
   const repo="munchie50/cfb-acquisition-bridge",role="MARKET_MONITOR";
   const task="6ae766e788d881919726d0eeb44450dd";
   const pause=ms=>new Promise(resolve=>setTimeout(resolve,ms));
+  // Both task controllers load as standalone functions. Keep this reader identical.
+  function schedulerRuns(v,id) {
+    for(let depth=0;depth<8;depth++){
+      if(v?.isError||v?.error||v?.error_code)throw Error("Scheduler history unavailable");
+      if(Array.isArray(v?.automations)){
+        const matches=v.automations.filter(t=>t?.id===id);
+        if(matches.length!==1)throw Error("Missing or duplicate scheduler task");
+        const details=matches[0].run_details,runs=details?.run_history?.runs??[];
+        if(!details||!Array.isArray(runs))throw Error("Invalid scheduler run history");
+        return [details.last_run,...runs].filter(Boolean);
+      }
+      const inner=v?.structuredContent??v?.result;
+      if(inner!=null){v=inner;continue}
+      if(typeof v==="string"){try{v=JSON.parse(v);continue}catch{break}}
+      if(!Array.isArray(v?.content))break;
+      // A connector can put a status message before its JSON response.
+      const parsed=[];
+      for(const block of v.content){
+        if(block?.type!=="text")continue;
+        try{const item=JSON.parse(block.text);if(item&&typeof item==="object")parsed.push(item)}catch{}
+      }
+      if(parsed.length!==1)break;
+      v=parsed[0];
+    }
+    throw Error("Scheduler task list unavailable");
+  }
   const tools={};
   for(const label of ["automations_peek","github_fetch","github_fetch_commit","github_fetch_file","github_create_file","github_fetch_blob","github_fetch_workflow_job_logs"]){
     const key="mcp__codex_apps__"+label,alias="mcp__"+label.replace("_","__");
@@ -18,6 +44,7 @@ async function monitor(native,step="resume",receipt,review,branch="main",catalog
           return {structuredContent:null};
         throw Error(label+" "+String(err).slice(0,300));
       }
+      if(label==="automations_peek")return {structuredContent:schedulerRuns(raw,args.jawbone_id)};
       let d=raw.structuredContent??raw.result;
       if(!d)for(const b of raw.content??[])if(b.type==="text"){try{d=JSON.parse(b.text);break}catch{}}
       d=d?.structuredContent??d??raw;
@@ -63,9 +90,7 @@ async function monitor(native,step="resume",receipt,review,branch="main",catalog
     let stage="scheduler history";
     try{
       if(branch!=="main")throw Error("Scheduled startup on main only");
-      const data=(await tools.mcp__codex_apps__automations_peek({jawbone_id:task,include_recent_runs:true})).structuredContent;
-      const d=data.automations.find(t=>t.id===task)?.run_details;
-      const records=[d?.last_run,...(d?.run_history?.runs||[])].filter(Boolean);
+      const records=(await tools.mcp__codex_apps__automations_peek({jawbone_id:task,include_recent_runs:true})).structuredContent;
       const active=new Map(records.filter(x=>x.recorded_status==="in_progress").map(x=>[x.id,x]));
       if(active.size!==1)throw Error("No unique active Monitor invocation, count "+active.size);
       const current=[...active.values()][0];

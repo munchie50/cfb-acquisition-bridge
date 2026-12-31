@@ -10,7 +10,7 @@ const packet=json(ops+old+"_REVIEW_INPUT.json"), x=packet.review_input;
 const startup=json(receipts+old+"_RUN_STARTED.json");
 const sha=content=>crypto.createHash("sha1").update("blob "+Buffer.byteLength(content)+"\0"+content).digest("hex");
 const release=json("evidence/scheduler_qa/20261215_recovery/dec25_monitor_repair.json");
-const candidate=process.argv[2]?read(process.argv[2]):json("evidence/scheduler_qa/20261215_recovery/dec30_monitor_repair.json").candidate_prompt;
+const candidate=process.argv[2]?read(process.argv[2]):json("evidence/scheduler_qa/20261215_recovery/dec30_scheduler_history.json").tasks.MARKET_MONITOR.candidate_prompt;
 assert(candidate.includes(sha(code)),"candidate must load the actual installed controller");
 // Only historical callers get the new pin in memory. The deployed prompt is tested verbatim.
 function legacy(p){

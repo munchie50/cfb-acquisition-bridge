@@ -83,3 +83,9 @@ Resume the installed block for an expired first review. One `_MARKET_REFRESH.jso
 The [December 30 controller and task prompt](20261215_recovery/dec30_monitor_repair.json) retain the December 25 timing and recovery rules. Write each decision reason as one nonblank line, without control characters, pipes, backticks or angle brackets. Spell out comparisons. The controller expands simple numeric comparisons only for new PASS decisions from INCONCLUSIVE. It checks every outgoing reason before saving the assessment and keeps the original assessment verbatim. This applies to initial, refreshed and repriced submissions.
 
 If a new reason fails before save, correct the flagged wording in the same review while the evidence is current. Preserve the slot, decision, inputs and deadlines. Never rewrite retained decisions or proof. Report a binding conflict if the offending text belongs to existing evidence. Manual Market Monitor submissions use the same text rules before persistence. Leave submitted requests immutable and follow the existing recovery and verification rules.
+
+## December 30 · Scheduler history at startup
+
+Use the [December 30 history repair](20261215_recovery/dec30_scheduler_history.json) for the four production roles. It replaces their earlier scheduler lookups and keeps the preceding decision text, market refresh, seasonal timing and verification rules.
+
+Match the requested task and a single current run across the last run and recent history. Use the recorded invocation ID and scheduled time. If history is incomplete or conflicting, keep the gap explicit. Evening and Weekly QA can still deliver their worker results. Report unmatched identity separately and preserve the original receipt on retry. Market Monitor still requires a verified active owner before startup. Health audits available history and retains missing roles. Never infer scheduler credit from a timestamp, a completed worker or a replay.
