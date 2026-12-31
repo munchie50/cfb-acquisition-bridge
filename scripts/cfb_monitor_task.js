@@ -381,13 +381,25 @@ async function monitor(native,step="resume",receipt,review,branch="main",catalog
     if(kickoff>now && (kickoff-now<=72*3600000||Date.parse(m.latest_decision_deadline_utc)<=now+24*3600000)&&!ids.has(r.game_id))throw Error("Missing due review "+r.game_id);
   }
   for(const id of ids)if(!rows.some(r=>r.game_id===id))throw Error("Unknown checked game "+id);
+  // Expand numeric comparisons only in new, unbound PASS text. Keep the
+  // submitted assessment verbatim for recovery, including on a reprice.
+  const comparisons={">":"more than","<":"less than",">=":"at least","<=":"at most"};
   for(const change of review.changes||[]){
     const i=rows.findIndex(r=>r.game_id===change.game_id);
-    if(i<0||!ids.has(change.game_id)||!change.reason)throw Error("Unreviewed change");
+    if(i<0||!ids.has(change.game_id))throw Error("Unreviewed change");
     if(change.state==="PASS"&&rows[i].state==="PASS")throw Error("Preserve prior PASS reason in ledger");
     if(change.state==="PASS"&&rows[i].state==="INCONCLUSIVE"){
-      rows[i]={...rows[i],state:"PASS",reason:change.reason,reconciliation_utc:null};
+      let reason=change.reason;
+      if(typeof reason==="string"&&!change.review_ref&&!rows[i].review_ref)
+        reason=reason.replace(/(^| )([<>]=?) *(?=[+-]?(?:\d|\.\d))/g,(_,space,op)=>space+comparisons[op]+" ");
+      rows[i]={...rows[i],state:"PASS",reason,reconciliation_utc:null};
     }else rows[i]=change;
+  }
+  // Match cfb_neutral_publication_gate.text before the immutable checkpoint.
+  // Never rewrite retained decisions or evidence-linked rationales.
+  for(const {game_id,reason} of rows){
+    if(typeof reason!=="string"||/^\p{White_Space}*$/u.test(reason)||/[\x00-\x1f|\x60<>]/.test(reason))
+      throw Error("Invalid decision reason for "+game_id+": use one nonblank line without controls, pipes, backticks or angle brackets");
   }
   for(const r of rows)if(r.state==="INCONCLUSIVE"&&Date.parse(r.reconciliation_utc)<=now)throw Error("Decision due "+r.game_id);
   const names=["six_market_review","personnel_review","venue_price_review","opportunity_screen","postseason_review"];

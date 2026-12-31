@@ -10,7 +10,7 @@ const packet=json(ops+old+"_REVIEW_INPUT.json"), x=packet.review_input;
 const startup=json(receipts+old+"_RUN_STARTED.json");
 const sha=content=>crypto.createHash("sha1").update("blob "+Buffer.byteLength(content)+"\0"+content).digest("hex");
 const release=json("evidence/scheduler_qa/20261215_recovery/dec25_monitor_repair.json");
-const candidate=process.argv[2]?read(process.argv[2]):release.candidate_prompt;
+const candidate=process.argv[2]?read(process.argv[2]):json("evidence/scheduler_qa/20261215_recovery/dec30_monitor_repair.json").candidate_prompt;
 assert(candidate.includes(sha(code)),"candidate must load the actual installed controller");
 // Only historical callers get the new pin in memory. The deployed prompt is tested verbatim.
 function legacy(p){
@@ -164,6 +164,9 @@ async function main(){
   await assert.rejects(mockRetry("submit",revised),/Reassess/);
   assert.equal(store.size,count);
   revised.card+=" Revised limit";revised.reasoning+=" Revised spread";
+  const pendingRow=x.decision_rows.find(row=>row.state==="INCONCLUSIVE");
+  await assert.rejects(mockRetry("submit",{...revised,changes:[{game_id:pendingRow.game_id,state:"PASS",reason:"A|B"}]}),/Invalid decision reason/);
+  assert.equal(store.size,count);
   crash="_REVIEW_2.md";await assert.rejects(mockRetry("submit",revised),/session lost/);
   const sent=await mockRetry("resume");
   assert.equal(sent.state,"VERIFY");
@@ -426,4 +429,44 @@ async function restart(){
   assert.equal(source.collection.input.blob,ready.refreshInput);assert.equal(source.collection.recovered_by,fresh.source);
   console.log("PASS Dec 25 original receipt and later observation, stale submit, single refresh, same-price reassessment, conflicts, expiry, interrupted writes and first request");
 }
-main().then(coldReview).then(restart).catch(e=>{console.error(e);process.exitCode=1});
+async function decisionText(){
+  // Replay the original submission before any checkpoint, using only saved inputs.
+  const name="CFB_MARKET_MONITOR_20261230T190000Z_SLOT",op=ops+name,base=receipts+name;
+  const assessment=json(op+"_ASSESSMENT.json"),expected=json(base+"_PUBLICATION_REQUEST.json");
+  const receipt={run:name,...expected.startup,commit:assessment.commit};
+  Date.now=()=>Date.parse(assessment.worker.collection.recovered_by)+300000;
+  const tools=mock(0),key="mcp__codex_apps__github_fetch_file",file=tools[key];
+  tools[key]=async args=>{
+    if(!store.has(args.path)&&(args.path.startsWith(base+"_")||args.path===op+"_ASSESSMENT.json"))
+      return {isError:true,structuredContent:{error_code:"NOT_FOUND"}};
+    return file(args);
+  };
+  const submit=review=>loadController()(tools,"submit",receipt,review);
+  const game="401874395",pick=rows=>rows.find(r=>r.game_id===game);
+  store.clear();
+  const attempt=async(reason,extra={})=>{
+    const review=structuredClone(assessment.review);
+    Object.assign(pick(review.changes),{reason},extra);
+    await assert.rejects(submit(review),new RegExp("Invalid decision reason for "+game));
+    assert.equal(store.size,0);
+  };
+  for(const bad of [null,12,"","  ","\u0085","a|b","a\x60b","\t","a\nb","a\rb","a\x00b","<tag>","a > b"])
+    await attempt(bad);
+  await attempt("bound >200",{state:"CONDITIONAL",review_ref:"proof"});
+  await attempt("bound >200",{review_ref:"proof"});
+  const test=structuredClone(assessment.review);
+  pick(test.changes).reason="wind <15, margin >= +3.5, total <=52, yards > 200";
+  const sample=await submit(test);
+  assert.equal(pick(JSON.parse(store.get(sample.request.path)).decision_rows).reason,
+    "wind less than 15, margin at least +3.5, total at most 52, yards more than 200");
+  store.clear();
+  const sent=await submit(assessment.review);
+  assert.equal(sent.state,"VERIFY");
+  const row=pick(expected.decision_rows);
+  assert.match(row.reason,/ISU rush >200/);
+  row.reason=row.reason.replace("ISU rush >200","ISU rush more than 200");
+  assert.deepEqual(JSON.parse(store.get(sent.request.path)),expected);
+  assert.equal(store.get(op+"_ASSESSMENT.json"),read(op+"_ASSESSMENT.json"));
+  console.log("PASS Dec 30 all 40 rows and original assessment, numeric comparisons, unsafe text and proof protection before save");
+}
+main().then(coldReview).then(restart).then(decisionText).catch(e=>{console.error(e);process.exitCode=1});
