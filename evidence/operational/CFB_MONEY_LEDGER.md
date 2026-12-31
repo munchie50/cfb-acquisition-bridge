@@ -355,3 +355,11 @@ CFB_DEC30_E_FINALS_04. [Execution grades](CFB_EXECUTION_LEDGER.md) blob c98e693e
 Prior uncollected returns of $86.50 plus $92.55 leave $179.05 awaiting collection on six December 28 winners. Trip E is fully graded. The separate Miami–Utah quarterfinal and three older tickets remain open. Cross-check $242.70 + $179.05 + $57.70 = $479.45. December 26 collection stays counted once. No new stake, funding, redemption or sportsbook payment confirmed. Actual cash holdings remain unverified.
 
 Position · 4 open at $57.70 · $242.70 outside · $179.05 awaiting collection · $479.45 estimated bankroll · 153 tickets at $1,168.35 turnover.
+
+## December 30, 2026 CT • Trip E winning tickets cashed
+
+CFB_DEC30_E_CASHED_01. The user confirmed collection of the six December 28 winners in the [execution ledger](CFB_EXECUTION_LEDGER.md) at blob 82fce6adc9387ce10d49e040c17fad41efb5972f. Tickets 03, 04, 05, 06, 08 and 10 returned $19.25 + $19.35 + $9.70 + $38.20 + $56.55 + $36.00 = $179.05. Those returns were already included at grading.
+
+Transfer $179.05 from awaiting collection to estimated funds outside wagers. Outstanding returns fall to $0.00 and estimated funds outside wagers rise from $242.70 to $421.75. The four open stakes, profit, funding and turnover remain unchanged. Cross-check $421.75 + $0.00 + $57.70 = $479.45.
+
+Position · 4 open at $57.70 · $421.75 outside · $0.00 awaiting collection · $479.45 estimated bankroll · 153 tickets at $1,168.35 turnover.

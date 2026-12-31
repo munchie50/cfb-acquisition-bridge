@@ -1004,3 +1004,18 @@ CFB_DEC30_E_FINALS_04. [CBS](https://www.cbssports.com/college-football/scoreboa
 Penn State +4.5 also won leg 1 of 11 and leg 3 of 13. Both tickets remain losses on Virginia Tech +6.5. No second charge or return. The three newly graded tickets went 2–1 on $50.00 for $92.55 gross and +$42.55 net. Trip E closes at 6–7 on $160.00 for $179.05 gross and +$19.05 net. The six winners 03–06, 08 and 10 await collection confirmation.
 
 Four tickets remain OPEN at $57.70. CFB_DEC28-01 (5060) is a separate $17.70 quarterfinal single on Miami (FL) -1 vs Utah. CFB_DEC20-12 (3054) carries $30.00 on Nebraska +3. CFB_DEC17-13 (0697, $5.00) needs Nebraska +3 and LSU ML. CFB_DEC26-10 (3355, $5.00) needs USC–Ole Miss Under 62.5, Iowa +10, BYU +17 and Wisconsin ML. Next December 28 intake 15. Score grades only. No confirmed sportsbook payment, redemption or change to pregame decisions.
+
+## December 30, 2026 CT • Trip E collection confirmed
+
+CFB_DEC30_E_CASHED_01. The user confirmed all winning tickets were cashed. The six outstanding winners issued December 28 are now CASHED at their recorded printed returns. Exact redemption time was not reported.
+
+| Execution | Ticket ending | Selection | Return |
+|---|---|---|---:|
+| CFB_DEC28-03 | 7351 | Duke +10.5 | $19.25 |
+| CFB_DEC28-04 | 9011 | East Carolina +14 | $19.35 |
+| CFB_DEC28-05 | 9734 | Oklahoma State +2.5 | $9.70 |
+| CFB_DEC28-06 | 7862 | Houston–Oregon Under 60.5 | $38.20 |
+| CFB_DEC28-08 | 2291 | Penn State +4.5 | $56.55 |
+| CFB_DEC28-10 | 4891 | Houston–Oregon Under 60.5 / Penn State +4.5 | $36.00 |
+
+Total collected $179.05. No graded winner awaits collection. The four December 26 winners were already cashed and are excluded. All previous grades stand. CFB_DEC17-13, CFB_DEC20-12, CFB_DEC26-10 and CFB_DEC28-01 remain OPEN at $57.70 combined. No early cash-out was reported.
