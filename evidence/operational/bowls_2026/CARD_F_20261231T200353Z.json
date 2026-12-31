@@ -1,0 +1,390 @@
+{
+ "schema": "CFB_TRIP_REVIEW_DELTA_V1",
+ "scope": "F",
+ "as_of": "2026-12-31T20:03:53Z",
+ "stage": "POST_CUTOFF_RESEARCH_AND_PENDING_FINALS",
+ "closed_by": "2026-12-31T17:00:00Z",
+ "official": "PASS",
+ "expires": {
+  "last_visit": "2026-12-31T17:00:00Z",
+  "public_observation_recheck_by": "2026-12-31T20:18:53.000Z",
+  "publication_capture_expired": "2026-12-31T19:15:20Z",
+  "note": "After visit closure, time shown is for research freshness only."
+ },
+ "previous": {
+  "path": "evidence/operational/bowls_2026/CARD_F_20261231T150704Z.json",
+  "blob": "7f8f3d9b1fe45e3035f81696aca2de933cf18cc1"
+ },
+ "accepted_reader": {
+  "companion": {
+   "blob": "e2f72e8375817a4ed47c88bbffa51c6b85fcbec5",
+   "path": "evidence/operational/CFB_MARKET_MONITOR_20261231T130000Z_SLOT_BOWL_CARD.md"
+  },
+  "decision": {
+   "blob": "7070dd0179b6ed0154e0ccf9e30b607e5f189c6e",
+   "path": "evidence/operational/CFB_DECISION_WAIT_LEDGER.md"
+  },
+  "handoff": {
+   "blob": "28db75e92aed382cb596219e88c30d878e068a78",
+   "path": "evidence/operational/CFB_MARKET_MONITOR_20261231T130000Z_SLOT_MONITOR_HANDOFF.md"
+  },
+  "index": {
+   "blob": "aa094303d957483861791e4e8e459d38eafe070c",
+   "path": "evidence/CFB_ENGINE_CURRENT_RECOVERY_INDEX_v1_414.md"
+  },
+  "market": {
+   "blob": "4aa0a3fcf3115d26888944cfb602fd832dd1c200",
+   "path": "evidence/operational/CFB_MARKET_MONITOR_STATE.md"
+  },
+  "review": {
+   "blob": "10c4e5a8312832b5bc633daafa63f455876cb94a",
+   "path": "evidence/operational/CFB_MARKET_MONITOR_20261231T130000Z_SLOT_REVIEW.md"
+  },
+  "sheet": {
+   "blob": "cf24a34634e693d8aa9fac007d79fb92e323f523",
+   "path": "evidence/operational/CFB_WEEK16_HOT_SHEET_2026-12-31_0705CT.md"
+  },
+  "source": {
+   "blob": "30c7434269583b5ca1de3b8a44ebe56d96ebe73e",
+   "path": "evidence/operational/CFB_MARKET_MONITOR_20261231T130000Z_SLOT_CBS_CAPTURE.md"
+  }
+ },
+ "monitor": {
+  "status": "PUBLICATION_NOT_VERIFIED",
+  "failure": "CBS offer movement after analysis",
+  "work": "https://github.com/munchie50/cfb-acquisition-bridge/actions/runs/53022228315",
+  "source": "evidence/operational/CFB_MARKET_MONITOR_20261231T190000Z_SLOT_BOWL_CARD.md"
+ },
+ "health": {
+  "status": "LAST_VERIFIED",
+  "date_ct": "2026-12-30"
+ },
+ "weekly_qa_note": "Retain afternoon monitor price-validation rejection. Florida–Nebraska and SMU–UCLA not yet eligible for final grading.",
+ "changes": [
+  {
+   "game_id": "401874431",
+   "selection": "Baylor",
+   "market": "away_spread",
+   "points": 3.5,
+   "odds": -109,
+   "book": "Bally Bet",
+   "source": "https://www.tempoodds.com/games/baylor-bears-at-missouri-tigers-2027-01-01",
+   "observed_at": "2026-12-31T20:03:53Z",
+   "provider_updated_at": null,
+   "confidence": "moderate-low",
+   "note": "Better than morning +3. Three-point loss now covers. Missouri running game and protection still counter Baylor.",
+   "official": "PASS",
+   "prior": {
+    "rank": 1,
+    "side": "away",
+    "market": "spread",
+    "points": 3,
+    "odds": -120,
+    "quote": "2026-12-31T15:03:46Z",
+    "book": "Circa Sports",
+    "limit": 3,
+    "floor": null,
+    "official": "PASS"
+   },
+   "rank": 1
+  },
+  {
+   "game_id": "401874430",
+   "selection": "USC–Ole Miss",
+   "market": "under",
+   "points": 70.5,
+   "odds": -110,
+   "book": "Circa Sports",
+   "source": "https://www.tempoodds.com/games/usc-trojans-at-ole-miss-rebels-2026-12-31",
+   "observed_at": "2026-12-31T20:03:53Z",
+   "provider_updated_at": null,
+   "confidence": "low",
+   "note": "One point above morning U69.5. Pace and USC defensive absences sustain the over countercase.",
+   "official": "PASS",
+   "prior": {
+    "rank": 2,
+    "side": "under",
+    "market": "under",
+    "points": 69.5,
+    "odds": -110,
+    "quote": "2026-12-31T15:03:46Z",
+    "book": "Circa Sports",
+    "limit": 66.5,
+    "floor": null,
+    "official": "PASS"
+   },
+   "rank": 2
+  },
+  {
+   "game_id": "401874430",
+   "selection": "USC",
+   "market": "away_spread",
+   "points": 8.5,
+   "odds": -110,
+   "book": "Circa Sports",
+   "source": "https://www.tempoodds.com/games/usc-trojans-at-ole-miss-rebels-2026-12-31",
+   "observed_at": "2026-12-31T20:03:53Z",
+   "provider_updated_at": null,
+   "confidence": "low, separate alternate",
+   "note": "More cushion than morning +4. Same game as the total. USC personnel losses keep Ole Miss and the over credible.",
+   "official": "PASS",
+   "prior": {
+    "rank": 2,
+    "side": "under",
+    "market": "under",
+    "points": 69.5,
+    "odds": -110,
+    "quote": "2026-12-31T15:03:46Z",
+    "book": "Circa Sports",
+    "limit": 66.5,
+    "floor": null,
+    "official": "PASS"
+   },
+   "rank": 3
+  },
+  {
+   "game_id": "401923399",
+   "selection": "Ohio",
+   "market": "away_spread",
+   "points": 10.5,
+   "odds": -115,
+   "book": "Hard Rock Bet",
+   "source": "https://www.tempoodds.com/games/ohio-bobcats-at-north-dakota-state-bison-2027-01-02",
+   "observed_at": "2026-12-31T20:03:53Z",
+   "provider_updated_at": null,
+   "confidence": "low, reduced",
+   "note": "Morning terms match. Reported secondary losses add to quarterback and protection uncertainty.",
+   "official": "PASS",
+   "prior": {
+    "rank": 3,
+    "side": "away",
+    "market": "spread",
+    "points": 10.5,
+    "odds": -115,
+    "quote": "2026-12-31T15:03:46Z",
+    "book": "Hard Rock Bet",
+    "limit": 10.5,
+    "floor": null,
+    "official": "PASS"
+   },
+   "rank": 4
+  },
+  {
+   "game_id": "401874433",
+   "selection": "Memphis–Louisiana Tech",
+   "market": "under",
+   "points": 56.5,
+   "odds": -110,
+   "book": "Circa Sports",
+   "source": "https://www.tempoodds.com/games/memphis-tigers-at-louisiana-tech-bulldogs-2027-01-02",
+   "observed_at": "2026-12-31T20:03:53Z",
+   "provider_updated_at": null,
+   "confidence": "low",
+   "note": "Morning best matched. FanDuel U55.5 -106 is a worse point despite the better price.",
+   "official": "PASS",
+   "prior": {
+    "rank": 5,
+    "side": "under",
+    "market": "under",
+    "points": 56.5,
+    "odds": -110,
+    "quote": "2026-12-31T15:03:46Z",
+    "book": "Circa Sports",
+    "limit": 55.5,
+    "floor": null,
+    "official": "PASS"
+   },
+   "rank": 5
+  },
+  {
+   "game_id": "401874432",
+   "selection": "Wisconsin",
+   "market": "home_spread",
+   "points": 2.5,
+   "odds": -105,
+   "book": "Fanatics",
+   "source": "https://www.tempoodds.com/games/oklahoma-sooners-at-wisconsin-badgers-2027-01-02",
+   "observed_at": "2026-12-31T20:03:53Z",
+   "provider_updated_at": null,
+   "confidence": "low",
+   "note": "Points miss +4, price meets -108 in isolation. Morning comparison book FanDuel now -112, missing both.",
+   "official": "PASS",
+   "prior": {
+    "rank": 7,
+    "side": "home",
+    "market": "spread",
+    "points": 2.5,
+    "odds": -105,
+    "quote": "2026-12-31T15:03:46Z",
+    "book": "BetMGM",
+    "limit": 4,
+    "floor": -108,
+    "official": "PASS"
+   },
+   "rank": 6
+  },
+  {
+   "game_id": "401874395",
+   "selection": "Iowa State",
+   "market": "away_spread",
+   "points": 7,
+   "odds": -112,
+   "book": "BetMGM",
+   "source": "https://www.tempoodds.com/games/iowa-state-cyclones-at-lsu-tigers-2027-01-03",
+   "observed_at": "2026-12-31T20:03:53Z",
+   "provider_updated_at": null,
+   "confidence": "low, alternate only",
+   "note": "LSU receiving losses and uncertain final quarterback status support testing the opposite side. Some reporting still expects Leavitt. No confident flip.",
+   "official": "PASS",
+   "prior": {
+    "rank": 8,
+    "side": "home",
+    "market": "spread",
+    "points": -6.5,
+    "odds": -110,
+    "quote": "2026-12-31T15:03:46Z",
+    "book": "Circa Sports",
+    "limit": -6.5,
+    "floor": null,
+    "official": "PASS"
+   },
+   "rank": 7
+  },
+  {
+   "game_id": "401874395",
+   "selection": "LSU",
+   "market": "home_spread",
+   "points": -6.5,
+   "odds": -115,
+   "book": "Circa Sports",
+   "source": "https://www.tempoodds.com/games/iowa-state-cyclones-at-lsu-tigers-2027-01-03",
+   "observed_at": "2026-12-31T20:03:53Z",
+   "provider_updated_at": null,
+   "confidence": "low, downgraded",
+   "note": "Same point and worse price than morning -110. Frozen model still leans LSU at the observed line.",
+   "official": "PASS",
+   "prior": {
+    "rank": 8,
+    "side": "home",
+    "market": "spread",
+    "points": -6.5,
+    "odds": -110,
+    "quote": "2026-12-31T15:03:46Z",
+    "book": "Circa Sports",
+    "limit": -6.5,
+    "floor": null,
+    "official": "PASS"
+   },
+   "rank": null
+  }
+ ],
+ "pending_finals": [
+  {
+   "game_id": "401874429",
+   "teams": [
+    "Florida",
+    "Nebraska"
+   ],
+   "date_ct": "2026-12-31",
+   "status": "IN_PROGRESS_ON_CHECK",
+   "provisional_score": [
+    18,
+    8
+   ],
+   "period": "4th quarter",
+   "sources": [
+    "https://www.cbssports.com/college-football/gametracker/boxscore/NCAAF_20261231_FLA@NEB/",
+    "https://www.ncaa.com/game/6679690"
+   ]
+  },
+  {
+   "game_id": "401874396",
+   "teams": [
+    "SMU",
+    "UCLA"
+   ],
+   "date_ct": "2026-12-31",
+   "status": "KICKED_OFF_NO_DUAL_VERIFIED_FINAL",
+   "sources": [
+    "https://www.cbssports.com/college-football/gametracker/live/NCAAF_20261231_SMU%40UCLA/",
+    "https://www.ncaa.com/game/6679738"
+   ]
+  }
+ ],
+ "linked": {
+  "status": "EXPIRED",
+  "requested": {
+   "4A": {
+    "restricted": true,
+    "price_kind": "UNQUOTED",
+    "combined_price": null,
+    "legs": [
+     {
+      "game_id": "401874430",
+      "market": "under",
+      "label": "USC–Ole Miss",
+      "line": 67.5
+     },
+     {
+      "game_id": "401874429",
+      "market": "spread",
+      "label": "Nebraska",
+      "line": 3.5,
+      "alternate": true
+     },
+     {
+      "game_id": "401874395",
+      "market": "spread",
+      "label": "LSU",
+      "line": -6.5
+     },
+     {
+      "game_id": "401923399",
+      "market": "spread",
+      "label": "Ohio",
+      "line": 10.5
+     }
+    ]
+   },
+   "5A": {
+    "restricted": true,
+    "price_kind": "UNQUOTED",
+    "combined_price": null,
+    "legs": [
+     {
+      "game_id": "401874430",
+      "market": "under",
+      "label": "USC–Ole Miss",
+      "line": 67.5
+     },
+     {
+      "game_id": "401874396",
+      "market": "spread",
+      "label": "SMU",
+      "line": 7.5
+     },
+     {
+      "game_id": "401874431",
+      "market": "spread",
+      "label": "Baylor",
+      "line": 3
+     },
+     {
+      "game_id": "401874395",
+      "market": "spread",
+      "label": "LSU",
+      "line": -6.5
+     },
+     {
+      "game_id": "401874433",
+      "market": "under",
+      "label": "Memphis–Louisiana Tech",
+      "line": 55.5
+     }
+    ]
+   }
+  },
+  "combined_verified": 0
+ },
+ "scope_note": "Trip E close and Dec 30 Utah result already verified. Iowa–Notre Dame, BYU–Georgia and Texas–Wake Forest remain separate from F. No forecast or wager write."
+}
