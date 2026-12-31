@@ -1,0 +1,933 @@
+{
+  "decision": {
+    "blob": "0d90bb230b2fc5f448a0bb24ab96f616537a15b0",
+    "path": "evidence/operational/CFB_DECISION_WAIT_LEDGER.md"
+  },
+  "evening": {
+    "blob": "1ed3b295f05333b719e28bbe7b193d31f0d584f0",
+    "path": "evidence/operational/CFB_EVENING_AVAILABILITY_20261230_1930CT_REVIEWED_AVAILABILITY_HANDOFF.json"
+  },
+  "index": {
+    "blob": "a5af9e1445fa0114e5d2d40aa6290b58d3647878",
+    "path": "evidence/CFB_ENGINE_CURRENT_RECOVERY_INDEX_v1_413.md"
+  },
+  "lineage": {
+    "blob": "1adc81113a37d548e9eb782fc28a073c9021ce7d",
+    "path": "evidence/audits/CFB_WEEK16_POSTSEASON_BINDINGS_20261214.json"
+  },
+  "market": {
+    "blob": "0513c5647f05a10fe348f29da3b9afe5d3edd707",
+    "path": "evidence/operational/CFB_MARKET_MONITOR_STATE.md"
+  },
+  "prior": {
+    "blob": "6cc4f96d52e9446d029ce36512a9073f15eb9c68",
+    "path": "evidence/operational/CFB_MARKET_MONITOR_20261230T130000Z_SLOT_BOWL_CARD_3.md"
+  },
+  "review_input": {
+    "attempt": 1,
+    "capture": "| Mon Dec 21 | Final | Open | Spread | MLMoneyline | Total |\n| [Western Michigan](https://www.cbssports.com/college-football/teams/WMICH/western-michigan-broncos/) | 17 | o55.5 -110 | +16.5 -108 | +525 | o59.5 -111 |\n| [Texas State](https://www.cbssports.com/college-football/teams/TXSTSM/texas-state-bobcats/) | 65 | -6.5 -141 | -16.5 -108 | -676 | u59.5 -108 |\n| Mon Dec 21 | Final | Open | Spread | MLMoneyline | Total |\n| [App State](https://www.cbssports.com/college-football/teams/APLST/appalachian-state-mountaineers/) | 45 | o52.5 -105 | -7 -115 | -265 | o49.5 -105 |\n| [Middle Tennessee](https://www.cbssports.com/college-football/teams/MTSU/middle-tenn-blue-raiders/) | 10 | +3.5 -110 | +7.5 -120 | +220 | u49.5 -110 |\n| Sat Dec 19 | Final | Open | Spread | MLMoneyline | Total |\n| [Texas Tech](https://www.cbssports.com/college-football/teams/TXTECH/texas-tech-red-raiders/) | 33 | o64.5 -115 | +8.5 -108 | +260 | o61.5 -105 |\n| [Miami](https://www.cbssports.com/college-football/teams/MIAMI/miami-fla-hurricanes/) | 35 | -6.5 -119 | -7.5 -114 | -305 | u61.5 -110 |\n| Sat Dec 19 | Final | Open | Spread | MLMoneyline | Total |\n| [Boise State](https://www.cbssports.com/college-football/teams/BOISE/boise-state-broncos/) | 18 | o51.5 -110 | +19.5 -110 | +740 | o51.5 -108 |\n| [Texas](https://www.cbssports.com/college-football/teams/TEXAS/texas-longhorns/) | 44 | -20.5 -122 | -19 -111 | -1000 | u51.5 -108 |\n| Sat Dec 19 | Final | Open | Spread | MLMoneyline | Total |\n| [Iowa](https://www.cbssports.com/college-football/teams/IOWA/iowa-hawkeyes/) | 25 | o37.5 -110 | +3.5 -110 | +155 | o37.5 -108 |\n| [Tennessee](https://www.cbssports.com/college-football/teams/TENN/tennessee-volunteers/) | 24 | -5.5 -110 | -3.5 -108 | -175 | u37.5 -108 |\n| Fri Dec 18 | Final | Open | Spread | MLMoneyline | Total |\n| [Indiana](https://www.cbssports.com/college-football/teams/IND/indiana-hoosiers/) | 21 | o43.5 -110 | +1.5 -112 | +100 | o43.5 -110 |\n| [BYU](https://www.cbssports.com/college-football/teams/BYU/byu-cougars/) | 31 | +1.5 -105 | -1 -111 | -115 | u43.5 -105 |\n| Fri Dec 18 | Final | Open | Spread | MLMoneyline | Total |\n| [Cincinnati](https://www.cbssports.com/college-football/teams/CINCY/cincinnati-bearcats/) | 27 | o55.5 -105 | +14.5 -122 | +425 | o56.5 -104 |\n| [Alabama](https://www.cbssports.com/college-football/teams/BAMA/alabama-crimson-tide/) | 37 | -15.5 -110 | -14 -110 | -529 | u56.5 -112 |\n| Fri Dec 18 | Final | Open | Spread | MLMoneyline | Total |\n| [UConn](https://www.cbssports.com/college-football/teams/UCONN/connecticut-huskies/) | 42 | o65.5 -105 | +1.5 -116 | -110 | o69.5 -108 |\n| [Florida Atlantic](https://www.cbssports.com/college-football/teams/FAU/florida-atlantic-owls/) | 17 | +6.5 -110 | +1.5 -115 | -102 | u69.5 -110 |\n| Wed Dec 16 | Final | Open | Spread | MLMoneyline | Total |\n| [South Alabama](https://www.cbssports.com/college-football/teams/SALA/south-alabama-jaguars/) | 7 | o55.5 -112 | +2.5 -105 | +115 | o56.5 -105 |\n| [Fresno State](https://www.cbssports.com/college-football/teams/FRESNO/fresno-state-bulldogs/) | 38 | -6 -110 | -2.5 -112 | -134 | u56.5 -105 |\n| Tue Dec 15 | Final | Open | Spread | MLMoneyline | Total |\n| [North Texas](https://www.cbssports.com/college-football/teams/NTEXAS/north-texas-mean-green/) | 44 | -11.5 -114 | -13.5 -112 | -441 | o56.5 -108 |\n| [Buffalo](https://www.cbssports.com/college-football/teams/BUFF/buffalo-bulls/) | 35 | o57.5 -115 | +14 -114 | +420 | u56.5 -110 |\n| Tue Dec 15 | Final | Open | Spread | MLMoneyline | Total |\n| [Kennesaw State](https://www.cbssports.com/college-football/teams/KENSAW/kennesaw-state-owls/) | 23 | o54.5 -110 | +3.5 -114 | +150 | o55.5 -118 |\n| [Tulsa](https://www.cbssports.com/college-football/teams/TULSA/tulsa-golden-hurricane/) | 29 | -7.5 -110 | -3.5 +100 | -164 | u56.5 -112 |\n| Mon Dec 28 | Final | Open | Spread | MLMoneyline | Total |\n| [Duke](https://www.cbssports.com/college-football/teams/DUKE/duke-blue-devils/) | 14 | o50.5 -110 | +12.5 -108 | +380 | o50.5 -108 |\n| [Arizona](https://www.cbssports.com/college-football/teams/ARIZ/arizona-wildcats/) | 24 | -6.5 +100 | -12.5 -108 | -500 | u50.5 -108 |\n| Mon Dec 28 | Final | Open | Spread | MLMoneyline | Total |\n| [Army](https://www.cbssports.com/college-football/teams/ARMY/army-west-point-black-knights/) | 34 | o50.5 -110 | -3.5 -105 | -175 | o38.5 -108 |\n| [Virginia Tech](https://www.cbssports.com/college-football/teams/VATECH/virginia-tech-hokies/) | 18 | -2.5 -120 | +3.5 -110 | +154 | u38.5 -106 |\n| Sat Dec 26 | Final | Open | Spread | MLMoneyline | Total |\n| [Minnesota](https://www.cbssports.com/college-football/teams/MINN/minnesota-golden-gophers/) | 3 | o42.5 -114 | +3.5 -108 | +150 | o41.5 -115 |\n| [UCF](https://www.cbssports.com/college-football/teams/UCF/ucf-knights/) | 24 | -1.5 +100 | -3.5 -108 | -180 | u42.5 -108 |\n| Sat Dec 26 | Final | Open | Spread | MLMoneyline | Total |\n| [Marshall](https://www.cbssports.com/college-football/teams/MRSHL/marshall-thundering-herd/) | 41 | o50.5 -110 | -6.5 -120 | -250 | o42.5 -115 |\n| [Central Michigan](https://www.cbssports.com/college-football/teams/CMICH/central-michigan-chippewas/) | 24 | +2.5 -105 | +7 -110 | +210 | u43.5 -116 |\n| Sat Dec 26 | Final | Open | Spread | MLMoneyline | Total |\n| [Illinois](https://www.cbssports.com/college-football/teams/ILL/illinois-fighting-illini/) | 35 | o49.5 -110 | +10 -114 | +285 | o45.5 -106 |\n| [North Carolina](https://www.cbssports.com/college-football/teams/UNC/north-carolina-tar-heels/) | 14 | -2.5 -105 | -9.5 -110 | -357 | u45.5 -110 |\n| Sat Dec 26 | Final | Open | Spread | MLMoneyline | Total |\n| [James Madison](https://www.cbssports.com/college-football/teams/JMAD/james-madison-dukes/) | 31 | o53.5 -110 | -10.5 -120 | -426 | o47.5 -114 |\n| [Pittsburgh](https://www.cbssports.com/college-football/teams/PITT/pittsburgh-panthers/) | 17 | +3.5 -116 | +11.5 -108 | +350 | u47.5 -105 |\n| Sat Dec 26 | Final | Open | Spread | MLMoneyline | Total |\n| [Virginia](https://www.cbssports.com/college-football/teams/UVA/virginia-cavaliers/) | 14 | o41.5 -110 | -1.5 -110 | -120 | o46.5 -112 |\n| [Northwestern](https://www.cbssports.com/college-football/teams/NWEST/northwestern-wildcats/) | 20 | +1.5 -115 | +1.5 -106 | +104 | u46.5 -104 |\n| Thu Dec 24 | Final | Open | Spread | MLMoneyline | Total |\n| [San Diego State](https://www.cbssports.com/college-football/teams/SDGST/san-diego-state-aztecs/) | 25 | o52.5 -104 | +7 -102 | +225 | o50.5 -108 |\n| [UNLV](https://www.cbssports.com/college-football/teams/UNLV/unlv-rebels/) | 47 | -2.5 -110 | -6.5 -120 | -265 | u50.5 -104 |\n| Thu Dec 24 | Final | Open | Spread | MLMoneyline | Total |\n| [Wyoming](https://www.cbssports.com/college-football/teams/WYO/wyoming-cowboys/) | 34 | o44.5 -110 | -1.5 -108 | -118 | o45.5 -108 |\n| [Tulane](https://www.cbssports.com/college-football/teams/TULANE/tulane-green-wave/) | 26 | +3.5 +100 | +1.5 -105 | +102 | u45.5 -108 |\n| Wed Dec 23 | Final | Open | Spread | MLMoneyline | Total |\n| [Liberty](https://www.cbssports.com/college-football/teams/LIB/liberty-flames/) | 20 | o40.5 -110 | -1.5 -112 | -120 | o45.5 -105 |\n| [New Mexico](https://www.cbssports.com/college-football/teams/NMEX/new-mexico-lobos/) | 34 | +3.5 -106 | +2.5 -120 | +105 | u45.5 -111 |\n| Wed Dec 23 | Final | Open | Spread | MLMoneyline | Total |\n| [Stanford](https://www.cbssports.com/college-football/teams/STNFRD/stanford-cardinal/) | 50 | o60.5 -110 | +1.5 -110 | +102 | o65.5 -114 |\n| [Oregon State](https://www.cbssports.com/college-football/teams/OREGST/oregon-state-beavers/) | 35 | -1.5 -106 | -1.5 -108 | -115 | u66.5 -115 |\n| Wed Dec 23 | Final | Open | Spread | MLMoneyline | Total |\n| [UTSA](https://www.cbssports.com/college-football/teams/TXSA/utsa-roadrunners/) | 7 | o51.5 -110 | +9.5 -105 | +285 | o52.5 -111 |\n| [Air Force](https://www.cbssports.com/college-football/teams/AF/air-force-falcons/) | 31 | -7.5 -110 | -9.5 -114 | -345 | u52.5 -106 |\n| Wed Dec 23 | Final | Open | Spread | MLMoneyline | Total |\n| [Louisiana](https://www.cbssports.com/college-football/teams/UL/louisiana-ragin-cajuns/) | 31 | o54.5 -110 | -6.5 -110 | -238 | o48.5 -112 |\n| [Jacksonville State](https://www.cbssports.com/college-football/teams/JAXST/jacksonville-state-gamecocks/) | 25 | +1.5 -110 | +6.5 -110 | +198 | u48.5 -105 |\n| Tue Dec 22 | Final | Open | Spread | MLMoneyline | Total |\n| [Arizona State](https://www.cbssports.com/college-football/teams/ARIZST/arizona-state-sun-devils/) | 23 | o46.5 -114 | +10 -111 | +300 | o47.5 -105 |\n| [Washington](https://www.cbssports.com/college-football/teams/WASH/washington-huskies/) | 41 | -3.5 -112 | -9.5 -115 | -365 | u47.5 -108 |\n| Tue Dec 22 | Final | Open | Spread | MLMoneyline | Total |\n| [Toledo](https://www.cbssports.com/college-football/teams/TOLEDO/toledo-rockets/) | 13 | o51.5 -110 | +14 -111 | +440 | o50.5 -111 |\n| [Georgia Southern](https://www.cbssports.com/college-football/teams/GAS/georgia-southern-eagles/) | 21 | -7.5 -114 | -13.5 -115 | -500 | u51.5 -116 |\n| Tue Dec 22 | Final | Open | Spread | MLMoneyline | Total |\n| [Delaware](https://www.cbssports.com/college-football/teams/DE/delaware-fightin-blue-hens/) | 9 | o52.5 -110 | -4 -115 | -194 | o58.5 -114 |\n| [Miami (OH)](https://www.cbssports.com/college-football/teams/MIAOH/miami-oh-redhawks/) | 28 | -2.5 -110 | +4.5 -108 | +165 | u58.5 -104 |\n| Thu Dec 31, 12:00pm Thu 12:00pm | Final | Open | Spread | MLMoneyline | Total |\n| [Florida](https://www.cbssports.com/college-football/teams/FLA/florida-gators/) | 0 | o46.5 -110 | -2 -114 Remove ![book](https://sports.cbsimg.net/fly/images/books-icons/34.svg) | -130 Remove ![book](https://sports.cbsimg.net/fly/images/books-icons/35.svg) | o47.5 -108 Remove ![book](https://sports.cbsimg.net/fly/images/books-icons/30.svg) |\n| [Nebraska](https://www.cbssports.com/college-football/teams/NEB/nebraska-cornhuskers/) | 0 | +2.5 +100 | +2.5 -108 Remove ![book](https://sports.cbsimg.net/fly/images/books-icons/35.svg) | +114 Remove ![book](https://sports.cbsimg.net/fly/images/books-icons/30.svg) | u47.5 -110 Remove ![book](https://sports.cbsimg.net/fly/images/books-icons/35.svg) |\n| Thu Dec 31, 2:00pm Thu 2:00pm | Final | Open | Spread | MLMoneyline | Total |\n| [SMU](https://www.cbssports.com/college-football/teams/SMU/smu-mustangs/) | 0 | o50.5 -105 | +10.5 -112 Remove ![book](https://sports.cbsimg.net/fly/images/books-icons/30.svg) | +315 Remove ![book](https://sports.cbsimg.net/fly/images/books-icons/35.svg) | o48.5 -111 Remove ![book](https://sports.cbsimg.net/fly/images/books-icons/34.svg) |\n| [UCLA](https://www.cbssports.com/college-football/teams/UCLA/ucla-bruins/) | 0 | -4.5 -110 | -9.5 -120 Remove ![book](https://sports.cbsimg.net/fly/images/books-icons/35.svg) | -375 Remove ![book](https://sports.cbsimg.net/fly/images/books-icons/30.svg) | u49.5 -120 Remove ![book](https://sports.cbsimg.net/fly/images/books-icons/35.svg) |\n| Thu Dec 31, 3:45pm Thu 3:45pm | Final | Open | Spread | MLMoneyline | Total |\n| [USC](https://www.cbssports.com/college-football/teams/USC/usc-trojans/) | 0 | o57.5 -110 | +3.5 -108 Remove ![book](https://sports.cbsimg.net/fly/images/books-icons/34.svg) | +152 Remove ![book](https://sports.cbsimg.net/fly/images/books-icons/35.svg) | o68.5 -114 Remove ![book](https://sports.cbsimg.net/fly/images/books-icons/35.svg) |\n| [Ole Miss](https://www.cbssports.com/college-football/teams/MISS/ole-miss-rebels/) | 0 | +2.5 -110 | -3.5 -110 Remove ![book](https://sports.cbsimg.net/fly/images/books-icons/30.svg) | -175 Remove ![book](https://sports.cbsimg.net/fly/images/books-icons/34.svg) | u69.5 -118 Remove ![book](https://sports.cbsimg.net/fly/images/books-icons/30.svg) |\n| Thu Dec 31, 7:30pm Thu 7:30pm | Final | Open | Spread | MLMoneyline | Total |\n| [Baylor](https://www.cbssports.com/college-football/teams/BAYLOR/baylor-bears/) | 0 | o45.5 -110 | +3 -115 Remove ![book](https://sports.cbsimg.net/fly/images/books-icons/34.svg) | +125 Remove ![book](https://sports.cbsimg.net/fly/images/books-icons/35.svg) | o42.5 -114 Remove ![book](https://sports.cbsimg.net/fly/images/books-icons/34.svg) |\n| [Missouri](https://www.cbssports.com/college-football/teams/MIZZOU/missouri-tigers/) | 0 | -7.5 -115 | -2.5 -115 Remove ![book](https://sports.cbsimg.net/fly/images/books-icons/30.svg) | -142 Remove ![book](https://sports.cbsimg.net/fly/images/books-icons/30.svg) | u43.5 -120 Remove ![book](https://sports.cbsimg.net/fly/images/books-icons/35.svg) |\n| Sat Jan 2, 12:00pm Sat 12:00pm | Final | Open | Spread | MLMoneyline | Total |\n| [Oklahoma](https://www.cbssports.com/college-football/teams/OKLA/oklahoma-sooners/) | 0 | o36.5 -110 | -2.5 -110 Remove ![book](https://sports.cbsimg.net/fly/images/books-icons/30.svg) | -141 Remove ![book](https://sports.cbsimg.net/fly/images/books-icons/34.svg) | o38.5 -105 Remove ![book](https://sports.cbsimg.net/fly/images/books-icons/30.svg) |\n| [Wisconsin](https://www.cbssports.com/college-football/teams/WISC/wisconsin-badgers/) | 0 | +5.5 -110 | +2.5 -105 Remove ![book](https://sports.cbsimg.net/fly/images/books-icons/35.svg) | +122 Remove ![book](https://sports.cbsimg.net/fly/images/books-icons/35.svg) | u38.5 -111 Remove ![book](https://sports.cbsimg.net/fly/images/books-icons/34.svg) |\n| Sat Jan 2, 3:30pm Sat 3:30pm | Final | Open | Spread | MLMoneyline | Total |\n| [Memphis](https://www.cbssports.com/college-football/teams/MEMP/memphis-tigers/) | 0 | o58.5 -110 | -10.5 -112 Remove ![book](https://sports.cbsimg.net/fly/images/books-icons/30.svg) | -410 Remove ![book](https://sports.cbsimg.net/fly/images/books-icons/30.svg) | o55.5 -112 Remove ![book](https://sports.cbsimg.net/fly/images/books-icons/30.svg) |\n| [Louisiana Tech](https://www.cbssports.com/college-football/teams/LATECH/louisiana-tech-bulldogs/) | 0 | -3.5 -110 | +11 -111 Remove ![book](https://sports.cbsimg.net/fly/images/books-icons/34.svg) | +340 Remove ![book](https://sports.cbsimg.net/fly/images/books-icons/35.svg) | u55.5 -105 Remove ![book](https://sports.cbsimg.net/fly/images/books-icons/34.svg) |\n| Sat Jan 2, 4:30pm Sat 4:30pm | Final | Open | Spread | MLMoneyline | Total |\n| [Ohio](https://www.cbssports.com/college-football/teams/OHIO/ohio-bobcats/) | 0 | o43.5 -110 | +10.5 -120 Remove ![book](https://sports.cbsimg.net/fly/images/books-icons/35.svg) | +310 Remove ![book](https://sports.cbsimg.net/fly/images/books-icons/30.svg) | o44.5 -108 Remove ![book](https://sports.cbsimg.net/fly/images/books-icons/34.svg) |\n| [North Dakota State](https://www.cbssports.com/college-football/teams/NDST/north-dakota-state-bison/) | 0 | -10.5 -110 | -9.5 -114 Remove ![book](https://sports.cbsimg.net/fly/images/books-icons/34.svg) | -375 Remove ![book](https://sports.cbsimg.net/fly/images/books-icons/35.svg) | u44.5 -110 Remove ![book](https://sports.cbsimg.net/fly/images/books-icons/30.svg) |\n| Sat Jan 2, 7:30pm Sat 7:30pm | Final | Open | Spread | MLMoneyline | Total |\n| [Iowa State](https://www.cbssports.com/college-football/teams/IOWAST/iowa-state-cyclones/) | 0 | o51.5 -104 | +7 -114 Remove ![book](https://sports.cbsimg.net/fly/images/books-icons/34.svg) | +225 Remove ![book](https://sports.cbsimg.net/fly/images/books-icons/30.svg) | o52.5 -108 Remove ![book](https://sports.cbsimg.net/fly/images/books-icons/34.svg) |\n| [LSU](https://www.cbssports.com/college-football/teams/LSU/lsu-tigers/) | 0 | -6.5 -110 | -6.5 -114 Remove ![book](https://sports.cbsimg.net/fly/images/books-icons/35.svg) | -245 Remove ![book](https://sports.cbsimg.net/fly/images/books-icons/35.svg) | u52.5 -106 Remove ![book](https://sports.cbsimg.net/fly/images/books-icons/35.svg) |\n| Wed Dec 30 | Final | Open | Spread | MLMoneyline | Total |\n| [Penn State](https://www.cbssports.com/college-football/teams/PSU/penn-state-nittany-lions/) | 27 | o46.5 -112 | +3 -114 | +120 | o44.5 -114 |\n| [Kentucky](https://www.cbssports.com/college-football/teams/UK/kentucky-wildcats/) | 20 | -2.5 -122 | -2.5 -118 | -139 | u44.5 -105 |\n| Wed Dec 30 | Final | Open | Spread | MLMoneyline | Total |\n| [Louisville](https://www.cbssports.com/college-football/teams/LVILLE/louisville-cardinals/) | 17 | o53.5 -110 | +14.5 -108 | +475 | o52.5 -110 |\n| [Auburn](https://www.cbssports.com/college-football/teams/AUBURN/auburn-tigers/) | 61 | -1.5 -115 | -14 -110 | -575 | u52.5 -108 |\n| Tue Dec 29 | Final | Open | Spread | MLMoneyline | Total |\n| [Houston](https://www.cbssports.com/college-football/teams/HOU/houston-cougars/) | 16 | o55.5 -108 | +6.5 -108 | +195 | o60.5 -106 |\n| [Oregon](https://www.cbssports.com/college-football/teams/OREG/oregon-ducks/) | 38 | -3.5 -106 | -6.5 -104 | -220 | u60.5 -111 |\n| Tue Dec 29 | Final | Open | Spread | MLMoneyline | Total |\n| [Oklahoma State](https://www.cbssports.com/college-football/teams/OKLAST/oklahoma-state-cowboys/) | 44 | o49.5 -110 | +5.5 -108 | +185 | o48.5 -104 |\n| [Clemson](https://www.cbssports.com/college-football/teams/CLEM/clemson-tigers/) | 21 | +1.5 -116 | -5.5 -110 | -217 | u48.5 -112 |\n| Tue Dec 29 | Final | Open | Spread | MLMoneyline | Total |\n| [East Carolina](https://www.cbssports.com/college-football/teams/ECU/east-carolina-pirates/) | 27 | o44.5 -105 | +15.5 -108 | +500 | o48.5 -108 |\n| [South Carolina](https://www.cbssports.com/college-football/teams/SC/south-carolina-gamecocks/) | 35 | -12.5 -110 | -14.5 -112 | -667 | u48.5 -111 |\n",
+    "capture_blob": "30c7434269583b5ca1de3b8a44ebe56d96ebe73e",
+    "decision_rows": [
+      {
+        "acceptable_number": null,
+        "cutoff_authority": "UNVERIFIED",
+        "execution_window": null,
+        "game_id": "401874403",
+        "planning_cutoff_utc": null,
+        "reason": "Late manual review, original window missed. Tulsa QB transition and line uncertainty.",
+        "reconciliation_utc": null,
+        "review_ref": null,
+        "state": "PASS"
+      },
+      {
+        "acceptable_number": null,
+        "cutoff_authority": "UNVERIFIED",
+        "execution_window": null,
+        "game_id": "401874404",
+        "planning_cutoff_utc": null,
+        "reason": "Late manual review, original window missed. Expired Buffalo limit. Center out and RB uncertain.",
+        "reconciliation_utc": null,
+        "review_ref": null,
+        "state": "PASS"
+      },
+      {
+        "acceptable_number": null,
+        "cutoff_authority": "UNVERIFIED",
+        "execution_window": null,
+        "game_id": "401932016",
+        "planning_cutoff_utc": null,
+        "reason": "Late manual review, original window missed. Line losses and coordinator turnover. Watch threshold missed.",
+        "reconciliation_utc": null,
+        "review_ref": null,
+        "state": "PASS"
+      },
+      {
+        "acceptable_number": null,
+        "cutoff_authority": "UNVERIFIED",
+        "execution_window": null,
+        "game_id": "401874405",
+        "planning_cutoff_utc": null,
+        "reason": "FAU +2.5 misses a field goal. Reassess interim play calling and UConn blocking before using +3.5 or the under.",
+        "reconciliation_utc": null,
+        "review_ref": null,
+        "state": "PASS"
+      },
+      {
+        "acceptable_number": null,
+        "cutoff_authority": "UNVERIFIED",
+        "execution_window": null,
+        "game_id": "401874406",
+        "planning_cutoff_utc": null,
+        "reason": "Cincinnati +14 gives a push at two touchdowns. Verify OL and interim staff before considering +14.5. Alabama also changed offensive coordinator.",
+        "reconciliation_utc": null,
+        "review_ref": null,
+        "state": "PASS"
+      },
+      {
+        "acceptable_number": null,
+        "cutoff_authority": "UNVERIFIED",
+        "execution_window": null,
+        "game_id": "401874295",
+        "planning_cutoff_utc": null,
+        "reason": "Over 44.5 has 4.85 points of room. One fewer touchdown erases it. Check Provo conditions and backfield availability.",
+        "reconciliation_utc": null,
+        "review_ref": null,
+        "state": "PASS"
+      },
+      {
+        "acceptable_number": null,
+        "cutoff_authority": "UNVERIFIED",
+        "execution_window": null,
+        "game_id": "401874296",
+        "planning_cutoff_utc": null,
+        "reason": "Over 36.5 has 7.96 points of room. A ten-point pace correction reverses it. Recheck weather and possessions.",
+        "reconciliation_utc": null,
+        "review_ref": null,
+        "state": "PASS"
+      },
+      {
+        "acceptable_number": null,
+        "cutoff_authority": "UNVERIFIED",
+        "execution_window": null,
+        "game_id": "401874297",
+        "planning_cutoff_utc": null,
+        "reason": "Boise +19 has 14.30 raw points of room. Schedule strength, pass protection and quarterback availability need validation. A two-touchdown adjustment leaves just 0.30.",
+        "reconciliation_utc": null,
+        "review_ref": null,
+        "state": "PASS"
+      },
+      {
+        "acceptable_number": null,
+        "cutoff_authority": "UNVERIFIED",
+        "execution_window": null,
+        "game_id": "401874298",
+        "planning_cutoff_utc": null,
+        "reason": "Miami \u22127 offers push protection at a touchdown. Confirm lineup and explosive-play matchups. One extra touchdown defeats the under lean.",
+        "reconciliation_utc": null,
+        "review_ref": null,
+        "state": "PASS"
+      },
+      {
+        "acceptable_number": null,
+        "cutoff_authority": "UNVERIFIED",
+        "execution_window": null,
+        "game_id": "401874407",
+        "planning_cutoff_utc": null,
+        "reason": "Gagliano reported out. App State line losses temper the favorite. The replacement QB makes +7 and the over too dependent on the old offense.",
+        "reconciliation_utc": null,
+        "review_ref": null,
+        "state": "PASS"
+      },
+      {
+        "acceptable_number": null,
+        "cutoff_authority": "UNVERIFIED",
+        "execution_window": null,
+        "game_id": "401874408",
+        "planning_cutoff_utc": null,
+        "reason": "Interim staff and secondary losses raise blowout risk. Require WMU +14 at -110 or better for push protection. Texas State staff turnover also limits favorite confidence.",
+        "reconciliation_utc": null,
+        "review_ref": null,
+        "state": "PASS"
+      },
+      {
+        "acceptable_number": null,
+        "cutoff_authority": "UNVERIFIED",
+        "execution_window": null,
+        "game_id": "401874409",
+        "planning_cutoff_utc": null,
+        "reason": "Miami QB and center uncertainty erode the home cushion. Heat adds fatigue variance. No side or total with a stable advantage.",
+        "reconciliation_utc": null,
+        "review_ref": null,
+        "state": "PASS"
+      },
+      {
+        "acceptable_number": null,
+        "cutoff_authority": "UNVERIFIED",
+        "execution_window": null,
+        "game_id": "401874410",
+        "planning_cutoff_utc": null,
+        "reason": "Richter absence and coordinator change weaken Toledo. Georgia Southern price needs over 80% versus 57.6% S0. No reliable adjustment supports paying it.",
+        "reconciliation_utc": null,
+        "review_ref": null,
+        "state": "PASS"
+      },
+      {
+        "acceptable_number": null,
+        "cutoff_authority": "UNVERIFIED",
+        "execution_window": null,
+        "game_id": "401874411",
+        "planning_cutoff_utc": "2026-12-20T21:00:00Z",
+        "reason": "Trip C 1 pm CT reconciliation elapsed for the prior Arizona State spread conditional. The afternoon review recorded no renewal. PASS for this window.",
+        "reconciliation_utc": "2026-12-20T19:00:00Z",
+        "review_ref": null,
+        "state": "PASS"
+      },
+      {
+        "acceptable_number": null,
+        "cutoff_authority": "UNVERIFIED",
+        "execution_window": null,
+        "game_id": "401874412",
+        "planning_cutoff_utc": null,
+        "reason": "Creel reported out. Moran changes both upset and scoring outlook. No reliable replacement split supports the dog or total.",
+        "reconciliation_utc": null,
+        "review_ref": null,
+        "state": "PASS"
+      },
+      {
+        "acceptable_number": null,
+        "cutoff_authority": "UNVERIFIED",
+        "execution_window": null,
+        "game_id": "401874413",
+        "planning_cutoff_utc": "2026-12-20T21:00:00Z",
+        "reason": "Trip C 1 pm CT reconciliation elapsed for the prior UTSA\u2013Air Force under conditional. The afternoon review recorded no renewal. PASS for this window.",
+        "reconciliation_utc": "2026-12-20T19:00:00Z",
+        "review_ref": null,
+        "state": "PASS"
+      },
+      {
+        "acceptable_number": null,
+        "cutoff_authority": "UNVERIFIED",
+        "execution_window": null,
+        "game_id": "401915245",
+        "planning_cutoff_utc": null,
+        "reason": "Atkinson portal news weakens the older two-QB plan. Murphy role and Anderson availability unresolved. Do not extrapolate the full S0 margin.",
+        "reconciliation_utc": null,
+        "review_ref": null,
+        "state": "PASS"
+      },
+      {
+        "acceptable_number": null,
+        "cutoff_authority": "UNVERIFIED",
+        "execution_window": null,
+        "game_id": "401874414",
+        "planning_cutoff_utc": null,
+        "reason": "New Mexico center injuries and staff turnover cloud pace. Liberty backfield uncertainty reduces confidence in either rushing attack. No total despite model lean.",
+        "reconciliation_utc": null,
+        "review_ref": null,
+        "state": "PASS"
+      },
+      {
+        "acceptable_number": null,
+        "cutoff_authority": "UNVERIFIED",
+        "execution_window": null,
+        "game_id": "401874415",
+        "planning_cutoff_utc": "2026-12-20T21:00:00Z",
+        "reason": "Trip C 1 pm CT reconciliation elapsed for the prior Wyoming moneyline conditional. The afternoon review recorded no renewal. PASS for this window.",
+        "reconciliation_utc": "2026-12-20T19:00:00Z",
+        "review_ref": null,
+        "state": "PASS"
+      },
+      {
+        "acceptable_number": null,
+        "cutoff_authority": "UNVERIFIED",
+        "execution_window": null,
+        "game_id": "401874416",
+        "planning_cutoff_utc": null,
+        "reason": "December 20 13 CT decision cutoff reached without reliable confirmation of both Jackson Arnold and Jai'Den Thomas participating. Dec17 official UNLV game notes describe season production; Dec19 Action tracker expects both but lists potential portal. Neither confirms availability. Current -126 ML / -2.5 -108 is inside prior price terms but lineup gate remains unmet; no extension or retrospective decision.",
+        "reconciliation_utc": null,
+        "review_ref": null,
+        "state": "PASS"
+      },
+      {
+        "acceptable_number": null,
+        "cutoff_authority": "UNVERIFIED",
+        "execution_window": null,
+        "game_id": "401874417",
+        "planning_cutoff_utc": null,
+        "reason": "Current Dec25 pre-kickoff review after missed Dec24 19:00Z cutoff; Chiles out and coordinator/line/pace uncertainty temper over42.5 despite frozen cushion; opposite under and both sides/ML fail independent qualification; no renewal or timely credit.",
+        "reconciliation_utc": null,
+        "review_ref": null,
+        "state": "PASS"
+      },
+      {
+        "acceptable_number": null,
+        "cutoff_authority": "UNVERIFIED",
+        "execution_window": null,
+        "game_id": "401874418",
+        "planning_cutoff_utc": null,
+        "reason": "Pitt +5 below prior +5.5 research threshold; QB/RB co-starters, center/RG loss and JMU continuity; JMU opposite spread/ML and totals do not earn separate play.",
+        "reconciliation_utc": null,
+        "review_ref": null,
+        "state": "PASS"
+      },
+      {
+        "acceptable_number": null,
+        "cutoff_authority": "UNVERIFIED",
+        "execution_window": null,
+        "game_id": "401874419",
+        "planning_cutoff_utc": null,
+        "reason": "Current Dec25 pre-kickoff review after missed Dec24 19:00Z cutoff; freshman QB/playcaller risks and frozen Illinois +7 countercase conflict with UNC personnel lean, no side/ML/total qualifies; no renewal or timely credit.",
+        "reconciliation_utc": null,
+        "review_ref": null,
+        "state": "PASS"
+      },
+      {
+        "acceptable_number": null,
+        "cutoff_authority": "UNVERIFIED",
+        "execution_window": null,
+        "game_id": "401874420",
+        "planning_cutoff_utc": null,
+        "reason": "Dec24 detailed CMU depth depletion and Marshall rushing matchup materially weaken CMU +3.5; opposite Marshall -3.5 conflicts with frozen cushion and slow-pace counter; neither ML nor total earns play.",
+        "reconciliation_utc": null,
+        "review_ref": null,
+        "state": "PASS"
+      },
+      {
+        "acceptable_number": null,
+        "cutoff_authority": "UNVERIFIED",
+        "execution_window": null,
+        "game_id": "401874422",
+        "planning_cutoff_utc": null,
+        "reason": "Current Dec25 pre-kickoff review after missed Dec24 19:00Z cutoff; UCF -3.5 crosses former -2.5 research window, Minnesota run/OL/QB uncertainty and opposite/total comparisons not sufficient; no renewal or timely credit.",
+        "reconciliation_utc": null,
+        "review_ref": null,
+        "state": "PASS"
+      },
+      {
+        "acceptable_number": null,
+        "cutoff_authority": "UNVERIFIED",
+        "execution_window": null,
+        "game_id": "401874423",
+        "planning_cutoff_utc": null,
+        "reason": "Army favorite reversal removes prior +2 target; VT +3 counter not sufficiently supported against option and weather, no valid prospective terms.",
+        "reconciliation_utc": null,
+        "review_ref": null,
+        "state": "PASS"
+      },
+      {
+        "acceptable_number": null,
+        "cutoff_authority": "UNVERIFIED",
+        "execution_window": null,
+        "game_id": "401915453",
+        "planning_cutoff_utc": null,
+        "reason": "New Eget absence and defensive losses invalidate earlier leading Duke case; Arizona -7.5 crosses seven and neither market clears.",
+        "reconciliation_utc": null,
+        "review_ref": null,
+        "state": "PASS"
+      },
+      {
+        "acceptable_number": null,
+        "cutoff_authority": "UNVERIFIED",
+        "execution_window": null,
+        "game_id": "401874424",
+        "planning_cutoff_utc": null,
+        "reason": "ECU large spread remains visible directional research; offensive weakness, QB/coordinator changes and no verified conditional terms covering noon prevent official clearance.",
+        "reconciliation_utc": null,
+        "review_ref": null,
+        "state": "PASS"
+      },
+      {
+        "acceptable_number": null,
+        "cutoff_authority": "UNVERIFIED",
+        "execution_window": null,
+        "game_id": "401874425",
+        "planning_cutoff_utc": null,
+        "reason": "First career QB start, unsettled punter and +3 target missed; neither opposing spread nor ML/total clears.",
+        "reconciliation_utc": null,
+        "review_ref": null,
+        "state": "PASS"
+      },
+      {
+        "acceptable_number": null,
+        "cutoff_authority": "UNVERIFIED",
+        "execution_window": null,
+        "game_id": "401874426",
+        "planning_cutoff_utc": null,
+        "reason": "Higher total supports under research, but unresolved QB and defensive attrition create credible over scenario; no validated conditional clearance covering placement.",
+        "reconciliation_utc": null,
+        "review_ref": null,
+        "state": "PASS"
+      },
+      {
+        "acceptable_number": null,
+        "cutoff_authority": "UNVERIFIED",
+        "execution_window": null,
+        "game_id": "401874427",
+        "planning_cutoff_utc": null,
+        "reason": "Louisville depleted offense undermines frozen edge; Auburn counter exceeds seven and no adjusted probability or other market clears.",
+        "reconciliation_utc": null,
+        "review_ref": null,
+        "state": "PASS"
+      },
+      {
+        "acceptable_number": null,
+        "cutoff_authority": "UNVERIFIED",
+        "execution_window": null,
+        "game_id": "401874428",
+        "planning_cutoff_utc": null,
+        "reason": "PSU veteran QB and points remain visible but OL/skill absences and unresolved UK personnel prevent formal qualification for placement.",
+        "reconciliation_utc": null,
+        "review_ref": null,
+        "state": "PASS"
+      },
+      {
+        "acceptable_number": null,
+        "cutoff_authority": "UNVERIFIED",
+        "execution_window": null,
+        "game_id": "401874429",
+        "planning_cutoff_utc": null,
+        "reason": "Full v5.3 opportunity screening pending",
+        "reconciliation_utc": "2026-12-30T19:00:00Z",
+        "review_ref": null,
+        "state": "INCONCLUSIVE"
+      },
+      {
+        "acceptable_number": null,
+        "cutoff_authority": "UNVERIFIED",
+        "execution_window": null,
+        "game_id": "401874396",
+        "planning_cutoff_utc": null,
+        "reason": "Full v5.3 opportunity screening pending",
+        "reconciliation_utc": "2026-12-30T19:00:00Z",
+        "review_ref": null,
+        "state": "INCONCLUSIVE"
+      },
+      {
+        "acceptable_number": null,
+        "cutoff_authority": "UNVERIFIED",
+        "execution_window": null,
+        "game_id": "401874430",
+        "planning_cutoff_utc": null,
+        "reason": "Full v5.3 opportunity screening pending",
+        "reconciliation_utc": "2026-12-30T19:00:00Z",
+        "review_ref": null,
+        "state": "INCONCLUSIVE"
+      },
+      {
+        "acceptable_number": null,
+        "cutoff_authority": "UNVERIFIED",
+        "execution_window": null,
+        "game_id": "401874431",
+        "planning_cutoff_utc": null,
+        "reason": "Full v5.3 opportunity screening pending",
+        "reconciliation_utc": "2026-12-30T19:00:00Z",
+        "review_ref": null,
+        "state": "INCONCLUSIVE"
+      },
+      {
+        "acceptable_number": null,
+        "cutoff_authority": "UNVERIFIED",
+        "execution_window": null,
+        "game_id": "401874432",
+        "planning_cutoff_utc": null,
+        "reason": "Full v5.3 opportunity screening pending",
+        "reconciliation_utc": "2026-12-30T19:00:00Z",
+        "review_ref": null,
+        "state": "INCONCLUSIVE"
+      },
+      {
+        "acceptable_number": null,
+        "cutoff_authority": "UNVERIFIED",
+        "execution_window": null,
+        "game_id": "401874433",
+        "planning_cutoff_utc": null,
+        "reason": "Full v5.3 opportunity screening pending",
+        "reconciliation_utc": "2026-12-30T19:00:00Z",
+        "review_ref": null,
+        "state": "INCONCLUSIVE"
+      },
+      {
+        "acceptable_number": null,
+        "cutoff_authority": "UNVERIFIED",
+        "execution_window": null,
+        "game_id": "401923399",
+        "planning_cutoff_utc": null,
+        "reason": "Full v5.3 opportunity screening pending",
+        "reconciliation_utc": "2026-12-30T19:00:00Z",
+        "review_ref": null,
+        "state": "INCONCLUSIVE"
+      },
+      {
+        "acceptable_number": null,
+        "cutoff_authority": "UNVERIFIED",
+        "execution_window": null,
+        "game_id": "401874395",
+        "planning_cutoff_utc": null,
+        "reason": "Full v5.3 opportunity screening pending",
+        "reconciliation_utc": "2026-12-30T19:00:00Z",
+        "review_ref": null,
+        "state": "INCONCLUSIVE"
+      }
+    ],
+    "head": "daea03e46510f159f54c2a169c6fdd46b90a2b4c",
+    "profile": "WEEK16",
+    "run": 52968873462,
+    "source": "2026-12-31T12:59:03.711707+00:00"
+  },
+  "role": "MARKET_MONITOR",
+  "run": "CFB_MARKET_MONITOR_20261231T130000Z_SLOT",
+  "screen": {
+    "blob": "183f53a5bbed53d3f0b49840c54b98da005f0576",
+    "path": "evidence/operational/CFB_MARKET_MONITOR_20261230T130000Z_SLOT_REVIEW_3.md"
+  },
+  "sheet": {
+    "blob": "b29ed045b376ee1877f39090146aeaf1fe1bcbf3",
+    "path": "evidence/operational/CFB_WEEK16_HOT_SHEET_2026-12-30_0721CT.md"
+  },
+  "startup": {
+    "blob": "13d87eff36a7f8973bacb1392438c470bf608314",
+    "path": "evidence/run_receipts/CFB_MARKET_MONITOR_20261231T130000Z_SLOT_RUN_STARTED.json"
+  },
+  "weekly_markets": {
+    "401874295": {
+      "exclusion": "KICKOFF_ELAPSED"
+    },
+    "401874296": {
+      "exclusion": "KICKOFF_ELAPSED"
+    },
+    "401874297": {
+      "exclusion": "KICKOFF_ELAPSED"
+    },
+    "401874298": {
+      "exclusion": "KICKOFF_ELAPSED"
+    },
+    "401874395": {
+      "away": "Iowa State",
+      "deadline": "2026-12-30T19:00:00Z",
+      "home": "LSU",
+      "markets": [
+        {
+          "line": 7.0,
+          "point_cushion": -5.7,
+          "price": -114,
+          "side": "away_spread"
+        },
+        {
+          "breakeven": 0.30769,
+          "model_probability": 0.24299,
+          "price": 225,
+          "side": "away_ml"
+        },
+        {
+          "line": -6.5,
+          "point_cushion": 6.2,
+          "price": -114,
+          "side": "home_spread"
+        },
+        {
+          "breakeven": 0.71014,
+          "model_probability": 0.75701,
+          "price": -245,
+          "side": "home_ml"
+        },
+        {
+          "line": 52.5,
+          "point_cushion": 1.85,
+          "price": -108,
+          "side": "over"
+        },
+        {
+          "line": 52.5,
+          "point_cushion": -1.85,
+          "price": -106,
+          "side": "under"
+        }
+      ]
+    },
+    "401874396": {
+      "away": "SMU",
+      "deadline": "2026-12-30T19:00:00Z",
+      "home": "UCLA",
+      "markets": [
+        {
+          "line": 10.5,
+          "point_cushion": 5.22,
+          "price": -112,
+          "side": "away_spread"
+        },
+        {
+          "breakeven": 0.24096,
+          "model_probability": 0.42001,
+          "price": 315,
+          "side": "away_ml"
+        },
+        {
+          "line": -9.5,
+          "point_cushion": -4.22,
+          "price": -120,
+          "side": "home_spread"
+        },
+        {
+          "breakeven": 0.78947,
+          "model_probability": 0.57999,
+          "price": -375,
+          "side": "home_ml"
+        },
+        {
+          "line": 48.5,
+          "point_cushion": 4.87,
+          "price": -111,
+          "side": "over"
+        },
+        {
+          "line": 49.5,
+          "point_cushion": -3.87,
+          "price": -120,
+          "side": "under"
+        }
+      ]
+    },
+    "401874403": {
+      "exclusion": "KICKOFF_ELAPSED"
+    },
+    "401874404": {
+      "exclusion": "KICKOFF_ELAPSED"
+    },
+    "401874405": {
+      "exclusion": "KICKOFF_ELAPSED"
+    },
+    "401874406": {
+      "exclusion": "KICKOFF_ELAPSED"
+    },
+    "401874407": {
+      "exclusion": "KICKOFF_ELAPSED"
+    },
+    "401874408": {
+      "exclusion": "KICKOFF_ELAPSED"
+    },
+    "401874409": {
+      "exclusion": "KICKOFF_ELAPSED"
+    },
+    "401874410": {
+      "exclusion": "KICKOFF_ELAPSED"
+    },
+    "401874411": {
+      "exclusion": "KICKOFF_ELAPSED"
+    },
+    "401874412": {
+      "exclusion": "KICKOFF_ELAPSED"
+    },
+    "401874413": {
+      "exclusion": "KICKOFF_ELAPSED"
+    },
+    "401874414": {
+      "exclusion": "KICKOFF_ELAPSED"
+    },
+    "401874415": {
+      "exclusion": "KICKOFF_ELAPSED"
+    },
+    "401874416": {
+      "exclusion": "KICKOFF_ELAPSED"
+    },
+    "401874417": {
+      "exclusion": "KICKOFF_ELAPSED"
+    },
+    "401874418": {
+      "exclusion": "KICKOFF_ELAPSED"
+    },
+    "401874419": {
+      "exclusion": "KICKOFF_ELAPSED"
+    },
+    "401874420": {
+      "exclusion": "KICKOFF_ELAPSED"
+    },
+    "401874422": {
+      "exclusion": "KICKOFF_ELAPSED"
+    },
+    "401874423": {
+      "exclusion": "KICKOFF_ELAPSED"
+    },
+    "401874424": {
+      "exclusion": "KICKOFF_ELAPSED"
+    },
+    "401874425": {
+      "exclusion": "KICKOFF_ELAPSED"
+    },
+    "401874426": {
+      "exclusion": "KICKOFF_ELAPSED"
+    },
+    "401874427": {
+      "exclusion": "KICKOFF_ELAPSED"
+    },
+    "401874428": {
+      "exclusion": "KICKOFF_ELAPSED"
+    },
+    "401874429": {
+      "away": "Florida",
+      "deadline": "2026-12-30T19:00:00Z",
+      "home": "Nebraska",
+      "markets": [
+        {
+          "line": -2.0,
+          "point_cushion": -7.64,
+          "price": -114,
+          "side": "away_spread"
+        },
+        {
+          "breakeven": 0.56522,
+          "model_probability": 0.41725,
+          "price": -130,
+          "side": "away_ml"
+        },
+        {
+          "line": 2.5,
+          "point_cushion": 8.14,
+          "price": -108,
+          "side": "home_spread"
+        },
+        {
+          "breakeven": 0.46729,
+          "model_probability": 0.58275,
+          "price": 114,
+          "side": "home_ml"
+        },
+        {
+          "line": 47.5,
+          "point_cushion": 3.31,
+          "price": -108,
+          "side": "over"
+        },
+        {
+          "line": 47.5,
+          "point_cushion": -3.31,
+          "price": -110,
+          "side": "under"
+        }
+      ]
+    },
+    "401874430": {
+      "away": "USC",
+      "deadline": "2026-12-30T19:00:00Z",
+      "home": "Ole Miss",
+      "markets": [
+        {
+          "line": 3.5,
+          "point_cushion": 1.4,
+          "price": -108,
+          "side": "away_spread"
+        },
+        {
+          "breakeven": 0.39683,
+          "model_probability": 0.49613,
+          "price": 152,
+          "side": "away_ml"
+        },
+        {
+          "line": -3.5,
+          "point_cushion": -1.4,
+          "price": -110,
+          "side": "home_spread"
+        },
+        {
+          "breakeven": 0.63636,
+          "model_probability": 0.50387,
+          "price": -175,
+          "side": "home_ml"
+        },
+        {
+          "line": 68.5,
+          "point_cushion": -12.64,
+          "price": -114,
+          "side": "over"
+        },
+        {
+          "line": 69.5,
+          "point_cushion": 13.64,
+          "price": -118,
+          "side": "under"
+        }
+      ]
+    },
+    "401874431": {
+      "away": "Baylor",
+      "deadline": "2026-12-30T19:00:00Z",
+      "home": "Missouri",
+      "markets": [
+        {
+          "line": 3.0,
+          "point_cushion": 2.68,
+          "price": -115,
+          "side": "away_spread"
+        },
+        {
+          "breakeven": 0.44444,
+          "model_probability": 0.5388,
+          "price": 125,
+          "side": "away_ml"
+        },
+        {
+          "line": -2.5,
+          "point_cushion": -2.18,
+          "price": -115,
+          "side": "home_spread"
+        },
+        {
+          "breakeven": 0.58678,
+          "model_probability": 0.4612,
+          "price": -142,
+          "side": "home_ml"
+        },
+        {
+          "line": 42.5,
+          "point_cushion": 9.16,
+          "price": -114,
+          "side": "over"
+        },
+        {
+          "line": 43.5,
+          "point_cushion": -8.16,
+          "price": -120,
+          "side": "under"
+        }
+      ]
+    },
+    "401874432": {
+      "away": "Oklahoma",
+      "deadline": "2026-12-30T19:00:00Z",
+      "home": "Wisconsin",
+      "markets": [
+        {
+          "line": -2.5,
+          "point_cushion": -8.29,
+          "price": -110,
+          "side": "away_spread"
+        },
+        {
+          "breakeven": 0.58506,
+          "model_probability": 0.41847,
+          "price": -141,
+          "side": "away_ml"
+        },
+        {
+          "line": 2.5,
+          "point_cushion": 8.29,
+          "price": -105,
+          "side": "home_spread"
+        },
+        {
+          "breakeven": 0.45045,
+          "model_probability": 0.58153,
+          "price": 122,
+          "side": "home_ml"
+        },
+        {
+          "line": 38.5,
+          "point_cushion": 3.99,
+          "price": -105,
+          "side": "over"
+        },
+        {
+          "line": 38.5,
+          "point_cushion": -3.99,
+          "price": -111,
+          "side": "under"
+        }
+      ]
+    },
+    "401874433": {
+      "away": "Memphis",
+      "deadline": "2026-12-30T19:00:00Z",
+      "home": "Louisiana Tech",
+      "markets": [
+        {
+          "line": -10.5,
+          "point_cushion": -10.63,
+          "price": -112,
+          "side": "away_spread"
+        },
+        {
+          "breakeven": 0.80392,
+          "model_probability": 0.52582,
+          "price": -410,
+          "side": "away_ml"
+        },
+        {
+          "line": 11.0,
+          "point_cushion": 11.13,
+          "price": -111,
+          "side": "home_spread"
+        },
+        {
+          "breakeven": 0.22727,
+          "model_probability": 0.47418,
+          "price": 340,
+          "side": "home_ml"
+        },
+        {
+          "line": 55.5,
+          "point_cushion": 3.35,
+          "price": -112,
+          "side": "over"
+        },
+        {
+          "line": 55.5,
+          "point_cushion": -3.35,
+          "price": -105,
+          "side": "under"
+        }
+      ]
+    },
+    "401915245": {
+      "exclusion": "KICKOFF_ELAPSED"
+    },
+    "401915453": {
+      "exclusion": "KICKOFF_ELAPSED"
+    },
+    "401923399": {
+      "away": "Ohio",
+      "deadline": "2026-12-30T19:00:00Z",
+      "home": "North Dakota State",
+      "markets": [
+        {
+          "line": 10.5,
+          "point_cushion": 4.16,
+          "price": -120,
+          "side": "away_spread"
+        },
+        {
+          "breakeven": 0.2439,
+          "model_probability": 0.3831,
+          "price": 310,
+          "side": "away_ml"
+        },
+        {
+          "line": -9.5,
+          "point_cushion": -3.16,
+          "price": -114,
+          "side": "home_spread"
+        },
+        {
+          "breakeven": 0.78947,
+          "model_probability": 0.6169,
+          "price": -375,
+          "side": "home_ml"
+        },
+        {
+          "line": 44.5,
+          "point_cushion": 4.4,
+          "price": -108,
+          "side": "over"
+        },
+        {
+          "line": 44.5,
+          "point_cushion": -4.4,
+          "price": -110,
+          "side": "under"
+        }
+      ]
+    },
+    "401932016": {
+      "exclusion": "KICKOFF_ELAPSED"
+    }
+  }
+}
