@@ -1019,3 +1019,21 @@ CFB_DEC30_E_CASHED_01. The user confirmed all winning tickets were cashed. The s
 | CFB_DEC28-10 | 4891 | Houston–Oregon Under 60.5 / Penn State +4.5 | $36.00 |
 
 Total collected $179.05. No graded winner awaits collection. The four December 26 winners were already cashed and are excluded. All previous grades stand. CFB_DEC17-13, CFB_DEC20-12, CFB_DEC26-10 and CFB_DEC28-01 remain OPEN at $57.70 combined. No early cash-out was reported.
+
+## Ticket intake • 2026-12-31 • CFB_DEC31-01 through 10
+
+Caesars Sportsbook, Harrah’s Columbus. Real money, OPEN, ungraded, allocation UNASSIGNED. Local times as printed. Execution evidence only.
+Trip F, batch 1. Ten user photos in order, pregame by printed event times. The partly visible slip behind 01 is 03, counted once. The last digit of the issue minute on 03 is blurred, approximately 09:49. Two singles and eight parlays cover seven games and 24 legs. Printed amounts govern. SMU +10.5 repeats on 01, 05, 08, 09 and 10 ($55 combined). USC–Ole Miss Under 69.5 appears on 02, 08 and 10 ($35). Exposures overlap. Keep the earlier Under 62.5 and Nebraska +3 tickets separate. Preserve all PASS decisions and restrictions on the [pre-event Trip F comparison](bowls_2026/CARD_F_20261231T150704Z.json). No recommendation credit or model input. No prior tickets graded in this intake.
+
+| Execution ID | Suffix | Issued | Selection or legs in printed order | Odds | Stake | Max win | Max payout | Photo SHA-256 |
+|---|---|---|---|---:|---:|---:|---:|---|
+| CFB_DEC31-01 | 8951 | 09:47 | SMU +10.5 at UCLA (-107, Dec 31 2026 13:10) | -107 | $20.00 | $18.70 | $38.70 | 3db33a2af358cc214ea967b513e7fff3d772c6b471df2c808a4656be1eaae4cf |
+| CFB_DEC31-02 | 3481 | 09:47 | USC–Ole Miss Under 69.5 (-117, Dec 31 2026 14:55) | -117 | $20.00 | $17.10 | $37.10 | d945d03fdd949f8f0545192900c0fa2c0581d7ddbb903cdfc1f750d36ed6b576 |
+| CFB_DEC31-03 | 6670 | 09:49? | Nebraska ML vs Florida (+110, Dec 31 2026 11:10) / Baylor–Missouri Over 44 (-110, Dec 31 2026 18:40) | +301 | $10.00 | $30.10 | $40.10 | d5f903487feadb131746dee620b6dead24f9b7a47b8145881fd8aed4ca87d46d |
+| CFB_DEC31-04 | 3711 | 09:50 | Baylor +2.5 at Missouri (-104, Dec 31 2026 18:40) / USC +6 at Ole Miss (-113, Dec 31 2026 14:55) | +270 | $10.00 | $26.95 | $36.95 | 01afa52cbfd00e1cb11064c24cc7ef3ce6c04face434163978667af1f73324e6 |
+| CFB_DEC31-05 | 6741 | 09:51 | SMU +10.5 at UCLA (-107, Dec 31 2026 13:10) / Memphis–Louisiana Tech Under 55.5 (-113, Jan 2 2027 14:40) | +265 | $10.00 | $26.45 | $36.45 | dac2717e156db8fca9398b4d7d08a49f3bffcf78cc04b2e542cce18d698e9815 |
+| CFB_DEC31-06 | 6196 | 09:51 | Nebraska +2.5 vs Florida (-110, Dec 31 2026 11:10) / Ohio +10 at North Dakota State (-108, Jan 2 2027 15:40) | +268 | $10.00 | $26.75 | $36.75 | 2aaf0c02f5dcb1fe1ba282e839afc29626f026e27b98e5d79fef2761cf3b8893 |
+| CFB_DEC31-07 | 2467 | 09:52 | LSU -7 vs Iowa State (-106, Jan 2 2027 18:40) / Memphis–Louisiana Tech Under 55.5 (-113, Jan 2 2027 14:40) / Baylor +2.5 at Missouri (-104, Dec 31 2026 18:40) | +619 | $10.00 | $61.85 | $71.85 | 6082c48d0d319d34d086722b73f5cc7ab742d43580603900511ec188c3e1cff8 |
+| CFB_DEC31-08 | 4413 | 09:52 | USC–Ole Miss Under 69.5 (-117, Dec 31 2026 14:55) / Nebraska +2.5 vs Florida (-110, Dec 31 2026 11:10) / SMU +10.5 at UCLA (-107, Dec 31 2026 13:10) | +585 | $10.00 | $58.50 | $68.50 | 0838ba4548f784cbcdc5dcdeada4cf3b6b887e178826534e229bee991628cdac |
+| CFB_DEC31-09 | 9099 | 09:53 | SMU +10.5 at UCLA (-107, Dec 31 2026 13:10) / Ohio +10 at North Dakota State (-108, Jan 2 2027 15:40) / LSU -7 vs Iowa State (-106, Jan 2 2027 18:40) | +624 | $10.00 | $62.40 | $72.40 | cd870695b1be93ae9ad9863dacfa8f4bef49c1eb64e8fc0240743e3adc41859a |
+| CFB_DEC31-10 | 3520 | 09:54 | USC–Ole Miss Under 69.5 (-117, Dec 31 2026 14:55) / Baylor +2.5 at Missouri (-104, Dec 31 2026 18:40) / SMU +10.5 at UCLA (-107, Dec 31 2026 13:10) / Ohio +10 at North Dakota State (-108, Jan 2 2027 15:40) / Memphis–Louisiana Tech Under 55.5 (-113, Jan 2 2027 14:40) | +2455 | $5.00 | $122.75 | $127.75 | 773160d42f36440de85c9712b974da9e71da30e9f7ad2c3d7e3ac073b7fd518f |

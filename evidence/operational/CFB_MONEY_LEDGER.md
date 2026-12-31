@@ -363,3 +363,9 @@ CFB_DEC30_E_CASHED_01. The user confirmed collection of the six December 28 winn
 Transfer $179.05 from awaiting collection to estimated funds outside wagers. Outstanding returns fall to $0.00 and estimated funds outside wagers rise from $242.70 to $421.75. The four open stakes, profit, funding and turnover remain unchanged. Cross-check $421.75 + $0.00 + $57.70 = $479.45.
 
 Position · 4 open at $57.70 · $421.75 outside · $0.00 awaiting collection · $479.45 estimated bankroll · 153 tickets at $1,168.35 turnover.
+
+## Ticket intake • 2026-12-31 • CFB_DEC31-01 through 10
+
+[Execution ledger](CFB_EXECUTION_LEDGER.md) blob 8a48c7afccb9678cdb9f4090dcbd5bd3c32fabb7. 10 tickets added for $115.00. 14 open at $172.70. Next CFB_DEC31-11. No funding, settlement or collection posted.
+
+Position · 14 open at $172.70 · $306.75 outside · $0.00 awaiting collection · $479.45 estimated bankroll · 163 tickets at $1,283.35 turnover.
