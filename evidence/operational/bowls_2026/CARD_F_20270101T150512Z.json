@@ -1,0 +1,238 @@
+{
+ "schema": "CFB_TRIP_REVIEW_DELTA_V1",
+ "scope": "F",
+ "as_of": "2027-01-01T15:05:12Z",
+ "stage": "POST_CUTOFF_RESEARCH_AND_FINALS_READBACK",
+ "closed_by": "2026-12-31T17:00:00Z",
+ "observational_recheck_by": "2027-01-01T15:20:12.000Z",
+ "provider_updated_at": null,
+ "official": "PASS",
+ "frozen_reference": {
+  "path": "evidence/operational/bowls_2026/CARD_F_20261231T150704Z.json",
+  "blob": "7f8f3d9b1fe45e3035f81696aca2de933cf18cc1"
+ },
+ "latest_monitor": {
+  "status": "RUN_PASS",
+  "publication_ct": "07:39",
+  "market_expired_ct": "07:49",
+  "bindings": {
+   "companion": {
+    "blob": "0edcf277a7624e0116fbb98caa13a5644829d106",
+    "path": "evidence/operational/CFB_MARKET_MONITOR_20270101T130000Z_SLOT_BOWL_CARD_2.md"
+   },
+   "decision": {
+    "blob": "f672bcf258da1ef8282bfe6b5beea126651d3b20",
+    "path": "evidence/operational/CFB_DECISION_WAIT_LEDGER.md"
+   },
+   "handoff": {
+    "blob": "cedc13914542e1371b5d03c398976a0ad5354ba7",
+    "path": "evidence/operational/CFB_MARKET_MONITOR_20270101T130000Z_SLOT_MONITOR_HANDOFF.md"
+   },
+   "index": {
+    "blob": "1a0709a0f7fa3f6960ac150ffcf03c82679ea18a",
+    "path": "evidence/CFB_ENGINE_CURRENT_RECOVERY_INDEX_v1_420.md"
+   },
+   "market": {
+    "blob": "a2ae2b8acfcb6225da5944127575258d2b1a1d90",
+    "path": "evidence/operational/CFB_MARKET_MONITOR_STATE.md"
+   },
+   "review": {
+    "blob": "0d2a423f6f6cdf9863d55f34457a7c2b7edb8fab",
+    "path": "evidence/operational/CFB_MARKET_MONITOR_20270101T130000Z_SLOT_REVIEW_2.md"
+   },
+   "sheet": {
+    "blob": "8d1b07fe6b52078e1df41454114701ebfe2e1438",
+    "path": "evidence/operational/CFB_WEEK16_HOT_SHEET_2027-01-01_0739CT.md"
+   },
+   "source": {
+    "blob": "1dc4af5b6b0cdd0d0d3086f5fe15bf04c427cbe1",
+    "path": "evidence/operational/CFB_MARKET_MONITOR_20270101T130000Z_SLOT_CBS_CAPTURE.md"
+   }
+  }
+ },
+ "latest_health": {
+  "date_ct": "2026-12-31",
+  "status": "VERIFIED_DELIVERY"
+ },
+ "changes": [
+  {
+   "rank": 1,
+   "game_id": "401923399",
+   "teams": [
+    "Ohio",
+    "North Dakota State"
+   ],
+   "pick": "Ohio",
+   "market": "away_spread",
+   "points": 10.5,
+   "odds": -107,
+   "book": "Bally Bet",
+   "limit": 10.5,
+   "floor": null,
+   "official": "PASS",
+   "research_only": true,
+   "source": "https://www.tempoodds.com/games/ohio-bobcats-at-north-dakota-state-bison-2027-01-02",
+   "screen": [
+    "+335",
+    "-455",
+    "+10.5 -107",
+    "-10.5 -114",
+    "44.5 -108",
+    "44.5 -113"
+   ],
+   "model": {
+    "home_margin": 6.341074056442036,
+    "total": 48.89911085036851,
+    "home_win": 0.6169045959551184,
+    "away_ml_break_even": 0.22988505747126436,
+    "home_ml_break_even": 0.8198198198198198
+   },
+   "note": "Low. Wind and NDSU front losses support the dog, while Ohio QB and protection are unresolved. A 10-point loss covers. NDSU ground control is the countercase."
+  },
+  {
+   "rank": 2,
+   "game_id": "401874432",
+   "teams": [
+    "Oklahoma",
+    "Wisconsin"
+   ],
+   "pick": "Wisconsin",
+   "market": "home_spread",
+   "points": 2.5,
+   "odds": -115,
+   "book": "FanDuel",
+   "limit": 4,
+   "floor": -108,
+   "official": "PASS",
+   "research_only": true,
+   "source": "https://www.tempoodds.com/games/oklahoma-sooners-at-wisconsin-badgers-2027-01-02",
+   "screen": [
+    "-132",
+    "+110",
+    "-2.5 -105",
+    "+2.5 -115",
+    "38.5 -106",
+    "38.5 -114"
+   ],
+   "model": {
+    "home_margin": 5.793693474214791,
+    "total": 42.49467669769228,
+    "home_win": 0.5815270571235162,
+    "away_ml_break_even": 0.5689655172413793,
+    "home_ml_break_even": 0.47619047619047616
+   },
+   "note": "Low. +2.5 misses +3 and the saved +4. Pressure and pass protection are the Oklahoma countercase."
+  },
+  {
+   "rank": 3,
+   "game_id": "401874433",
+   "teams": [
+    "Memphis",
+    "Louisiana Tech"
+   ],
+   "pick": "Louisiana Tech",
+   "market": "home_spread",
+   "points": 11.5,
+   "odds": -105,
+   "book": "FanDuel",
+   "limit": 11.5,
+   "floor": null,
+   "official": "PASS",
+   "research_only": true,
+   "source": "https://www.tempoodds.com/games/memphis-tigers-at-louisiana-tech-bulldogs-2027-01-02",
+   "screen": [
+    "-550",
+    "+400",
+    "-11.5 -115",
+    "+11.5 -105",
+    "54.5 -110",
+    "54.5 -110"
+   ],
+   "model": {
+    "home_margin": 0.12713279972482683,
+    "total": 58.85382041959292,
+    "home_win": 0.47418281194808926,
+    "away_ml_break_even": 0.8461538461538461,
+    "home_ml_break_even": 0.2
+   },
+   "note": "Low. Extra points cushion the dog but the first-start QB and receiving losses keep the favorite credible. The early frozen outright favors Memphis and its signed margin narrowly favors Tech."
+  },
+  {
+   "rank": 4,
+   "game_id": "401874395",
+   "teams": [
+    "Iowa State",
+    "LSU"
+   ],
+   "pick": "Iowa State",
+   "market": "away_spread",
+   "points": 7,
+   "odds": -112,
+   "book": "BetMGM",
+   "limit": 7,
+   "floor": null,
+   "official": "PASS",
+   "research_only": true,
+   "source": "https://www.tempoodds.com/games/iowa-state-cyclones-at-lsu-tigers-2027-01-03",
+   "screen": [
+    "+220",
+    "-275",
+    "+7 -112",
+    "-7 -105",
+    "52.5 -112",
+    "52.5 -108"
+   ],
+   "model": {
+    "home_margin": 12.704206028571878,
+    "total": 54.349978728926466,
+    "home_win": 0.7570084975991409,
+    "away_ml_break_even": 0.3125,
+    "home_ml_break_even": 0.7333333333333333
+   },
+   "note": "Low alternate. +7 pushes a seven-point loss. LSU availability and Iowa State's rushing argument support the dog. Frozen model leans LSU and Iowa State has its own line losses."
+  }
+ ],
+ "secondary": {
+  "game_id": "401874433",
+  "market": "under",
+  "quotes": [
+   {
+    "book": "Bally Bet",
+    "points": 55.5,
+    "odds": -114
+   },
+   {
+    "book": "Caesars",
+    "points": 54.5,
+    "odds": -104
+   }
+  ],
+  "prior_floor": 55.5,
+  "note": "Bally point match. Caesars price is better with a worse number. No approval or saved price floor."
+ },
+ "weekly_qa": {
+  "existing_finals": [
+   "evidence/operational/bowls_2026/CARD_F_20261231T221149Z.json",
+   "evidence/operational/bowls_2026/CARD_F_20270101T003414Z.json",
+   "evidence/operational/bowls_2026/CARD_F_20270101T042101Z.json"
+  ],
+  "readback": [
+   {
+    "game_id": "401874430",
+    "status": "NCAA_READBACK_PENDING",
+    "source": "https://www.ncaa.com/game/6679692"
+   },
+   {
+    "game_id": "401874431",
+    "status": "NCAA_READBACK_PENDING",
+    "source": "https://www.ncaa.com/game/6679739"
+   }
+  ],
+  "note": "Existing finals and frozen metrics preserved. CBS final matches both programs for USC–Ole Miss and Baylor's final for Baylor–Missouri. The NCAA game pages did not return an independently readable final during this check."
+ },
+ "linked": {
+  "status": "EXPIRED",
+  "variants_preserved": true,
+  "combined_verified": 0
+ }
+}
