@@ -1155,3 +1155,25 @@ CFB_JAN01_DEC31_CASHED_01. User explicitly confirmed that all three winning tick
 | CFB_DEC31-03 | 6670 | Nebraska ML / Baylor–Missouri Over 44 | $40.10 |
 
 Total collected $134.45. No previously graded winner awaits collection. All previous grades and the 18 open tickets at $178.50 remain unchanged. The separate observed $30.00 voucher is not counted as an additional return; its precise source within the trip remains unconfirmed. No early cash-out, new wager, funding or forecast change.
+
+## January 1, 2027 CT • Cotton Bowl final
+
+CFB_JAN01_COTTON_FINAL_01. Checked 2027-01-01T22:12:31Z against the [CBS schedule](https://www.cbssports.com/college-football/schedule/GAC/) and [official CFP schedule](https://collegefootballplayoff.com/sports/football/schedule), both confirming Notre Dame 34, Iowa 21 FINAL (CBS-50052621). Notre Dame won by 13; total 55. Iowa +11 missed by 2, Iowa +10 missed by 3, Notre Dame -11 covered by 2, Iowa ML and Under 45.5 lost. The previously retained [quarterfinal schedule change and pending-final record](bowls_2026/CARD_Q_20270101T195734Z.json) is preserved; the final supersedes its pending Iowa status for grading only.
+
+| Execution | Deciding selection | Grade | Stake | Gross return | Net |
+|---|---|---|---:|---:|---:|
+| CFB_DEC26-10 (3355) | Iowa +10 | LOSS | $5.00 | $0.00 | −$5.00 |
+| CFB_JAN01-02 (6246) | Iowa +11 | LOSS | $20.00 | $0.00 | −$20.00 |
+| CFB_JAN01-03 (7251) | Iowa +11 | LOSS | $20.00 | $0.00 | −$20.00 |
+| CFB_JAN01-06 (3716) | Iowa +11 | LOSS | $10.00 | $0.00 | −$10.00 |
+| CFB_JAN01-09 (8396) | Iowa ML / Under 45.5 SGP both lost | LOSS | $5.00 | $0.00 | −$5.00 |
+
+Five newly graded tickets went 0–5 on $60.00 for $0.00 score-derived gross return and −$60.00 net. Four January 1 tickets total $55.00; the earlier December 26 ticket costs $5.00. A loss on two legs in the Super Parlay is one ticket loss, not two. No grade or charge repeated.
+
+| Open parlay | Winning leg | Still needed |
+|---|---|---|
+| CFB_JAN01-01 (0303) | Notre Dame ML | Wake Forest ML / BYU–Georgia Over 50 |
+| CFB_JAN01-05 (9043) | Notre Dame -11 | Texas -3.5 / BYU–Georgia Over 50 |
+| CFB_JAN01-10 (3216) | Notre Dame -11 | Texas -3.5 / Georgia -17.5 |
+
+Georgia–BYU still in progress; no final grades. Texas–Wake Forest is postponed to January 2 at 15:00 CT per official CFP schedule and prior verified schedule-change record. The six otherwise open tickets containing that game remain unresolved: CFB_DEC31-12 and CFB_JAN01-01, 04, 05, 07, 10 ($44.45 combined); no assumed sportsbook void, repricing, refund, or settlement. Six other older open tickets CFB_DEC17-13 and CFB_DEC31-06, 11, 14, 15, 16 (six older excluding 12) remain open, along with the surviving BYU +17.5 single. No partial parlay returns. Thirteen open tickets total $118.50: seven older at $69.05 and six January 1 at $49.45. Prior $134.45 collection unchanged; no new collection, funding or forecast changes.

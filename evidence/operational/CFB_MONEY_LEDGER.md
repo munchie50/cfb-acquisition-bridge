@@ -417,3 +417,9 @@ Position · 18 open at $178.50 · $138.25 outside · $134.45 awaiting collection
 CFB_JAN01_DEC31_CASHED_01. [Execution collection confirmation](CFB_EXECUTION_LEDGER.md) blob 0527de27645f5b7db3d7d323401d880edfb62408. User confirmed collection of the three December 31 game winners: $57.25 + $37.10 + $40.10 = $134.45. These returns were previously recognized in the bankroll estimate. Transfer $134.45 once from awaiting collection to estimated funds outside wagers: $138.25 + $134.45 = $272.70. Outstanding recorded returns fall to $0.00. Open cost $178.50, turnover, funding, and profit remain unchanged. Cross-check $272.70 + $0.00 + $178.50 = $451.20. The previously recorded $30.00 observed voucher is not credited again; no full physical cash/voucher holdings count or withdrawal was reported.
 
 Position · 18 open at $178.50 · $272.70 outside · $0.00 awaiting collection · $451.20 estimated bankroll · 180 tickets at $1,451.85 turnover.
+
+## January 1, 2027 CT • Cotton Bowl final
+
+CFB_JAN01_COTTON_FINAL_01. [Execution grades](CFB_EXECUTION_LEDGER.md) blob c32cb4d7b9a24cc618b4f064a87eae4deb9e495a. Remove $60.00 in newly graded losing open stakes: CFB_DEC26-10 $5.00, CFB_JAN01-02 $20.00, 03 $20.00, 06 $10.00 and 09 $5.00. Gross score return $0.00; net −$60.00. Open cost falls from $178.50 to $118.50 and estimated bankroll from $451.20 to $391.20. The three advancing parlays have no partial returns. Prior collection of $134.45 remains counted once. No new stake, funding, redemption, verified bookmaker settlement or receipt adjustment. Rose Bowl postponed; no assumed void or refund. Cross-check $272.70 + $0.00 + $118.50 = $391.20.
+
+Position · 13 open at $118.50 · $272.70 outside · $0.00 awaiting collection · $391.20 estimated bankroll · 180 tickets at $1,451.85 turnover.
