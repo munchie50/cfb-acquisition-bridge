@@ -1078,3 +1078,31 @@ Two singles closed, 1–1 on $47.70 with $57.25 gross and +$9.55 net. Nebraska a
 No partial returns. Nebraska +3 also won on CFB_DEC17-11, already lost on Oregon State ML. No second charge. [SMU–UCLA](https://smumustangs.com/game-center/14896) and [USC–Ole Miss](https://www.cbssports.com/college-football/gametracker/boxscore/NCAAF_20261231_USC%40MISS/) were still live at the check. Keep CFB_DEC26-10 Under 62.5 separate from the December 31 Under 69.5 selections. Baylor–Missouri and the January games remain pending.
 
 19 tickets remain OPEN at $189.05. All 17 December 31 tickets carry $179.05, plus $5.00 each on CFB_DEC17-13 and CFB_DEC26-10. Next December 31 intake 18. Score grades only. No confirmed payment, collection, recommendation credit or forecast change.
+
+## December 31, 2026 CT • Sun and Las Vegas Bowl finals
+
+CFB_DEC31_F_FINALS_02. [Verified scores](bowls_2026/CARD_F_20270101T003414Z.json) checked 2027-01-01T00:34:14Z. The [CBS scoreboard](https://www.cbssports.com/college-football/scoreboard/) marked both games final.
+
+- Sun Bowl, game 401874396. [UCLA 30, SMU 0](https://www.ncaa.com/news/football/article/2026-12-30/2026-27-college-football-bowl-game-schedule-scores-tv-channels-times). SMU +10.5 missed by 19.5. One single and four parlays lost $55.00 combined. UCLA ML won leg 1 of 13.
+- Las Vegas Bowl, game 401874430. [USC](https://usctrojans.com/game-center/35796) 24, [Ole Miss](https://olemisssports.com/game-center/16652) 35 at the end of the fourth. USC +6 missed by 5 and USC ML lost. The total of 59 won Under 69.5 by 10.5 and Under 62.5 by 3.5.
+
+| Execution | Deciding selection | Grade | Stake | Gross return | Net |
+|---|---|---|---:|---:|---:|
+| CFB_DEC31-01 (8951) | SMU +10.5 | LOSS | $20.00 | $0.00 | −$20.00 |
+| CFB_DEC31-02 (3481) | USC–Ole Miss Under 69.5 | WIN | $20.00 | $37.10 | +$17.10 |
+| CFB_DEC31-04 (3711) | USC +6 | LOSS | $10.00 | $0.00 | −$10.00 |
+| CFB_DEC31-05 (6741) | SMU +10.5 | LOSS | $10.00 | $0.00 | −$10.00 |
+| CFB_DEC31-08 (4413) | SMU +10.5 | LOSS | $10.00 | $0.00 | −$10.00 |
+| CFB_DEC31-09 (9099) | SMU +10.5 | LOSS | $10.00 | $0.00 | −$10.00 |
+| CFB_DEC31-10 (3520) | SMU +10.5 | LOSS | $5.00 | $0.00 | −$5.00 |
+| CFB_DEC31-13 (4517) | USC ML | LOSS | $5.00 | $0.00 | −$5.00 |
+
+CFB_DEC31-08 and 10 won Under 69.5 but lost on SMU. Count the loss on each once. CFB_DEC31-13 lost on USC ML despite the UCLA ML win. The Las Vegas Bowl decided three additional tickets for +$2.10 on $35.00. Eight newly closed tickets went 1–7 on $90.00, returning $37.10 for −$52.90. The winning single awaits collection.
+
+| Open parlay | Winning leg | Still needed |
+|---|---|---|
+| CFB_DEC26-10 (3355) | Under 62.5, three of six won | Iowa +10 / BYU +17 / Wisconsin ML |
+| CFB_DEC31-11 (1704) | Under 69.5 | Baylor–Missouri Over 44.5 / Memphis–Louisiana Tech Under 55.5 |
+| CFB_DEC31-16 (6034) | Under 69.5 | Ohio +10 / Memphis–Louisiana Tech Under 55.5 / LSU -7 |
+
+No partial returns. December 31 tickets 03, 06, 07, 11, 12, 14, 15, 16 and 17 remain open at $89.05. Of these, 03, 07, 11, 12 and 17 depend on Baylor–Missouri. Keep Over 44 on 03 separate from Over 44.5 on 11. CFB_DEC17-13 needs only LSU ML. Including the two earlier $5 parlays, 11 open tickets carry $99.05. Next intake CFB_DEC31-18. No confirmed payment or redemption, forecast change or recommendation credit.

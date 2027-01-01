@@ -383,3 +383,11 @@ CFB_DEC31_QF_FINALS_01. [Execution grades](CFB_EXECUTION_LEDGER.md) blob 18e8c08
 Open cost falls from $236.75 to $189.05. The five surviving Nebraska parlays retain their stakes. No partial credit. Estimated funds outside wagers stay $242.70. The $57.25 return awaits collection confirmation. Cross-check $242.70 + $57.25 + $189.05 = $489.00. No collection, new stake, new funding or other payment recorded. On confirmed collection transfer this return once without recognizing profit again.
 
 Position · 19 open at $189.05 · $242.70 outside · $57.25 awaiting collection · $489.00 estimated bankroll · 170 tickets at $1,347.40 turnover.
+
+## December 31, 2026 CT • Sun and Las Vegas Bowl finals
+
+CFB_DEC31_F_FINALS_02. [Execution grades](CFB_EXECUTION_LEDGER.md) blob 0db6d6536c25ae46ff0500f2a0a4f2a00df8a917. Remove $90.00 of open cost once. The five SMU +10.5 losses cost $55.00. USC +6 and USC ML cost $15.00. The $20.00 Under 69.5 single returns $37.10 including stake. Net change −$52.90 moves the estimate from $489.00 to $436.10. No partial parlay returns or duplicate losses.
+
+The Nebraska +3 return of $57.25 (3054) and USC–Ole Miss Under 69.5 return of $37.10 (3481) total $94.35 awaiting collection confirmation. Estimated funds outside wagers remain $242.70. Open cost falls from $189.05 to $99.05. Cross-check $242.70 + $94.35 + $99.05 = $436.10. By game date, December 31 is 2–7 on $120.00 for $94.35 gross and −$25.65 net so far. The Miami loss belongs to December 30. No new wager, funding, redemption or other payment. Recognize later collection only as a transfer of the recorded returns.
+
+Position · 11 open at $99.05 · $242.70 outside · $94.35 awaiting collection · $436.10 estimated bankroll · 170 tickets at $1,347.40 turnover.

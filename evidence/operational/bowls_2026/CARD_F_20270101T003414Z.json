@@ -1,0 +1,56 @@
+{
+ "schema": "CFB_TRIP_FINALS_RECHECK_V1",
+ "scope": "F",
+ "as_of": "2027-01-01T00:34:14Z",
+ "prior_snapshot": "evidence/operational/bowls_2026/CARD_F_20261231T221149Z.json",
+ "frozen_reference": "evidence/operational/bowls_2026/CARD_F_20261231T150704Z.json",
+ "scope_note": "Sun and Las Vegas bowls add two confirmed finals to the earlier ReliaQuest result. Three of eight Trip F games complete. The Texas Bowl and four January 2 games remain ungraded. Retain the original forecasts, expired window and PASS decisions. Independent outcome evidence for weekly QA.",
+ "finals": [
+  {
+   "game_id": "401874396",
+   "date_ct": "2026-12-31",
+   "away": "SMU",
+   "home": "UCLA",
+   "score": [
+    0,
+    30
+   ],
+   "status": "FINAL_DUAL_VERIFIED",
+   "checked_at": "2027-01-01T00:34:14Z",
+   "sources": [
+    "https://www.cbssports.com/college-football/scoreboard/",
+    "https://www.ncaa.com/news/football/article/2026-12-30/2026-27-college-football-bowl-game-schedule-scores-tv-channels-times"
+   ],
+   "frozen_home_margin": 5.278676576931327,
+   "frozen_total": 53.36841215116618,
+   "frozen_home_win": 0.5799947283804592,
+   "margin_abs_error": 24.721323423068675,
+   "total_abs_error": 23.368412151166183,
+   "brier": 0.17640442818820426
+  },
+  {
+   "game_id": "401874430",
+   "date_ct": "2026-12-31",
+   "away": "USC",
+   "home": "Ole Miss",
+   "score": [
+    24,
+    35
+   ],
+   "status": "FINAL_DUAL_VERIFIED",
+   "checked_at": "2027-01-01T00:34:14Z",
+   "sources": [
+    "https://www.cbssports.com/college-football/scoreboard/",
+    "https://usctrojans.com/game-center/35796",
+    "https://olemisssports.com/game-center/16652"
+   ],
+   "frozen_home_margin": 2.104114297045335,
+   "frozen_total": 55.863972948565745,
+   "frozen_home_win": 0.5038694957026904,
+   "margin_abs_error": 8.895885702954665,
+   "total_abs_error": 3.1360270514342545,
+   "brier": 0.24614547729430278,
+   "note": "CBS marked the score final. Both team game centers showed the end of the fourth quarter at 24–35. Earlier live snapshots had time left."
+  }
+ ]
+}
