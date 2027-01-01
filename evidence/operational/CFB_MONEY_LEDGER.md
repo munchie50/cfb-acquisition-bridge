@@ -405,3 +405,9 @@ Position · 8 open at $74.05 · $242.70 outside · $134.45 awaiting collection �
 [Execution ledger](CFB_EXECUTION_LEDGER.md) blob 446f69aac3b48afe97c70a28c1076446882c2b86. 10 tickets added for $104.45. 18 open at $178.50. Next CFB_JAN01-11. No funding, settlement or collection posted.
 
 Position · 18 open at $178.50 · $138.25 outside · $134.45 awaiting collection · $451.20 estimated bankroll · 180 tickets at $1,451.85 turnover.
+
+## January 1, 2027 CT • Observed Caesars payout voucher
+
+CFB_JAN01_VOUCHER_01. Original user-uploaded Harrah's Columbus payout voucher for $30.00 issued January 1, 2027 at 10:49 and expiring January 1, 2028 at 10:49 as printed; timezone independently unverified. Private source photo SHA-256 c89f2f12dea6d9a3b0147e53db1af53b4fbbce1614fc65cb1ec74b52a0def5a1. Observed cashable voucher holding only. Source of funds, whether derived from previously recognized returns or existing cash, and subsequent collection/redemption are unconfirmed. Record the observation once; do not credit a deposit, profit, payment, withdrawal, additional holdings, or specific wager settlement. No new stake or change to the execution ledger; pending $134.45 remains awaiting collection confirmation. The $30.00 is not added to the existing estimated balance.
+
+Position · 18 open at $178.50 · $138.25 outside · $134.45 awaiting collection · $451.20 estimated bankroll · 180 tickets at $1,451.85 turnover.
