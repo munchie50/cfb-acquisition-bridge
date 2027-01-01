@@ -1,0 +1,55 @@
+{
+  "run": "CFB_MARKET_MONITOR_20270101T190000Z_SLOT",
+  "request": {
+    "path": "evidence/run_receipts/CFB_MARKET_MONITOR_20270101T190000Z_SLOT_PUBLICATION_REQUEST.json",
+    "blob": "9c002837036c71cdb608f4324ef1b8a5f4b96825"
+  },
+  "collection": {
+    "status": "READ_ONLY_PREFLIGHT_VERIFIED",
+    "scope": "Fresh source and deterministic draft with reviewed decisions",
+    "run_id": 53184603581,
+    "attempt": 1,
+    "event": "push",
+    "head": "12d815a30d814cdf01d53ad66b0eeed50ef44b8a",
+    "source_recovered_by": "2027-01-01T19:01:17.302653+00:00",
+    "compiled_at": "2027-01-01T19:01:18.981581Z",
+    "games": 40,
+    "draft_blob": "c2a81247659aaec8ed9a4efb99a21c7fc9bfb81f",
+    "draft_sha256": "aee4c2614f2933d3cef5eddb4ce21f806fa680a9881c23931a7c09459609cb9f"
+  },
+  "outputs": {
+    "sheet": {
+      "path": "evidence/operational/CFB_WEEK16_HOT_SHEET_2027-01-01_1301CT.md",
+      "blob": "60f0d1079bbcf24d3e478b6ce76e0ff75e26fb8e"
+    },
+    "decision": {
+      "path": "evidence/operational/CFB_DECISION_WAIT_LEDGER.md",
+      "blob": "169bcea1fa281bcda45530989998e67f700039e0"
+    },
+    "handoff": {
+      "path": "evidence/operational/CFB_MARKET_MONITOR_20270101T190000Z_SLOT_MONITOR_HANDOFF.md",
+      "blob": "5482b892f6697f2de881a6f2efc0220b3b2ca22e"
+    },
+    "index": {
+      "path": "evidence/CFB_ENGINE_CURRENT_RECOVERY_INDEX_v1_424.md",
+      "blob": "9bd0c042f9dac03f093eec809b10aa47c9b8a249"
+    },
+    "review": {
+      "path": "evidence/operational/CFB_MARKET_MONITOR_20270101T190000Z_SLOT_REVIEW.md",
+      "blob": "8968d20e2133e1e4dbbe62fc567f1abca7469701"
+    },
+    "companion": {
+      "path": "evidence/operational/CFB_MARKET_MONITOR_20270101T190000Z_SLOT_BOWL_CARD.md",
+      "blob": "19c594364f77e556683df47da0a0beec97de9019"
+    },
+    "market": {
+      "path": "evidence/operational/CFB_MARKET_MONITOR_STATE.md",
+      "blob": "47b7936bda8229b42c012f07325a3d5a6b550dd1"
+    },
+    "source": {
+      "path": "evidence/operational/CFB_MARKET_MONITOR_20270101T190000Z_SLOT_CBS_CAPTURE.md",
+      "blob": "ff9188032807162194b9078890016ba6621ede07"
+    }
+  },
+  "at": "2027-01-01T19:01:55.514813+00:00"
+}
