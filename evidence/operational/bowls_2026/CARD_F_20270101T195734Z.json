@@ -1,0 +1,188 @@
+{
+ "schema": "CFB_TRIP_REVIEW_DELTA_V1",
+ "scope": "F",
+ "as_of": "2027-01-01T19:57:34Z",
+ "stage": "POST_CUTOFF_RESEARCH_ONLY",
+ "closed_by": "2026-12-31T17:00:00Z",
+ "observational_recheck_by": "2027-01-01T20:12:34.000Z",
+ "official": "PASS",
+ "previous": {
+  "path": "evidence/operational/bowls_2026/CARD_F_20270101T150512Z.json"
+ },
+ "monitor": {
+  "status": "RUN_PASS",
+  "publication_ct": "13:01",
+  "capture_expired_ct": "13:12",
+  "bindings": {
+   "companion": {
+    "blob": "19c594364f77e556683df47da0a0beec97de9019",
+    "path": "evidence/operational/CFB_MARKET_MONITOR_20270101T190000Z_SLOT_BOWL_CARD.md"
+   },
+   "decision": {
+    "blob": "169bcea1fa281bcda45530989998e67f700039e0",
+    "path": "evidence/operational/CFB_DECISION_WAIT_LEDGER.md"
+   },
+   "handoff": {
+    "blob": "5482b892f6697f2de881a6f2efc0220b3b2ca22e",
+    "path": "evidence/operational/CFB_MARKET_MONITOR_20270101T190000Z_SLOT_MONITOR_HANDOFF.md"
+   },
+   "index": {
+    "blob": "9bd0c042f9dac03f093eec809b10aa47c9b8a249",
+    "path": "evidence/CFB_ENGINE_CURRENT_RECOVERY_INDEX_v1_424.md"
+   },
+   "market": {
+    "blob": "47b7936bda8229b42c012f07325a3d5a6b550dd1",
+    "path": "evidence/operational/CFB_MARKET_MONITOR_STATE.md"
+   },
+   "review": {
+    "blob": "8968d20e2133e1e4dbbe62fc567f1abca7469701",
+    "path": "evidence/operational/CFB_MARKET_MONITOR_20270101T190000Z_SLOT_REVIEW.md"
+   },
+   "sheet": {
+    "blob": "60f0d1079bbcf24d3e478b6ce76e0ff75e26fb8e",
+    "path": "evidence/operational/CFB_WEEK16_HOT_SHEET_2027-01-01_1301CT.md"
+   },
+   "source": {
+    "blob": "ff9188032807162194b9078890016ba6621ede07",
+    "path": "evidence/operational/CFB_MARKET_MONITOR_20270101T190000Z_SLOT_CBS_CAPTURE.md"
+   }
+  }
+ },
+ "changes": [
+  {
+   "game_id": "401874432",
+   "rank": 1,
+   "pick": "Wisconsin",
+   "market": "home_spread",
+   "points": 3,
+   "odds": -152,
+   "book": "Bally Bet",
+   "limit": 4,
+   "floor": -108,
+   "observed_at": "2027-01-01T19:57:34Z",
+   "source": "https://www.tempoodds.com/games/oklahoma-sooners-at-wisconsin-badgers-2027-01-02",
+   "official": "PASS",
+   "research_only": true,
+   "prior": {
+    "rank": 2,
+    "points": 2.5,
+    "odds": -115,
+    "book": "FanDuel"
+   },
+   "screen": [
+    "-120",
+    "-103",
+    "-3 +125",
+    "+3 -152",
+    "39.5 +104",
+    "39.5 -125"
+   ],
+   "note": "Low. Both starting quarterbacks expected. Oklahoma defensive losses help Wisconsin's rushing case, but protection remains a concern. Key three observed; +4 missed."
+  },
+  {
+   "game_id": "401923399",
+   "rank": 2,
+   "pick": "Ohio",
+   "market": "away_spread",
+   "points": 12,
+   "odds": -129,
+   "book": "Bally Bet",
+   "limit": 10.5,
+   "floor": null,
+   "observed_at": "2027-01-01T19:57:34Z",
+   "source": "https://www.tempoodds.com/games/ohio-bobcats-at-north-dakota-state-bison-2027-01-02",
+   "official": "PASS",
+   "research_only": true,
+   "prior": {
+    "rank": 1,
+    "points": 10.5,
+    "odds": -107,
+    "book": "Bally Bet"
+   },
+   "screen": [
+    "+310",
+    "-435",
+    "+12 -129",
+    "-12 +107",
+    "44.5 -106",
+    "44.5 -114"
+   ],
+   "note": "Low. Poulos not expected to start; tackle availability and NDSU rushing matchup lower confidence despite better points."
+  },
+  {
+   "game_id": "401874395",
+   "rank": 3,
+   "pick": "Iowa State",
+   "market": "away_spread",
+   "points": 7,
+   "odds": -112,
+   "book": "BetMGM",
+   "limit": 7,
+   "floor": null,
+   "observed_at": "2027-01-01T19:57:34Z",
+   "source": "https://www.tempoodds.com/games/iowa-state-cyclones-at-lsu-tigers-2027-01-03",
+   "official": "PASS",
+   "research_only": true,
+   "prior": {
+    "rank": 4,
+    "points": 7,
+    "odds": -112,
+    "book": "BetMGM"
+   },
+   "screen": [
+    "+220",
+    "-275",
+    "+7 -112",
+    "-7 -105",
+    "53.5 -108",
+    "53.5 -110"
+   ],
+   "note": "Low alternate. Reported LSU linebacker TJ Dottery absence lifts the dog case. LSU remains the frozen favorite and spread lean; Iowa State also has line absences."
+  },
+  {
+   "game_id": "401874433",
+   "rank": 4,
+   "pick": "Louisiana Tech",
+   "market": "home_spread",
+   "points": 12,
+   "odds": -110,
+   "book": "BetMGM",
+   "limit": 11.5,
+   "floor": null,
+   "observed_at": "2027-01-01T19:57:34Z",
+   "source": "https://www.tempoodds.com/games/memphis-tigers-at-louisiana-tech-bulldogs-2027-01-02",
+   "official": "PASS",
+   "research_only": true,
+   "prior": {
+    "rank": 3,
+    "points": 11.5,
+    "odds": -105,
+    "book": "FanDuel"
+   },
+   "screen": [
+    "-450",
+    "+360",
+    "-12 -108",
+    "+12 -110",
+    "54.5 -110",
+    "54.5 -108"
+   ],
+   "note": "Low. Better spread, but first-start QB and receiving and defensive losses lower rank. The best checked under 54.5 misses 55.5."
+  }
+ ],
+ "secondary": {
+  "game_id": "401874433",
+  "market": "under",
+  "observed_number": 54.5,
+  "price": 100,
+  "book": "Hard Rock Bet",
+  "prior_limit": 55.5,
+  "disposition": "POINT_MISS",
+  "source": "https://www.tempoodds.com/games/memphis-tigers-at-louisiana-tech-bulldogs-2027-01-02"
+ },
+ "linked": {
+  "status": "EXPIRED",
+  "combined_verified": 0
+ },
+ "scope_note": "Only material market and confidence changes since Jan 1 morning. Forecast and decisions preserved. Unchanged NCAA readback gaps retained in morning snapshot. No execution or wager write."
+}

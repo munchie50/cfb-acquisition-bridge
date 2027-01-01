@@ -1,0 +1,52 @@
+{
+ "schema": "CFB_TRIP_REVIEW_DELTA_V1",
+ "scope": "Q",
+ "as_of": "2027-01-01T19:57:34Z",
+ "stage": "VERIFIED_SCHEDULE_CHANGE_AFTER_VISIT",
+ "closed_by": "2026-12-28T18:00:00Z",
+ "prior_snapshot": {
+  "path": "evidence/operational/bowls_2026/CARD_Q_20261228T173555Z.json",
+  "blob": "354b0fd1bb05cddbf400b866e7c7884fccf079fd"
+ },
+ "changes": [
+  {
+   "game_id": "CBS-50052619",
+   "teams": [
+    "Texas",
+    "Wake Forest"
+   ],
+   "bowl": "Rose Bowl",
+   "prior_kickoff": "2027-01-02T01:00:00Z",
+   "kickoff": "2027-01-02T21:00:00Z",
+   "sources": [
+    "https://collegefootballplayoff.com/sports/football/schedule/",
+    "https://texaslonghorns.com/news/2027/1/1/football-cfp-quarterfinal-at-the-rose-bowl-game-postponed-to-saturday"
+   ],
+   "observed_at": "2027-01-01T19:57:34Z",
+   "status": "POSTPONED_NEW_KICKOFF_VERIFIED",
+   "terms": "EXPIRED"
+  }
+ ],
+ "pending_finals": [
+  {
+   "game_id": "CBS-50052621",
+   "teams": [
+    "Iowa",
+    "Notre Dame"
+   ],
+   "status": "IN_PROGRESS_ON_SOURCE_NO_FINAL_GRADE",
+   "source": "https://www.cbssports.com/college-football/gametracker/NCAAF_20270101_IOWA@ND/"
+  }
+ ],
+ "advancement": {
+  "sugar_bowl_confirmed": [
+   "Utah"
+  ],
+  "other_slot": "Cotton Bowl winner",
+  "orange_bowl_slots": [
+   "Peach Bowl winner",
+   "Rose Bowl winner"
+  ]
+ },
+ "scope_note": "Verified kickoff change only. No revised trip deadline, playoff forecasts, pricing or decisions."
+}
