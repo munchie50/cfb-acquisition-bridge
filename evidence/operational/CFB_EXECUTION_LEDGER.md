@@ -1143,3 +1143,15 @@ Jan 1 quarterfinal trip, 10 distinct user photos in submitted order. Three singl
 | CFB_JAN01-08 | 9896 | 10:43 | BYU +17.5 at Georgia (-105, Jan 1 2027 15:15) | -105 | $10.00 | $9.50 | $19.50 | 984578af37fba4e17efb9c500783014d98a17a0d3e0ccf2747aed31a7d973162 |
 | CFB_JAN01-09 | 8396 | 10:44 | 6-leg Super Parlay: SGP Georgia ML + BYU–Georgia Over 50 (group +102, Jan 1 2027 15:15) / SGP Iowa ML + Iowa–Notre Dame Under 45.5 (group +550, Jan 1 2027 11:15) / SGP Texas ML + Texas–Wake Forest Over 45.5 (group +190, Jan 1 2027 19:15); individual leg prices not printed; void adjustments per receipt | +3708 | $5.00 | $185.40 | $190.40 | 3c0b8a2fd2446a96ac56b9acbb8f69f0ea46e3aa44a80bebdfb11c5a0c7ea786 |
 | CFB_JAN01-10 | 3216 | 10:46 | Notre Dame -11 vs Iowa (-112, Jan 1 2027 11:15) / Texas -3.5 at Wake Forest (-108, Jan 1 2027 19:15) / Georgia -17.5 vs BYU (-115, Jan 1 2027 15:15) | +582 | $10.00 | $58.15 | $68.15 | d34c36141572c9d87d560f546d736f6cd35f8caf1524a7b8baaeebb150f0ad3d |
+
+## January 1, 2027 CT • December 31 collection confirmed
+
+CFB_JAN01_DEC31_CASHED_01. User explicitly confirmed that all three winning tickets from December 31 totaling $134.45 were cashed during today's trip. Exact redemption time and payment composition not reported. Mark the three previously graded winners CASHED at their recorded printed returns.
+
+| Execution | Ticket ending | Selection | Return |
+|---|---|---|---:|
+| CFB_DEC20-12 | 3054 | Nebraska +3 | $57.25 |
+| CFB_DEC31-02 | 3481 | USC–Ole Miss Under 69.5 | $37.10 |
+| CFB_DEC31-03 | 6670 | Nebraska ML / Baylor–Missouri Over 44 | $40.10 |
+
+Total collected $134.45. No previously graded winner awaits collection. All previous grades and the 18 open tickets at $178.50 remain unchanged. The separate observed $30.00 voucher is not counted as an additional return; its precise source within the trip remains unconfirmed. No early cash-out, new wager, funding or forecast change.

@@ -411,3 +411,9 @@ Position · 18 open at $178.50 · $138.25 outside · $134.45 awaiting collection
 CFB_JAN01_VOUCHER_01. Original user-uploaded Harrah's Columbus payout voucher for $30.00 issued January 1, 2027 at 10:49 and expiring January 1, 2028 at 10:49 as printed; timezone independently unverified. Private source photo SHA-256 c89f2f12dea6d9a3b0147e53db1af53b4fbbce1614fc65cb1ec74b52a0def5a1. Observed cashable voucher holding only. Source of funds, whether derived from previously recognized returns or existing cash, and subsequent collection/redemption are unconfirmed. Record the observation once; do not credit a deposit, profit, payment, withdrawal, additional holdings, or specific wager settlement. No new stake or change to the execution ledger; pending $134.45 remains awaiting collection confirmation. The $30.00 is not added to the existing estimated balance.
 
 Position · 18 open at $178.50 · $138.25 outside · $134.45 awaiting collection · $451.20 estimated bankroll · 180 tickets at $1,451.85 turnover.
+
+## January 1, 2027 CT • December 31 winning tickets cashed
+
+CFB_JAN01_DEC31_CASHED_01. [Execution collection confirmation](CFB_EXECUTION_LEDGER.md) blob 0527de27645f5b7db3d7d323401d880edfb62408. User confirmed collection of the three December 31 game winners: $57.25 + $37.10 + $40.10 = $134.45. These returns were previously recognized in the bankroll estimate. Transfer $134.45 once from awaiting collection to estimated funds outside wagers: $138.25 + $134.45 = $272.70. Outstanding recorded returns fall to $0.00. Open cost $178.50, turnover, funding, and profit remain unchanged. Cross-check $272.70 + $0.00 + $178.50 = $451.20. The previously recorded $30.00 observed voucher is not credited again; no full physical cash/voucher holdings count or withdrawal was reported.
+
+Position · 18 open at $178.50 · $272.70 outside · $0.00 awaiting collection · $451.20 estimated bankroll · 180 tickets at $1,451.85 turnover.
