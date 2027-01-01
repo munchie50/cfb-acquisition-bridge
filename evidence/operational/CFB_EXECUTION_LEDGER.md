@@ -1106,3 +1106,22 @@ CFB_DEC31-08 and 10 won Under 69.5 but lost on SMU. Count the loss on each once.
 | CFB_DEC31-16 (6034) | Under 69.5 | Ohio +10 / Memphis–Louisiana Tech Under 55.5 / LSU -7 |
 
 No partial returns. December 31 tickets 03, 06, 07, 11, 12, 14, 15, 16 and 17 remain open at $89.05. Of these, 03, 07, 11, 12 and 17 depend on Baylor–Missouri. Keep Over 44 on 03 separate from Over 44.5 on 11. CFB_DEC17-13 needs only LSU ML. Including the two earlier $5 parlays, 11 open tickets carry $99.05. Next intake CFB_DEC31-18. No confirmed payment or redemption, forecast change or recommendation credit.
+
+## December 31, 2026 CT • Texas Bowl final
+
+CFB_DEC31_F_FINALS_03. [Score check](bowls_2026/CARD_F_20270101T042101Z.json) at 2027-01-01T04:21:01Z. [CBS](https://www.cbssports.com/college-football/scoreboard/) marked Missouri 31, Baylor 28 final. [Baylor](https://baylorbears.com/sports/football/schedule/2026) confirms the loss. Game 401874431 totaled 59. Both Over 44 and Over 44.5 won. Missouri −2.5 covered by half a point.
+
+| Execution | Deciding selection | Grade | Stake | Gross return | Net |
+|---|---|---|---:|---:|---:|
+| CFB_DEC31-03 (6670) | Nebraska ML / Baylor–Missouri Over 44 | WIN | $10.00 | $40.10 | +$30.10 |
+| CFB_DEC31-07 (2467) | Baylor +2.5 | LOSS | $10.00 | $0.00 | −$10.00 |
+| CFB_DEC31-17 (7955) | Baylor +2.5 | LOSS | $5.00 | $0.00 | −$5.00 |
+
+Three newly closed tickets went 1–2 on $25.00, returning $40.10 for +$15.10. The winner awaits collection. CFB_DEC31-04 and CFB_DEC31-10 had already lost on USC and SMU respectively. No second loss.
+
+| Open parlay | Winning leg | Still needed |
+|---|---|---|
+| CFB_DEC31-11 (1704) | Over 44.5, two of three won | Memphis–Louisiana Tech Under 55.5 |
+| CFB_DEC31-12 (2282) | Missouri −2.5 | Wisconsin +2.5 / Texas −3.5 / Georgia −17.5 |
+
+No partial returns. Open December 31 tickets 06, 11, 12, 14, 15 and 16 carry $64.05. CFB_DEC17-13 and CFB_DEC26-10 carry $5.00 each. All eight remaining tickets at $74.05 depend on January 1–2 games. Next intake CFB_DEC31-18. December 31 game results finish 3–9 on $145.00 with $134.45 gross and −$10.55 net. No redemption or payment confirmed. Original forecasts and decisions remain unchanged.

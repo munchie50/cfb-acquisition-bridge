@@ -391,3 +391,11 @@ CFB_DEC31_F_FINALS_02. [Execution grades](CFB_EXECUTION_LEDGER.md) blob 0db6d653
 The Nebraska +3 return of $57.25 (3054) and USC–Ole Miss Under 69.5 return of $37.10 (3481) total $94.35 awaiting collection confirmation. Estimated funds outside wagers remain $242.70. Open cost falls from $189.05 to $99.05. Cross-check $242.70 + $94.35 + $99.05 = $436.10. By game date, December 31 is 2–7 on $120.00 for $94.35 gross and −$25.65 net so far. The Miami loss belongs to December 30. No new wager, funding, redemption or other payment. Recognize later collection only as a transfer of the recorded returns.
 
 Position · 11 open at $99.05 · $242.70 outside · $94.35 awaiting collection · $436.10 estimated bankroll · 170 tickets at $1,347.40 turnover.
+
+## December 31, 2026 CT • Texas Bowl final
+
+CFB_DEC31_F_FINALS_03. [Execution grades](CFB_EXECUTION_LEDGER.md) blob 8b5b903a30ef79eb74e8c63fc12893d0d03a55e8. The winning Nebraska ML / Over 44 parlay (6670) returns $40.10 including $10.00 stake. Two Baylor +2.5 losses cost $15.00. The net gain of $15.10 moves the estimate from $436.10 to $451.20. Remove $25.00 from open cost once. No partial returns on the two advancing tickets.
+
+The three uncollected returns are Nebraska +3 ($57.25), USC–Ole Miss Under 69.5 ($37.10) and the new parlay ($40.10). December 31 game results finish 3–9 on $145.00 with $134.45 gross and −$10.55 net. Miami belongs to December 30. No new wager, funding, payment or collection. A later redemption transfers the recorded amount without adding profit. Check $242.70 + $134.45 + $74.05 = $451.20.
+
+Position · 8 open at $74.05 · $242.70 outside · $134.45 awaiting collection · $451.20 estimated bankroll · 170 tickets at $1,347.40 turnover.

@@ -1,0 +1,34 @@
+{
+ "schema": "CFB_TRIP_FINALS_RECHECK_V1",
+ "scope": "F",
+ "as_of": "2027-01-01T04:21:01Z",
+ "prior_snapshot": "evidence/operational/bowls_2026/CARD_F_20270101T003414Z.json",
+ "frozen_reference": "evidence/operational/bowls_2026/CARD_F_20261231T150704Z.json",
+ "scope_note": "Texas Bowl final. Four of eight Trip F games complete. January 2 games remain ungraded. Frozen forecasts, original windows and decisions unchanged. Outcome evidence for weekly QA.",
+ "finals": [
+  {
+   "game_id": "401874431",
+   "date_ct": "2026-12-31",
+   "away": "Baylor",
+   "home": "Missouri",
+   "score": [
+    28,
+    31
+   ],
+   "status": "FINAL_DUAL_VERIFIED",
+   "checked_at": "2027-01-01T04:21:01Z",
+   "sources": [
+    "https://www.cbssports.com/college-football/scoreboard/",
+    "https://baylorbears.com/sports/football/schedule/2026",
+    "https://baylorbears.com/game-center/30242"
+   ],
+   "frozen_home_margin": 0.3198377126015153,
+   "frozen_total": 51.66017026584702,
+   "frozen_home_win": 0.46119602680722094,
+   "margin_abs_error": 2.6801622873984847,
+   "total_abs_error": 7.339829734152978,
+   "brier": 0.29030972152832496,
+   "note": "Fresh CBS final and Baylor schedule loss agree. The earlier live scoreboard at 1:01 remaining is superseded."
+  }
+ ]
+}
