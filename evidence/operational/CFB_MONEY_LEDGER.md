@@ -399,3 +399,9 @@ CFB_DEC31_F_FINALS_03. [Execution grades](CFB_EXECUTION_LEDGER.md) blob 8b5b903a
 The three uncollected returns are Nebraska +3 ($57.25), USC–Ole Miss Under 69.5 ($37.10) and the new parlay ($40.10). December 31 game results finish 3–9 on $145.00 with $134.45 gross and −$10.55 net. Miami belongs to December 30. No new wager, funding, payment or collection. A later redemption transfers the recorded amount without adding profit. Check $242.70 + $134.45 + $74.05 = $451.20.
 
 Position · 8 open at $74.05 · $242.70 outside · $134.45 awaiting collection · $451.20 estimated bankroll · 170 tickets at $1,347.40 turnover.
+
+## Ticket intake • 2027-01-01 • CFB_JAN01-01 through 10
+
+[Execution ledger](CFB_EXECUTION_LEDGER.md) blob 446f69aac3b48afe97c70a28c1076446882c2b86. 10 tickets added for $104.45. 18 open at $178.50. Next CFB_JAN01-11. No funding, settlement or collection posted.
+
+Position · 18 open at $178.50 · $138.25 outside · $134.45 awaiting collection · $451.20 estimated bankroll · 180 tickets at $1,451.85 turnover.
