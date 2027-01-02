@@ -429,3 +429,9 @@ Position · 13 open at $118.50 · $272.70 outside · $0.00 awaiting collection �
 CFB_JAN01_PEACH_FINAL_01. [Execution grades](CFB_EXECUTION_LEDGER.md) blob e4f0baba0ffbaa17b2800a6a9044f0af95bff92c. Remove $34.45 from open cost once: four losses at $24.45 and the $10.00 winning BYU +17.5 single (9896), printed return $19.50 including stake. Net change −$14.95 moves the estimated bankroll from $391.20 to $376.25. Open cost $118.50 − $34.45 = $84.05. Estimated funds outside stay $272.70; $19.50 awaits collection confirmation. No partial credit for advancing parlay, no new funding, wagers, payment, or bookmaker settlement confirmation. Cross-check $272.70 + $19.50 + $84.05 = $376.25. January 1 game-date result to date 1–9 on $94.45, gross $19.50, net −$74.95. On confirmed collection transfer the recorded return once.
 
 Position · 8 open at $84.05 · $272.70 outside · $19.50 awaiting collection · $376.25 estimated bankroll · 180 tickets at $1,451.85 turnover.
+
+## January 2, 2027 CT • Citrus Bowl final
+
+CFB_JAN02_CITRUS_FINAL_01. [Execution grades](CFB_EXECUTION_LEDGER.md) blob 58118501c28a536dc40066eaefbed13ecc79d83a. Oklahoma -2.5 single (0954) closed LOSS on $20.00, gross $0.00. Remove $20.00 once from open cost: $84.05 − $20.00 = $64.05. Estimated bankroll $376.25 − $20.00 = $356.25. Outside funds $272.70 and $19.50 awaiting collection remain unchanged. Cross-check $272.70 + $19.50 + $64.05 = $356.25. No new funding, payment or confirmed redemption.
+
+Position · 7 open at $64.05 · $272.70 outside · $19.50 awaiting collection · $356.25 estimated bankroll · 180 tickets at $1,451.85 turnover.

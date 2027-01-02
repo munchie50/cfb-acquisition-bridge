@@ -1193,3 +1193,13 @@ CFB_JAN01_PEACH_FINAL_01. Checked 2027-01-02T00:40:54Z. [CBS postseason results 
 Five newly closed tickets: 1–4 on $34.45; $19.50 gross score-derived return and −$14.95 net. Prior Cotton Bowl losses remain unchanged. CFB_JAN01-04 (7641), Georgia ML / Wake Forest +3.5, advances with Georgia ML won; no partial payout. CFB_JAN01-07 (3062), Wake Forest ML, remains open. Rose Bowl postponed to Jan 2 15:00 CT; no sportsbook void, refund or repricing assumed.
 
 Six other previously listed open tickets remain: CFB_DEC17-13 and CFB_DEC31-06, 11, 14, 15, 16. Eight open total $84.05; six older at $64.05 and two Jan 1 at $20.00. January 1 game-date closed totals 1–9 on $94.45, gross $19.50, net −$74.95. January 1 issuance cohort closed 1–7 on $84.45, gross $19.50, net −$64.95; two open at $20.00. Return $19.50 awaits collection confirmation. No new stake, funding, receipt adjustment, collection, or verified sportsbook settlement; no model or recommendations changed.
+
+## January 2, 2027 CT • Citrus Bowl final
+
+CFB_JAN02_CITRUS_FINAL_01. Checked 2027-01-02T21:00:09Z. NCAA college football live results source (cfb_schedule_summary_source, generated 2027-01-02 15:59:27 ET; game 11e1a0fd-24f6-42aa-abd1-3e1c599ab44d / sr:match:76881464) reports Oklahoma 12, Wisconsin 10, status complete, Q4 00:00, explicit End Game event 20:47:29Z. [CBS game tracker](https://www.cbssports.com/college-football/gametracker/NCAAF_20270102_OKLA@WISC/) was stale at 9–10, fourth quarter, 2:00 remaining; final CBS corroboration pending. Score-derived execution grading only, not official science qualification. Oklahoma won by two; the printed -2.5 spread missed by half a point.
+
+| Execution | Deciding selection | Grade | Stake | Gross return | Net |
+|---|---|---|---:|---:|---:|
+| CFB_DEC31-14 (0954) | Oklahoma -2.5 | LOSS | $20.00 | $0.00 | −$20.00 |
+
+One newly closed ticket (0–1). Remaining games Texas–Wake Forest, Memphis–Louisiana Tech, Ohio–North Dakota State and Iowa State–LSU not complete at check; seven tickets remain open: CFB_DEC17-13, CFB_DEC31-06, 11, 15, 16, CFB_JAN01-04 and 07 at $64.05. Prior BYU +17.5 return $19.50 still awaits collection. No new stake, funding, redemption, payment, void, or recommendation change. Previous grades unchanged.
