@@ -1,0 +1,210 @@
+{
+ "schema": "CFB_TRIP_REVIEW_DELTA_V1",
+ "scope": "F",
+ "as_of": "2027-01-02T20:00:50Z",
+ "stage": "POST_CUTOFF_RESEARCH_AND_PENDING_FINALS",
+ "closed_by": "2026-12-31T17:00:00Z",
+ "earlier_same_day_comparison_boundary": "2027-01-02T20:30:00Z",
+ "observational_recheck_by": "2027-01-02T20:15:50.000Z",
+ "previous": {
+  "path": "evidence/operational/bowls_2026/CARD_F_20270102T150121Z.json",
+  "blob": "ac92aac82f9c7a7236b91900d0f8732a69a523c7"
+ },
+ "monitor": {
+  "status": "RUN_INCOMPLETE",
+  "source": "evidence/run_receipts/CFB_MARKET_MONITOR_20270102T190000Z_SLOT_RUN_CLOSURE.json",
+  "same_as_morning": true,
+  "last_accepted": {
+   "companion": {
+    "blob": "19c594364f77e556683df47da0a0beec97de9019",
+    "path": "evidence/operational/CFB_MARKET_MONITOR_20270101T190000Z_SLOT_BOWL_CARD.md"
+   },
+   "decision": {
+    "blob": "169bcea1fa281bcda45530989998e67f700039e0",
+    "path": "evidence/operational/CFB_DECISION_WAIT_LEDGER.md"
+   },
+   "handoff": {
+    "blob": "5482b892f6697f2de881a6f2efc0220b3b2ca22e",
+    "path": "evidence/operational/CFB_MARKET_MONITOR_20270101T190000Z_SLOT_MONITOR_HANDOFF.md"
+   },
+   "index": {
+    "blob": "9bd0c042f9dac03f093eec809b10aa47c9b8a249",
+    "path": "evidence/CFB_ENGINE_CURRENT_RECOVERY_INDEX_v1_424.md"
+   },
+   "market": {
+    "blob": "47b7936bda8229b42c012f07325a3d5a6b550dd1",
+    "path": "evidence/operational/CFB_MARKET_MONITOR_STATE.md"
+   },
+   "review": {
+    "blob": "8968d20e2133e1e4dbbe62fc567f1abca7469701",
+    "path": "evidence/operational/CFB_MARKET_MONITOR_20270101T190000Z_SLOT_REVIEW.md"
+   },
+   "sheet": {
+    "blob": "60f0d1079bbcf24d3e478b6ce76e0ff75e26fb8e",
+    "path": "evidence/operational/CFB_WEEK16_HOT_SHEET_2027-01-01_1301CT.md"
+   },
+   "source": {
+    "blob": "ff9188032807162194b9078890016ba6621ede07",
+    "path": "evidence/operational/CFB_MARKET_MONITOR_20270101T190000Z_SLOT_CBS_CAPTURE.md"
+   }
+  }
+ },
+ "changes": [
+  {
+   "game_id": "401874395",
+   "rank": 1,
+   "pick": "Iowa State",
+   "market": "away_spread",
+   "teams": [
+    "Iowa State",
+    "LSU"
+   ],
+   "points": 7,
+   "odds": -112,
+   "book": "BetMGM",
+   "limit": 7,
+   "floor": null,
+   "official": "PASS",
+   "research_only": true,
+   "confidence": "low",
+   "observed_at": "2027-01-02T20:00:50Z",
+   "source": "https://www.tempoodds.com/games/iowa-state-cyclones-at-lsu-tigers-2027-01-03",
+   "screen": [
+    "+220",
+    "-275",
+    "+7 -112",
+    "-7 -105",
+    "52.5 -112",
+    "52.5 -108"
+   ],
+   "model": {
+    "home_win": 0.7570084975991409,
+    "home_margin": 12.704206028571878,
+    "total": 54.349978728926466,
+    "away_ml_break_even": 0.3125,
+    "home_ml_break_even": 0.7333333333333333
+   },
+   "prior": {
+    "rank": 2,
+    "points": 7,
+    "odds": -110,
+    "book": "Circa Sports"
+   },
+   "note": "Seven remains available after published +6.5 comparisons. Price is two cents worse than this morning. LSU receiving and defensive absences favor a closer game but frozen S0 leans LSU."
+  },
+  {
+   "game_id": "401874433",
+   "rank": 2,
+   "pick": "Louisiana Tech",
+   "market": "home_spread",
+   "teams": [
+    "Memphis",
+    "Louisiana Tech"
+   ],
+   "points": 17,
+   "odds": -110,
+   "book": "BetMGM",
+   "limit": 11.5,
+   "floor": null,
+   "official": "PASS",
+   "research_only": true,
+   "confidence": "low",
+   "observed_at": "2027-01-02T20:00:50Z",
+   "source": "https://www.tempoodds.com/games/memphis-tigers-at-louisiana-tech-bulldogs-2027-01-02",
+   "screen": [
+    "-700",
+    "+550",
+    "-17 -110",
+    "+17 -110",
+    "52.5 -108",
+    "52.5 -110"
+   ],
+   "model": {
+    "home_win": 0.47418281194808926,
+    "home_margin": 0.12713279972482683,
+    "total": 58.85382041959292,
+    "away_ml_break_even": 0.875,
+    "home_ml_break_even": 0.15384615384615385
+   },
+   "prior": {
+    "rank": 3,
+    "points": 14,
+    "odds": -105,
+    "book": "Circa Sports"
+   },
+   "note": "Three points better than the morning +14. A 17-point loss pushes. First starts and Tech roster losses keep confidence low."
+  },
+  {
+   "game_id": "401923399",
+   "rank": 3,
+   "pick": "Ohio",
+   "market": "away_spread",
+   "teams": [
+    "Ohio",
+    "North Dakota State"
+   ],
+   "points": 10.5,
+   "odds": -107,
+   "book": "Bally Bet",
+   "limit": 10.5,
+   "floor": null,
+   "official": "PASS",
+   "research_only": true,
+   "confidence": "low",
+   "observed_at": "2027-01-02T20:00:50Z",
+   "source": "https://www.tempoodds.com/games/ohio-bobcats-at-north-dakota-state-bison-2027-01-02",
+   "screen": [
+    "+335",
+    "-455",
+    "+10.5 -107",
+    "-10.5 -114",
+    "44.5 -108",
+    "44.5 -113"
+   ],
+   "model": {
+    "home_win": 0.6169045959551184,
+    "home_margin": 6.341074056442036,
+    "total": 48.89911085036851,
+    "away_ml_break_even": 0.22988505747126436,
+    "home_ml_break_even": 0.8198198198198198
+   },
+   "prior": {
+    "rank": 1,
+    "points": 10.5,
+    "odds": -120,
+    "book": "theScore Bet"
+   },
+   "note": "Named screen still reaches +10.5 despite published +8.5 look. Price improves by 13 cents. Unresolved first-start quarterback and protection risk."
+  }
+ ],
+ "secondary": {
+  "game_id": "401874433",
+  "market": "under",
+  "points": 53.5,
+  "odds": -109,
+  "book": "Bally Bet",
+  "limit": 55.5,
+  "source": "https://www.tempoodds.com/games/memphis-tigers-at-louisiana-tech-bulldogs-2027-01-02",
+  "point_state": "MISS"
+ },
+ "pending_finals": [
+  {
+   "game_id": "401874432",
+   "date_ct": "2027-01-02",
+   "teams": [
+    "Oklahoma",
+    "Wisconsin"
+   ],
+   "status": "IN_PROGRESS_ON_CHECK",
+   "checked_at": "2027-01-02T20:00:50Z",
+   "sources": [
+    "https://www.cbssports.com/college-football/gametracker/live/NCAAF_20270102_OKLA@WISC/"
+   ]
+  }
+ ],
+ "linked": {
+  "status": "EXPIRED",
+  "combined_verified": 0
+ },
+ "scope_note": "Material observations only. Q Rose Bowl kickoff, frozen projection and +3.5 comparison unchanged; use separate Q snapshot. No final credited or official change."
+}
