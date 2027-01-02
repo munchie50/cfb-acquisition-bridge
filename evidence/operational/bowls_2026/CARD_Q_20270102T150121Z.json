@@ -1,0 +1,105 @@
+{
+ "schema": "CFB_TRIP_REVIEW_DELTA_V1",
+ "scope": "Q",
+ "as_of": "2027-01-02T15:01:21Z",
+ "stage": "POST_CUTOFF_RESEARCH_AND_FINALS",
+ "closed_by": "2026-12-28T18:00:00Z",
+ "prior_snapshot": {
+  "path": "evidence/operational/bowls_2026/CARD_Q_20270101T195734Z.json",
+  "blob": "61b37aae2401b218903c726c6a25786a2d61f2db"
+ },
+ "frozen_reference": {
+  "path": "evidence/operational/bowls_2026/CARD_Q_20261228T173555Z.json",
+  "blob": "354b0fd1bb05cddbf400b866e7c7884fccf079fd"
+ },
+ "finals": [
+  {
+   "game_id": "CBS-50052621",
+   "date_ct": "2027-01-01",
+   "away": "Iowa",
+   "home": "Notre Dame",
+   "score": [
+    21,
+    34
+   ],
+   "status": "FINAL_DUAL_VERIFIED",
+   "sources": [
+    "https://www.ncaa.com/news/football/article/2027-01-02/college-football-playoff-bracket-schedule-scores-rankings",
+    "https://www.cbssports.com/college-football/news/notre-dame-iowa-live-updates-college-football-playoff-cotton-bowl-score-results-2027/live/"
+   ],
+   "checked_at": "2027-01-02T15:01:21Z",
+   "frozen_home_margin": 4.935567178075761,
+   "frozen_total": 46.974439085121624,
+   "frozen_home_win": 0.5990814306605591,
+   "margin_abs_error": 8.064432821924239,
+   "total_abs_error": 8.025560914878376,
+   "brier": 0.1607356992411841
+  },
+  {
+   "game_id": "CBS-50052622",
+   "date_ct": "2027-01-01",
+   "away": "BYU",
+   "home": "Georgia",
+   "score": [
+    15,
+    31
+   ],
+   "status": "FINAL_DUAL_VERIFIED",
+   "sources": [
+    "https://www.ncaa.com/news/football/article/2027-01-02/college-football-playoff-bracket-schedule-scores-rankings",
+    "https://www.cbssports.com/college-football/news/georgia-byu-live-updates-college-football-playoff-score-results-peach-bowl-2027/live/"
+   ],
+   "checked_at": "2027-01-02T15:01:21Z",
+   "frozen_home_margin": 8.609950824372483,
+   "frozen_total": 52.13741080916152,
+   "frozen_home_win": 0.6804193197902622,
+   "margin_abs_error": 7.390049175627517,
+   "total_abs_error": 6.137410809161523,
+   "brier": 0.10213181116331872
+  }
+ ],
+ "advancement": {
+  "verified_from": "https://collegefootballplayoff.com/sports/football/schedule/",
+  "sugar_bowl": {
+   "teams": [
+    "Notre Dame",
+    "Utah"
+   ],
+   "kickoff": "2027-01-16T00:30:00Z"
+  },
+  "orange_bowl": {
+   "confirmed": [
+    "Georgia"
+   ],
+   "pending": "Texas–Wake Forest winner",
+   "kickoff": "2027-01-15T00:30:00Z"
+  }
+ },
+ "changes": [
+  {
+   "game_id": "CBS-50052619",
+   "teams": [
+    "Texas",
+    "Wake Forest"
+   ],
+   "kickoff": "2027-01-02T21:00:00Z",
+   "book": "Caesars",
+   "line": 3.5,
+   "odds": -115,
+   "screen": [
+    "-176",
+    "+147",
+    "-3.5 -105",
+    "+3.5 -115",
+    "49.5 -110",
+    "49.5 -109"
+   ],
+   "source": "https://www.tempoodds.com/games/texas-longhorns-at-wake-forest-demon-deacons-2027-01-02",
+   "observed_at": "2027-01-02T15:01:21Z",
+   "observational_recheck_by": "2027-01-02T15:16:21.000Z",
+   "official": "NO_COVERAGE",
+   "trip_terms": "EXPIRED",
+   "note": "No new point threshold or playoff projection. Prior +3.5 remains visible."
+  }
+ ]
+}

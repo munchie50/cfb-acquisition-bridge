@@ -1,0 +1,233 @@
+{
+ "schema": "CFB_TRIP_REVIEW_DELTA_V1",
+ "scope": "F",
+ "as_of": "2027-01-02T15:01:21Z",
+ "stage": "POST_CUTOFF_INDEPENDENT_FALLBACK",
+ "closed_by": "2026-12-31T17:00:00Z",
+ "official": "PASS",
+ "observational_recheck_by": "2027-01-02T15:16:21.000Z",
+ "previous": {
+  "path": "evidence/operational/bowls_2026/CARD_F_20270101T195734Z.json",
+  "blob": "c7529f9774afec59133787dfdaec6d4eecf6dab0"
+ },
+ "accepted_reader": {
+  "companion": {
+   "blob": "19c594364f77e556683df47da0a0beec97de9019",
+   "path": "evidence/operational/CFB_MARKET_MONITOR_20270101T190000Z_SLOT_BOWL_CARD.md"
+  },
+  "decision": {
+   "blob": "169bcea1fa281bcda45530989998e67f700039e0",
+   "path": "evidence/operational/CFB_DECISION_WAIT_LEDGER.md"
+  },
+  "handoff": {
+   "blob": "5482b892f6697f2de881a6f2efc0220b3b2ca22e",
+   "path": "evidence/operational/CFB_MARKET_MONITOR_20270101T190000Z_SLOT_MONITOR_HANDOFF.md"
+  },
+  "index": {
+   "blob": "9bd0c042f9dac03f093eec809b10aa47c9b8a249",
+   "path": "evidence/CFB_ENGINE_CURRENT_RECOVERY_INDEX_v1_424.md"
+  },
+  "market": {
+   "blob": "47b7936bda8229b42c012f07325a3d5a6b550dd1",
+   "path": "evidence/operational/CFB_MARKET_MONITOR_STATE.md"
+  },
+  "review": {
+   "blob": "8968d20e2133e1e4dbbe62fc567f1abca7469701",
+   "path": "evidence/operational/CFB_MARKET_MONITOR_20270101T190000Z_SLOT_REVIEW.md"
+  },
+  "sheet": {
+   "blob": "60f0d1079bbcf24d3e478b6ce76e0ff75e26fb8e",
+   "path": "evidence/operational/CFB_WEEK16_HOT_SHEET_2027-01-01_1301CT.md"
+  },
+  "source": {
+   "blob": "ff9188032807162194b9078890016ba6621ede07",
+   "path": "evidence/operational/CFB_MARKET_MONITOR_20270101T190000Z_SLOT_CBS_CAPTURE.md"
+  }
+ },
+ "selected_recovery_index": {
+  "path": "evidence/CFB_ENGINE_CURRENT_RECOVERY_INDEX_v1_426.md",
+  "blob": "9d01ae534f54790114e8115eb6a2c978ad906134"
+ },
+ "monitor": {
+  "status": "RUN_INCOMPLETE",
+  "reason": "Rescheduled Rose Bowl CBS event rejected by the collection workflow; no qualified capture or new publication.",
+  "source": "evidence/run_receipts/CFB_MARKET_MONITOR_20270102T130000Z_SLOT_RUN_CLOSURE.json"
+ },
+ "health": {
+  "date_ct": "2027-01-01",
+  "status": "VERIFIED_DELIVERY"
+ },
+ "changes": [
+  {
+   "game_id": "401923399",
+   "rank": 1,
+   "pick": "Ohio",
+   "side": "away",
+   "teams": [
+    "Ohio",
+    "North Dakota State"
+   ],
+   "points": 10.5,
+   "odds": -120,
+   "book": "theScore Bet",
+   "limit": 10.5,
+   "floor": null,
+   "official": "PASS",
+   "research_only": true,
+   "source": "https://www.tempoodds.com/games/ohio-bobcats-at-north-dakota-state-bison-2027-01-02",
+   "observed_at": "2027-01-02T15:01:21Z",
+   "screen": [
+    "+300",
+    "-400",
+    "+10.5 -120",
+    "-10.5 +100",
+    "43.5 -110",
+    "43.5 -110"
+   ],
+   "model": {
+    "home_win": 0.6169045959551184,
+    "home_margin": 6.341074056442036,
+    "total": 48.89911085036851,
+    "away_ml_break_even": 0.25,
+    "home_ml_break_even": 0.8
+   },
+   "note": "Low. Recovered the +10.5 minimum while +12 is unavailable on this screen. QB and protection risk remain."
+  },
+  {
+   "game_id": "401874395",
+   "rank": 2,
+   "pick": "Iowa State",
+   "side": "away",
+   "teams": [
+    "Iowa State",
+    "LSU"
+   ],
+   "points": 7,
+   "odds": -110,
+   "book": "Circa Sports",
+   "limit": 7,
+   "floor": null,
+   "official": "PASS",
+   "research_only": true,
+   "source": "https://www.tempoodds.com/games/iowa-state-cyclones-at-lsu-tigers-2027-01-03",
+   "observed_at": "2027-01-02T15:01:21Z",
+   "screen": [
+    "+230",
+    "-270",
+    "+7 -110",
+    "-7 -110",
+    "54 -110",
+    "54 -110"
+   ],
+   "model": {
+    "home_win": 0.7570084975991409,
+    "home_margin": 12.704206028571878,
+    "total": 54.349978728926466,
+    "away_ml_break_even": 0.30303030303030304,
+    "home_ml_break_even": 0.7297297297297297
+   },
+   "note": "Low alternate. +7 pushes a seven-point loss; most books show +6.5. Frozen model favors LSU; LSU absences and Iowa State's own line losses both matter."
+  },
+  {
+   "game_id": "401874433",
+   "rank": 3,
+   "pick": "Louisiana Tech",
+   "side": "home",
+   "teams": [
+    "Memphis",
+    "Louisiana Tech"
+   ],
+   "points": 14,
+   "odds": -105,
+   "book": "Circa Sports",
+   "limit": 11.5,
+   "floor": null,
+   "official": "PASS",
+   "research_only": true,
+   "source": "https://www.tempoodds.com/games/memphis-tigers-at-louisiana-tech-bulldogs-2027-01-02",
+   "observed_at": "2027-01-02T15:01:21Z",
+   "screen": [
+    "-550",
+    "+425",
+    "-14 -115",
+    "+14 -105",
+    "54.5 -110",
+    "54.5 -110"
+   ],
+   "model": {
+    "home_win": 0.47418281194808926,
+    "home_margin": 0.12713279972482683,
+    "total": 58.85382041959292,
+    "away_ml_break_even": 0.8461538461538461,
+    "home_ml_break_even": 0.19047619047619047
+   },
+   "note": "Low. +14 adds two to yesterday's +12 and pushes a 14-point loss. Inexperienced starter and missing receivers remain."
+  },
+  {
+   "game_id": "401874432",
+   "rank": 4,
+   "pick": "Wisconsin",
+   "side": "home",
+   "teams": [
+    "Oklahoma",
+    "Wisconsin"
+   ],
+   "points": 1.5,
+   "odds": -116,
+   "book": "FanDuel",
+   "limit": 4,
+   "floor": -108,
+   "official": "PASS",
+   "research_only": true,
+   "source": "https://www.tempoodds.com/games/oklahoma-sooners-at-wisconsin-badgers-2027-01-02",
+   "observed_at": "2027-01-02T15:01:21Z",
+   "screen": [
+    "-110",
+    "-110",
+    "-1.5 -104",
+    "+1.5 -116",
+    "38.5 -106",
+    "38.5 -114"
+   ],
+   "model": {
+    "home_win": 0.5815270571235162,
+    "home_margin": 5.793693474214791,
+    "total": 42.49467669769228,
+    "away_ml_break_even": 0.5238095238095238,
+    "home_ml_break_even": 0.5238095238095238
+   },
+   "note": "Low. +1.5 has lost the key three and misses both saved limits. Oklahoma absences help the run case; pressure and protection still matter."
+  }
+ ],
+ "schedule_changes": [
+  {
+   "game_id": "401874433",
+   "teams": [
+    "Memphis",
+    "Louisiana Tech"
+   ],
+   "prior_kickoff": "2027-01-02T20:30:00Z",
+   "kickoff": "2027-01-02T21:00:00Z",
+   "sources": [
+    "https://gotigersgo.com/news/2027/1/1/football-servpro-first-responder-bowl-kickoff-moved-to-3-pm-ct",
+    "https://latechsports.com/news/2027/1/1/football-servpro-first-responder-bowl-update"
+   ],
+   "note": "Official kickoff correction. Earlier 14:30 research boundary and original trip cutoff retained."
+  }
+ ],
+ "secondary": {
+  "game_id": "401874433",
+  "market": "under",
+  "points": 54.5,
+  "odds": 100,
+  "book": "Hard Rock Bet",
+  "limit": 55.5,
+  "source": "https://www.tempoodds.com/games/memphis-tigers-at-louisiana-tech-bulldogs-2027-01-02",
+  "point_state": "MISS"
+ },
+ "linked": {
+  "status": "EXPIRED",
+  "combined_verified": 0
+ },
+ "scope_note": "Independent observations only. No official inputs, model, clock or wager changes."
+}

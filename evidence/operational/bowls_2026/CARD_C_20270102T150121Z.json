@@ -1,0 +1,32 @@
+{
+ "schema": "CFB_TRIP_FINALS_RECHECK_V1",
+ "scope": "C",
+ "as_of": "2027-01-02T15:01:21Z",
+ "frozen_reference": "evidence/audits/CFB_WEEK16_POSTSEASON_BINDINGS_20261214.json",
+ "scope_note": "Resolves exact source identity for the pending Independence Bowl row. No canonical admission, forecast or ledger changes.",
+ "finals": [
+  {
+   "game_id": "401874411",
+   "date_ct": "2026-12-22",
+   "away": "Arizona State",
+   "home": "Washington",
+   "score": [
+    23,
+    41
+   ],
+   "status": "FINAL_DUAL_VERIFIED",
+   "sources": [
+    "https://www.cbssports.com/college-football/gametracker/boxscore/NCAAF_20261222_ARIST@WASH/",
+    "https://www.ncaa.com/news/football/article/2026-12-28/2026-27-college-football-bowl-game-schedule-scores-tv-channels-times"
+   ],
+   "checked_at": "2027-01-02T15:01:21Z",
+   "frozen_home_margin": 5.03450557388435,
+   "frozen_total": 52.54274001734466,
+   "frozen_home_win": 0.5735621063562466,
+   "margin_abs_error": 12.96549442611565,
+   "total_abs_error": 11.457259982655337,
+   "brier": 0.18184927713532115,
+   "source_note": "CBS exact game uses ARIST in the path. Dec 22 NCAA bowl schedule result was retrieved as an indexed excerpt; exact date and teams match. Identity correction for Weekly QA evidence only; Toledo–Georgia Southern is 401874410."
+  }
+ ]
+}
