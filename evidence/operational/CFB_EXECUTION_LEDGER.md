@@ -1177,3 +1177,19 @@ Five newly graded tickets went 0–5 on $60.00 for $0.00 score-derived gross ret
 | CFB_JAN01-10 (3216) | Notre Dame -11 | Texas -3.5 / Georgia -17.5 |
 
 Georgia–BYU still in progress; no final grades. Texas–Wake Forest is postponed to January 2 at 15:00 CT per official CFP schedule and prior verified schedule-change record. The six otherwise open tickets containing that game remain unresolved: CFB_DEC31-12 and CFB_JAN01-01, 04, 05, 07, 10 ($44.45 combined); no assumed sportsbook void, repricing, refund, or settlement. Six other older open tickets CFB_DEC17-13 and CFB_DEC31-06, 11, 14, 15, 16 (six older excluding 12) remain open, along with the surviving BYU +17.5 single. No partial parlay returns. Thirteen open tickets total $118.50: seven older at $69.05 and six January 1 at $49.45. Prior $134.45 collection unchanged; no new collection, funding or forecast changes.
+
+## January 1, 2027 CT • Peach Bowl final
+
+CFB_JAN01_PEACH_FINAL_01. Checked 2027-01-02T00:40:54Z. [CBS postseason results table](https://www.cbssports.com/college-football/schedule/GAC/) lists Georgia 31, BYU 15 in the Result column; [public bowl history](https://en.wikipedia.org/wiki/Peach_Bowl) corroborates the result. CBS live tracker and official CFP page were stale at check; official dual-source science qualification remains pending. Score-derived execution grades only. Georgia won by 16; total 46. BYU +17.5 covers by 1.5, Georgia -17.5 loses by 1.5, Over 50 loses by 4.
+
+| Execution | Deciding selection | Grade | Stake | Gross return | Net |
+|---|---|---|---:|---:|---:|
+| CFB_JAN01-01 (0303) | BYU–Georgia Over 50 | LOSS | $4.45 | $0.00 | −$4.45 |
+| CFB_JAN01-05 (9043) | BYU–Georgia Over 50 | LOSS | $5.00 | $0.00 | −$5.00 |
+| CFB_JAN01-10 (3216) | Georgia -17.5 | LOSS | $10.00 | $0.00 | −$10.00 |
+| CFB_DEC31-12 (2282) | Georgia -17.5 | LOSS | $5.00 | $0.00 | −$5.00 |
+| CFB_JAN01-08 (9896) | BYU +17.5 | WIN | $10.00 | $19.50 | +$9.50 |
+
+Five newly closed tickets: 1–4 on $34.45; $19.50 gross score-derived return and −$14.95 net. Prior Cotton Bowl losses remain unchanged. CFB_JAN01-04 (7641), Georgia ML / Wake Forest +3.5, advances with Georgia ML won; no partial payout. CFB_JAN01-07 (3062), Wake Forest ML, remains open. Rose Bowl postponed to Jan 2 15:00 CT; no sportsbook void, refund or repricing assumed.
+
+Six other previously listed open tickets remain: CFB_DEC17-13 and CFB_DEC31-06, 11, 14, 15, 16. Eight open total $84.05; six older at $64.05 and two Jan 1 at $20.00. January 1 game-date closed totals 1–9 on $94.45, gross $19.50, net −$74.95. January 1 issuance cohort closed 1–7 on $84.45, gross $19.50, net −$64.95; two open at $20.00. Return $19.50 awaits collection confirmation. No new stake, funding, receipt adjustment, collection, or verified sportsbook settlement; no model or recommendations changed.
