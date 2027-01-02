@@ -1,0 +1,4 @@
+CFB_MARKET_MONITOR_20270102T190000Z_SLOT
+Collection workflow 53342844371 collect failed: ValueError: unrecognized CBS bowl identity ('50057751', 'NCAAF_20270101_TEXAS@WAKE'); same postponed Rose Bowl identity as independently closed morning failure. REVIEW_INPUT returned 404; no qualified CBS capture.
+All three remaining governed fixtures researched directly, fourth kickoff elapsed; immutable partial review evidence/operational/CFB_MARKET_MONITOR_20270102T190000Z_SLOT_PARTIAL_REVIEW.md blob 1b9b19cf93a3fe4e8696adb1e2ca7762744f88dc independently read back. Evening lacked staged quotes. External reported markets not substitute for required capture; exact current derivative, local venue and combined quotes unverified.
+No valid reviewed publication request; publish-reviewed and verify-reviewed skipped; no new selected sheet, decision, index, handoff or verified companion. All prior PASS and original deadlines retained; no competing closure.
