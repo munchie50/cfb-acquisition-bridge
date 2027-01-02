@@ -1,0 +1,4 @@
+CFB_MARKET_MONITOR_20270102T130000Z_SLOT
+Collection workflow 53300757952 collect failed: ValueError: unrecognized CBS bowl identity ('50057751', 'NCAAF_20270101_TEXAS@WAKE'); independently confirmed Rose Bowl postponement; no qualified capture or REVIEW_INPUT.
+Independent research of all four governed due fixtures retained and read back at evidence/operational/CFB_MARKET_MONITOR_20270102T130000Z_SLOT_PARTIAL_REVIEW.md blob a59e23fc92bb0b17fafba39b0c8f612cecaeaf1d; published external comparisons cannot replace the required bound CBS collection. Jan 1 Evening also lacked qualified offers.
+No valid reviewed publication request, new Hot Sheet, bowl companion or reader verification; publish-reviewed and verify-reviewed skipped. Derivative, venue and combined offers not verified; prior cutoffs and PASS rows preserved.
